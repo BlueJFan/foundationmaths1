@@ -1,0 +1,852 @@
+{
+  "source_dir": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)",
+  "weeks": {
+    "reading_week_2_6_nov": [
+      {
+        "file": "Solutions_to_midterm_practice_quiz.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Reading week (2-6 Nov)\\Solutions_to_midterm_practice_quiz.pdf",
+        "pages": 8,
+        "text_path": "extracted/reading_week_2_6_nov/Solutions_to_midterm_practice_quiz.md",
+        "visual_pages": [
+          "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_08.png"
+        ],
+        "is_keywords": false
+      }
+    ],
+    "week_01": [
+      {
+        "file": "Keywords_week_1.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Keywords_week_1.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_01/Keywords_week_1.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_1.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Lecture_slides_week_1.pdf",
+        "pages": 20,
+        "text_path": "extracted/week_01/Lecture_slides_week_1.md",
+        "visual_pages": [
+          "extracted/week_01/pages/Lecture_slides_week_1/page_01.png",
+          "extracted/week_01/pages/Lecture_slides_week_1/page_08.png",
+          "extracted/week_01/pages/Lecture_slides_week_1/page_11.png",
+          "extracted/week_01/pages/Lecture_slides_week_1/page_12.png",
+          "extracted/week_01/pages/Lecture_slides_week_1/page_13.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Module_introduction.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Module_introduction.pdf",
+        "pages": 16,
+        "text_path": "extracted/week_01/Module_introduction.md",
+        "visual_pages": [
+          "extracted/week_01/pages/Module_introduction/page_06.png",
+          "extracted/week_01/pages/Module_introduction/page_07.png",
+          "extracted/week_01/pages/Module_introduction/page_09.png",
+          "extracted/week_01/pages/Module_introduction/page_10.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_1.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Practice_work_1.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_01/Practice_work_1.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_1.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Solutions_to_practice_work_1.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_01/Solutions_to_practice_work_1.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_1.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Solutions_to_tutorial_exercises_1.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_01/Solutions_to_tutorial_exercises_1.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_1.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 1 (28 Sep-2 Oct)\\Tutorial_exercises_1.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_01/Tutorial_exercises_1.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ],
+    "week_02": [
+      {
+        "file": "Keywords_week_2.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Keywords_week_2.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_02/Keywords_week_2.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_2.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Lecture_slides_week_2.pdf",
+        "pages": 24,
+        "text_path": "extracted/week_02/Lecture_slides_week_2.md",
+        "visual_pages": [
+          "extracted/week_02/pages/Lecture_slides_week_2/page_02.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_03.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_04.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_07.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_08.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_11.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_13.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_14.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_15.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_16.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_19.png",
+          "extracted/week_02/pages/Lecture_slides_week_2/page_20.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_2.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Practice_work_2.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_02/Practice_work_2.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_2.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Solutions_to_practice_work_2.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_02/Solutions_to_practice_work_2.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_2.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Solutions_to_tutorial_exercises_2.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_02/Solutions_to_tutorial_exercises_2.md",
+        "visual_pages": [
+          "extracted/week_02/pages/Solutions_to_tutorial_exercises_2/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_2.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Tutorial_exercises_2.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_02/Tutorial_exercises_2.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Warshall's_algorithm_pseudocode.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 2 (5-9 Oct)\\Warshall's_algorithm_pseudocode.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_02/Warshall_s_algorithm_pseudocode.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ],
+    "week_03": [
+      {
+        "file": "Keywords_week_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Keywords_week_3.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_03/Keywords_week_3.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Lecture_slides_week_3.pdf",
+        "pages": 20,
+        "text_path": "extracted/week_03/Lecture_slides_week_3.md",
+        "visual_pages": [
+          "extracted/week_03/pages/Lecture_slides_week_3/page_01.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_02.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_05.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_06.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_10.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_11.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_14.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_17.png",
+          "extracted/week_03/pages/Lecture_slides_week_3/page_20.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Practice_work_3.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_03/Practice_work_3.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Small_group_tutorial_exercises_week_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Small_group_tutorial_exercises_week_3.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_03/Small_group_tutorial_exercises_week_3.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Solutions_to_practice_work_3.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_03/Solutions_to_practice_work_3.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_small_group_tutorial_exercises_week_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Solutions_to_small_group_tutorial_exercises_week_3.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_03/Solutions_to_small_group_tutorial_exercises_week_3.md",
+        "visual_pages": [
+          "extracted/week_03/pages/Solutions_to_small_group_tutorial_exercises_week_3/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Solutions_to_tutorial_exercises_3.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_03/Solutions_to_tutorial_exercises_3.md",
+        "visual_pages": [
+          "extracted/week_03/pages/Solutions_to_tutorial_exercises_3/page_03.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_3.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 3 (12-16 Oct)\\Tutorial_exercises_3.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_03/Tutorial_exercises_3.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ],
+    "week_04": [
+      {
+        "file": "Analysis_of_early_module_feedback.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Analysis_of_early_module_feedback.pdf",
+        "pages": 11,
+        "text_path": "extracted/week_04/Analysis_of_early_module_feedback.md",
+        "visual_pages": [
+          "extracted/week_04/pages/Analysis_of_early_module_feedback/page_01.png",
+          "extracted/week_04/pages/Analysis_of_early_module_feedback/page_02.png",
+          "extracted/week_04/pages/Analysis_of_early_module_feedback/page_03.png",
+          "extracted/week_04/pages/Analysis_of_early_module_feedback/page_04.png",
+          "extracted/week_04/pages/Analysis_of_early_module_feedback/page_05.png",
+          "extracted/week_04/pages/Analysis_of_early_module_feedback/page_06.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Keywords_week_4.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Keywords_week_4.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_04/Keywords_week_4.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_4.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Lecture_slides_week_4.pdf",
+        "pages": 21,
+        "text_path": "extracted/week_04/Lecture_slides_week_4.md",
+        "visual_pages": [
+          "extracted/week_04/pages/Lecture_slides_week_4/page_06.png",
+          "extracted/week_04/pages/Lecture_slides_week_4/page_13.png",
+          "extracted/week_04/pages/Lecture_slides_week_4/page_18.png",
+          "extracted/week_04/pages/Lecture_slides_week_4/page_20.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_4.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Practice_work_4.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_04/Practice_work_4.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_4.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Solutions_to_practice_work_4.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_04/Solutions_to_practice_work_4.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_4.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Solutions_to_tutorial_exercises_4.pdf",
+        "pages": 4,
+        "text_path": "extracted/week_04/Solutions_to_tutorial_exercises_4.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_4.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 4 (19-23 Oct)\\Tutorial_exercises_4.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_04/Tutorial_exercises_4.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ],
+    "week_05": [
+      {
+        "file": "Keywords_week_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Keywords_week_5.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_05/Keywords_week_5.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Lecture_slides_5.pdf",
+        "pages": 24,
+        "text_path": "extracted/week_05/Lecture_slides_5.md",
+        "visual_pages": [
+          "extracted/week_05/pages/Lecture_slides_5/page_03.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_04.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_08.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_09.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_10.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_11.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_12.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_14.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_16.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_17.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_20.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_21.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_23.png",
+          "extracted/week_05/pages/Lecture_slides_5/page_24.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Practice_work_5.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_05/Practice_work_5.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Small_group_tutorial_exercises_week_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Small_group_tutorial_exercises_week_5.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_05/Small_group_tutorial_exercises_week_5.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Solutions_to_practice_work_5.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_05/Solutions_to_practice_work_5.md",
+        "visual_pages": [
+          "extracted/week_05/pages/Solutions_to_practice_work_5/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_small_group_tutorial_exercises_week_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Solutions_to_small_group_tutorial_exercises_week_5.pdf",
+        "pages": 4,
+        "text_path": "extracted/week_05/Solutions_to_small_group_tutorial_exercises_week_5.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Solutions_to_tutorial_exercises_5.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_05/Solutions_to_tutorial_exercises_5.md",
+        "visual_pages": [
+          "extracted/week_05/pages/Solutions_to_tutorial_exercises_5/page_01.png",
+          "extracted/week_05/pages/Solutions_to_tutorial_exercises_5/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_5.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 5 (26-30 Oct)\\Tutorial_exercises_5.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_05/Tutorial_exercises_5.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ],
+    "week_06": [
+      {
+        "file": "Keywords_week_6.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 6 (9-13 Nov)\\Keywords_week_6.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_06/Keywords_week_6.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_6.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 6 (9-13 Nov)\\Lecture_slides_week_6.pdf",
+        "pages": 27,
+        "text_path": "extracted/week_06/Lecture_slides_week_6.md",
+        "visual_pages": [
+          "extracted/week_06/pages/Lecture_slides_week_6/page_01.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_02.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_03.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_04.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_05.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_07.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_09.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_11.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_12.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_13.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_14.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_16.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_17.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_21.png",
+          "extracted/week_06/pages/Lecture_slides_week_6/page_24.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_6.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 6 (9-13 Nov)\\Practice_work_6.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_06/Practice_work_6.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_6.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 6 (9-13 Nov)\\Solutions_to_practice_work_6.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_06/Solutions_to_practice_work_6.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_6.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 6 (9-13 Nov)\\Solutions_to_tutorial_exercises_6.pdf",
+        "pages": 4,
+        "text_path": "extracted/week_06/Solutions_to_tutorial_exercises_6.md",
+        "visual_pages": [
+          "extracted/week_06/pages/Solutions_to_tutorial_exercises_6/page_01.png",
+          "extracted/week_06/pages/Solutions_to_tutorial_exercises_6/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_6.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 6 (9-13 Nov)\\Tutorial_exercises_6.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_06/Tutorial_exercises_6.md",
+        "visual_pages": [
+          "extracted/week_06/pages/Tutorial_exercises_6/page_02.png"
+        ],
+        "is_keywords": false
+      }
+    ],
+    "week_07": [
+      {
+        "file": "Keywords_week_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Keywords_week_7.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_07/Keywords_week_7.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Lecture_slides_week_7.pdf",
+        "pages": 29,
+        "text_path": "extracted/week_07/Lecture_slides_week_7.md",
+        "visual_pages": [
+          "extracted/week_07/pages/Lecture_slides_week_7/page_11.png",
+          "extracted/week_07/pages/Lecture_slides_week_7/page_18.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Practice_work_7.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_07/Practice_work_7.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Small_group_tutorial_exercises_week_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Small_group_tutorial_exercises_week_7.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_07/Small_group_tutorial_exercises_week_7.md",
+        "visual_pages": [
+          "extracted/week_07/pages/Small_group_tutorial_exercises_week_7/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Solutions_to_practice_work_7.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_07/Solutions_to_practice_work_7.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_small_group_tutorial_exercises_week_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Solutions_to_small_group_tutorial_exercises_week_7.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_07/Solutions_to_small_group_tutorial_exercises_week_7.md",
+        "visual_pages": [
+          "extracted/week_07/pages/Solutions_to_small_group_tutorial_exercises_week_7/page_01.png",
+          "extracted/week_07/pages/Solutions_to_small_group_tutorial_exercises_week_7/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Solutions_to_tutorial_exercises_7.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_07/Solutions_to_tutorial_exercises_7.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_7.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 7 (16-20 Nov)\\Tutorial_exercises_7.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_07/Tutorial_exercises_7.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ],
+    "week_08": [
+      {
+        "file": "Keywords_week_8.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 8 (23-27 Nov)\\Keywords_week_8.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_08/Keywords_week_8.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_8.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 8 (23-27 Nov)\\Lecture_slides_week_8.pdf",
+        "pages": 22,
+        "text_path": "extracted/week_08/Lecture_slides_week_8.md",
+        "visual_pages": [
+          "extracted/week_08/pages/Lecture_slides_week_8/page_05.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_06.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_08.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_09.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_10.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_11.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_12.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_13.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_14.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_15.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_16.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_17.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_19.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_20.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_21.png",
+          "extracted/week_08/pages/Lecture_slides_week_8/page_22.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_8.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 8 (23-27 Nov)\\Practice_work_8.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_08/Practice_work_8.md",
+        "visual_pages": [
+          "extracted/week_08/pages/Practice_work_8/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_8.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 8 (23-27 Nov)\\Solutions_to_practice_work_8.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_08/Solutions_to_practice_work_8.md",
+        "visual_pages": [
+          "extracted/week_08/pages/Solutions_to_practice_work_8/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_8.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 8 (23-27 Nov)\\Solutions_to_tutorial_exercises_8.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_08/Solutions_to_tutorial_exercises_8.md",
+        "visual_pages": [
+          "extracted/week_08/pages/Solutions_to_tutorial_exercises_8/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_8.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 8 (23-27 Nov)\\Tutorial_exercises_8.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_08/Tutorial_exercises_8.md",
+        "visual_pages": [
+          "extracted/week_08/pages/Tutorial_exercises_8/page_01.png",
+          "extracted/week_08/pages/Tutorial_exercises_8/page_02.png"
+        ],
+        "is_keywords": false
+      }
+    ],
+    "week_09": [
+      {
+        "file": "Keywords_week_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Keywords_week_9.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_09/Keywords_week_9.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Lecture_slides_week_9.pdf",
+        "pages": 27,
+        "text_path": "extracted/week_09/Lecture_slides_week_9.md",
+        "visual_pages": [
+          "extracted/week_09/pages/Lecture_slides_week_9/page_03.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_04.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_05.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_08.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_10.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_11.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_12.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_13.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_14.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_16.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_18.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_19.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_21.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_22.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_23.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_24.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_25.png",
+          "extracted/week_09/pages/Lecture_slides_week_9/page_26.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Practice_work_9.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_09/Practice_work_9.md",
+        "visual_pages": [
+          "extracted/week_09/pages/Practice_work_9/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Small_group_tutorial_exercises_week_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Small_group_tutorial_exercises_week_9.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_09/Small_group_tutorial_exercises_week_9.md",
+        "visual_pages": [
+          "extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Solutions_to_practice_work_9.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_09/Solutions_to_practice_work_9.md",
+        "visual_pages": [
+          "extracted/week_09/pages/Solutions_to_practice_work_9/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_small_group_tutorial_exercises_week_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Solutions_to_small_group_tutorial_exercises_week_9.pdf",
+        "pages": 3,
+        "text_path": "extracted/week_09/Solutions_to_small_group_tutorial_exercises_week_9.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Solutions_to_tutorial_exercises_9.pdf",
+        "pages": 6,
+        "text_path": "extracted/week_09/Solutions_to_tutorial_exercises_9.md",
+        "visual_pages": [
+          "extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_01.png",
+          "extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_02.png",
+          "extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_03.png",
+          "extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_04.png",
+          "extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_05.png",
+          "extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_06.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_9.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Tutorial_exercises_9.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_09/Tutorial_exercises_9.md",
+        "visual_pages": [
+          "extracted/week_09/pages/Tutorial_exercises_9/page_01.png",
+          "extracted/week_09/pages/Tutorial_exercises_9/page_02.png"
+        ],
+        "is_keywords": false
+      }
+    ],
+    "week_10": [
+      {
+        "file": "Keywords_week_10.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Keywords_week_10.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_10/Keywords_week_10.md",
+        "visual_pages": [],
+        "is_keywords": true
+      },
+      {
+        "file": "Lecture_slides_week_10.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Lecture_slides_week_10.pdf",
+        "pages": 26,
+        "text_path": "extracted/week_10/Lecture_slides_week_10.md",
+        "visual_pages": [
+          "extracted/week_10/pages/Lecture_slides_week_10/page_06.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_07.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_08.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_09.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_11.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_14.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_15.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_16.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_17.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_18.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_19.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_20.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_21.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_22.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_23.png",
+          "extracted/week_10/pages/Lecture_slides_week_10/page_24.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Practice_work_10.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Practice_work_10.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_10/Practice_work_10.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_practice_work_10.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Solutions_to_practice_work_10.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_10/Solutions_to_practice_work_10.md",
+        "visual_pages": [
+          "extracted/week_10/pages/Solutions_to_practice_work_10/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Solutions_to_tutorial_exercises_10.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Solutions_to_tutorial_exercises_10.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_10/Solutions_to_tutorial_exercises_10.md",
+        "visual_pages": [
+          "extracted/week_10/pages/Solutions_to_tutorial_exercises_10/page_01.png",
+          "extracted/week_10/pages/Solutions_to_tutorial_exercises_10/page_02.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Tutorial_exercises_10.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Tutorial_exercises_10.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_10/Tutorial_exercises_10.md",
+        "visual_pages": [
+          "extracted/week_10/pages/Tutorial_exercises_10/page_02.png"
+        ],
+        "is_keywords": false
+      }
+    ],
+    "week_11": [
+      {
+        "file": "4CCS1FC1_mock_quiz_1_solutions.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\4CCS1FC1_mock_quiz_1_solutions.pdf",
+        "pages": 12,
+        "text_path": "extracted/week_11/4CCS1FC1_mock_quiz_1_solutions.md",
+        "visual_pages": [
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_04.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_05.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_06.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_07.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_08.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_09.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_10.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_11.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_12.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "4CCS1FC1_mock_quiz_2_solutions.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\4CCS1FC1_mock_quiz_2_solutions.pdf",
+        "pages": 11,
+        "text_path": "extracted/week_11/4CCS1FC1_mock_quiz_2_solutions.md",
+        "visual_pages": [
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_04.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_06.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_07.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_08.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_11.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Revision_and_2027_January_exam_paper_info.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\Revision_and_2027_January_exam_paper_info.pdf",
+        "pages": 5,
+        "text_path": "extracted/week_11/Revision_and_2027_January_exam_paper_info.md",
+        "visual_pages": [],
+        "is_keywords": false
+      },
+      {
+        "file": "Small_group_tutorial_exercies_week_11.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\Small_group_tutorial_exercies_week_11.pdf",
+        "pages": 2,
+        "text_path": "extracted/week_11/Small_group_tutorial_exercies_week_11.md",
+        "visual_pages": [
+          "extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_01.png"
+        ],
+        "is_keywords": false
+      },
+      {
+        "file": "Week 11 (14-18 Dec) SGTs - info and links.pdf",
+        "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\Week 11 (14-18 Dec) SGTs - info and links.pdf",
+        "pages": 1,
+        "text_path": "extracted/week_11/Week_11_14-18_Dec_SGTs_-_info_and_links.md",
+        "visual_pages": [],
+        "is_keywords": false
+      }
+    ]
+  },
+  "non_pdf_files": []
+}
