@@ -1,0 +1,53 @@
+@page {size:A4 portrait;margin:15mm}
+.print-root {
+  --ink:#192644;--muted:#45516a;--accent:#4839b9;--tint:#eeebff;--surface:white;--mint:#eefaf7;--green:#096353;
+  color:var(--ink);background:white;font:11pt/1.45 'Inter Variable',Arial,sans-serif;
+  print-color-adjust:exact;position:absolute;left:-10000px;top:0;
+}
+.print-root * {box-sizing:border-box}
+.manuscript {position:absolute;visibility:hidden;width:180mm}
+.sheet {width:179.9mm;height:266.5mm;position:relative;break-after:page}
+.sheet:last-child {break-after:auto}
+.running {display:flex;justify-content:space-between;align-items:center;color:#3d4261;font-size:9pt;height:10mm;border-bottom:1px solid #878fa1;letter-spacing:.04em;white-space:pre}
+footer.running {border:0;border-top:1px solid #aeb5c4;height:9mm;position:absolute;bottom:0;width:100%;white-space:normal}
+.pagebody {height:243mm;position:relative;top:2mm;display:flow-root}
+.guided .pagebody {width:130mm}
+.margin-notes {position:absolute;right:0;width:45mm;top:16mm;bottom:14mm;border-left:1px solid #c6ceda;color:#586680;padding-left:4mm;font-size:8pt;letter-spacing:.15em}
+.margin-notes i,.work.ruled i {display:block;height:9mm;border-bottom:.2mm solid #dce0ea}
+.print-root :is(h1,h2,h3,article,p,ul,ol) {margin:0;line-height:1.4;letter-spacing:normal}
+.print-root h1 {font:bold 23pt/1.2 'Manrope Variable',Arial;padding:4mm 0 2mm}
+.print-root h2 {font-size:14pt;color:#322d81;font-weight:750;padding-top:2mm}
+.print-root h3 {font-size:12pt;font-weight:bold}
+.print-root p {padding-top:1.2mm;white-space:pre-line}
+.print-root article {padding:3mm 0 2mm;break-inside:avoid}
+.print-root article header {display:flex;align-items:center;color:#4636a4;gap:3mm;font-size:10pt;border-bottom:1px solid #cdd4e0;padding:1mm 0;margin-bottom:1.5mm}
+.print-root article header span:last-child:not(.badge) {margin-left:auto;color:#475373}
+.print-root .badge {font:bold 9pt Arial;border:1px solid #555;color:#333;background:white;padding:1mm}
+.print-root .box {border:1px solid #9f9cc5;border-left:3px solid #4736b8;padding:3mm;margin-top:3mm;background:#f6f6fd}
+.print-root .traps {border-color:#955a21;background:#fffaf3}
+.print-root .figure {display:block;width:100%;height:auto;max-width:120mm;max-height:52mm;margin:2mm auto}
+.figure text {fill:currentColor;font:600 17px 'Inter Variable',Arial}
+.figure g.pick text,.figure circle+text {font-size:21px}
+.print-root .columns {columns:2;column-gap:8mm;column-fill:balance;column-rule:1px solid #ccd1db;font-size:10.5pt}
+.print-root .columns h2 {font-size:12pt;padding:0}
+.print-root .columns article {border-top:1px solid #ccd1db}
+.print-root table {width:100%;table-layout:fixed;margin:2mm 0;border-collapse:collapse}
+.print-root :is(td,th) {border:1px solid #8b94ac;height:9mm;text-align:center;padding:1mm}
+.print-root th {background:#eef0f6}
+.paper-map {position:relative;width:70%;display:flex;justify-content:space-between;text-align:center;margin:auto}
+.paper-map>div {width:22%}
+.paper-map svg {position:absolute;left:24%;width:52%;top:0}
+.paper-map p {padding:0;height:36px;line-height:36px}
+.options {display:flex;flex-wrap:wrap;gap:5mm;padding:2mm 0}
+.print-root .work {border:1px solid #b7bdcc;border-radius:2mm}
+.work.dots {background:radial-gradient(#bfc7d7 .22mm,transparent .27mm) 2.5mm 2.5mm / 5mm 5mm}
+.print-root ol,.print-root ul {padding:1mm 0 1mm 6mm;list-style:decimal}
+.print-root ul {list-style:none}
+.print-root li {margin:1mm 0}
+.print-root .prediction {color:#464f6d;font-size:10pt}
+@media print {
+  .studio {display:none!important}
+  .print-root {position:static}
+  .manuscript {display:none}
+  html,body,#root {background:white!important;margin:0;padding:0}
+}

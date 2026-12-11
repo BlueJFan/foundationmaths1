@@ -1,0 +1,10 @@
+Do NOT write application code yet. We are in the planning phase.
+
+1. Read `extracted/course_manifest.json`.
+2. For `reading_week_2_6_nov` and `week_01` through `week_11`, read each week's Keywords `.md` file (where `is_keywords: true`) and skim the slide titles and exercise headings in the extracted `.md` files. Do NOT open or inspect any `.png` images yet.
+3. Create `SYLLABUS_PLAN.md` in the repo root with three sections:
+   - **Section 1: Full 11-Week Syllabus Map (Table):** For every week (plus Reading Week), list the core topics, exact exercise/question formats (e.g., truth tables, proofs, sets, relations/Hasse diagrams, functions, graphs, etc.), any `[not exam material]` items detected, and any course-specific definitions or notation quirks spotted in the slides.
+   - **Section 2: Minimal Reusable Interactive Widgets:** Design the smallest set of 5–7 reusable React widgets that can teach and test ALL 11 weeks effectively (including an interactive SVG graph/diagram engine, grid/matrix/truth-table widget, step-by-step worked example & proof builder, matching/bijection mapper, stylus/touch scratchpad, and active-recall quiz with SM-2 spaced repetition).
+   - **Section 3: Unified Data Contract (`Lesson` TypeScript Schema):** Propose one clean TypeScript schema that drives BOTH the interactive web app AND our two print/tablet-ready A4 "Note Way" PDFs (`Guided_Notes.pdf` with annotation margins + 1-page cheat sheet, and `Practice_Workbook.pdf` with blank working space + separate answer key).
+
+Stop after creating `SYLLABUS_PLAN.md` so I can review it before we scaffold the app.

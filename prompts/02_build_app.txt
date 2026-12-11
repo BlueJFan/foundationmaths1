@@ -1,0 +1,38 @@
+Read `SYLLABUS_PLAN.md` completely first—it is our single source of truth for the schema, the 6 interactive widgets, course conventions, and exam format (10 compulsory problem-solving questions, no written proofs).
+
+Build the complete revision platform in 4 parts and verify everything runs cleanly before stopping:
+
+### Part 1: Interactive Web App (`app/`)
+Scaffold a Vite + React + TypeScript + Tailwind CSS app inside `app/` (100% client-side, NO backend, NO login). Install `katex`, `lucide-react`, and any needed types.
+- Implement the exact unified `Lesson` TypeScript schema from `SYLLABUS_PLAN.md` in `app/src/types/lesson.ts`.
+- Implement ALL 6 reusable interactive widgets from `SYLLABUS_PLAN.md`, including:
+  - Crisp SVG renderer supporting undirected/directed graphs, multigraphs (curved parallel edges), self-loops, Hasse diagrams, and finite automata (start arrow + double-circle accept states).
+  - Interactive grids (adjacency matrices, truth tables, transition tables).
+  - Step-by-step worked examples with micro-prediction prompts + 3-tier progressive hints (`1/3 -> 2/3 -> 3/3`).
+  - Interactive matching/bijection mapper (e.g., graph isomorphism YES/NO & function properties).
+  - Collapsible side-by-side HTML5 `<canvas>` scratchpad supporting mouse, touch, and stylus input (pen, highlighter, eraser, undo, clear) so I can work out problems by hand beside any question.
+  - Active-recall quiz with client-side SM-2 spaced repetition ("Drill Weak Spots" queue), stored in IndexedDB/localStorage with Export/Import Backup JSON.
+- Add an **Exam Scope** toggle (`Exam Only` by default, hiding `[not exam material]` / written proof extensions, vs. `Full Week`).
+- Add a **10-Question Mock Exam Mode** that draws up to 10 compulsory exam-scope problem-solving questions across all loaded weeks, hides hints until submission, and grades with a rubric breakdown.
+- Add a clean dark/light mode toggle, keyboard shortcuts (`Enter` submit/next, `H` hint), and a Keywords Mastery Checklist per week.
+
+### Part 2: "The Note Way" A4 PDF Exporter (`scripts/export_pdfs.py`)
+Write a reusable Python script using `.venv` Playwright headless Chromium + KaTeX + inline SVGs that takes any lesson JSON (`python scripts/export_pdfs.py app/src/lessons/<slug>.json`) and outputs two print/stylus-ready A4 PDFs into `exports/<slug>/`:
+1. `<slug>_Guided_Notes.pdf`: Clean typography, wide outer annotation margins, boxed Course Conventions & Exam Traps, crisp inline SVG diagrams, worked examples, and a dense **1-Page Exam Cheat Sheet** at the end.
+2. `<slug>_Practice_Workbook.pdf`: All practice, tutorial, and generated exam questions with generous blank pen/stylus working boxes, empty labeled grids/matrices, `[Not Exam Material]` badges where applicable, and a separate page-broken **Answer Key** at the back.
+- Also wire "Print Guided Notes" and "Print Blank Workbook" buttons inside the web app using clean `@media print` CSS.
+
+### Part 3: Permanent Weekly Compiler Rules (`AGENTS.md`)
+Create `AGENTS.md` in the repo root defining the exact workflow for whenever I ask to compile a week (e.g., "Compile week_06"):
+1. Read `extracted/<week>/*.md` AND visually inspect EVERY rendered PNG in `extracted/<week>/pages/` (never rely on OCR text alone for graphs, diagrams, matrices, or automata).
+2. Lock in course-exact definitions and `[not exam material]` tags from that week's slides/keywords.
+3. Write and run a Python verification script (`.venv\Scripts\python.exe`) to double-check every transcribed graph/automaton/table against the official Solutions `.md` files AND mathematically verify every newly generated exam-style question (6–8 fresh questions per week, matching the exam's problem-solving style).
+4. Write `app/src/lessons/<week>.json`, register it in `app/src/lessons/index.ts`, run `.\.venv\Scripts\python.exe scripts\export_pdfs.py app/src/lessons/<week>.json`, and render 2–3 sample PDF pages to PNG to confirm no cut-off diagrams or broken page breaks.
+5. Run `npm --prefix app run build` to guarantee zero TypeScript or build errors.
+
+### Part 4: Demo Lesson & End-to-End Verification
+- Create ONE compact demo lesson (`app/src/lessons/demo.json`) that exercises all 6 widgets (do NOT compile Weeks 1–11 yet).
+- Run `npm --prefix app run build` and fix any TypeScript/Vite errors.
+- Run `.\.venv\Scripts\python.exe scripts\export_pdfs.py app/src/lessons/demo.json` and confirm both A4 PDFs generate cleanly without errors.
+
+Stop once the build and demo PDF export succeed, and tell me the exact command to launch the app locally.

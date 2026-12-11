@@ -1,0 +1,959 @@
+{
+  "id": "demo",
+  "week": "week_08",
+  "title": "Graphs & automata",
+  "objectives": [
+    "Trace a DFA and complete its table.",
+    "Build a bijection and count vertex degrees."
+  ],
+  "concepts": [
+    {
+      "id": "trace",
+      "title": "State tracing",
+      "body": "A deterministic finite automaton (DFA) has exactly one next state for every state and symbol. Start at the incoming arrow. Read one symbol per transition. A double ring marks a favourable state.",
+      "notation": [
+        "$\\delta(q,a)$ is the next state after reading $a$ in $q$."
+      ],
+      "figure": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "q₀",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "q1",
+            "label": "q₁",
+            "x": 284,
+            "y": 110
+          },
+          {
+            "id": "q2",
+            "label": "q₂",
+            "x": 468,
+            "y": 110
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q0",
+            "to": "q1",
+            "label": "1"
+          },
+          {
+            "from": "q1",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q1",
+            "to": "q2",
+            "label": "1"
+          },
+          {
+            "from": "q2",
+            "to": "q1",
+            "label": "0"
+          },
+          {
+            "from": "q2",
+            "to": "q2",
+            "label": "1"
+          }
+        ],
+        "directed": true,
+        "machine": {
+          "kind": "DFA",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "initial": "q0",
+          "favourable": [
+            "q2"
+          ]
+        },
+        "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+      },
+      "sources": [
+        {
+          "mdPath": "SYLLABUS_PLAN.md",
+          "heading": "Section 1 · Syllabus map (original demo)"
+        }
+      ],
+      "scope": "unmarked",
+      "cheat": {
+        "text": "Read left to right. Record the initial state once, then one state per symbol. A word of length $n$ gives $n+1$ states.",
+        "rank": 1
+      }
+    },
+    {
+      "id": "table",
+      "title": "Transition tables",
+      "body": "Each row names the current state. Each column names an input symbol. The cell contains the destination, including the same state for a loop.",
+      "notation": [],
+      "sources": [
+        {
+          "mdPath": "SYLLABUS_PLAN.md",
+          "heading": "Section 1 · Syllabus map (original demo)"
+        }
+      ],
+      "scope": "unmarked",
+      "cheat": {
+        "text": "A DFA with $m$ states and $k$ symbols has $mk$ transitions. Every cell must contain exactly one state.",
+        "rank": 2
+      }
+    },
+    {
+      "id": "mapping",
+      "title": "Bijections",
+      "body": "A function sends each input to exactly one output. An injection never repeats an output. A surjection hits every element of its codomain. A bijection satisfies both conditions.",
+      "notation": [
+        "$f:A\\to B$"
+      ],
+      "sources": [
+        {
+          "mdPath": "SYLLABUS_PLAN.md",
+          "heading": "Section 1 · Syllabus map (original demo)"
+        }
+      ],
+      "scope": "unmarked",
+      "cheat": {
+        "text": "Check one arrow per input, then collisions, then unused targets. Equal finite sizes make injectivity and surjectivity equivalent for a function.",
+        "rank": 3
+      }
+    },
+    {
+      "id": "degree",
+      "title": "Vertex degree",
+      "body": "For an undirected graph, count both ends of each edge that meet the vertex. Parallel edges count separately. A loop contributes twice.",
+      "notation": [
+        "$\\sum_{v\\in V}\\deg(v)=2|E|$"
+      ],
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a",
+            "x": 70,
+            "y": 80
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "x": 220,
+            "y": 130
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "x": 370,
+            "y": 80
+          }
+        ],
+        "directed": false,
+        "edges": [
+          {
+            "from": "a",
+            "to": "a"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          }
+        ],
+        "alt": "One loop at a, two edges between a and b, and one between b and c."
+      },
+      "sources": [
+        {
+          "mdPath": "SYLLABUS_PLAN.md",
+          "heading": "Section 1 · Syllabus map (original demo)"
+        }
+      ],
+      "scope": "unmarked",
+      "cheat": {
+        "text": "Count parallel edges with multiplicity. Double each loop for degree. As a check, the sum of all degrees equals twice the edge count.",
+        "rank": 4
+      }
+    },
+    {
+      "id": "accept",
+      "title": "Word acceptance",
+      "body": "An input is accepted exactly when the state after its last symbol is favourable. Passing through a favourable state earlier is insufficient.",
+      "notation": [
+        "$\\varepsilon$ denotes the empty word."
+      ],
+      "sources": [
+        {
+          "mdPath": "SYLLABUS_PLAN.md",
+          "heading": "Section 1 · Syllabus map (original demo)"
+        }
+      ],
+      "scope": "unmarked",
+      "cheat": {
+        "text": "For $\\varepsilon$, inspect only the initial state. Distinguish $\\varnothing$ from $\\{\\varepsilon\\}$.",
+        "rank": 5
+      }
+    },
+    {
+      "id": "extra",
+      "title": "Proof extension",
+      "body": "Explain a graph invariant by checking what a vertex bijection preserving all adjacencies must preserve.",
+      "notation": [],
+      "sources": [
+        {
+          "mdPath": "SYLLABUS_PLAN.md",
+          "heading": "Section 1 · Syllabus map (original demo)"
+        }
+      ],
+      "scope": "not-exam"
+    }
+  ],
+  "activities": [
+    {
+      "id": "activity-D01",
+      "conceptIds": [
+        "trace"
+      ],
+      "role": "practice",
+      "givens": "Trace the input word",
+      "parts": [
+        {
+          "id": "D01",
+          "prompt": "Select the states visited in order, including the initial state.",
+          "scope": "unmarked",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "diagram",
+            "given": {
+              "nodes": [
+                {
+                  "id": "q0",
+                  "label": "q₀",
+                  "x": 100,
+                  "y": 110
+                },
+                {
+                  "id": "q1",
+                  "label": "q₁",
+                  "x": 284,
+                  "y": 110
+                },
+                {
+                  "id": "q2",
+                  "label": "q₂",
+                  "x": 468,
+                  "y": 110
+                }
+              ],
+              "edges": [
+                {
+                  "from": "q0",
+                  "to": "q0",
+                  "label": "0"
+                },
+                {
+                  "from": "q0",
+                  "to": "q1",
+                  "label": "1"
+                },
+                {
+                  "from": "q1",
+                  "to": "q0",
+                  "label": "0"
+                },
+                {
+                  "from": "q1",
+                  "to": "q2",
+                  "label": "1"
+                },
+                {
+                  "from": "q2",
+                  "to": "q1",
+                  "label": "0"
+                },
+                {
+                  "from": "q2",
+                  "to": "q2",
+                  "label": "1"
+                }
+              ],
+              "directed": true,
+              "machine": {
+                "kind": "DFA",
+                "alphabet": [
+                  "0",
+                  "1"
+                ],
+                "initial": "q0",
+                "favourable": [
+                  "q2"
+                ]
+              },
+              "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+            },
+            "inputWord": "1101",
+            "action": "trace",
+            "target": [
+              "q0",
+              "q1",
+              "q2",
+              "q1",
+              "q2"
+            ],
+            "check": "sequence"
+          },
+          "hints": [
+            "Start at the state with an arrow arriving from outside the diagram.",
+            "Each 1 moves right and each 0 moves left, stopping at the ends.",
+            "After 11 you are at q₂. Follow 0 and then 1."
+          ],
+          "solution": {
+            "explanation": "Starting at q₀, the first two 1s take you to q₂. The 0 takes you back to q₁ and the last 1 returns you to q₂. The word is accepted."
+          },
+          "work": {
+            "heightMm": 44,
+            "paper": "dots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D02",
+      "conceptIds": [
+        "table"
+      ],
+      "role": "practice",
+      "givens": "",
+      "figure": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "q₀",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "q1",
+            "label": "q₁",
+            "x": 284,
+            "y": 110
+          },
+          {
+            "id": "q2",
+            "label": "q₂",
+            "x": 468,
+            "y": 110
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q0",
+            "to": "q1",
+            "label": "1"
+          },
+          {
+            "from": "q1",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q1",
+            "to": "q2",
+            "label": "1"
+          },
+          {
+            "from": "q2",
+            "to": "q1",
+            "label": "0"
+          },
+          {
+            "from": "q2",
+            "to": "q2",
+            "label": "1"
+          }
+        ],
+        "directed": true,
+        "machine": {
+          "kind": "DFA",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "initial": "q0",
+          "favourable": [
+            "q2"
+          ]
+        },
+        "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+      },
+      "parts": [
+        {
+          "id": "D02",
+          "prompt": "Complete the transition table for this DFA.",
+          "scope": "unmarked",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "grid",
+            "rows": [
+              "q₀",
+              "q₁",
+              "q₂"
+            ],
+            "columns": [
+              "0",
+              "1"
+            ],
+            "given": [
+              [
+                "q₀",
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                "q₂"
+              ]
+            ],
+            "completed": [
+              [
+                "q₀",
+                "q₁"
+              ],
+              [
+                "q₀",
+                "q₂"
+              ],
+              [
+                "q₁",
+                "q₂"
+              ]
+            ],
+            "allowed": [
+              "q₀",
+              "q₁",
+              "q₂"
+            ]
+          },
+          "hints": [
+            "Read the row as the current state.",
+            "Trace the outgoing arrow labelled with the column symbol.",
+            "From q₁, 0 leads to q₀ and 1 leads to q₂."
+          ],
+          "solution": {
+            "explanation": "A 0 moves left and a 1 moves right. The end states loop when a move would leave the diagram."
+          },
+          "work": {
+            "heightMm": 44,
+            "paper": "dots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D03",
+      "conceptIds": [
+        "mapping"
+      ],
+      "role": "practice",
+      "givens": "",
+      "parts": [
+        {
+          "id": "D03",
+          "prompt": "Complete any bijection from $A=\\{a,b,c\\}$ to $B=\\{1,2,3\\}$ with $a\\mapsto 2$.",
+          "scope": "unmarked",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "map",
+            "left": [
+              {
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "id": "c",
+                "label": "c"
+              }
+            ],
+            "right": [
+              {
+                "id": "1",
+                "label": "1"
+              },
+              {
+                "id": "2",
+                "label": "2"
+              },
+              {
+                "id": "3",
+                "label": "3"
+              }
+            ],
+            "given": [
+              [
+                "a",
+                "2"
+              ]
+            ],
+            "rule": "bijection",
+            "example": [
+              [
+                "a",
+                "2"
+              ],
+              [
+                "b",
+                "1"
+              ],
+              [
+                "c",
+                "3"
+              ]
+            ]
+          },
+          "hints": [
+            "Every input must have one image.",
+            "Use each output exactly once.",
+            "Assign 1 and 3 to b and c in either order."
+          ],
+          "solution": {
+            "explanation": "The fixed pair uses 2. Either ordering of 1 and 3 for the remaining inputs works."
+          },
+          "work": {
+            "heightMm": 44,
+            "paper": "dots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D04",
+      "conceptIds": [
+        "degree"
+      ],
+      "role": "practice",
+      "givens": "",
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a",
+            "x": 70,
+            "y": 80
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "x": 220,
+            "y": 130
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "x": 370,
+            "y": 80
+          }
+        ],
+        "directed": false,
+        "edges": [
+          {
+            "from": "a",
+            "to": "a"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          }
+        ],
+        "alt": "One loop at a, two edges between a and b, and one between b and c."
+      },
+      "parts": [
+        {
+          "id": "D04",
+          "prompt": "What is the degree of vertex $a$? Enter a number.",
+          "scope": "unmarked",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "recall",
+            "accepted": [
+              "4"
+            ]
+          },
+          "hints": [
+            "Count the edge ends incident with a.",
+            "The parallel edges each count once.",
+            "The loop contributes two more."
+          ],
+          "solution": {
+            "explanation": "Two parallel edges contribute 2 and the loop contributes another 2. The total is 4."
+          },
+          "work": {
+            "heightMm": 44,
+            "paper": "dots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D05",
+      "conceptIds": [
+        "accept"
+      ],
+      "role": "practice",
+      "givens": "",
+      "figure": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "q₀",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "q1",
+            "label": "q₁",
+            "x": 284,
+            "y": 110
+          },
+          {
+            "id": "q2",
+            "label": "q₂",
+            "x": 468,
+            "y": 110
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q0",
+            "to": "q1",
+            "label": "1"
+          },
+          {
+            "from": "q1",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q1",
+            "to": "q2",
+            "label": "1"
+          },
+          {
+            "from": "q2",
+            "to": "q1",
+            "label": "0"
+          },
+          {
+            "from": "q2",
+            "to": "q2",
+            "label": "1"
+          }
+        ],
+        "directed": true,
+        "machine": {
+          "kind": "DFA",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "initial": "q0",
+          "favourable": [
+            "q2"
+          ]
+        },
+        "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+      },
+      "parts": [
+        {
+          "id": "D05",
+          "prompt": "Which words does the DFA accept? Select all that apply.",
+          "scope": "unmarked",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "$11$",
+                "marks": 2
+              },
+              {
+                "id": "b",
+                "label": "$110$",
+                "marks": -1
+              },
+              {
+                "id": "c",
+                "label": "$011$",
+                "marks": 1
+              },
+              {
+                "id": "d",
+                "label": "$\\varepsilon$",
+                "marks": -2
+              }
+            ],
+            "accepted": [
+              "a",
+              "c"
+            ]
+          },
+          "hints": [
+            "Restart at q₀ for each word.",
+            "The state after the final symbol decides acceptance.",
+            "Both 11 and 011 end at q₂. Check the other two final states."
+          ],
+          "solution": {
+            "explanation": "11 and 011 end at q₂. The final 0 of 110 leads back to q₁, while ε leaves the machine at q₀."
+          },
+          "work": {
+            "heightMm": 44,
+            "paper": "dots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D06",
+      "conceptIds": [
+        "extra"
+      ],
+      "role": "practice",
+      "givens": "",
+      "parts": [
+        {
+          "id": "D06",
+          "prompt": "Explain why a graph isomorphism preserves the presence of a triangle. Sketch a triangle and its image.",
+          "scope": "not-exam",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "scratch"
+          },
+          "hints": [
+            "Name the three vertices.",
+            "Use injectivity to keep the images distinct.",
+            "Check each of the three adjacencies and use the inverse for the converse."
+          ],
+          "solution": {
+            "explanation": "A bijection takes three distinct vertices to three distinct images. Adjacency preservation supplies all three image edges. The inverse gives the converse.",
+            "rubric": [
+              "Identify three distinct images.",
+              "Preserve all three edges.",
+              "Apply the inverse for the converse."
+            ]
+          },
+          "work": {
+            "heightMm": 85,
+            "paper": "ruled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-W01",
+      "conceptIds": [
+        "trace"
+      ],
+      "role": "worked",
+      "givens": "",
+      "figure": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "q₀",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "q1",
+            "label": "q₁",
+            "x": 284,
+            "y": 110
+          },
+          {
+            "id": "q2",
+            "label": "q₂",
+            "x": 468,
+            "y": 110
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q0",
+            "to": "q1",
+            "label": "1"
+          },
+          {
+            "from": "q1",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q1",
+            "to": "q2",
+            "label": "1"
+          },
+          {
+            "from": "q2",
+            "to": "q1",
+            "label": "0"
+          },
+          {
+            "from": "q2",
+            "to": "q2",
+            "label": "1"
+          }
+        ],
+        "directed": true,
+        "machine": {
+          "kind": "DFA",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "initial": "q0",
+          "favourable": [
+            "q2"
+          ]
+        },
+        "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+      },
+      "parts": [
+        {
+          "id": "W01",
+          "prompt": "Does the machine accept $101$?",
+          "scope": "unmarked",
+          "sources": [
+            {
+              "mdPath": "SYLLABUS_PLAN.md",
+              "heading": "Section 1 · Syllabus map (original demo)"
+            }
+          ],
+          "response": {
+            "kind": "steps",
+            "mode": "order",
+            "blanks": [],
+            "steps": [
+              {
+                "id": "s1",
+                "statement": "Begin at q₀.",
+                "reason": "The external arrow identifies the initial state.",
+                "requires": []
+              },
+              {
+                "id": "s2",
+                "statement": "Read 1 and move to q₁.",
+                "reason": "The 1 edge from q₀ ends at q₁.",
+                "requires": [
+                  "s1"
+                ]
+              },
+              {
+                "id": "s3",
+                "statement": "Read 0 and return to q₀.",
+                "reason": "Follow the lower arrow back to the left.",
+                "requires": [
+                  "s2"
+                ]
+              },
+              {
+                "id": "s4",
+                "statement": "Read 1 and finish at q₁. Reject 101.",
+                "reason": "Only q₂ is favourable.",
+                "requires": [
+                  "s3"
+                ]
+              }
+            ]
+          },
+          "hints": [
+            "Find the external arrow.",
+            "Use exactly one transition per input symbol.",
+            "After the first two symbols you are back at q₀."
+          ],
+          "solution": {
+            "explanation": "The machine finishes at q₁, so it rejects the word."
+          },
+          "work": {
+            "heightMm": 40,
+            "paper": "dots"
+          }
+        }
+      ]
+    }
+  ]
+}
