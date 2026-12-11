@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Undo2, X, Check, ChevronRight } from 'lucide-react'
+import { ArrowRight, Undo2, X, ChevronRight } from 'lucide-react'
 import { gridValues, mapping, orderedSteps, shuffle, type Answer } from './core'
 import { Figure, MathText as M } from './Figure'
 import type { ResponseSpec, Pair, Item } from './types/lesson'
@@ -116,6 +116,5 @@ export function Response({r,a,set}:Props){
     case 'map':return <Mapper {...props} r={r}/>
     case 'steps':return <Steps {...props} r={r}/>
     case 'recall':return <Recall {...props} r={r}/>
-    case 'scratch':return <p className="flex items-center gap-2"><Check/> Sketch or type in your scratchpad, then compare with the rubric.</p>
   }
 }

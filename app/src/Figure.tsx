@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import type { Drawing, Scope } from './types/lesson'
@@ -21,8 +21,8 @@ function labelAt(text:string,x:number,y:number) {
     <text x={x} y={y} textAnchor="middle" dy=".32em">{text}</text>
 }
 
-type Props = {d:Drawing; selected?:string[]; onPick?:(id:string)=>void; count?:number; route?:string[]; input?:string}
-export function Figure({d,selected=[],onPick,count,route=[],input}:Props){
+type Props = {d:Drawing; selected?:string[]; onPick?:(id:string)=>void; count?:number; route?:string[]; input?:string; activeEdges?:number[]}
+export function Figure({d,selected=[],onPick,count,route=[],input,activeEdges=[]}:Props){
   const id='arrow'+useId().replace(/[^a-z0-9]/gi,'')
   const node=(key:string)=>d.nodes.find(n=>n.id===key)!
   const directed=d.directed||!!d.machine
@@ -64,10 +64,10 @@ export function Figure({d,selected=[],onPick,count,route=[],input}:Props){
     {d.machine&&<path d={'M'+(node(d.machine.initial).x-80)+' '+node(d.machine.initial).y+' h48'} fill="none" stroke="var(--ink)" strokeWidth="2.3" markerEnd={'url(#'+id+'ink)'}/>}
     {d.edges.slice(0,count).map((e,i)=>{
       const {x,y,p}=curves[i]
-      const hit=route.some((v,j)=>v===e.from&&route[j+1]===e.to&&(input===undefined||input[j]===e.label))
+      const hit=activeEdges.includes(i)||route.some((v,j)=>v===e.from&&route[j+1]===e.to&&(input===undefined||input[j]===e.label))
       const color=hit?'accent':'ink'
       return <g key={i} style={{color:'var(--'+color+')'}}>
-        <path d={p} stroke="currentColor" strokeWidth={hit?3:2.1} fill="none" markerEnd={directed?'url(#'+id+color+')':undefined}/>
+        <path className={activeEdges.includes(i)?'moving':undefined} pathLength={100} d={p} stroke="currentColor" strokeWidth={hit?3:2.1} fill="none" markerEnd={directed?'url(#'+id+color+')':undefined}/>
         {e.label&&labelAt(e.label,x,y)}
       </g>
     })}
@@ -75,17 +75,11 @@ export function Figure({d,selected=[],onPick,count,route=[],input}:Props){
       const active=selected.includes(n.id), accept=d.machine?.favourable.includes(n.id)
       const color=active?'var(--accent)':accept?'var(--green)':'var(--ink)'
       return <g key={n.id} {...pick(n.id)} style={{color}}>
+        {active&&<circle className="halo" cx={n.x} cy={n.y} r={r+6} fill="var(--accent)" opacity=".14"/>}
         <circle cx={n.x} cy={n.y} r={r} fill={active?'var(--tint)':accept?'var(--mint)':'var(--surface)'} stroke={color} strokeWidth={active?3.4:2.3}/>
         {accept&&<circle cx={n.x} cy={n.y} r={r-5} fill="none" stroke={color} strokeWidth="1.8"/>}
         {labelAt(n.label,n.x,n.y)}
       </g>
     })}
   </svg>
-}
-export function TeachingFigure({d}:{d:Drawing}){
-  const [count,setCount]=useState(d.edges.length)
-  return <div className="drawing"><Figure d={d} count={count}/>
-    <label>Reveal edges <input type="range" min="0" max={d.edges.length} value={count} onChange={e=>setCount(+e.target.value)}/> {count} / {d.edges.length}</label>
-    <details><summary>Text description</summary>{d.alt}</details>
-  </div>
 }

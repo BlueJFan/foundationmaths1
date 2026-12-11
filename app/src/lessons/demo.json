@@ -1,19 +1,86 @@
 {
   "id": "demo",
-  "week": "week_08",
+  "week": "demo",
   "title": "Graphs & automata",
   "objectives": [
     "Trace a DFA and complete its table.",
     "Build a bijection and count vertex degrees."
   ],
+  "estimatedMinutes": 49,
+  "readingMinutes": 18,
+  "practiceMinutes": 31,
+  "sourceRefs": [
+    {
+      "sourceFile": "Lecture_slides_week_8.pdf",
+      "slideNumbers": [
+        172
+      ],
+      "slideTitle": "Finite automaton: how it works",
+      "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+    },
+    {
+      "sourceFile": "Lecture_slides_week_6.pdf",
+      "slideNumbers": [
+        115
+      ],
+      "slideTitle": "Undirected graphs: basic terminology",
+      "summaryNote": "Degree, loops, isolated and pendant vertices, and the handshaking theorem."
+    },
+    {
+      "sourceFile": "Lecture_slides_week_3.pdf",
+      "slideNumbers": [
+        53
+      ],
+      "slideTitle": "Properties of functions",
+      "summaryNote": "One-to-one, onto and the two conditions for a bijection."
+    },
+    {
+      "sourceFile": "Lecture_slides_week_8.pdf",
+      "slideNumbers": [
+        179
+      ],
+      "slideTitle": "Another representation of DFAs: the transition table",
+      "summaryNote": "Rows are current states and columns are input symbols. Each cell has a unique destination."
+    },
+    {
+      "sourceFile": "Lecture_slides_week_6.pdf",
+      "slideNumbers": [
+        121
+      ],
+      "slideTitle": "Paths in simple graphs",
+      "summaryNote": "Path length, edge repetition and the extra condition for Hamiltonian paths."
+    },
+    {
+      "sourceFile": "Lecture_slides_week_6.pdf",
+      "slideNumbers": [
+        132
+      ],
+      "slideTitle": "Some more examples of invariants",
+      "summaryNote": "Containing a triangle as a subgraph is an invariant. Tutorial 6.10 asks for the excluded justification."
+    }
+  ],
   "concepts": [
     {
       "id": "trace",
-      "title": "State tracing",
-      "body": "A deterministic finite automaton (DFA) has exactly one next state for every state and symbol. Start at the incoming arrow. Read one symbol per transition. A double ring marks a favourable state.",
-      "notation": [
-        "$\\delta(q,a)$ is the next state after reading $a$ in $q$."
+      "title": "Tracing a word",
+      "scope": "unmarked",
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+        }
       ],
+      "plainEnglish": "Think of a token on a board. Each digit tells it which arrow to take. Follow 110 and see where the token stops.",
+      "courseRule": "A deterministic finite automaton (DFA) starts in one initial state. Read from left to right and follow exactly one transition per symbol. Accept if the last state is favourable.",
+      "notation": [
+        "$\\delta(q,a)$ is the next state from $q$ on symbol $a$."
+      ],
+      "watchOut": "Visiting a double ring halfway through the word does not settle the result.",
       "figure": {
         "nodes": [
           {
@@ -81,61 +148,68 @@
         },
         "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
       },
-      "sources": [
+      "animationSteps": [
         {
-          "mdPath": "SYLLABUS_PLAN.md",
-          "heading": "Section 1 · Syllabus map (original demo)"
+          "activeNodes": [
+            "q0"
+          ],
+          "activeEdges": [],
+          "caption": "Start at q₀. The arrow from outside points here. No digits have been read."
+        },
+        {
+          "activeNodes": [
+            "q1"
+          ],
+          "activeEdges": [
+            1
+          ],
+          "caption": "Read the first 1. The 1 arrow from q₀ ends at q₁."
+        },
+        {
+          "activeNodes": [
+            "q2"
+          ],
+          "activeEdges": [
+            3
+          ],
+          "caption": "Read the second 1. You reach q₂, but there is still a 0 left."
+        },
+        {
+          "activeNodes": [
+            "q1"
+          ],
+          "activeEdges": [
+            4
+          ],
+          "caption": "Read 0. You finish at q₁, outside the double ring, so 110 is rejected."
         }
       ],
-      "scope": "unmarked",
       "cheat": {
-        "text": "Read left to right. Record the initial state once, then one state per symbol. A word of length $n$ gives $n+1$ states.",
+        "text": "Follow one arrow per symbol. A word of length $n$ gives $n+1$ states including the start. Check the double ring only at the end.",
         "rank": 1
       }
     },
     {
-      "id": "table",
-      "title": "Transition tables",
-      "body": "Each row names the current state. Each column names an input symbol. The cell contains the destination, including the same state for a loop.",
-      "notation": [],
-      "sources": [
-        {
-          "mdPath": "SYLLABUS_PLAN.md",
-          "heading": "Section 1 · Syllabus map (original demo)"
-        }
-      ],
-      "scope": "unmarked",
-      "cheat": {
-        "text": "A DFA with $m$ states and $k$ symbols has $mk$ transitions. Every cell must contain exactly one state.",
-        "rank": 2
-      }
-    },
-    {
-      "id": "mapping",
-      "title": "Bijections",
-      "body": "A function sends each input to exactly one output. An injection never repeats an output. A surjection hits every element of its codomain. A bijection satisfies both conditions.",
-      "notation": [
-        "$f:A\\to B$"
-      ],
-      "sources": [
-        {
-          "mdPath": "SYLLABUS_PLAN.md",
-          "heading": "Section 1 · Syllabus map (original demo)"
-        }
-      ],
-      "scope": "unmarked",
-      "cheat": {
-        "text": "Check one arrow per input, then collisions, then unused targets. Equal finite sizes make injectivity and surjectivity equivalent for a function.",
-        "rank": 3
-      }
-    },
-    {
       "id": "degree",
-      "title": "Vertex degree",
-      "body": "For an undirected graph, count both ends of each edge that meet the vertex. Parallel edges count separately. A loop contributes twice.",
+      "title": "Counting vertex degrees",
+      "scope": "unmarked",
+      "estimatedMinutes": 2,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            115
+          ],
+          "slideTitle": "Undirected graphs: basic terminology",
+          "summaryNote": "Degree, loops, isolated and pendant vertices, and the handshaking theorem."
+        }
+      ],
+      "plainEnglish": "Imagine each line is a piece of string. Count the loose ends tied to your dot. A loop ties both of its ends to the same dot.",
+      "courseRule": "The degree counts incident edge ends. A loop adds two. Parallel edges count separately. A vertex of degree 0 is isolated and one of degree 1 is pendant.",
       "notation": [
         "$\\sum_{v\\in V}\\deg(v)=2|E|$"
       ],
+      "watchOut": "Counting a loop once gives the wrong degree even though it is one edge.",
       "figure": {
         "nodes": [
           {
@@ -178,52 +252,779 @@
         ],
         "alt": "One loop at a, two edges between a and b, and one between b and c."
       },
-      "sources": [
+      "animationSteps": [
         {
-          "mdPath": "SYLLABUS_PLAN.md",
-          "heading": "Section 1 · Syllabus map (original demo)"
+          "activeNodes": [
+            "a"
+          ],
+          "activeEdges": [
+            0
+          ],
+          "caption": "The loop starts and ends at a. That gives a two ends."
+        },
+        {
+          "activeNodes": [
+            "a"
+          ],
+          "activeEdges": [
+            1,
+            2
+          ],
+          "caption": "Two different edges join a to b. Each adds one end at a, giving 4 in total."
+        },
+        {
+          "activeNodes": [
+            "b",
+            "c"
+          ],
+          "activeEdges": [
+            3
+          ],
+          "caption": "At b the two parallel edges and the edge to c give 3. Vertex c has 1."
+        },
+        {
+          "activeNodes": [
+            "a",
+            "b",
+            "c"
+          ],
+          "activeEdges": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "caption": "Check the sum. The eight ends belong to four edges."
         }
       ],
-      "scope": "unmarked",
       "cheat": {
-        "text": "Count parallel edges with multiplicity. Double each loop for degree. As a check, the sum of all degrees equals twice the edge count.",
+        "text": "Count both ends of a loop. Add all degrees and divide by two to recover the edge count. Degree 0 means isolated, degree 1 means pendant.",
+        "rank": 2
+      }
+    },
+    {
+      "id": "mapping",
+      "title": "Building a bijection",
+      "scope": "unmarked",
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            53
+          ],
+          "slideTitle": "Properties of functions",
+          "summaryNote": "One-to-one, onto and the two conditions for a bijection."
+        }
+      ],
+      "plainEnglish": "Give each person one seat. A perfect match seats everyone, with nobody sharing and no seat left empty.",
+      "courseRule": "A function assigns exactly one output to each input. An injection gives different inputs different outputs. A surjection reaches the entire codomain. A bijection does both.",
+      "notation": [
+        "$f(x)=f(y)\\Rightarrow x=y$ and $\\operatorname{range}(f)=B$ for a bijection $f:A\\to B$."
+      ],
+      "watchOut": "Checking that each input has one arrow only tells you it is a function.",
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a",
+            "x": 70,
+            "y": 40
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "x": 70,
+            "y": 130
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "x": 70,
+            "y": 220
+          },
+          {
+            "id": "1",
+            "label": "1",
+            "x": 330,
+            "y": 40
+          },
+          {
+            "id": "2",
+            "label": "2",
+            "x": 330,
+            "y": 130
+          },
+          {
+            "id": "3",
+            "label": "3",
+            "x": 330,
+            "y": 220
+          }
+        ],
+        "directed": true,
+        "edges": [
+          {
+            "from": "a",
+            "to": "2"
+          },
+          {
+            "from": "b",
+            "to": "1"
+          },
+          {
+            "from": "c",
+            "to": "3"
+          }
+        ],
+        "alt": "The arrows map a to 2, b to 1 and c to 3."
+      },
+      "animationSteps": [
+        {
+          "activeNodes": [
+            "a",
+            "2"
+          ],
+          "activeEdges": [
+            0
+          ],
+          "caption": "Seat a at 2. No other input can use that seat.",
+          "revealThrough": 1
+        },
+        {
+          "activeNodes": [
+            "b",
+            "1"
+          ],
+          "activeEdges": [
+            1
+          ],
+          "caption": "Send b to 1. Two different inputs now have different outputs.",
+          "revealThrough": 2
+        },
+        {
+          "activeNodes": [
+            "c",
+            "3"
+          ],
+          "activeEdges": [
+            2
+          ],
+          "caption": "Send c to 3. All outputs are used exactly once, so this is a bijection.",
+          "revealThrough": 3
+        }
+      ],
+      "cheat": {
+        "text": "Test three things in order. One image per input gives a function. No collisions gives an injection. No unused targets gives a surjection.",
+        "rank": 3
+      }
+    },
+    {
+      "id": "table",
+      "title": "Reading transition tables",
+      "scope": "unmarked",
+      "estimatedMinutes": 2,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            179
+          ],
+          "slideTitle": "Another representation of DFAs: the transition table",
+          "summaryNote": "Rows are current states and columns are input symbols. Each cell has a unique destination."
+        }
+      ],
+      "plainEnglish": "Pick your row, then your column. The cell tells you where to go next, just like a signpost.",
+      "courseRule": "In a DFA, every state and input symbol pair has exactly one destination. A loop keeps the same state and consumes one symbol.",
+      "notation": [
+        "$T[q,a]=\\delta(q,a)$"
+      ],
+      "watchOut": "The row is where you start this move. Writing it as the answer ignores the arrow.",
+      "figure": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "q₀",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "q1",
+            "label": "q₁",
+            "x": 284,
+            "y": 110
+          },
+          {
+            "id": "q2",
+            "label": "q₂",
+            "x": 468,
+            "y": 110
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q0",
+            "to": "q1",
+            "label": "1"
+          },
+          {
+            "from": "q1",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q1",
+            "to": "q2",
+            "label": "1"
+          },
+          {
+            "from": "q2",
+            "to": "q1",
+            "label": "0"
+          },
+          {
+            "from": "q2",
+            "to": "q2",
+            "label": "1"
+          }
+        ],
+        "directed": true,
+        "machine": {
+          "kind": "DFA",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "initial": "q0",
+          "favourable": [
+            "q2"
+          ]
+        },
+        "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+      },
+      "animationSteps": [
+        {
+          "activeNodes": [
+            "q1"
+          ],
+          "activeEdges": [],
+          "caption": "To fill the q₁ row, start at the middle state for each column."
+        },
+        {
+          "activeNodes": [
+            "q0"
+          ],
+          "activeEdges": [
+            2
+          ],
+          "caption": "The 0 arrow from q₁ ends at q₀. Put q₀ in the first cell."
+        },
+        {
+          "activeNodes": [
+            "q2"
+          ],
+          "activeEdges": [
+            3
+          ],
+          "caption": "Return to q₁ for the 1 column. Its 1 arrow leads to q₂."
+        },
+        {
+          "activeNodes": [
+            "q2"
+          ],
+          "activeEdges": [
+            5
+          ],
+          "caption": "For the q₂ row on 1, the loop sends you back to q₂."
+        }
+      ],
+      "cheat": {
+        "text": "Each row starts afresh. A DFA with $m$ states and $k$ symbols has $mk$ entries. A loop uses up a symbol.",
         "rank": 4
       }
     },
     {
-      "id": "accept",
-      "title": "Word acceptance",
-      "body": "An input is accepted exactly when the state after its last symbol is favourable. Passing through a favourable state earlier is insufficient.",
-      "notation": [
-        "$\\varepsilon$ denotes the empty word."
-      ],
-      "sources": [
+      "id": "paths",
+      "title": "Simple paths",
+      "scope": "unmarked",
+      "estimatedMinutes": 3,
+      "sourceRefs": [
         {
-          "mdPath": "SYLLABUS_PLAN.md",
-          "heading": "Section 1 · Syllabus map (original demo)"
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            121
+          ],
+          "slideTitle": "Paths in simple graphs",
+          "summaryNote": "Path length, edge repetition and the extra condition for Hamiltonian paths."
         }
       ],
-      "scope": "unmarked",
+      "plainEnglish": "Think of walking along streets. You can revisit a junction on a simple path, provided you use a different street each time.",
+      "courseRule": "In FC1 a simple path uses each edge at most once. A Hamiltonian path visits every vertex exactly once.",
+      "notation": [
+        "$\\operatorname{length}(v_0,\\ldots,v_n)=n$ edges."
+      ],
+      "watchOut": "Walking back along an undirected edge repeats that edge, even in the opposite direction.",
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "x": 45,
+            "y": 120,
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "x": 190,
+            "y": 40,
+            "label": "b"
+          },
+          {
+            "id": "c",
+            "x": 190,
+            "y": 200,
+            "label": "c"
+          },
+          {
+            "id": "d",
+            "x": 370,
+            "y": 120,
+            "label": "d"
+          }
+        ],
+        "directed": false,
+        "edges": [
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "a"
+          },
+          {
+            "from": "b",
+            "to": "d"
+          }
+        ],
+        "alt": "Triangle a, b, c with a fourth vertex d joined only to b."
+      },
+      "animationSteps": [
+        {
+          "activeNodes": [
+            "b"
+          ],
+          "activeEdges": [],
+          "caption": "Start at b. You have used zero edges."
+        },
+        {
+          "activeNodes": [
+            "c"
+          ],
+          "activeEdges": [
+            1
+          ],
+          "caption": "Go to c along the first edge."
+        },
+        {
+          "activeNodes": [
+            "a"
+          ],
+          "activeEdges": [
+            2
+          ],
+          "caption": "Take the edge from c to a. It is a new edge."
+        },
+        {
+          "activeNodes": [
+            "b"
+          ],
+          "activeEdges": [
+            0
+          ],
+          "caption": "Return to b from a. You have revisited b but used three different edges."
+        },
+        {
+          "activeNodes": [
+            "d"
+          ],
+          "activeEdges": [
+            3
+          ],
+          "caption": "Finish at d. Length 4, simple in FC1, but b occurs twice so the path is not Hamiltonian."
+        }
+      ],
       "cheat": {
-        "text": "For $\\varepsilon$, inspect only the initial state. Distinguish $\\varnothing$ from $\\{\\varepsilon\\}$.",
+        "text": "Check that each hop exists. Cross off used edges in both directions. A repeated vertex can still give a simple path.",
         "rank": 5
       }
     },
     {
       "id": "extra",
-      "title": "Proof extension",
-      "body": "Explain a graph invariant by checking what a vertex bijection preserving all adjacencies must preserve.",
-      "notation": [],
-      "sources": [
+      "title": "Triangle invariance",
+      "scope": "not-exam",
+      "estimatedMinutes": 2,
+      "sourceRefs": [
         {
-          "mdPath": "SYLLABUS_PLAN.md",
-          "heading": "Section 1 · Syllabus map (original demo)"
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            132
+          ],
+          "slideTitle": "Some more examples of invariants",
+          "summaryNote": "Containing a triangle as a subgraph is an invariant. Tutorial 6.10 asks for the excluded justification."
         }
       ],
-      "scope": "not-exam"
+      "plainEnglish": "Relabelling the corners of a triangle cannot disconnect them.",
+      "courseRule": "An isomorphism is a vertex bijection preserving adjacency in both directions. It takes any triangle to another triangle.",
+      "notation": [
+        "$K_3$ has three vertices and three edges."
+      ],
+      "watchOut": "The claim concerns a triangle anywhere in the graph, even when more vertices are attached.",
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "x": 45,
+            "y": 120,
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "x": 190,
+            "y": 40,
+            "label": "b"
+          },
+          {
+            "id": "c",
+            "x": 190,
+            "y": 200,
+            "label": "c"
+          },
+          {
+            "id": "d",
+            "x": 370,
+            "y": 120,
+            "label": "d"
+          }
+        ],
+        "directed": false,
+        "edges": [
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "a"
+          },
+          {
+            "from": "b",
+            "to": "d"
+          }
+        ],
+        "alt": "Triangle a, b, c with a fourth vertex d joined only to b."
+      },
+      "animationSteps": [
+        {
+          "activeNodes": [
+            "a",
+            "b",
+            "c"
+          ],
+          "activeEdges": [],
+          "caption": "Focus on three distinct vertices. Their images remain distinct."
+        },
+        {
+          "activeNodes": [
+            "a",
+            "b",
+            "c"
+          ],
+          "activeEdges": [
+            0,
+            1,
+            2
+          ],
+          "caption": "The three joins remain present after renaming. An extra edge to d changes none of them."
+        }
+      ]
     }
   ],
   "activities": [
+    {
+      "id": "activity-D04",
+      "conceptIds": [
+        "degree"
+      ],
+      "role": "practice",
+      "givens": "Count the ends",
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a",
+            "x": 70,
+            "y": 80
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "x": 220,
+            "y": 130
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "x": 370,
+            "y": 80
+          }
+        ],
+        "directed": false,
+        "edges": [
+          {
+            "from": "a",
+            "to": "a"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          }
+        ],
+        "alt": "One loop at a, two edges between a and b, and one between b and c."
+      },
+      "estimatedMinutes": 1,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            115
+          ],
+          "slideTitle": "Undirected graphs: basic terminology",
+          "summaryNote": "Degree, loops, isolated and pendant vertices, and the handshaking theorem."
+        }
+      ],
+      "parts": [
+        {
+          "id": "D04",
+          "prompt": "What is the degree of vertex $a$? Enter a number.",
+          "scope": "unmarked",
+          "difficulty": "Warmup",
+          "estimatedMinutes": 1,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_6.pdf",
+              "slideNumbers": [
+                115
+              ],
+              "slideTitle": "Undirected graphs: basic terminology",
+              "summaryNote": "Degree, loops, isolated and pendant vertices, and the handshaking theorem."
+            }
+          ],
+          "response": {
+            "kind": "recall",
+            "accepted": [
+              "4"
+            ]
+          },
+          "hints": [
+            "Count the edge ends incident with a.",
+            "The parallel edges each count once.",
+            "The loop contributes two more."
+          ],
+          "solution": {
+            "finalAnswer": "$\\deg(a)=4$",
+            "why": [
+              "The loop touches a at both ends, contributing 2.",
+              "The two separate edges to b add 1 each. The edge from b to c never touches a.",
+              "Add the ends at a to get $2+1+1=4$."
+            ],
+            "trapFeedback": "A total of 3 counts the loop just once. A total of 5 includes the unrelated edge to c."
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D08",
+      "conceptIds": [
+        "degree"
+      ],
+      "role": "practice",
+      "givens": "Find the edge count",
+      "estimatedMinutes": 2,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            115
+          ],
+          "slideTitle": "Undirected graphs: basic terminology",
+          "summaryNote": "Degree, loops, isolated and pendant vertices, and the handshaking theorem."
+        }
+      ],
+      "parts": [
+        {
+          "id": "D08",
+          "prompt": "An undirected graph has degrees $4,3,3,2,2$. How many edges does it have?",
+          "scope": "unmarked",
+          "difficulty": "Warmup",
+          "estimatedMinutes": 2,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_6.pdf",
+              "slideNumbers": [
+                115
+              ],
+              "slideTitle": "Undirected graphs: basic terminology",
+              "summaryNote": "Degree, loops, isolated and pendant vertices, and the handshaking theorem."
+            }
+          ],
+          "response": {
+            "kind": "recall",
+            "accepted": [
+              "7"
+            ]
+          },
+          "hints": [
+            "Count the ends across all vertices.",
+            "Add the five degrees.",
+            "Two ends make one edge."
+          ],
+          "solution": {
+            "finalAnswer": "7 edges",
+            "why": [
+              "Add the five degrees to get $4+3+3+2+2=14$.",
+              "Each edge supplies two ends, even when both ends meet the same vertex.",
+              "Divide 14 by 2 to get 7."
+            ],
+            "trapFeedback": "14 is the number of ends. A degree sum counts each edge twice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D03",
+      "conceptIds": [
+        "mapping"
+      ],
+      "role": "practice",
+      "givens": "Complete the pairs",
+      "estimatedMinutes": 2,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            53
+          ],
+          "slideTitle": "Properties of functions",
+          "summaryNote": "One-to-one, onto and the two conditions for a bijection."
+        }
+      ],
+      "parts": [
+        {
+          "id": "D03",
+          "prompt": "Complete any bijection from $A=\\{a,b,c\\}$ to $B=\\{1,2,3\\}$ with $a\\mapsto 2$.",
+          "scope": "unmarked",
+          "difficulty": "Warmup",
+          "estimatedMinutes": 2,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                53
+              ],
+              "slideTitle": "Properties of functions",
+              "summaryNote": "One-to-one, onto and the two conditions for a bijection."
+            }
+          ],
+          "response": {
+            "kind": "map",
+            "left": [
+              {
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "id": "c",
+                "label": "c"
+              }
+            ],
+            "right": [
+              {
+                "id": "1",
+                "label": "1"
+              },
+              {
+                "id": "2",
+                "label": "2"
+              },
+              {
+                "id": "3",
+                "label": "3"
+              }
+            ],
+            "given": [
+              [
+                "a",
+                "2"
+              ]
+            ],
+            "rule": "bijection",
+            "example": [
+              [
+                "a",
+                "2"
+              ],
+              [
+                "b",
+                "1"
+              ],
+              [
+                "c",
+                "3"
+              ]
+            ]
+          },
+          "hints": [
+            "Every input must have one image.",
+            "Use each output exactly once.",
+            "Assign 1 and 3 to b and c in either order."
+          ],
+          "solution": {
+            "finalAnswer": "One answer is $a\\mapsto2,\\ b\\mapsto1,\\ c\\mapsto3$.",
+            "why": [
+              "The fixed arrow uses 2. A second arrow there would break injectivity.",
+              "Only 1 and 3 are free. Give one to b and the other to c.",
+              "Swapping those two outputs also works. Both choices use each output once."
+            ],
+            "trapFeedback": "Three arrows alone are insufficient. Two inputs sharing a target would leave a seat empty."
+          }
+        }
+      ]
+    },
     {
       "id": "activity-D01",
       "conceptIds": [
@@ -231,15 +1032,32 @@
       ],
       "role": "practice",
       "givens": "Trace the input word",
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+        }
+      ],
       "parts": [
         {
           "id": "D01",
           "prompt": "Select the states visited in order, including the initial state.",
           "scope": "unmarked",
-          "sources": [
+          "difficulty": "Exam-Level",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
             {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                172
+              ],
+              "slideTitle": "Finite automaton: how it works",
+              "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
             }
           ],
           "response": {
@@ -328,11 +1146,13 @@
             "After 11 you are at q₂. Follow 0 and then 1."
           ],
           "solution": {
-            "explanation": "Starting at q₀, the first two 1s take you to q₂. The 0 takes you back to q₁ and the last 1 returns you to q₂. The word is accepted."
-          },
-          "work": {
-            "heightMm": 44,
-            "paper": "dots"
+            "finalAnswer": "$q_0\\to q_1\\to q_2\\to q_1\\to q_2$",
+            "why": [
+              "Write q₀ before reading any input. The first two 1s move right twice to q₂.",
+              "The 0 follows the lower arrow back to q₁.",
+              "The last 1 returns to q₂. Four moves give five recorded states."
+            ],
+            "trapFeedback": "A list of four states leaves out the initial state. Stopping at the first visit to q₂ skips two symbols."
           }
         }
       ]
@@ -343,7 +1163,7 @@
         "table"
       ],
       "role": "practice",
-      "givens": "",
+      "givens": "Read a transition table",
       "figure": {
         "nodes": [
           {
@@ -411,15 +1231,32 @@
         },
         "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
       },
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            179
+          ],
+          "slideTitle": "Another representation of DFAs: the transition table",
+          "summaryNote": "Rows are current states and columns are input symbols. Each cell has a unique destination."
+        }
+      ],
       "parts": [
         {
           "id": "D02",
           "prompt": "Complete the transition table for this DFA.",
           "scope": "unmarked",
-          "sources": [
+          "difficulty": "Exam-Level",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
             {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                179
+              ],
+              "slideTitle": "Another representation of DFAs: the transition table",
+              "summaryNote": "Rows are current states and columns are input symbols. Each cell has a unique destination."
             }
           ],
           "response": {
@@ -473,138 +1310,53 @@
             "From q₁, 0 leads to q₀ and 1 leads to q₂."
           ],
           "solution": {
-            "explanation": "A 0 moves left and a 1 moves right. The end states loop when a move would leave the diagram."
-          },
-          "work": {
-            "heightMm": 44,
-            "paper": "dots"
+            "finalAnswer": "Rows in column order 0, 1",
+            "why": [
+              "At q₀, 0 loops and 1 goes right to q₁.",
+              "At q₁, 0 goes left to q₀ and 1 goes right to q₂.",
+              "At q₂, 0 returns to q₁ and 1 loops. Each cell has one destination."
+            ],
+            "trapFeedback": "Do not chain the two cells of a row. Both moves must begin at its row label."
           }
         }
       ]
     },
     {
-      "id": "activity-D03",
+      "id": "activity-D09",
       "conceptIds": [
-        "mapping"
+        "paths"
       ],
       "role": "practice",
-      "givens": "",
-      "parts": [
-        {
-          "id": "D03",
-          "prompt": "Complete any bijection from $A=\\{a,b,c\\}$ to $B=\\{1,2,3\\}$ with $a\\mapsto 2$.",
-          "scope": "unmarked",
-          "sources": [
-            {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
-            }
-          ],
-          "response": {
-            "kind": "map",
-            "left": [
-              {
-                "id": "a",
-                "label": "a"
-              },
-              {
-                "id": "b",
-                "label": "b"
-              },
-              {
-                "id": "c",
-                "label": "c"
-              }
-            ],
-            "right": [
-              {
-                "id": "1",
-                "label": "1"
-              },
-              {
-                "id": "2",
-                "label": "2"
-              },
-              {
-                "id": "3",
-                "label": "3"
-              }
-            ],
-            "given": [
-              [
-                "a",
-                "2"
-              ]
-            ],
-            "rule": "bijection",
-            "example": [
-              [
-                "a",
-                "2"
-              ],
-              [
-                "b",
-                "1"
-              ],
-              [
-                "c",
-                "3"
-              ]
-            ]
-          },
-          "hints": [
-            "Every input must have one image.",
-            "Use each output exactly once.",
-            "Assign 1 and 3 to b and c in either order."
-          ],
-          "solution": {
-            "explanation": "The fixed pair uses 2. Either ordering of 1 and 3 for the remaining inputs works."
-          },
-          "work": {
-            "heightMm": 44,
-            "paper": "dots"
-          }
-        }
-      ]
-    },
-    {
-      "id": "activity-D04",
-      "conceptIds": [
-        "degree"
-      ],
-      "role": "practice",
-      "givens": "",
+      "givens": "Test a path",
       "figure": {
         "nodes": [
           {
             "id": "a",
-            "label": "a",
-            "x": 70,
-            "y": 80
+            "x": 45,
+            "y": 120,
+            "label": "a"
           },
           {
             "id": "b",
-            "label": "b",
-            "x": 220,
-            "y": 130
+            "x": 190,
+            "y": 40,
+            "label": "b"
           },
           {
             "id": "c",
-            "label": "c",
+            "x": 190,
+            "y": 200,
+            "label": "c"
+          },
+          {
+            "id": "d",
             "x": 370,
-            "y": 80
+            "y": 120,
+            "label": "d"
           }
         ],
         "directed": false,
         "edges": [
-          {
-            "from": "a",
-            "to": "a"
-          },
-          {
-            "from": "a",
-            "to": "b"
-          },
           {
             "from": "a",
             "to": "b"
@@ -612,38 +1364,146 @@
           {
             "from": "b",
             "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "a"
+          },
+          {
+            "from": "b",
+            "to": "d"
           }
         ],
-        "alt": "One loop at a, two edges between a and b, and one between b and c."
+        "alt": "Triangle a, b, c with a fourth vertex d joined only to b."
       },
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            121
+          ],
+          "slideTitle": "Paths in simple graphs",
+          "summaryNote": "Path length, edge repetition and the extra condition for Hamiltonian paths."
+        }
+      ],
       "parts": [
         {
-          "id": "D04",
-          "prompt": "What is the degree of vertex $a$? Enter a number.",
+          "id": "D09",
+          "prompt": "For the route $b,c,a,b,d$, select every true statement.",
           "scope": "unmarked",
-          "sources": [
+          "difficulty": "Exam-Level",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
             {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
+              "sourceFile": "Lecture_slides_week_6.pdf",
+              "slideNumbers": [
+                121
+              ],
+              "slideTitle": "Paths in simple graphs",
+              "summaryNote": "Path length, edge repetition and the extra condition for Hamiltonian paths."
+            }
+          ],
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "0",
+                "label": "Length 4",
+                "marks": 1
+              },
+              {
+                "id": "1",
+                "label": "Length 5",
+                "marks": -1
+              },
+              {
+                "id": "2",
+                "label": "Simple path",
+                "marks": 1
+              },
+              {
+                "id": "3",
+                "label": "Hamiltonian path",
+                "marks": -1
+              }
+            ],
+            "accepted": [
+              "0",
+              "2"
+            ]
+          },
+          "hints": [
+            "List each adjacent pair.",
+            "Compare edges, ignoring direction.",
+            "Check whether b occurs twice."
+          ],
+          "solution": {
+            "finalAnswer": "Length 4 and simple. It is not Hamiltonian.",
+            "why": [
+              "Read the four edges bc, ca, ab and bd. Each exists in the drawing.",
+              "All four edges are distinct, so the path is simple in FC1.",
+              "Vertex b occurs twice. That rules out a Hamiltonian path."
+            ],
+            "trapFeedback": "Counting the vertex names gives 5. Length counts hops, and simplicity checks the edges."
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D10",
+      "conceptIds": [
+        "mapping"
+      ],
+      "role": "practice",
+      "givens": "Count possible matches",
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            53
+          ],
+          "slideTitle": "Properties of functions",
+          "summaryNote": "One-to-one, onto and the two conditions for a bijection."
+        }
+      ],
+      "parts": [
+        {
+          "id": "D10",
+          "prompt": "Both $A$ and $B$ have four elements. If one input has a fixed image, how many bijections $A\\to B$ are possible?",
+          "scope": "unmarked",
+          "difficulty": "Exam-Level",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                53
+              ],
+              "slideTitle": "Properties of functions",
+              "summaryNote": "One-to-one, onto and the two conditions for a bijection."
             }
           ],
           "response": {
             "kind": "recall",
             "accepted": [
-              "4"
+              "6"
             ]
           },
           "hints": [
-            "Count the edge ends incident with a.",
-            "The parallel edges each count once.",
-            "The loop contributes two more."
+            "Remove the fixed pair.",
+            "How many targets remain for the next input?",
+            "Multiply the shrinking numbers of choices."
           ],
           "solution": {
-            "explanation": "Two parallel edges contribute 2 and the loop contributes another 2. The total is 4."
-          },
-          "work": {
-            "heightMm": 44,
-            "paper": "dots"
+            "finalAnswer": "6 bijections",
+            "why": [
+              "The fixed pair removes one input and one output.",
+              "For the next input there are 3 free targets, then 2 for the next.",
+              "The last target is forced. Multiply $3\\times2\\times1=6$."
+            ],
+            "trapFeedback": "24 ignores the fixed pair. A count of 27 allows collisions."
           }
         }
       ]
@@ -651,10 +1511,10 @@
     {
       "id": "activity-D05",
       "conceptIds": [
-        "accept"
+        "trace"
       ],
       "role": "practice",
-      "givens": "",
+      "givens": "Which words get through?",
       "figure": {
         "nodes": [
           {
@@ -722,15 +1582,32 @@
         },
         "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
       },
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+        }
+      ],
       "parts": [
         {
           "id": "D05",
           "prompt": "Which words does the DFA accept? Select all that apply.",
           "scope": "unmarked",
-          "sources": [
+          "difficulty": "Tricky",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
             {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                172
+              ],
+              "slideTitle": "Finite automaton: how it works",
+              "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
             }
           ],
           "response": {
@@ -768,63 +1645,153 @@
             "Both 11 and 011 end at q₂. Check the other two final states."
           ],
           "solution": {
-            "explanation": "11 and 011 end at q₂. The final 0 of 110 leads back to q₁, while ε leaves the machine at q₀."
-          },
-          "work": {
-            "heightMm": 44,
-            "paper": "dots"
+            "finalAnswer": "$11$ and $011$",
+            "why": [
+              "Start each word at q₀. Reading 11 moves right twice to q₂.",
+              "The first 0 in 011 loops at q₀, so the last two symbols follow the same successful route.",
+              "The last 0 in 110 takes you back to q₁. The empty word leaves you at q₀. Neither is favourable."
+            ],
+            "trapFeedback": "A visit to q₂ is not enough. For ε there is no move at all."
           }
         }
       ]
     },
     {
-      "id": "activity-D06",
+      "id": "activity-D11",
       "conceptIds": [
-        "extra"
+        "paths"
       ],
       "role": "practice",
-      "givens": "",
+      "givens": "Spot the repeated edge",
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "x": 45,
+            "y": 120,
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "x": 190,
+            "y": 40,
+            "label": "b"
+          },
+          {
+            "id": "c",
+            "x": 190,
+            "y": 200,
+            "label": "c"
+          },
+          {
+            "id": "d",
+            "x": 370,
+            "y": 120,
+            "label": "d"
+          }
+        ],
+        "directed": false,
+        "edges": [
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "a"
+          },
+          {
+            "from": "b",
+            "to": "d"
+          }
+        ],
+        "alt": "Triangle a, b, c with a fourth vertex d joined only to b."
+      },
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            121
+          ],
+          "slideTitle": "Paths in simple graphs",
+          "summaryNote": "Path length, edge repetition and the extra condition for Hamiltonian paths."
+        }
+      ],
       "parts": [
         {
-          "id": "D06",
-          "prompt": "Explain why a graph isomorphism preserves the presence of a triangle. Sketch a triangle and its image.",
-          "scope": "not-exam",
-          "sources": [
+          "id": "D11",
+          "prompt": "Select every simple path in the graph.",
+          "scope": "unmarked",
+          "difficulty": "Tricky",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
             {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
+              "sourceFile": "Lecture_slides_week_6.pdf",
+              "slideNumbers": [
+                121
+              ],
+              "slideTitle": "Paths in simple graphs",
+              "summaryNote": "Path length, edge repetition and the extra condition for Hamiltonian paths."
             }
           ],
           "response": {
-            "kind": "scratch"
-          },
-          "hints": [
-            "Name the three vertices.",
-            "Use injectivity to keep the images distinct.",
-            "Check each of the three adjacencies and use the inverse for the converse."
-          ],
-          "solution": {
-            "explanation": "A bijection takes three distinct vertices to three distinct images. Adjacency preservation supplies all three image edges. The inverse gives the converse.",
-            "rubric": [
-              "Identify three distinct images.",
-              "Preserve all three edges.",
-              "Apply the inverse for the converse."
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "0",
+                "label": "$d,b,a,c,b$",
+                "marks": 1
+              },
+              {
+                "id": "1",
+                "label": "$a,b,a,c$",
+                "marks": -1
+              },
+              {
+                "id": "2",
+                "label": "$a,c,d$",
+                "marks": -1
+              },
+              {
+                "id": "3",
+                "label": "$a,c,b,d$",
+                "marks": 1
+              }
+            ],
+            "accepted": [
+              "0",
+              "3"
             ]
           },
-          "work": {
-            "heightMm": 85,
-            "paper": "ruled"
+          "hints": [
+            "Check each adjacent pair against the graph.",
+            "A repeated vertex can be legal.",
+            "The edge ab is the same as ba."
+          ],
+          "solution": {
+            "finalAnswer": "Only $d,b,a,c,b$ and $a,c,b,d$",
+            "why": [
+              "The first route uses db, ba, ac and cb. It revisits b, but each edge is new.",
+              "The second immediately retraces ab as ba. The third tries to go from c to d, where there is no edge.",
+              "The fourth uses ac, cb and bd once each."
+            ],
+            "trapFeedback": "Reading an undirected edge backwards still reuses it. Check that every hop exists before testing repetition."
           }
         }
       ]
     },
     {
-      "id": "activity-W01",
+      "id": "activity-D12",
       "conceptIds": [
         "trace"
       ],
-      "role": "worked",
-      "givens": "",
+      "role": "practice",
+      "givens": "Count accepted words",
       "figure": {
         "nodes": [
           {
@@ -892,15 +1859,270 @@
         },
         "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
       },
+      "estimatedMinutes": 4,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+        }
+      ],
+      "parts": [
+        {
+          "id": "D12",
+          "prompt": "How many binary words of length 3 does this DFA accept?",
+          "scope": "unmarked",
+          "difficulty": "Tricky",
+          "estimatedMinutes": 4,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                172
+              ],
+              "slideTitle": "Finite automaton: how it works",
+              "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+            }
+          ],
+          "response": {
+            "kind": "recall",
+            "accepted": [
+              "2"
+            ]
+          },
+          "hints": [
+            "Work backwards from the favourable state.",
+            "Can a 0 finish at q₂?",
+            "Check where 00, 01, 10 and 11 end before the last 1."
+          ],
+          "solution": {
+            "finalAnswer": "2 words",
+            "why": [
+              "The final symbol must be 1. A last 0 cannot land at q₂.",
+              "Before that last 1, the machine must be at q₁ or q₂. The two-symbol prefixes 00 and 10 end at q₀.",
+              "Only 01 and 11 work as prefixes. Appending 1 gives 011 and 111."
+            ],
+            "trapFeedback": "110 visits q₂ too early. Counting it would give an extra word."
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-D06",
+      "conceptIds": [
+        "extra"
+      ],
+      "role": "practice",
+      "givens": "Tutorial 6 · Q6.10",
+      "estimatedMinutes": 4,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_6.pdf",
+          "slideNumbers": [
+            132
+          ],
+          "slideTitle": "Some more examples of invariants",
+          "summaryNote": "Containing a triangle as a subgraph is an invariant. Tutorial 6.10 asks for the excluded justification."
+        },
+        {
+          "sourceFile": "Tutorial_exercises_6.pdf",
+          "slideNumbers": [],
+          "question": "6.10",
+          "slideTitle": "Tutorial 6",
+          "summaryNote": "Explain why containing a triangle is invariant under graph isomorphism."
+        }
+      ],
+      "parts": [
+        {
+          "id": "D06",
+          "prompt": "Why does an isomorphism preserve the presence of a triangle? Give the two directions.",
+          "scope": "not-exam",
+          "difficulty": "Tricky",
+          "estimatedMinutes": 4,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_6.pdf",
+              "slideNumbers": [
+                132
+              ],
+              "slideTitle": "Some more examples of invariants",
+              "summaryNote": "Containing a triangle as a subgraph is an invariant. Tutorial 6.10 asks for the excluded justification."
+            },
+            {
+              "sourceFile": "Tutorial_exercises_6.pdf",
+              "slideNumbers": [],
+              "question": "6.10",
+              "slideTitle": "Tutorial 6",
+              "summaryNote": "Explain why containing a triangle is invariant under graph isomorphism."
+            }
+          ],
+          "response": {
+            "kind": "steps",
+            "mode": "write",
+            "steps": [],
+            "blanks": []
+          },
+          "hints": [
+            "Name the three vertices.",
+            "Use injectivity to keep the images distinct.",
+            "Check each of the three adjacencies and use the inverse for the converse."
+          ],
+          "solution": {
+            "finalAnswer": "A triangle exists in one graph exactly when one exists in the other.",
+            "why": [
+              "Name the corners a, b and c. Injectivity gives three distinct images.",
+              "The three edges ab, bc and ca map to three edges between the images. They form a triangle.",
+              "Apply the same reasoning to the inverse to get the reverse implication."
+            ],
+            "trapFeedback": "Matching the number of edges alone does not guarantee that three of them form a triangle.",
+            "rubric": [
+              "Identify three distinct images.",
+              "Preserve all three edges.",
+              "Apply the inverse for the converse."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-W01",
+      "conceptIds": [
+        "trace"
+      ],
+      "role": "worked",
+      "givens": "Work through a word",
+      "figure": {
+        "nodes": [
+          {
+            "id": "q0",
+            "label": "q₀",
+            "x": 100,
+            "y": 110
+          },
+          {
+            "id": "q1",
+            "label": "q₁",
+            "x": 284,
+            "y": 110
+          },
+          {
+            "id": "q2",
+            "label": "q₂",
+            "x": 468,
+            "y": 110
+          }
+        ],
+        "edges": [
+          {
+            "from": "q0",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q0",
+            "to": "q1",
+            "label": "1"
+          },
+          {
+            "from": "q1",
+            "to": "q0",
+            "label": "0"
+          },
+          {
+            "from": "q1",
+            "to": "q2",
+            "label": "1"
+          },
+          {
+            "from": "q2",
+            "to": "q1",
+            "label": "0"
+          },
+          {
+            "from": "q2",
+            "to": "q2",
+            "label": "1"
+          }
+        ],
+        "directed": true,
+        "machine": {
+          "kind": "DFA",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "initial": "q0",
+          "favourable": [
+            "q2"
+          ]
+        },
+        "alt": "Start at q₀. A 1 moves one state right and a 0 moves one left. Stay put at the outer limits. Only q₂ is favourable."
+      },
+      "estimatedMinutes": 3,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
+        }
+      ],
+      "animationSteps": [
+        {
+          "caption": "Start at q₀ because the arrow from outside points there.",
+          "activeNodes": [
+            "q0"
+          ],
+          "activeEdges": []
+        },
+        {
+          "caption": "The first 1 takes you to q₁.",
+          "activeNodes": [
+            "q1"
+          ],
+          "activeEdges": [
+            1
+          ]
+        },
+        {
+          "caption": "The 0 sends you back to q₀.",
+          "activeNodes": [
+            "q0"
+          ],
+          "activeEdges": [
+            2
+          ]
+        },
+        {
+          "caption": "Read the last 1 to reach q₁. Only q₂ is favourable, so the machine rejects 101.",
+          "activeNodes": [
+            "q1"
+          ],
+          "activeEdges": [
+            1
+          ]
+        }
+      ],
       "parts": [
         {
           "id": "W01",
           "prompt": "Does the machine accept $101$?",
           "scope": "unmarked",
-          "sources": [
+          "difficulty": "Exam-Level",
+          "estimatedMinutes": 3,
+          "sourceRefs": [
             {
-              "mdPath": "SYLLABUS_PLAN.md",
-              "heading": "Section 1 · Syllabus map (original demo)"
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                172
+              ],
+              "slideTitle": "Finite automaton: how it works",
+              "summaryNote": "The current state and next symbol determine the move. Test the final state after consuming the word."
             }
           ],
           "response": {
@@ -946,11 +2168,14 @@
             "After the first two symbols you are back at q₀."
           ],
           "solution": {
-            "explanation": "The machine finishes at q₁, so it rejects the word."
-          },
-          "work": {
-            "heightMm": 40,
-            "paper": "dots"
+            "finalAnswer": "Reject 101. The final state is $q_1$.",
+            "why": [
+              "Start at q₀ because the arrow from outside points there.",
+              "The first 1 takes you to q₁.",
+              "The 0 sends you back to q₀.",
+              "Read the last 1 to reach q₁. Only q₂ is favourable, so the machine rejects 101."
+            ],
+            "trapFeedback": "The last symbol alone cannot tell you the final state. Its effect depends on the current state."
           }
         }
       ]

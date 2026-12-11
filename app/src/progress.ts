@@ -1,6 +1,5 @@
 import type {Answer,Review} from './core'
-import type {Pad} from './Scratchpad'
-export type RecordState={answer?:Answer; submitted?:boolean; correct?:boolean; pad?:Pad; review?:Review; rated?:boolean; attempts?:number}
+export type RecordState={answer?:Answer; submitted?:boolean; correct?:boolean; review?:Review; rated?:boolean; attempts?:number}
 export type Progress={version:1;parts:Record<string,RecordState>;keywords:Record<string,boolean>}
 export const storageKey='revision-studio:local:1'
 export const empty:Progress={version:1,parts:{},keywords:{}}
@@ -13,7 +12,7 @@ export function parseProgress(text:string):Progress {
   check(Object.values(data.keywords).every(x=>typeof x==='boolean'))
   for(const state of Object.values(data.parts)){
     check(record(state))
-    const {answer:a,review:r,pad}=state
+    const {answer:a,review:r}=state
     for(const flag of [state.submitted,state.correct,state.rated])check(flag===undefined||typeof flag==='boolean')
     if(a!==undefined){
       check(record(a))
@@ -23,9 +22,12 @@ export function parseProgress(text:string):Progress {
       if(a.pairs!==undefined)check(Array.isArray(a.pairs)&&a.pairs.every(p=>strings(p)&&p.length===2))
     }
     if(r!==undefined)check([r.ease,r.repetitions,r.days,r.due,r.grade].every(Number.isFinite)&&r.grade>=0&&r.grade<=5&&r.ease>=1.3)
-    if(pad!==undefined)check(typeof pad.note==='string'&&Array.isArray(pad.strokes)&&pad.strokes.every(s=>
-      ['Pen','Eraser','Highlighter'].includes(s.tool)&&s.points.length&&s.points.every(p=>p.length===2&&p.every(Number.isFinite))))
   }
+  // Only retain supported fields when loading earlier browser data.
+  data.parts=Object.fromEntries(Object.entries(data.parts).map(([id,state])=>{
+    const {answer,submitted,correct,review,rated,attempts}=state
+    return [id,{answer,submitted,correct,review,rated,attempts}]
+  }))
   return data
 }
 export function loadProgress(){

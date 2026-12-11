@@ -1,5 +1,5 @@
 import {equalSet, grade, orderedSteps, writing} from './core'
-import type {Lesson, Drawing, Source, Scope} from './types/lesson'
+import type {Lesson, Drawing, StudyInfo, Scope, AnimationStep} from './types/lesson'
 
 export function validate(lesson: Lesson) {
   function check(ok: unknown, where:string) {
@@ -10,9 +10,17 @@ export function validate(lesson: Lesson) {
     check(set.size===items.length && items.every(x=>x.id?.trim()),where+' IDs')
     return set
   }
-  function source(obj:{id:string;sources:Source[];scope:Scope}) {
-    check(obj.sources.length && obj.sources.every(s=>s.mdPath && s.heading) &&
-      ['unmarked','not-exam','unresolved'].includes(obj.scope),obj.id+' scope or sources')
+  function info(obj:StudyInfo & {id:string;scope?:Scope}){
+    check(Number.isFinite(obj.estimatedMinutes)&&obj.estimatedMinutes>0,obj.id+' minutes')
+    check(obj.sourceRefs?.length && obj.sourceRefs.some(r=>r.slideNumbers.length) &&
+      obj.sourceRefs.every(r=>r.sourceFile && r.slideTitle && r.summaryNote &&
+        (r.question||r.slideNumbers.length) && r.slideNumbers.every(n=>Number.isInteger(n)&&n>0)),obj.id+' references')
+    if('scope' in obj)check(['unmarked','not-exam','unresolved'].includes(obj.scope!),obj.id+' scope')
+  }
+  function animation(d:Drawing,steps:AnimationStep[]){
+    check(steps?.length && steps.every(s=>s.caption&&s.activeNodes.every(id=>d.nodes.some(n=>n.id===id))&&
+      s.activeEdges.every(i=>Number.isInteger(i)&&!!d.edges[i])&&
+      (s.revealThrough===undefined||s.revealThrough>=0&&s.revealThrough<=d.edges.length)), 'animation')
   }
   function drawing(d:Drawing){
     const nodes=ids(d.nodes,'node')
@@ -27,20 +35,29 @@ export function validate(lesson: Lesson) {
         d.edges.filter(e=>e.from===n.id&&e.label===letter).length===1)),'DFA transition')
     }
   }
-  check(lesson.id && lesson.title && /^(reading_week_2_6_nov|week_(0[1-9]|1[01]))$/.test(lesson.week),'lesson')
+  check(lesson.id && lesson.title && /^(demo|reading_week_2_6_nov|week_(0[1-9]|1[01]))$/.test(lesson.week),'lesson')
+  info(lesson)
+  const minutes=(xs:StudyInfo[])=>xs.reduce((total,x)=>total+x.estimatedMinutes,0)
+  check(lesson.readingMinutes===minutes(lesson.concepts)+minutes(lesson.activities.filter(a=>a.role==='worked')) &&
+    lesson.practiceMinutes===minutes(lesson.activities.filter(a=>a.role==='practice')) &&
+    lesson.estimatedMinutes===lesson.readingMinutes+lesson.practiceMinutes,'time totals')
   const concepts=ids(lesson.concepts,'concept')
   ids([...lesson.concepts,...lesson.activities,...lesson.activities.flatMap(a=>a.parts)],'lesson')
   for(const c of lesson.concepts){
-    source(c)
-    if(c.figure) drawing(c.figure)
+    info(c)
+    check(c.plainEnglish&&c.courseRule&&c.watchOut&&c.figure,c.id)
+    drawing(c.figure)
+    animation(c.figure,c.animationSteps)
   }
   for(const a of lesson.activities){
     check(a.conceptIds.every(id=>concepts.has(id)) && a.parts.length,a.id)
+    info(a)
     if(a.figure)drawing(a.figure)
+    if(a.animationSteps)animation(a.figure!,a.animationSteps)
     for(const p of a.parts) {
-      source(p)
+      info(p)
       const r=p.response
-      check(p.prompt && p.solution.explanation && p.work.heightMm>0 && (!writing(r)||p.solution.rubric?.length),p.id)
+      check(p.prompt && p.solution.finalAnswer && p.solution.why?.length>=2 && p.solution.why.every(Boolean) && p.solution.trapFeedback && p.hints.length===3 && ['Warmup','Exam-Level','Tricky'].includes(p.difficulty) && (!writing(r)||p.solution.rubric?.length),p.id)
       switch(r.kind){
         case 'diagram': {
           drawing(r.given)
@@ -70,8 +87,6 @@ export function validate(lesson: Lesson) {
             grade(r,{pairs:r.example}).correct,p.id)
           break
         }
-        case 'scratch': if(r.background)drawing(r.background)
-          break
         case 'recall': {
           check(r.accepted.length && new Set(r.accepted).size===r.accepted.length,p.id)
           if(r.choices){

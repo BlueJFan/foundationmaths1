@@ -1,0 +1,50 @@
+import {refName} from './core'
+import {useState,useEffect} from 'react'
+import type {Drawing,StudyInfo,AnimationStep,Lesson} from './types/lesson'
+import {MathText,Figure,Badge} from './Figure'
+import {Play,Pause,SkipBack,SkipForward,RotateCcw,Clock3,BookMarked,TriangleAlert} from 'lucide-react'
+export function Refs({info,compact=false}:{info:StudyInfo;compact?:boolean}){
+  return <div className="refs">
+    <span className="time"><Clock3/> ~{info.estimatedMinutes} min</span>
+    <details><summary><BookMarked/>{refName(info.sourceRefs[0])}{info.sourceRefs.length>1?' +'+(info.sourceRefs.length-1):''}</summary>
+      {info.sourceRefs.map(r=><div key={refName(r)}><strong>{refName(r)} · {r.slideTitle}</strong><small>{r.sourceFile}</small>{!compact&&<p>{r.summaryNote}</p>}</div>)}
+    </details>
+  </div>
+}
+export function Walkthrough({d,steps}:{d:Drawing;steps:AnimationStep[]}){
+  const [i,setIndex]=useState(0),[playing,play]=useState(false)
+  const frame=steps[i]
+  const last=i===steps.length-1
+  useEffect(()=>{
+    if(!playing)return
+    const timer=setTimeout(()=>{
+      if(i+1>=steps.length-1)play(false)
+      setIndex(Math.min(i+1,steps.length-1))
+    },3000)
+    return ()=>clearTimeout(timer)
+  },[playing,i,steps.length])
+  function jump(index:number){play(false);setIndex(index)}
+  return <div className="walk">
+    <div className="drawing">
+      <Figure key={i} d={d} count={frame.revealThrough} selected={frame.activeNodes} activeEdges={frame.activeEdges}/>
+    </div>
+    <div className="player">
+      <button className="primary" onClick={()=>{if(last)setIndex(0);play(!playing)}}>{playing?<Pause/>:<Play/>}{playing?'Pause':'Play'}</button>
+      <button aria-label="Step back" title="Step back" disabled={i===0} onClick={()=>jump(i-1)}><SkipBack/></button>
+      <button aria-label="Step forward" title="Step forward" disabled={last} onClick={()=>jump(i+1)}><SkipForward/></button>
+      <button aria-label="Reset" title="Reset" onClick={()=>jump(0)}><RotateCcw/></button>
+      <span>Step {i+1} / {steps.length}</span>
+    </div>
+    <p aria-live="polite"><MathText text={frame.caption}/></p>
+  </div>
+}
+export function Concept({c}:{c:Lesson['concepts'][number]}){
+  return <article className="card content concept stack">
+    <div className="row flex-wrap"><h2>{c.title}</h2><Badge scope={c.scope}/><Refs info={c}/></div>
+    <div><h4>In plain words · The 10-second idea</h4><p><MathText text={c.plainEnglish}/></p></div>
+    <div className="callout"><h4>The exact course rule</h4><p><MathText text={c.courseRule}/></p>
+      {c.notation?.map(n=><p className="mt-2" key={n}><MathText text={n}/></p>)}</div>
+    <Walkthrough d={c.figure} steps={c.animationSteps}/>
+    <div className="hint"><strong><TriangleAlert className="inline"/> Watch out </strong><MathText text={c.watchOut}/></div>
+  </article>
+}

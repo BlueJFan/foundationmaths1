@@ -1,41 +1,46 @@
 # Revision Studio weekly compiler
 
-When asked to compile a week, for example “Compile week_06”, follow this sequence from the repository root. Compile only the requested material. Read SYLLABUS_PLAN.md completely first. It defines the Lesson schema, six widgets, scope rules, course conventions and paper formats.
+For a request such as “Compile week_06”, read SYLLABUS_PLAN.md completely first. Use its course conventions, scope map, exam rules and current Lesson contract. Compile only the requested week. Follow the same workflow for week_01 through week_11 and use the applicable original lecture references for revision or mixed material.
 
-## 1. Inspect every source
+## 1. Audit the sources
 
-- Locate the requested folder under extracted/. Read every Markdown file in it, including slides, keywords, tutorials, practice, small-group tutorials, solutions and any corrections. Check the manifest for missing sources.
-- Enumerate every PNG in extracted/<week>/pages/ recursively. Open and visually inspect each page, including all solution pages. Keep a coverage log by filename and page. Use enlarged crops when labels are unclear. Never rely on OCR alone for diagrams, matrices, tables, graphs or automata.
-- Cross-check vertex and state labels, direction, parallel edges, loops, favourable and initial states, epsilon transitions, matrix orientation, axis order and any handwritten marks against the rendered pages. Resolve disagreements from the original sources. Flag any remaining ambiguity explicitly.
+- Enumerate extracted/<week>/*.md and read every file, including all official Practice, Tutorial, small-group, keyword, lecture and Solutions material. Check extracted/course_manifest.json for expected files.
+- Recursively enumerate and visually inspect EVERY rendered PNG in extracted/<week>/pages/. Include solution and correction pages. Keep a filename and page coverage log. Render missing or illegible visuals from the original PDFs when available. Never transcribe graphs, diagrams, matrices, tables or automata from OCR alone.
+- Check state and vertex names, edge directions, loops, multiplicity, arrowheads, initial and favourable states, ε jumps, matrix axis order and all given values. Resolve discrepancies from the original page. Document any missing sources or remaining uncertainty.
 
-## 2. Lock conventions and scope
+## 2. Fix the scope and references
 
-- Record course-exact definitions, notation, keyword list and exceptions from that week's slides and keywords. Check the exam exclusions in SYLLABUS_PLAN.md and the Week 11 exam guide. Preserve subpart-level exclusions. Use scope "not-exam" for [not exam material] and "unresolved" for genuine uncertainty. Keep proof extensions out of Exam Only and all mocks. Separate activities when shared givens or concepts have different scopes.
-- Map all practice and tutorial subparts to stable IDs, sources with real Markdown paths and headings, a primary response format, grading method and paper equivalent. Use concept titles for the keywords checklist. Include the course conventions and exam traps, ranked cheat summaries, worked steps with reasons and dependencies, three progressively stronger hints, and appropriate writing space. Provide text alternatives for drawings and rubrics for ink, original arguments and any task that cannot be checked automatically.
-- Generate 6–8 fresh exam-style problems per week. Follow the two-hour, closed-book format of ten compulsory problem-solving questions. Use short answers or one or more correct options. Never ask for an essay or written proof in exam practice. Include explicit accepted short-answer variants. List every correct choice ID. Preserve signed option weights where given and floor marks at zero separately for each question.
+- Lock the lecturer's exact definitions, keyword list, notation and local conventions. Check the Week 11 exam guide and each week's slides and keywords. Preserve [not exam material] at the subpart level with scope "not-exam". Keep ambiguous items "unresolved" and out of exam modes. Separate shared activities when their scope differs. A proof extension must never enter the mock.
+- Populate sourceRefs on the week, every concept, each worked example, every activity and every question part. Verify printed course-wide slide numbers and exact titles against the extracted lecture Markdown and slide images. PDF page numbers can differ. Use the exact KEATS PDF filename, slideNumbers, verbatim slideTitle and a concise summaryNote explaining what the slide teaches. Include the original tutorial or practice file and question number as an additional reference where relevant. For Week 11 or mixed revision, trace the underlying original lecture slides. Never invent slide numbers or titles.
+- Set realistic estimatedMinutes for the week, concepts, activities and questions. Estimate time to understand or solve, including tracing and checking. Add concepts and worked activities once for readingMinutes and all practice activities once for practiceMinutes. Reconcile the full-week sum. Keep study time separate from the 120-minute exam limit.
 
-## 3. Verify mathematically
+## 3. Author and prove coverage
 
-Write and run a reproducible Python verifier for the week using the virtual environment, for example
+- Give each concept a short plain-English idea, courseRule, exact notation, a watchOut trap and a ranked exam cheat cue when eligible. Build accessible SVG figures and animationSteps with accurate activeNodes, activeEdges, staged reveals and live captions explaining why each move happens. Include animation steps for visual worked examples. Verify Play, Pause, Step Back, Step Forward and Reset, including paths, cycles, Hasse covers and machine branches where applicable.
+- Include ALL official Practice and Tutorial questions and subparts. Cover small-group and other assigned exercises as well. Preserve givens, scope, original numbering and solution references. Give each part a unique stable ID, a primary response format, three graded hints and a usable paper equivalent. Keep notes and practice free of writing surfaces, annotation margins and working boxes.
+- Add 12–15 fresh, Python-verified exam-style questions to each compiled week in addition to official work. Use short answers and single- or multiple-selection problem solving. Group by Warmup, Exam-Level and Tricky. Use explicit short-answer variants, all accepted choice IDs and any signed weights. Wrong options reduce marks within the question only, floored at zero. Use the source conventions for what constitutes a correct response.
+- For EVERY solution provide a highlighted finalAnswer, a why array with two or more concrete plain-English reasoning steps, trapFeedback explaining exactly where a student could go wrong, and a verified slide to reread. Explain distractors individually. Include complete targets and a rubric for any original argument or other self-assessed response. Never expose answers via prompts or question-page summaries.
+
+## 4. Verify the mathematics
+
+Write a reproducible Python verifier and run it with the local virtual environment. For example
 
     .\.venv\Scripts\python.exe scripts\verify_week_06.py
 
-- Independently reconstruct every transcribed graph, automaton and table. Compare the computed properties, transitions, matrices and results with the official Solutions Markdown files and inspected solution images. Check all sourced subparts against the solutions. Document cases where no official answer is supplied and verify independently.
-- Recompute every generated answer from its givens, including distractors, alternative valid mappings and partial-credit rules. Use independent mathematics, enumeration or simulation. Assert the results against the actual records. A comparison of two copies of the same answer is insufficient.
-- Require stable unique IDs, valid references and nonempty sources, consistent givens, rectangular grids, valid machine transitions, acyclic dependencies, rubrics, correct scope and three hint tiers. Correct failures and rerun. Report unresolved discrepancies instead of claiming verification.
+Independently reconstruct each graph, automaton and table. Check transcriptions and computed results against official Solutions Markdown and inspected pages. Check all sourced tasks, not just generated examples. Where no solution exists, record that and verify independently. Compute each new answer and distractor from its givens using enumeration, simulation or independent mathematics. Check alternate mappings and partial credit. Comparing two copies of an answer is insufficient.
 
-## 4. Register and print
+Assert complete source coverage, correct scope, real slide headings and numbers, consistent estimates, resolvable IDs, rectangular grids, matching givens, acyclic dependencies, animation targets, deterministic or nondeterministic transitions as appropriate, and complete teaching solutions. Fix failures and rerun against the final JSON.
 
-Write app/src/lessons/<week>.json using the exact app/src/types/lesson.ts contract. Register it in app/src/lessons/index.ts without dropping other lessons. Rerun the verifier on the final data. For week_06 run
+## 5. Register, render and test
+
+Write app/src/lessons/<week>.json using app/src/types/lesson.ts. Register it in app/src/lessons/index.ts alongside existing lessons. Substitute the requested week in the following commands.
 
     .\.venv\Scripts\python.exe scripts\export_pdfs.py app/src/lessons/week_06.json
+    .\.venv\Scripts\python.exe scripts\export_mock_exam.py app/src/lessons/week_06.json
+    npm.cmd --prefix app run build
+    npm.cmd --prefix app run lint
+    npm.cmd --prefix app test
 
-Substitute the requested slug throughout. Inspect both PDFs in exports/<week>/. Render at least 2–3 representative pages to PNG, including a diagram-heavy page, a workbook page and an answer or cheat page. Check the rendered images visually for clipped labels, missing arrows, broken maths, split questions, bad page breaks and inadequate annotation space. Confirm A4 portrait, the single final ranked cheat sheet at 10 pt minimum, blank editable cells, no answer leakage and exactly one matching key entry per practice ID on separate answer pages. Fix any issues and re-export.
+The mock exporter accepts multiple selected lesson paths or no paths for all registered weeks. Check all three A4 PDFs under exports/<week>/. Render at least 2–3 representative pages per PDF to PNG and inspect them visually. Include the page-one timed review plan, single final exam cheat sheet, dense question pages and separate key or mark scheme. Check diagrams, text collisions, labels, subscripts, option spacing, slide badges, and page breaks. Aim for 2–3 cards per question page. Keep exclusions last and visibly badged. Match every question ID to a single key entry. No solutions or hidden hints may reach exam pages.
 
-## 5. Build and report
-
-Run the production build and resolve all TypeScript and Vite errors.
-
-    npm --prefix app run build
-
-Use npm.cmd on Windows when PowerShell blocks npm.ps1. Check Exam Only, Full Week, mock eligibility, keyboard controls and saved review state in the browser. Report source coverage, generated question count, verification results, both PDFs and any unresolved issues. Never mark an unchecked week complete.
+Check dashboard navigation, Quick Learn, Exam Only vs Full Week, keywords, backups, the four live review intervals and queue. Test the 10-question closed-book mock, navigator, timeout, no hints before submission, zero-floor marking, detailed why and weak-topic references. Fix errors and rerun. Report coverage, generated count, source discrepancies, test results and all output paths. Never claim verification for unchecked content.

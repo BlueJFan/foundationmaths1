@@ -1,0 +1,56 @@
+Before we compile Weeks 1–11, redesign the web app, both A4 PDF templates, the mock exam system, and `AGENTS.md` so this is a fast, plain-English, animation-driven revision tool with zero wasted writing space, clear lecture slide references, realistic time estimates, spaced timings, and detailed "Why" solutions.
+
+Apply ALL 6 upgrades below cleanly across `app/`, `scripts/`, `SYLLABUS_PLAN.md` (schema updates), and `AGENTS.md`:
+
+### 1. Remove ALL Note-Writing Space & Notepads Everywhere
+- **Web App:** Completely remove the `<canvas>` scratchpad/notepad component, drawer, toggle buttons, and state so diagrams, animations, and questions use the full screen cleanly.
+- **Guided Notes PDF:** Completely remove the blank right-hand `ANNOTATIONS` margin column. Use clean, full-width A4 typography with comfortable visual hierarchy and cards.
+- **Practice Workbook PDF:** Completely remove all dotted/blank writing boxes and unnecessary page breaks between questions. Pack 2–3 cleanly separated question cards per page with crisp spacing (never 1 tiny question alone on a blank page).
+
+### 2. Add Exact Slide References & Estimated Study Times Everywhere
+Update `Lesson` TypeScript schema so EVERY week, concept, worked example, and question supports:
+- `estimatedMinutes: number` (plus total week reading time + total practice time).
+- `sourceRefs`: structured lecture references with `{ sourceFile, slideNumbers, slideTitle, summaryNote }`—for example: `Week 6 Slides · Slide 115 — "Undirected graphs: basic terminology" (loop = +2 degree, Handshaking theorem)` or `Tutorial 6 · Q6.2`. Always include enough context (file, exact slide number, slide heading, and what is on that slide) so anyone can jump straight to the original KEATS PDF and feel completely grounded.
+- Display compact **Slide Ref badges** and **Est. Time badges** (e.g., `~3 min · Slide 115: Vertex degrees`) prominently in both the web app and both PDFs.
+
+### 3. Plain-English Visual Learning + Smooth Animations (Web App)
+- Rewrite the concept view so anyone can grasp a topic quickly without jargon overload:
+  1. **Header:** Concept title + `~X min` time badge + exact **Slide Ref pill** (expandable to show slide title & note).
+  2. **In Plain Words (The 10-Second Idea):** Simple, everyday English explanation first.
+  3. **The Exact Course Rule:** Concise formal definition/formula (KaTeX) highlighting any course-specific convention.
+  4. **Animated Visual Walkthrough:** Add Play / Pause / Step Back / Step Forward / Reset controls directly on our SVG diagrams so paths, cycles, Hasse steps, and DFA/NFA state transitions animate step-by-step (glowing active node, animated edge stroke, live step caption explaining *why* that step happens).
+  5. **Watch Out (Exam Trap):** One punchy callout explaining the exact mistake that costs marks.
+- Make navigation effortless: 1-click jump from the dashboard into **Quick Learn**, **Practice Questions**, **Spaced Review Due**, or **Mock Exam**.
+
+### 4. Spaced Timing (SM-2) in BOTH the Web App and the PDFs
+- **Web App:** Add a clear **Spaced Revision Bar** showing cards due now, upcoming review counts (Today / Tomorrow / This Week), and live next-review interval labels directly on self-rating buttons (`Again · 10m`, `Hard · 1d`, `Good · 3d`, `Easy · 7d`).
+- **Guided Revision Guide PDF (`<slug>_Guided_Notes.pdf`):** Include a sleek **Spaced Revision Plan Box** on page 1 showing:
+  - Total estimated time (`Read Guide: ~X min | Do Practice Bank: ~Y min`).
+  - A 4-stage timed review tracker (`Day 1: Learn + Warmups (~25m)`, `Day 3: Rapid Recall (~10m)`, `Day 7: Mixed Exam Qs (~15m)`, `Pre-Exam: Cheat Sheet + Weak Spots (~10m)`) with date/tick slots—compact, zero huge blank boxes.
+- Keep the final **1-Page Exam Cheat Sheet** ultra-scannable (plain-English cues, formulas, slide numbers, and crisp mini-diagrams).
+
+### 5. Redesign the Practice Workbook PDF (`<slug>_Practice_Workbook.pdf`)
+Transform it into a high-value **Question Bank & Detailed Solutions** guide:
+- **Question Section:**
+  - Group questions cleanly by tier: **Warmup Checks** -> **Exam-Style Problems** -> **Tricky / Edge Cases** (and keep `[Not Exam Material]` cleanly separated at the end, clearly badged).
+  - Each question card shows: Question ID, Difficulty pill (`Warmup` / `Exam-Level` / `Tricky`), `Est. Time (~2 min)`, and exact **Slide Ref** (`Review: Slide 115 — Vertex degrees`).
+  - Fix MCQ/checkbox formatting so options never collide (clean spaced grid/list for options like `11`, `110`, `011`, `ε`), and make sure math labels like `q_0` render cleanly with KaTeX/proper subscripts.
+- **Detailed Solutions Section (Page-broken Answer Key):**
+  - Replace 1-line answers with genuinely helpful teaching solutions. EVERY answer must include:
+    1. **Final Answer** (highlighted clearly at the top).
+    2. **Step-by-Step "Why"** (plain-English reasoning showing each step clearly so a stuck student immediately understands).
+    3. **Why Wrong Answers Fail / Common Trap** (explicitly names the trap to avoid).
+    4. **Slide Reference** (exact slide to re-read if missed).
+
+### 6. Exam-Accurate Mock Exams (Web App + Standalone Mock Exam PDF Generator)
+Match the real 4CCS1FC1 exam format from `SYLLABUS_PLAN.md` (**10 compulsory problem-solving questions, no written proofs**):
+- **Web App Mock Exam Mode:** Realistic timed mock exam mode (with timer, question navigator, no hints until submit, instant score + per-question "Why" breakdown + list of weak topics with exact slide references to revise).
+- **Standalone Mock Exam PDF Exporter (`scripts/export_mock_exam.py`):** Build a Python Playwright script that draws up to 10 exam-scope problem-solving questions across selected lesson JSONs (or all loaded weeks) and outputs a realistic exam-style `<name>_Mock_Exam.pdf` (cover info with total time/instructions, clean numbered Q1–Q10, zero giant writing boxes) + a separate page-broken **Full Mark Scheme & Step-by-Step "Why" Solutions** section with slide references. Also add a "Print Mock Exam" button in the web app.
+
+### 7. Update `AGENTS.md` & Rebuild the Demo to Verify Everything
+- Update `AGENTS.md` so every compiled week (`week_01`–`week_11`):
+  - Populates verified exact slide numbers & slide titles from `extracted/<week>/*.md` on every concept, worked example, and question.
+  - Writes plain-English explanations + realistic time estimates + animation step arrays.
+  - Includes ALL official Practice & Tutorial questions PLUS **12–15 newly generated, Python-verified exam-style questions** with full step-by-step "Why" solutions and `trapFeedback`.
+- Upgrade `app/src/lessons/demo.json` with realistic slide references, time estimates, plain-English teaching cards, interactive animation steps, and 8–10 varied exam-style questions so I can inspect the redesigned web app, `demo_Guided_Notes.pdf`, `demo_Practice_Workbook.pdf`, and a sample `demo_Mock_Exam.pdf` right away.
+- Run `npm.cmd --prefix app run build`, lint/tests, `.\.venv\Scripts\python.exe scripts\export_pdfs.py app/src/lessons/demo.json`, and `.\.venv\Scripts\python.exe scripts\export_mock_exam.py app/src/lessons/demo.json`, and visually check rendered pages of the generated PDFs to confirm zero text collisions, zero wasted blank boxes, and crisp layout.
