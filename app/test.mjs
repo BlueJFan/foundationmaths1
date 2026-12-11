@@ -1,7 +1,32 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import demo from './src/lessons/demo.json' with {type:'json'}
+import sets from './src/lessons/week_01.json' with {type:'json'}
 import {schedule,forecast,grade,exam,tasks,eligible,examMinutes} from './src/core.ts'
+
+test('Week 1 listings preserve nesting, ignore duplicates and accept either minus sign',()=>{
+  const check=(id,text)=>grade(tasks(sets).find(t=>t.part.id===id).part.response,{text}).correct
+  assert.ok(check('T1.6b','{{5, 3, 3}}'))
+  assert.ok(check('P1.1c','{{b,a}, {}, {a}, {b}}'))
+  assert.ok(check('T1.2b','{5, -7, 1, −3}'))
+  for(const text of ['{3,5}','{{3,5},}','{{3,5}}x','{{35}}','{{3,5}'])assert.ok(!check('T1.6b',text))
+})
+
+test('Week 1 mock selection and all signed option combinations',()=>{
+  const paper=exam([sets])
+  assert.equal(new Set(paper.map(t=>t.part.id)).size,10)
+  assert.ok(paper.every(t=>t.part.response.kind==='recall'&&t.part.scope==='unmarked'&&t.activity.role==='practice'))
+  for(const {part:{response:r}} of tasks(sets)){
+    if(!r.choices)continue
+    for(let mask=0;mask<2**r.choices.length;mask++){
+      const ids=r.choices.filter((_,i)=>mask&(1<<i)).map(c=>c.id)
+      const hits=ids.filter(id=>r.accepted.includes(id)).length
+      const mark=grade(r,{ids})
+      assert.equal(mark.score,Math.max(0,2*hits-ids.length))
+      assert.equal(mark.correct,hits===r.accepted.length&&hits===ids.length)
+    }
+  }
+})
 
 test('initial intervals, lapse, ease floor and local review buckets',()=>{
   const now=new Date(2026,11,11,12).getTime()

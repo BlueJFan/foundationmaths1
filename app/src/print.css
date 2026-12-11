@@ -63,6 +63,15 @@ footer.running{position:absolute;width:100%;bottom:0;border:0;border-top:1px sol
  html,body,#root{background:white!important;margin:0;padding:0}
 }
 .print-root .columns .figure{max-height:21mm}
+.print-root .columns.compact article{padding:2mm}
+.print-root .compact .figure{max-height:15mm}
+.print-root .figure:has(>path>title) circle{display:none}
+.print-root .figure:has(>path>title) text{font-size:36px}
+.print-root .compact .figure:has(>path>title){max-height:21mm}
+.print-root .compact .figure:has(>path>title) text{font-size:55px}
+.print-root .figure:has(>path>title)>path{stroke-width:3}
+.print-root .compact h2{font-size:11pt}
+.print-root .compact small{display:inline-block;padding:0}
 .print-root .figure text{font-size:20px}
 .print-root .figure circle+text{font-size:24px}
 .print-root .duo:has(.figure){grid-template-columns:1.2fr 1fr}

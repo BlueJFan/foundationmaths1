@@ -1,7 +1,7 @@
 import {useState,useEffect,useCallback,useRef} from 'react'
 import {ArrowRight,BookOpen,Brain,Check,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Printer,Sun,Upload,X,CalendarClock,Play} from 'lucide-react'
 import {lessons} from './lessons'
-import {eligible,exam,examMinutes,forecast,key,tasks,visible,type Task} from './core'
+import {eligible,exam,examMinutes,forecast,key,tasks,tiers,visible,type Task} from './core'
 import {backup,empty,loadProgress,parseProgress,storageKey,type RecordState} from './progress'
 import {Concept,Refs,Walkthrough} from './Learn'
 import {Badge} from './Figure'
@@ -51,7 +51,8 @@ export default function App(){
   const concepts=lesson.concepts.filter(c=>visible(c.scope,full))
   const all=tasks(lesson).filter(t=>eligible(t,full))
   const worked=all.filter(t=>t.activity.role==='worked')
-  const practice=all.filter(t=>t.activity.role==='practice')
+  const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):t.part.scope==='unmarked'?3:4
+  const practice=all.filter(t=>t.activity.role==='practice').sort((a,b)=>tier(a)-tier(b))
   const learnt=concepts.filter(c=>progress.keywords[lesson.id+'/'+c.id]).length
   const correct=practice.filter(t=>progress.parts[key(t)]?.correct).length
   const available=pool.filter(t=>eligible(t,full))
@@ -79,7 +80,7 @@ export default function App(){
       setSession(undefined);newPaper(exam(lessons))
     }
     tick(Date.now());change(m);jump(i);setQueue([]);retryMode(false);showMenu(false)
-    if(m==='review'&&due.length)setQueue(due)
+    if(m==='review')setQueue(available.filter(t=>dueAt(t)<=Date.now()))
   }
   function next(){
     if(index+1<length)jump(index+1)
@@ -109,7 +110,7 @@ export default function App(){
     ['exam','Mock Exam',GraduationCap,paper.length+' questions · '+examMinutes(paper.length)+' min']
   ] as const
   const outline=[...(learn?concepts.map(c=>({title:c.title,minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id]})):[]),
-    ...cards.map(t=>({title:t.activity.givens||t.part.id,minutes:t.part.estimatedMinutes,done:progress.parts[key(t)]?.correct}))]
+    ...cards.map(t=>({title:[t.part.id,t.activity.givens].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:progress.parts[key(t)]?.correct}))]
   return <>
     <div className={'studio'+(dark?' dark':'')} onClick={()=>menu&&showMenu(false)}>
       <header className="topbar"><div className="shell">

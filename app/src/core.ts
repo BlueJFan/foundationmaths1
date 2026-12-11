@@ -74,12 +74,41 @@ export function attempted(r: ResponseSpec, a: Answer) {
 
   }
 }
+// Parse finite listings at each brace depth so {{a,b}} stays distinct from {a,b}.
+function listing(text:string) {
+  const tokens=text.replaceAll('−','-').match(/-?\d+|[a-zA-Z]+|[^\s]/gu)??[]
+  let i=0
+  function read(depth:number):string|undefined {
+    if(depth>32)return
+    const token=tokens[i++]
+    if(token==='∅')return '{}'
+    if(token!=='{')return token && /^(-?\d+|[a-zA-Z]+)$/.test(token)?token:undefined
+    const items=new Set<string>()
+    if(tokens[i]!=='}'){
+      while(true){
+        const item=read(depth+1)
+        if(!item)return
+        items.add(item)
+        if(tokens[i]!==',')break
+        i++
+      }
+    }
+    if(tokens[i++]==='}')return '{'+[...items].sort().join(',')+'}'
+  }
+  const value=read(0)
+  return i===tokens.length?value:undefined
+}
 export function grade(r: ResponseSpec,a: Answer) {
   const ids = a.ids??[]
   const result = (correct:boolean, detail='')=>({score:Number(correct), max:1, correct,detail})
   switch(r.kind){
     case 'recall': {
-      if(!r.choices) return result(r.accepted.includes(a.text?.trim()??''))
+      if(!r.choices) {
+        const value=a.text?.trim()??''
+        if(r.accepted.includes(value))return result(true)
+        const set=listing(value)
+        return result(!!set?.startsWith('{')&&r.accepted.some(v=>listing(v)===set))
+      }
       const weight = (id:string)=>r.choices!.find(c=>c.id===id)?.marks ?? (r.accepted.includes(id)?1:-1)
       const max=r.accepted.reduce((s,id)=>s+weight(id),0)
       const score=Math.max(0,ids.reduce((s,id)=>s+weight(id),0))

@@ -9,7 +9,7 @@ export type Edition='notes'|'workbook'|'mock'
 
 function PrintRefs({info,detail=false}:{info:StudyInfo;detail?:boolean}){
   return <div className="references">{info.sourceRefs.map(r=>
-    <p key={refName(r)}><b>{refName(r)}</b> · {r.slideTitle} <span>{r.sourceFile}</span>{detail&&<> — {r.summaryNote}</>}</p>)}</div>
+    <p key={refName(r)}><b>{refName(r)}</b>{!!r.slideNumbers.length&&<> · {r.slideTitle}</>} <span>{r.sourceFile}</span>{detail&&<> — {r.summaryNote}</>}</p>)}</div>
 }
 
 export function Solution({part,printing=false}:{part:Part;printing?:boolean}){
@@ -42,8 +42,8 @@ function Blank({r}:{r:ResponseSpec}){
   }
 }
 
-const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):3
-const groups=['Warmup Checks','Exam-Style Problems','Tricky / Edge Cases','Beyond the exam']
+const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):t.part.scope==='unmarked'?3:4
+const groups=['Warmup Checks','Exam-Style Problems','Tricky / Edge Cases','Full Week · Self-assessment','Beyond the exam']
 function Plan({l}:{l:Lesson}){
   return <div className="plan">
     <h2>Spaced Revision Plan</h2>
@@ -60,7 +60,7 @@ function Notes({l}:{l:Lesson}){
   return <>
     <section data-chapter="Guided Notes">
       <div><h1>{l.title} <small>~{l.estimatedMinutes} min total</small></h1><Plan l={l}/></div>
-      {l.concepts.map(c=><div key={c.id}><article>
+      {[...l.concepts.map(c=>({scope:c.scope,card:<div key={c.id}><article>
         <h2>{c.title} <small>~{c.estimatedMinutes} min</small> <Badge scope={c.scope}/></h2>
         <div className="duo"><div>
           <p><b>In plain words</b> <M text={c.plainEnglish}/></p>
@@ -69,19 +69,19 @@ function Notes({l}:{l:Lesson}){
         </div><Figure d={c.figure}/></div>
         <p className="trap"><b>Watch out</b> <M text={c.watchOut}/></p>
         <PrintRefs info={c}/>
-      </article></div>)}
-      {tasks(l).filter(t=>t.activity.role==='worked').map(({activity:a,part:p})=><div key={p.id}><article>
+      </article></div>})),
+      ...tasks(l).filter(t=>t.activity.role==='worked').map(({activity:a,part:p})=>({scope:p.scope,card:<div key={p.id}><article>
         <h2>Worked example · {p.id} <small>~{p.estimatedMinutes} min</small> <Badge scope={p.scope}/></h2>
         <div className="duo"><div><b><M text={a.givens}/></b><p><M text={p.prompt}/></p></div>{a.figure&&<Figure d={a.figure}/>}</div>
         <Solution part={p} printing/>
-      </article></div>)}
+      </article></div>}))].sort((a,b)=>Number(a.scope!=='unmarked')-Number(b.scope!=='unmarked')).map(item=>item.card)}
     </section>
     <section data-chapter="Exam Cheat Sheet" data-cheat="true">
       <div><h1>1-Page Exam Cheat Sheet</h1>
-      <div className="columns">{cheat.map(c=><article key={c.id}>
-        <h2>{c.title} <small>{refName(c.sourceRefs[0])} · ~{c.estimatedMinutes} min</small></h2>
+      <div className={cheat.length>6?'columns compact':'columns'}>{cheat.map(c=><article key={c.id}>
+        <h2>{c.title} <small>Slides {c.sourceRefs.flatMap(r=>r.slideNumbers).sort((a,b)=>a-b).join(', ')}</small></h2>
         <p><M text={c.cheat!.text}/></p>
-        {c.notation?.map(n=><p key={n}><M text={n}/></p>)}
+        {cheat.length<=6&&c.notation?.map(n=><p key={n}><M text={n}/></p>)}
         <Figure d={c.figure}/>
 
       </article>)}</div></div>
