@@ -1,0 +1,6 @@
+.venv/
+raw_pdfs/
+exports/
+extracted/**/pages/
+app/node_modules/
+app/dist/
