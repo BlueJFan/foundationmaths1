@@ -32,7 +32,7 @@ Week 11 received a final print correction in the release commit: the Week 9 DFA 
 - Full bundle: [13-file ZIP](exports/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip), with an identical public copy at `app/public/downloads/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip`.
 - Final validation: app build, lint, all 9 tests, paper checks, mock/bundle verifier, and production Chromium audits at 1440×900, 820×1024, and 390×844 passed. Each browser audit checked 47 offline links with zero errors. Development downloads matched exported and published bytes; the active mock showed no downloads. PDF pages and final app screenshots were visually inspected.
 
-Source coverage and discrepancies are in audits/week_NN.md for the newly compiled weeks. Week 02 corrects the sign in Tutorial 2.7 case 4. Week 11 documents that Mock Quiz 2 Q2 solutions mis-mark (e,h); the inspected Hasse diagram and independent verifier confirm the path e→g→d→h. Week 9 SGT diagram corrections are documented in its audit. Week 11 build, lint, all 9 tests, and production Chromium audits at 1440×900, 820×1024, and 390×844 passed; development and production downloads matched byte-for-byte. The bundle size advisory is non-fatal.
+Source coverage and discrepancies are in audits/week_NN.md for the newly compiled weeks. Week 02 corrects the sign in Tutorial 2.7 case 4. Week 11 now agrees with the printed answer to Mock Quiz 2 Q2. The cover rises from g to e, so e has no upward path to h. Week 9 SGT diagram corrections are documented in its audit. Week 11 build, lint, all 9 tests, and production Chromium audits at 1440×900, 820×1024, and 390×844 passed; development and production downloads matched byte-for-byte. The bundle size advisory is non-fatal.
 
 ## Verified editions
 

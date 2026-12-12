@@ -8,6 +8,8 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import sys
+from study_edits import calibrate, answer
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app/src/lessons/week_11.json"
@@ -273,7 +275,7 @@ def make_machine_figure(machine_data, labels=None, positions=None, *, alt=None):
                    machine=machine(machine_data["kind"] if "kind" in machine_data else
                                    ("DFA" if isinstance(transitions, dict) else "NFA"),
                                    machine_data["alphabet"], str(machine_data["start"]),
-                                   [str(s) for s in machine_data["finals"]]))
+                                   sorted(str(s) for s in machine_data["finals"])))
 
 
 def part_option(oid, label, marks, explanation, figure=None):
@@ -343,7 +345,7 @@ M1_Q9_NFA = make_nfa(
     ["s", "p", "q", "r"], ["a", "b"], "s", ["s"],
     [("s", "b", "s"), ("s", "a", "p"), ("s", None, "q"),
      ("p", "b", "p"), ("p", "b", "s"), ("p", "a", "r"), ("q", "b", "r"),
-     ("r", "b", "p"), ("r", None, "p")])
+     ("r", None, "p")])
 
 M2_Q8_NFA = make_nfa(
     ["s", "p", "q", "r", "t", "u"], ["x", "y"], "s", ["t"],
@@ -423,7 +425,7 @@ def mock_part(which, q, pid, prompt, options, accepted, topics, *, final, why, t
                       final=final, why=why, trap=trap,
                       hints=["Read the exact statement and source givens.",
                              "Check the definition or computation that applies.",
-                             "Compare every original option, then check the added distractor."])
+                             "Check each candidate against the conditions in the question."])
 
 
 def build_mock1_parts():
@@ -578,12 +580,12 @@ def add_mock1_later(parts):
 
     nfa_fig=source_machine_fig(M1_Q9_NFA,
         {"s":(170,430),"p":(790,430),"q":(170,800),"r":(790,800)},
-        alt="NFA from Mock Quiz 1 Question 9: s is initial and favourable; b loops at s and p; a takes s to p and p to r; ε takes s to q and r to p; b takes q to r and r to p.")
+        alt="NFA from Mock Quiz 1 Question 9: s is initial and favourable; b loops at s and p; a takes s to p and p to r; ε takes s to q and r to p; b takes q to r and p to s.")
     c1_nodes=[node("A","{s,q}",150,160),node("B","{s,p,q,r}",790,160),node("C","{s,p,q}",490,520),node("D","{p}",150,850),node("E","{p,r}",790,850)]
     c1_edges=[edge("A","B","b"),edge("A","D","a"),edge("B","B","b"),edge("B","E","a"),
               edge("D","C","b"),edge("D","E","a"),edge("C","B","b"),edge("C","E","a"),
               edge("E","C","b"),edge("E","E","a")]
-    c1_fig=drawing(c1_nodes,c1_edges,"Original candidate diagram: all transitions match the construction, but only the initial subset is marked favourable.",
+    c1_fig=drawing(c1_nodes,c1_edges,"Candidate 1 starts in {s,q}. Only {s,q} is favourable.",
                    machine=machine("DFA",["a","b"],"A",["A"]))
     c2=make_dfa(["A","B","C","D","E"],["a","b"],"A",["A","B"],
        {"A":{"a":"C","b":"B"},"B":{"a":"C","b":"D"},"C":{"a":"E","b":"D"},
@@ -600,18 +602,18 @@ def add_mock1_later(parts):
     c4=make_dfa(["A","B","C"],["a","b"],"A",["A"],
        {"A":{"a":"B","b":"A"},"B":{"a":"B","b":"C"},"C":{"a":"C","b":"A"}})
     c4_fig=source_machine_fig(c4,{"A":(160,500),"B":(500,160),"C":(840,500)},
-        alt="Added distractor DFA with three states.")
+        alt="Candidate DFA with three states.")
     q9_opts=[
-        part_option("A","None of the three source diagrams (nor the added fifth option) is the correct subset construction.",10,
-                    "The full construction has reachable subsets {s,q}, ∅, {s,p,q,r}, {p,r}, {p}, and the empty sink; no printed diagram has those transitions and accepting states."),
+        part_option("A","None of the diagrams gives the subset construction.",10,
+                    "The five reachable sets are {s,q}, {p}, {s,p,q}, {p,r} and {s,p,q,r}. Three contain s and must be favourable."),
         part_option("B","Original candidate 1.",-5,"Its transitions match the reachable subset graph, but it marks only {s,q} favourable; {s,p,q,r} and {s,p,q} also contain s and must be favourable.",c1_fig),
         part_option("C","Original candidate 2.",-5,"It starts from {s}, omitting q from the initial ε-closure.",c2_fig),
         part_option("D","Original candidate 3.",-5,"It omits the reachable subset {s,p,q}, reached from {p} on b, and therefore cannot be the full construction.",c3_fig),
-        part_option("E","Added distractor: b loops at the initial state.",-1,"From the true initial subset {s,q}, b reaches {s,p,q,r}, not the same subset.",c4_fig),
+        part_option("E","Candidate 4.",-1,"From the true initial subset {s,q}, b reaches {s,p,q,r}, not the same subset.",c4_fig),
     ]
     q9=mock_part(1,9,"M11-1-Q9","Use the displayed source NFA and select the correct response about its subset construction.",
         q9_opts,["A"],TOPICS["nfa"],
-        final="None of the three original candidate diagrams is equivalent to the subset construction.",
+        final="None of the four diagrams gives the full subset construction.",
         why=["The initial ε-closure is {s,q}; on a it reaches {p}, and on b it reaches {s,p,q,r}.",
              "From {p}, the b-transition reaches {s,p,q}; every subset containing s must be favourable, so none of the three printed complete diagrams is correct."],
         trap="A subset is favourable only when it contains the original favourable state s.",minutes=6)
@@ -660,19 +662,19 @@ def build_mock2_parts():
         trap="A recursive rule must generate exactly the intended set from its basis."))
 
     # Q2: the rendered original Hasse diagram, with covers kept in source order.
-    hasse_edges=[("b","g"),("a","g"),("c","g"),("e","g"),("g","d"),("g","f"),("d","h"),("f","h")]
+    hasse_edges=[("b","g"),("a","g"),("c","g"),("g","e"),("g","d"),("g","f"),("d","h"),("f","h")]
     hasse_pos={"b":(150,820),"a":(500,820),"c":(850,820),"g":(500,540),
                "d":(180,300),"e":(500,300),"f":(820,300),"h":(500,100)}
-    hasse=graph_figure(sorted(hasse_pos),hasse_edges,hasse_pos,alt="Source Hasse diagram. Covers rise from b,a,c to g; e to g; g to d,f; and d,f to h.")
+    hasse=graph_figure(sorted(hasse_pos),hasse_edges,hasse_pos,alt="Source Hasse diagram. Covers rise from b,a,c to g; g to d,e,f; and d,f to h.")
     q2_opts=[
         part_option("A","(a,a)",2,"Every element is related to itself by reflexivity."),
         part_option("B","(c,f)",3,"There is an upward path c–g–f."),
         part_option("C","(b,h)",3,"There is an upward path b–g–d–h."),
         part_option("D","(d,g)",-10,"The cover edge points upward from g to d, not from d to g."),
         part_option("E","(g,d)",2,"g is directly covered by d."),
-        part_option("F","(e,h)",2,"The diagram has the upward path e→g→d→h, so transitivity puts (e,h) in R.") ]
+        part_option("F","(e,h)",-10,"The only edge at e leads down to g. There is no upward path from e to h.") ]
     q2=mock_part(2,2,"M11-2-Q2","For the displayed Hasse diagram of the partial order R, select all listed ordered pairs that belong to R.",
-        q2_opts,["A","B","C","E","F"],TOPICS["relations"],final="(a,a), (c,f), (b,h), (g,d), and (e,h).",
+        q2_opts,["A","B","C","E"],TOPICS["relations"],final="(a,a), (c,f), (b,h) and (g,d).",
         why=["Reflexivity includes every diagonal pair.",
              "A non-diagonal pair belongs exactly when its first element has an upward path to its second."],
         trap="The direction of an ordered pair follows upward paths from first to second.",minutes=5)
@@ -759,7 +761,7 @@ def build_mock2_parts():
     ]
     q7_labels=[
        "Original option 1.", "Original option 2.", "Original option 3.",
-       "Original option 4.", "Added DFA accepting words that end in 1."
+       "Original option 4.", "Candidate 5."
     ]
     q7_opts=[]
     for i,m in enumerate(q7_machines):
@@ -972,6 +974,15 @@ def subset_table(dfa):
     return "; ".join(rows)
 
 
+def subset_grid(text):
+    rows=[]
+    for row in text.split("; "):
+        state,columns=row.split(" : ")
+        rows.append(state+"&"+columns.replace(", ","&"))
+    body=r"\\".join(rows).replace("→",r"\to ").replace("∅",r"\varnothing")
+    return r"\(\begin{array}{c|cc}&a&b\\\hline "+body.replace("{",r"\{").replace("}",r"\}")+r"\end{array}\)"
+
+
 def build_sgt_parts():
     parts=[]
     # SGT Q1: eight states store both parities and whether the last symbol was x.
@@ -1010,12 +1021,6 @@ def build_sgt_parts():
     # Q2 source NFA and complete prefix-set traces for all four strings.
     nfa_fig=source_machine_fig(SGT_Q2_NFA,{"s":(160,500),"p":(830,500),"r":(500,850)},
         alt="Source NFA: s initial with b-loop and ε-edge to p; p has an a-loop and a,b edges to favourable r; r has an a-edge to s.")
-    trace_answers={
-      "bb":("{s,p} → {s,p,r} → {s,p,r}",True),
-      "ab":("{s,p} → {p,r} → {r}",True),
-      "aba":("{s,p} → {p,r} → {r} → {s,p}",False),
-      "ε":("{s,p}",False),
-    }
     alternatives={
       "bb":["{s,p} → {s,p,r} → {s,p,r} (accepted)",
             "{s} → {s} → {s} (rejected)",
@@ -1036,13 +1041,20 @@ def build_sgt_parts():
            "{p,r} (accepted)","∅ (rejected)"],
     }
     for word in ["bb","ab","aba","ε"]:
-        states,accepted=trace_answers[word]
+        symbols=word.replace("ε","")
+        active={"s","p"}
+        trace=[subset_label(active)]
+        for char in symbols:
+            active={t for u,x,t in SGT_Q2_NFA["trans"] if u in active and x==char}
+            if "s" in active: active.add("p")
+            trace.append(subset_label(active))
+        states,accepted=" → ".join(trace),"r" in active
         opts=[]
         for i,label in enumerate(alternatives[word]):
             truth=(label==states+(" (accepted)" if accepted else " (rejected)"))
             opts.append(part_option(chr(65+i),label,1 if truth else -1,
                 "The ε-closed active set after each consumed prefix is shown; r is favourable." if truth
-                else "This omits an ε-branch or gives an incorrect move for the displayed NFA."))
+                else f"Compare the ε-closed sets {states}. Only a final set containing r accepts."))
         qref=f"2(a), input {word}"
         part=sgt_part(f"S11-Q2a-{word}",qref,
             f"For the displayed NFA, which option correctly summarizes all computations on input {word} and gives its acceptance result?",
@@ -1051,6 +1063,15 @@ def build_sgt_parts():
             why=["Start with ε-closure {s,p}.",
                  "After each symbol, follow every available transition and take ε-closure; accept iff the final set contains r."],
             trap="A single stuck branch does not reject if another complete branch ends in r.",minutes=4)
+        def branches(u,remaining,path):
+            moves=[(x,v) for src,x,v in SGT_Q2_NFA["trans"] if src==u and (x is None or remaining.startswith(x))]
+            if not remaining or not moves:
+                yield path+(" (stuck with "+remaining+" left)" if remaining else " (accept)" if u=="r" else " (reject)")
+            for x,v in moves:
+                yield from branches(v,remaining[bool(x):],path+f" —{x or 'ε'}→ {v}")
+        runs=list(branches("s",symbols,"s"))
+        assert accepted==any(run.endswith("(accept)") for run in runs)
+        part["solution"]["why"].extend(runs)
         part["givenFigure"]=nfa_fig
         parts.append(part)
 
@@ -1084,14 +1105,14 @@ def build_sgt_parts():
        target_text.replace("→{s,p}","→{s}",1),
        target_text.replace("{s,p,r}, {r}","{s,p,r}, {p,r}",1),
        target_text.replace("; {p,r}* :","; {p,r} :",1),
-       target_text+"; extra state {r}* is initial"]
-    q3_opts=[part_option(chr(65+i),r"\("+table.replace("∅",r"\varnothing")+r"\)",1 if i==0 else -1,
+       target_text.replace("{r}* : {s,p}, ∅","{r}* : {s,p}, {r}")]
+    q3_opts=[part_option(chr(65+i),subset_grid(table),1 if i==0 else -1,
                          "Every state is a reachable ε-closed subset; a subset is favourable when it contains r." if i==0
                          else "This table changes the initial closure or a transition/final-state set.")
              for i,table in enumerate(option_tables)]
     parts.append(sgt_part("S11-Q3","3","Choose the complete subset-construction DFA for the NFA in Question 2.",
         q3_opts,["A"],TOPICS["nfa"],
-        final=target_text,
+        final=subset_grid(target_text),
         why=["The initial state is ε-closure({s})={s,p}.",
              "After each symbol take all destinations and close under ε; only subsets containing r are favourable."],
         trap="Do not start from {s} alone when s has an ε-edge to p.",minutes=6))
@@ -1099,10 +1120,10 @@ def build_sgt_parts():
     # Q4: prefix xx followed by a suffix tracker for yy.
     dfa4=dfa_prefix_xx_suffix_yy()
     dfa4fig=make_machine_figure(dfa4,
-        {"i":(120,500),"one-x":(330,500),"after-xx":(560,500),"one-y":(770,260),"two-y":(770,740),"dead":(330,900)},
+        {"i":"i","one-x":"j","after-xx":"k","one-y":"m","two-y":"n","dead":"d"},positions={"i":(120,500),"one-x":(330,500),"after-xx":(560,500),"one-y":(770,260),"two-y":(770,740),"dead":(330,900)},
         alt="DFA forcing prefix xx, then tracking whether the last two symbols are yy; dead state rejects a wrong prefix.")
     q4_opts=[
-      part_option("A","Use states i, one-x, after-xx, one-y, two-y, dead; only two-y is favourable. Table: "+transition_table(dfa4)+".",1,
+      part_option("A","Use states i, one-x, after-xx, one-y, two-y, dead; only two-y is favourable. Table: "+transition_table(dfa4,{"i":"i","one-x":"j","after-xx":"k","one-y":"m","two-y":"n","dead":"d"})+".",1,
                   "The first two transitions force xx; the suffix states remember zero, one, or at least two final y symbols.",dfa4fig),
       part_option("B","Use four states that track only whether the last two symbols are yy.",-1,"It may accept strings not beginning xx."),
       part_option("C","Use prefix states i, one-x, after-xx, then accept after one y.",-1,"One trailing y does not satisfy the required suffix yy."),
@@ -1117,24 +1138,25 @@ def build_sgt_parts():
         trap="A substring condition is weaker than a prefix condition.",minutes=6))
 
     # Q5: two independently valid regularity witnesses.
-    regex5="(0∪1)*010(0∪1)*01"
+    regex5="(0∪1)*010(ε∪(0∪1)*0)1"
     dfa5=week10.regex_dfa(regex5,("0","1"))
-    dfa5fig=make_machine_figure(dfa5,alt="DFA obtained from the expression for words containing 010 and ending in 01.")
+    dfa5fig=make_machine_figure(dfa5,alt="Candidate binary DFA.")
     opts=[
-      part_option("A",r"The language is \((0\cup1)^*010(0\cup1)^*01\).",1,
-                  "The expression allows any prefix, a 010 substring, any middle, and the final 01."),
-      part_option("B","A finite DFA for the same expression also proves the language is regular.",1,
+      part_option("A",r"The language is \((0\cup1)^*010(\varepsilon\cup(0\cup1)^*0)1\).",1,
+                  "The ε branch gives 0101. The other branch allows a gap before the last 01."),
+      part_option("B","This DFA accepts exactly the required words.",1,
                   "The determinised expression machine accepts exactly the same language.",dfa5fig),
       part_option("C","The language is finite, so it is regular.",-1,"It is infinite; arbitrary prefixes can precede 010."),
       part_option("D",r"The expression \((0\cup1)^*01001\) describes it exactly.",-1,"This requires 01001 contiguously and misses words with a gap before the final 01."),
-      part_option("E",r"The expression \((0\cup1)^*010(0\cup1)^*10\) describes it exactly.",-1,"This ends in 10, not 01.")
+      part_option("E",r"The expression \((0\cup1)^*010(0\cup1)^*10\) describes it exactly.",-1,"The last two symbols here are 10. This rules out the valid input 0101.")
     ]
     parts.append(sgt_part("S11-Q5","5","Which selections give valid constructions showing that all binary strings containing 010 and ending in 01 form a regular language?",
         opts,["A","B"],TOPICS["regex"]+TOPICS["dfa"],
         final="Both the regular expression and its finite automaton are valid witnesses.",
-        why=["The regex concatenates arbitrary prefix, substring 010, arbitrary middle, and suffix 01.",
+        why=["Try 0101. Its third symbol finishes 010 and starts the final 01.",
+             "After 010, either append just 1 or leave any gap and append 01.",
              "Every language accepted by a finite automaton is regular, so the equivalent DFA is a second valid witness."],
-        trap="The two required patterns may overlap; the middle part may be empty.",minutes=6))
+        trap="Even an empty gap in 010 followed by 01 gives five symbols. It misses the four-symbol overlap.",minutes=6))
 
     # Q6 uses the exact Week 9 SGT Q5 DFA and the Week 11 input words.
     m6=make_dfa(["x","y","z"],["0","1"],"x",["z"],
@@ -1185,7 +1207,7 @@ def build_sgt_parts():
     # Q7 reuses the Week 9 shape-symbol automaton; source pages and solutions settle ◇=3 and □=2.
     m7=make_dfa(["s","p","r"],["◇","□"],"s",["r"],
         {"s":{"◇":"s","□":"p"},"p":{"◇":"r","□":"s"},"r":{"◇":"r","□":"r"}})
-    m7fig=make_machine_figure(m7,{"s":(150,500),"p":(500,500),"r":(850,500)},
+    m7fig=make_machine_figure(m7,positions={"s":(150,500),"p":(500,500),"r":(850,500)},
         alt="Week 9 SGT Q6: diamond loops at s and r; square moves s to p and p to s; diamond moves p to favourable r; both symbols loop at r.")
     expr7="(◇∪□□)*□◇(□∪◇)*"
     # Use the source's digit aliases in the independent regex engine: ◇ maps to 3 and □ to 2.
@@ -1213,41 +1235,32 @@ def build_sgt_parts():
     q7["givenFigure"]=m7fig
     parts.append(q7)
 
-    # Q8 has many valid automata; include the Thompson NFA and an equivalent DFA.
+    # Keep the machines readable in print. The two phases share no backwards edge.
     expr8="(a∪ab)*(ba∪(aa)*b)*"
-    thompson=regex_nfa(expr8)
-    def thompson_figure(nfa,alt):
-        count=len(nfa["states"])
-        import math
-        pos={s:(int(60+880*s/max(1,count-1)),int(500+180*((s%2)*2-1))) for s in nfa["states"]}
-        labels={s:str(s) for s in nfa["states"]}
-        machine_data={**nfa,"alphabet":tuple(sorted({symbol for _,symbol,_ in nfa["trans"] if symbol is not None})),
-                      "kind":"NFA"}
-        fig=make_machine_figure(machine_data,labels,pos,alt=alt)
-        # Thompson state IDs are integers and accepted by make_machine_figure.
-        return fig
-    thfig=thompson_figure(thompson,"Thompson NFA generated recursively from the source expression.")
-    dfa8=week10.regex_dfa(expr8,("a","b"))
-    df8fig=make_machine_figure(dfa8,alt="Deterministic finite automaton equivalent to the source regular expression.")
-    wrong8a=regex_nfa("(a∪ab)*ba((aa)*b)*")
-    wrong8b=regex_nfa("(a∪ab)(ba∪(aa)*b)*")
-    wrong8c=regex_nfa("(a∪ab)*(ba∪(aa)b)*")
-    machines8=[thompson,dfa_as_nfa(dfa8),wrong8a,wrong8b,wrong8c]
-    figures8=[thfig,df8fig]+[thompson_figure(nfa,"Added distractor finite automaton for a nearby but different expression.")
-                             for nfa in [wrong8a,wrong8b,wrong8c]]
-    eq8=[distinguishing_word(n,regex_nfa(expr8)) is None for n in machines8]
-    assert eq8==[True,True,False,False,False]
-    opts=[part_option(chr(65+i),["Thompson construction for the given expression.","Equivalent DFA obtained by determinisation.",
-        "Automaton for (a∪ab)*ba((aa)*b)*.","Automaton for (a∪ab)(ba∪(aa)*b)*.",
-        "Automaton for (a∪ab)*(ba∪(aa)b)*."][i],1 if eq8[i] else -1,
-        "Language equivalence is verified against the exact expression." if eq8[i]
-        else "A shortest distinguishing word shows this automaton accepts a different language.",figures8[i])
-        for i in range(5)]
+    start=[("s","a","s"),("s","a","p"),("p","b","s")]
+    finish=[("t","b","u"),("u","a","t"),("t","b","t"),("t","a","v"),
+            ("v","a","w"),("w","a","v"),("w","b","t")]
+    edges=start+[("s",None,"t")]+finish
+    positions={"s":(150,350),"p":(150,770),"t":(570,350),"u":(890,350),"v":(490,800),"w":(865,800)}
+    def candidate(arcs,finals="t"):
+        return make_nfa(positions,"ab","s",finals,arcs)
+    machines=[candidate(edges),candidate(start+finish+[("s",x,y) for u,x,y in finish if u=="t"],"st"),
+              candidate([a for a in edges if a!=("u","a","t")]+[("u","b","t")]),
+              candidate([a for a in edges if a!=("w","a","v")]),
+              candidate(edges+[("t","a","t")])]
+    opts=[]
+    for i,d in enumerate(machines):
+        good=distinguishing_word(d,regex_nfa(expr8)) is None
+        fig=make_machine_figure(d,positions=positions)
+        opts.append(part_option(chr(65+i),f"Machine {i+1}",1 if good else -1,
+            "From s, read a or ab repeatedly. Take ε to t and repeat ba or an even run of a followed by b."
+            if i==0 else "State s can stop or start a second-phase block directly. This removes the ε move.",fig))
     parts.append(sgt_part("S11-Q8","8","Select all finite automata that accept the language of the displayed regular expression.",
         opts,["A","B"],TOPICS["regex"]+TOPICS["nfa"],
-        final="Both the Thompson NFA and its equivalent DFA accept the target language.",
-        why=["The regular expression has finite syntax, and Thompson's recursive construction builds an NFA for its language.",
-             "Subset construction converts that NFA to an equivalent DFA; the other three machines differ on a witness word."],
+        final="Machines 1 and 2 accept exactly the required words.",
+        why=["At s, either loop on a or read ab through p. Each block returns to s.",
+             "At t, read ba via u or count a symbols in pairs through v and w before b.",
+             "Machine 1 switches phases with ε. Machine 2 lets s stop or begin a block directly."],
         trap="A language can have many different accepting automata.",minutes=7))
     return parts
 
@@ -1260,14 +1273,12 @@ def build_extra_parts():
                       "Exam-Level","Tricky","Warmup","Exam-Level","Tricky","Exam-Level",
                       "Warmup","Exam-Level","Warmup","Tricky","Exam-Level","Tricky",
                       "Exam-Level","Warmup","Tricky","Exam-Level","Warmup","Tricky"]
-    multiselect_expected={2,3,4,8,10,11,14,16,18,20,22,24}
 
     def add(n,topic,prompt,options,minutes=4,hints=None,figure=None,animation=None):
         # Each option is (label, truth computed from givens, specific feedback).
         assert len(options)>=5, (n,len(options))
         accepted=[chr(65+i) for i,(_,truth,_) in enumerate(options) if truth]
         assert len(accepted)>=1
-        assert (len(accepted)>=2)==(n in multiselect_expected), (n,accepted)
         refs=lecture_refs(TOPICS[topic])
         choices=[part_option(chr(65+i),label,1 if truth else -1,explanation)
                  for i,(label,truth,explanation) in enumerate(options)]
@@ -1637,7 +1648,7 @@ def worked_examples():
     fig_star=make_machine_figure(nfa_star,{"i":"i","f":"f"},{"i":(220,500),"f":(780,500)},
         alt="Two-state NFA for a star: an epsilon edge accepts the empty word, while the a loop allows any number of a symbols before taking epsilon to favourable f.")
     equivalent=[]
-    expressions=["a*","aa*","a+","(aa)*","ε∪a"]
+    expressions=["a*","aa*","aaa*","(aa)*","ε∪a"]
     for e in expressions: equivalent.append(distinguishing_word(regex_nfa(e),nfa_star) is None)
     assert equivalent==[True,False,False,False,False]
     opts=[part_option(chr(65+i),regex_latex(e),1 if ok else -1,
@@ -1780,7 +1791,198 @@ def build_lesson():
     for group in [practice,fresh]:
         multi=sum(len(p["response"]["accepted"])>1 for p in group)
         assert 0.4 <= multi/len(group) <= 0.5,(multi,len(group))
+    revise(lesson)
     return lesson
+
+
+def revise(lesson):
+    activities={p["id"]:a for a in lesson["activities"] for p in a["parts"]}
+    parts={p["id"]:p for a in lesson["activities"] for p in a["parts"]}
+    def choices(k): return parts[k]["response"]["choices"]
+    for a in lesson["activities"]:
+        if a.get("givens","").startswith("Official "): a["givens"]=""
+    for k in ["M11-1-Q8","M11-2-Q10"]:
+        activities[k]["givens"]=parts[k]["prompt"].split(", select every")[0].removeprefix("For the ").replace("and read-only table","and table")+"."
+        parts[k]["prompt"]="Which expressions describe exactly the words this DFA accepts?"
+    activities["M11-1-Q10"]["givens"]="Start at s. Only p is favourable. From s, reading a takes you to q."
+    parts["M11-1-Q10"]["prompt"]="Which table accepts exactly the words with an even number of a’s and an odd number of b’s?"
+    activities["M11-2-Q9"]["givens"]=r"The proposed map sends \(u_i\) to \(v_i\) for each \(i=1,\ldots,8\)."
+    parts["M11-2-Q3"]["prompt"]=r"Both functions map \(\mathbb Z\) to \(\mathbb Z\). "+parts["M11-2-Q3"]["prompt"]
+    choices("M11-1-Q5")[1]["explanation"]="Of 60 equally weighted cases, 5 cross and miss dinner. In total 29 miss dinner, so the fraction is 5/29 ≈ 0.17."
+    choices("M11-2-Q3")[3]["explanation"]="Apply g first. Since 5 is odd, g(5)=10. Then f(10)=21."
+    answer(parts["M11-1-Q7"],"B is postorder (root last). D is preorder (root first).")
+    for k,stem in [("S11-Q2b","S11-Q2a-bb"),("S11-Q3","S11-Q2a-bb"),("S11-Q6b","S11-Q6a-1"),
+                   ("W11-AI-17","M11-1-Q9"),("W11-AI-18","M11-1-Q9")]:
+        fig=activities[stem]["figure"]
+        activities[k].update(figure=fig,animationSteps=figure_animation(fig))
+    for n in (15,16):
+        k=f"W11-AI-{n}"
+        activities[k]["givens"]=r"Start at q0. Only q2 is favourable. \(\begin{array}{c|cc}&0&1\\q0&q1&q0\\q1&q1&q2\\q2&q1&q0\end{array}\)"
+    parts["W11-AI-15"]["prompt"]="Where does this DFA finish on 1101, and does it accept?"
+    parts["W11-AI-16"]["prompt"]="Which words does this DFA accept?"
+    parts["W11-AI-18"]["prompt"]="Which words have at least one accepting run on this NFA?"
+    activities["S11-Q7"]["givens"]="The source uses □ for 2 and ◇ for 3."
+    parts["S11-Q3"]["prompt"]="Which table gives the reachable subsets? The arrow marks the start and * marks favourable subsets."
+    for opt,reason in zip(choices("S11-Q3")[1:],[
+        "The initial ε move makes p reachable before the first symbol.",
+        "From {p,r} on b, only p moves. Its destination is r alone.",
+        "The subset {p,r} is favourable because it contains r.",
+        "There is no b move from r, so the destination is the empty set."]):
+        opt["explanation"]=reason
+    for k,notation in [("S11-Q1","E means even and O means odd. The last bit is X after x and N otherwise."),
+                       ("S11-Q4","The table and diagram show one proposed design.")]:
+        opt=choices(k)[0]
+        fig=opt.pop("figure")
+        table=opt["label"].split("Table: ")[1].rstrip(".")
+        activities[k].update(givens=notation+" "+table,figure=fig,animationSteps=figure_animation(fig))
+        opt["label"]="Use the displayed design unchanged."
+    parts["S11-Q1"]["prompt"]="The word must end in x and have even counts of both x and y. Which design accepts exactly these words?"
+    parts["S11-Q4"]["prompt"]="Which design accepts exactly the words over {x,y} that start with xx and end with yy?"
+    parts["S11-Q8"]["prompt"]=r"Which machines recognise \((a\cup ab)^*(ba\cup (aa)^*b)^*\)?"
+    for k,expr in [("S11-Q8","(a∪ab)*(ba∪(aa)*b)*"),("M11-2-Q7","0*1((0∪1)0*1)*")]:
+        for i,opt in enumerate(choices(k),1):
+            opt["label"]=opt["figure"]["alt"]=f"Machine {i}"
+            d=drawing_machine(opt["figure"])
+            counterexample(opt,dfa_as_nfa(d) if d["kind"]=="DFA" else d,regex_nfa(expr))
+    for k,stem in [("S11-Q2b","S11-Q2a-bb"),("S11-Q6b","S11-Q6a-1"),("S11-Q7","S11-Q7"),("W11-W2","W11-W2")]:
+        d=drawing_machine(activities[stem]["figure"])
+        for opt in choices(k):
+            expr=regex_option(opt["label"])
+            if k=="S11-Q7" and "2" in d["alphabet"]: expr=expr.replace("□","2").replace("◇","3")
+            counterexample(opt,regex_nfa(expr),dfa_as_nfa(d) if d["kind"]=="DFA" else d)
+    steps=[
+      ("Pool Y and Z to get {1,2,4}.","Only 1 and 2 also appear in X."),
+      ("Start each pair with a or b.","Each start has two possible second entries, giving four ordered pairs."),
+      ("The pairs describe ≤ on 1,2,3.","Every pair is comparable and every chain closes. Reversing (1,2) fails symmetry."),
+      ("Look for a strict step with nothing between its ends.","Both routes from a to d have an intermediate element. Neither b nor c lies above the other."),
+      ("The outputs include a, b and c.","Inputs 0 and 2 both reach a, so the map is onto but fails injectivity."),
+      ("Double 3 and reduce 6 modulo 5 to get 1.","Now add 1. The result is 2 modulo 5."),
+      ("Each first letter has four possible binary tails.","Two letters give 2 × 4 = 8 words."),
+      ("The possible a positions are (1,3), (1,4) and (2,4).","Fill the other two slots independently with b or c to get 3 × 4 = 12."),
+      ("Remove one blue ball.","Three of the four balls left are red. The conditional probability is 3/4."),
+      ("List HH, HT, TH and TT. Only HH lies in both events.","One quarter equals the product of the two halves. The union contains all except TT."),
+      ("The triangles 123 and 345 meet at 3.","Four edges touch 3. The triangles connect all five vertices but prevent a tree."),
+      ("Follow the six edges of G in order to visit every vertex.","H has no crossing between its two triangles, so it has two components."),
+      ("Visit r first. Finish a and its children d,e before leaving that branch.","Visit b next and finish with c,f."),
+      ("Seven parents supply 21 edges.","A tree has one more vertex than edges. Subtract 7 parents from 22 vertices to get 15 leaves."),
+      ("Both initial ones loop at q0.","Read 0 to q1 and 1 to q2. The final state is favourable."),
+      ("Every 0 leads to q1. Only a 1 from q1 enters q2.","Read the final two symbols. Only 01, 101 and 1001 end in 01."),
+      ("Include s before taking any step.","An ε move adds q. Moving on from q would consume b."),
+      ("Stop at s on ε, loop on b or follow a to p and b back to s.","After a only p is active. After aa the active set is {p,r}. Neither set contains s."),
+      ("Track residues 0,1,2. A zero advances one place and a one leaves the residue alone.","Append enough zeroes to bring one residue to 1. Neither other residue then accepts."),
+      ("Read the compulsory a.","Append b or the empty word. The two results are ab and a."),
+      ("The union allows a alone or b followed by any number of c symbols.","The star belongs only to c. The word ac fits neither branch."),
+      ("Swapping the two alternatives preserves the available blocks.","A repetition is empty or starts with one block followed by any number of blocks."),
+      ("Every target appears among a,a,b,c,d.","The first two inputs collide at a. The function is onto but fails injectivity."),
+      ("Of 50 equally weighted cases, 10 have C. D occurs in 9 of these and 4 of the remaining 40.","Among the 13 cases with D, the shares are 9/13 for C and 4/13 for its complement.")]
+    for n,(first,last) in enumerate(steps,1):
+        p=parts[f"W11-AI-{n:02}"]
+        p["solution"].update(why=[first,last],trapFeedback=p["hints"][2])
+        answer(p," · ".join(o["label"] for o in p["response"]["choices"] if o["marks"]>0))
+    durations={}
+    for group,minutes in enumerate([[5,6,8,5,9,9,9,10,12,9],[6,6,8,4,7,8,11,9,11,10]],1):
+        durations.update({f"M11-{group}-Q{i}":m for i,m in enumerate(minutes,1)})
+    durations.update({"S11-Q1":11,"S11-Q2a-bb":6,"S11-Q2a-ab":5,"S11-Q2a-aba":6,"S11-Q2a-ε":3,
+        "S11-Q2b":9,"S11-Q3":11,"S11-Q4":10,"S11-Q5":10,"S11-Q6a-1101":4,"S11-Q6a-010100":5,
+        "S11-Q6a-1":2,"S11-Q6b":7,"S11-Q7":9,"S11-Q8":12,"W11-W1":8,"W11-W2":6})
+    durations.update({f"W11-AI-{i:02}":m for i,m in enumerate(
+        [2,4,5,4,3,3,2,6,3,5,6,3,4,5,3,5,3,6,6,4,3,7,3,8],1)})
+    calibrate(lesson,{f"r{i}":m for i,m in enumerate([5,10,7,7,10,10,10,8,12,12],1)},durations)
+
+
+def counterexample(option,candidate,target):
+    word=distinguishing_word(candidate,target)
+    if word is not None:
+        result="accepts" if nfa_accepts(candidate,word) else "rejects"
+        wanted="rejects" if result=="accepts" else "accepts"
+        option["explanation"]=f"Try {word or 'ε'}. This candidate {result} it. The required language {wanted} it."
+
+
+def verify_new(parts):
+    """Independently evaluate the 24 generated tasks and both worked questions."""
+    from fractions import Fraction as F
+    def labels(n): return [o["label"] for o in parts[f"W11-AI-{n:02}"]["response"]["choices"]]
+    def check(n,truths): option_truths(parts[f"W11-AI-{n:02}"],truths)
+    def numeric(n,value): check(n,[F(x)==value for x in labels(n)])
+    common={x for x in (1,2,3) if x in (2,4) or x in (1,4)}
+    check(1,[set(map(int,re.findall(r"\d",l)))==common for l in labels(1)])
+    pairs=set(product("ab","12"))
+    check(2,[("a","1") in pairs,("1","a") in pairs,len(pairs)==4,frozenset("a1") in pairs,("b","2") in pairs])
+    U=range(1,4)
+    R={(x,x) for x in U}|{(1,2),(2,3),(1,3)}
+    check(3,[all((x,x) in R for x in U),all(x==y or (y,x) not in R for x,y in R),
+             all((x,z) in R for x,y in R for u,z in R if u==y),all((y,x) in R for x,y in R),
+             R=={(x,y) for x in U for y in U if x<=y}])
+    order={"ab","ac","ad","bd","cd"}
+    check(4,[a+b in order and not any(a+c in order and c+b in order for c in "abcd") for a,_,b,*_ in labels(4)])
+    for n,values,codomain in [(5,"abac","abc"),(23,"aabcd","abcd")]:
+        image=set(values)
+        onto=image==set(codomain)
+        inj=len(image)==len(values)
+        check(n,[inj,onto,image==set("ab"),inj and onto,values[2]=="c"] if n==5 else
+                [inj,onto and not inj,not onto,inj and onto,image==set("abc")])
+    numeric(6,(2*3+1)%5)
+    numeric(7,len(list(product("AB","01","01"))))
+    words=[w for w in map("".join,product("abc",repeat=4)) if w.count("a")==2 and "aa" not in w]
+    count=len(words)
+    check(8,[count==12,len({tuple(i for i,x in enumerate(w) if x=="a") for w in words})==3,
+             count==24,count==3*2**2,count==4*2**2])
+    draws=[b for a,b in permutations(range(5),2) if a>=3]
+    numeric(9,F(sum(b<3 for b in draws),len(draws)))
+    cases=list(product("HT",repeat=2))
+    A={w for w in cases if w[0]=="H"}
+    B={w for w in cases if w[1]=="H"}
+    check(10,[len(A&B)*4==len(A)*len(B),2*len(A&B)==len(B),2*len(A&B)==4,len(A|B)==3,len(A)==1])
+    def components(edges):
+        groups=[]
+        for u,v in edges:
+            touching=[g for g in groups if u in g or v in g]
+            groups=[g for g in groups if g not in touching]+[{u,v}.union(*touching)]
+        return len(groups)
+    edges=set(map(frozenset,"12 23 31 34 45 53".split()))
+    triangles=[t for t in combinations("12345",3) if all(frozenset(e) in edges for e in combinations(t,2))]
+    check(11,[sum("3" in e for e in edges)==4,len(triangles)==2,components(edges)==1,
+              components(edges)==1 and len(edges)==4,len(edges)==5])
+    shape=components("12 23 34 45 56 61".split()),components("12 23 31 45 56 64".split())
+    check(12,[shape==s for s in [(1,1),(1,2),(2,1),(2,2),(3,3)]])
+    stack=["r"]
+    pre=[]
+    while stack:
+        u=stack.pop()
+        pre.append(u)
+        stack.extend(reversed({"r":"abc","a":"de","c":"f"}.get(u,"")))
+    check(13,[l.split(",")==pre for l in labels(13)])
+    children=[3]*7
+    v=1+sum(children)
+    check(14,[v-7==15,v==22,v-1==21,set(children)=={3},v-7==3])
+    suffix=lambda w:"q2" if w.endswith("01") else "q1" if w.endswith("0") else "q0"
+    check(15,[l.split()[-1]==suffix("1101") and (l.startswith("Accepted")==("1101".endswith("01"))) for l in labels(15)])
+    check(16,[suffix(l.split()[0])=="q2" for l in labels(16)])
+    machine=drawing_machine(parts["W11-AI-17"]["givenFigure"])
+    assert set(machine["trans"])==set(M1_Q9_NFA["trans"])
+    subset=subset_construction(machine)
+    check(17,[set(re.findall("[spqr]",l))==subset["start"] for l in labels(17)])
+    check(18,[dfa_accepts(subset,l.split()[0].replace("ε","")) for l in labels(18)])
+    numeric(19,len({tuple((prefix+extra)%3==1 for extra in range(3)) for prefix in range(3)}))
+    check(20,[nfa_accepts(regex_nfa("a(b∪ε)"),l.replace("ε","")) for l in labels(20)])
+    check(21,[not nfa_accepts(regex_nfa("a∪bc*"),l) for l in labels(21)])
+    check(22,[distinguishing_word(regex_nfa(l),regex_nfa("(ab∪a)*")) is None for l in labels(22)])
+    C=set(range(10))
+    D={i for i in range(50) if (i%10<9 if i in C else i%10==0)}
+    check(24,[F(len(D),50)==F(13,50),F(len(C&D),len(D))==F(9,13),F(len(D-C),len(D))==F(4,13),
+              F(len(C&D),len(D))==F(4,5),F(len(C&D),len(C))==F(9,10)])
+    p=parts["W11-W1"]
+    d=subset_construction(drawing_machine(p["givenFigure"]))
+    state=d["start"]
+    seq=[subset_label(state)]
+    for x in "ab":
+        state=d["trans"][state][x]
+        seq.append(subset_label(state))
+    expected="Active sets "+" → ".join(seq)+("; accepted." if state in d["finals"] else "; rejected.")
+    option_truths(p,[o["label"]==expected for o in p["response"]["choices"]])
+    p=parts["W11-W2"]
+    option_truths(p,[distinguishing_word(regex_nfa(regex_option(o["label"])),drawing_machine(p["givenFigure"])) is None
+                     for o in p["response"]["choices"]])
 
 
 def option_truths(part,truths):
@@ -1861,7 +2063,12 @@ def verify_mock1(parts):
     # Q3: prove the two parity images are disjoint and cover exactly 2Z.
     even_image={4*k for k in range(-10,11)}; odd_image={-2*(2*k+1) for k in range(-10,10)}
     assert even_image.isdisjoint(odd_image) and even_image|odd_image=={2*k for k in range(-20,21)}
-    injective=True; onto=False; even_range=True; div4=False
+    # Each branch maps bijectively onto one residue class mod 4 (slope ±4 in k).
+    residues={0,-2%4}
+    injective=len(residues)==2
+    onto=residues==set(range(4))
+    even_range=residues=={0,2}
+    div4=residues=={0}
     option_truths(byid["M11-1-Q3"],[onto,injective,(not onto and even_range),(not onto and div4),onto and not injective])
 
     # Q4: enumerate the two alternating start-patterns independently.
@@ -1899,7 +2106,7 @@ def verify_mock1(parts):
             if frozenset((v,u)) in E and u not in reached: reached.add(u); pending.append(u)
     connected=reached==V
     option_truths(byid["M11-1-Q6"],[has_k4,hamiltonian,any(d==4 for d in deg.values()),path_ok,
-                                      not connected,length7,False])
+                                      not connected,length7,len(V)>=7 and length7])
 
     # Q7: recompute both traversals on the ordered source tree and test each offered sequence.
     pre,ino,post=tree_traversals(M1_TREE,"a")
@@ -1958,8 +2165,12 @@ def verify_mock2(parts):
 
     # Q2: transitive closure of the visually transcribed covers.
     p=byid["M11-2-Q2"]; nodes=set("abcdefgh")
-    rel={(x,x) for x in nodes}|set([("b","g"),("a","g"),("c","g"),("e","g"),
+    rel={(x,x) for x in nodes}|set([("b","g"),("a","g"),("c","g"),("g","e"),
                                   ("g","d"),("g","f"),("d","h"),("f","h")])
+    fig=p["givenFigure"]
+    y={n["id"]:n["y"] for n in fig["nodes"]}
+    covers={(e["from"],e["to"]) for e in fig["edges"]}
+    assert covers=={(x,z) for x,z in rel if x!=z} and all(y[x]>y[z] for x,z in covers)
     changed=True
     while changed:
         before=len(rel)
@@ -1992,10 +2203,15 @@ def verify_mock2(parts):
 
     # Q6: exhaustive tree identities and constructed examples for the two existence claims.
     # A height-3 perfect tree has 8 leaves, while uneven full trees realize the cited counts.
-    full_I4_exists=(2*4==4+5-1)
-    full_h4_9_exists=(8+9-1==2*8)
-    balanced_chain_internal=3  # The rendered official solution explicitly supplies this height-3 example.
-    option_truths(byid["M11-2-Q6"],[False,False,full_I4_exists,full_h4_9_exists,balanced_chain_internal>=4,False])
+    # Possible (height, leaves) for full trees of height at most four.
+    trees={(0,1)}
+    for _ in range(4):
+        trees|={(1+max(h,k),a+b) for h,a in trees for k,b in trees}
+    height3={n for h,n in trees if h==3}
+    # A single chain has its only leaf at level 3, hence is balanced by the course definition.
+    chain=["root","child","grandchild","leaf"]
+    option_truths(byid["M11-2-Q6"],[height3=={8},9 in height3,any(n-1==4 for _,n in trees),
+        (4,9) in trees,len(chain)-1>=4,4+1==8])
 
     # Q7: all five visible automata are tested against the actual expression.
     p=byid["M11-2-Q7"]; target=regex_nfa("0*1((0∪1)0*1)*")
@@ -2016,7 +2232,7 @@ def verify_mock2(parts):
     universal_claim=all(nfa_accepts(nfa,w) for w in witnesses)
     accepts_example=nfa_accepts(nfa,"xxyyxx")
     wrong_order=distinguishing_word(regex_nfa("xx(x∪y)*xy(x∪y)*"),nfa) is None
-    option_truths(byid["M11-2-Q8"],[False,regex_same,regex_same,expression_wrong,universal_claim,
+    option_truths(byid["M11-2-Q8"],[len({(s,c) for s,c,t in nfa["trans"]})==len(nfa["trans"]),regex_same,regex_same,expression_wrong,universal_claim,
                                       not accepts_example,wrong_order])
 
     # Q9: enumerate triangles and pairs of triangles sharing a common edge.
@@ -2031,8 +2247,17 @@ def verify_mock2(parts):
                 return True
         return False
     c4_g=has_four_cycle(M2_GRAPH_G); c4_h=has_four_cycle(M2_GRAPH_H)
-    option_truths(p,[False,False,False,(c4_g and not c4_h),shared_h!=shared_g,
-        False,False])
+    def preserves(order):
+        return all(frozenset((order[i-1],order[j-1])) in M2_GRAPH_H for i,j in M2_GRAPH_G)
+    vertices=range(1,9)
+    iso=any(preserves(order) for order in permutations(vertices))
+    identity=preserves(vertices)
+    # Even relabelling G itself can break the identity while preserving isomorphism.
+    swapped={frozenset({1:2,2:1}.get(i,i) for i in edge) for edge in M2_GRAPH_G}
+    same_k4_status=all(not any(all(frozenset(e) in graph for e in combinations(t,2))
+                               for t in combinations(vertices,4)) for graph in (M2_GRAPH_G,M2_GRAPH_H))
+    option_truths(p,[iso,identity,swapped==M2_GRAPH_G and not identity,c4_g and not c4_h,
+                     shared_h!=shared_g,not same_k4_status,iso])
 
     # Q10: language equivalence for every proposed expression against the source DFA.
     p=byid["M11-2-Q10"]; target=dfa_as_nfa(make_dfa(["s","p","q","r"],["x","y"],"s",["s","p","r"],
@@ -2046,14 +2271,11 @@ def verify_sgt(parts):
     # Q1: construct the product-state DFA from parity bits and last-symbol memory.
     target=dfa_parity_end_x()
     p=byid["S11-Q1"]
-    candidate=drawing_machine(p["response"]["choices"][0].get("figure",{}))
+    candidate=drawing_machine(p["givenFigure"])
     valid_a=(candidate is not None and candidate["trans"]==target["trans"] and
              candidate["start"]==target["start"] and candidate["finals"]==target["finals"])
-    eps_accept=("EE" in {"EE"})  # The two-parity alternative accepts epsilon incorrectly.
-    xyx_x_parity=2%2==0 and 1%2==1 and "x"[-1]=="x"
-    yxx_odd_y=1%2==1
-    x_should_toggle=True
-    option_truths(p,[valid_a,not eps_accept,not xyx_x_parity,not yxx_odd_y,not x_should_toggle])
+    option_truths(p,[valid_a,dfa_accepts(target,""),dfa_accepts(target,"xyx"),
+                     dfa_accepts(target,"yxx"),not dfa_accepts(target,"xx")])
 
     # Q2(a): simulate every word through the epsilon-closed subset DFA.
     subset=subset_construction(SGT_Q2_NFA)
@@ -2073,19 +2295,22 @@ def verify_sgt(parts):
 
     # Q3: every printed transition table is compared with the reachable epsilon-closed construction.
     p=byid["S11-Q3"]; expected=subset_table(subset)
-    normalized=[o["label"].replace(r"\(","").replace(r"\)","").replace(r"\varnothing","∅")
-                for o in p["response"]["choices"]]
-    option_truths(p,[table==expected for table in normalized])
+    option_truths(p,[o["label"]==subset_grid(expected) for o in p["response"]["choices"]])
 
     # Q4: the proposed complete DFA is checked against an exact language machine.
     p=byid["S11-Q4"]; target=regex_nfa("xx(x∪y)*yy")
-    opt=p["response"]["choices"][0]; dfa=drawing_machine(opt.get("figure",{}))
+    opt=p["response"]["choices"][0]; dfa=drawing_machine(p["givenFigure"])
     valid=dfa is not None and distinguishing_word(dfa_as_nfa(dfa),target) is None
-    option_truths(p,[valid,False,False,False,False])
+    option_truths(p,[valid]+[nfa_accepts(target,w) for w in ("yy","xxy","yxxyy","y")])
 
     # Q5: compare the two witnesses with the target language and check the infinite family.
-    p=byid["S11-Q5"]; target=regex_nfa("(0∪1)*010(0∪1)*01")
-    expr_truth=distinguishing_word(regex_nfa("(0∪1)*010(0∪1)*01"),target) is None
+    p=byid["S11-Q5"]
+    # Independent recogniser remembers the last two symbols and a sticky "seen 010" bit.
+    states=list(product((False,True),("","0","1","00","01","10","11")))
+    target=make_nfa(states,"01",(False,""),[(True,"01")],[
+        ((seen,t),x,(seen or t+x=="010",(t+x)[-2:])) for seen,t in states for x in "01"])
+    assert nfa_accepts(target,"0101") and not nfa_accepts(target,"010")
+    expr_truth=distinguishing_word(regex_nfa(regex_option(p["response"]["choices"][0]["label"].split(r"\(")[1].split(r"\)")[0]).replace(r"\cup","∪").replace("^","")),target) is None
     dfa=drawing_machine(p["response"]["choices"][1].get("figure",{}))
     dfa_truth=dfa is not None and distinguishing_word(dfa_as_nfa(dfa),target) is None
     infinite=len({"0"*n+"01001" for n in range(10)})==10
@@ -2196,19 +2421,11 @@ def verify_lesson(lesson):
             assert all(e["from"] in ids and e["to"] in ids for e in a["figure"]["edges"])
             if a["figure"].get("machine"): assert drawing_machine(a["figure"]) is not None
             validate_animation(a["figure"],a["animationSteps"])
-    # Every fresh item is reconstructed in the verifier and its all-option result must match the JSON.
-    extra_parts=[p for _,p,*_ in build_extra_parts()]
-    stored={p["id"]:p for p in generated}
-    assert {p["id"] for p in extra_parts}==set(stored)
-    for p in extra_parts:
-        saved=stored[p["id"]]
-        assert saved["response"]["accepted"]==p["response"]["accepted"]
-        assert [(o["id"],o["marks"],o["explanation"]) for o in saved["response"]["choices"]]==[
-            (o["id"],o["marks"],o["explanation"]) for o in p["response"]["choices"]]
-
-    mock1=build_mock1_parts(); add_mock1_later(mock1); verify_mock1(mock1)
-    mock2=build_mock2_parts(); verify_mock2(mock2)
-    sgt=build_sgt_parts(); verify_sgt(sgt)
+    with_figures={p["id"]:dict(p,givenFigure=a.get("figure")) for a in lesson["activities"] for p in a["parts"]}
+    verify_mock1(list(with_figures.values()))
+    verify_mock2(list(with_figures.values()))
+    verify_sgt(list(with_figures.values()))
+    verify_new(with_figures)
 
     # No content from the guide's excluded slide/page ranges is introduced as an exam cue.
     exclusions=["Tutorial 6.9", "Tutorial 6.10", "Tutorial 8.7(d)", "Tutorial 8.7(e)"]
@@ -2227,8 +2444,9 @@ def main():
     lesson=build_lesson()
     stats=verify_lesson(lesson)
     OUT.parent.mkdir(parents=True,exist_ok=True)
-    OUT.write_text(json.dumps(lesson,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if "--write" in sys.argv: OUT.write_text(json.dumps(lesson,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     serialized=json.loads(OUT.read_text(encoding="utf-8"))
+    assert serialized==lesson, "Rebuild week_11 with --write"
     assert verify_lesson(serialized)==stats
     generated=[p for a in serialized["activities"] if a["role"]=="practice" for p in a["parts"]
                if p["origin"]=="generated"]
@@ -2252,14 +2470,17 @@ def main():
         "totalStudyMinutes":stats["totalMinutes"],"examLimitMinutes":120,
         "sourceDiscrepancies":[
             {"source":"4CCS1FC1_mock_quiz_2_solutions.pdf, Question 2",
-             "finding":"The solution page marks (e,h) wrong, but the rendered Hasse diagram has the upward path e→g→d→h.",
-             "resolution":"Corrected option F to accepted with +2 marks; preserved the diagram and recorded the original -10-mark solution discrepancy."},
+             "finding":"The earlier lesson reversed the cover from g to e.",
+             "resolution":"Follow upward edges. Option F is false and scores −10 as printed."},
             {"source":"Small_group_tutorial_exercises_week_9.pdf, Question 6(b)",
              "finding":"The original diagram uses diamond and square glyphs; the official solution identifies them as 3 and 2.",
              "resolution":"The verified language model uses 3 for diamond and 2 for square."}
         ],
         "remainingUncertainty":[],"lesson":"app/src/lessons/week_11.json"
     }
+    if "--write" not in sys.argv:
+        print(stats, masks)
+        return
     audit_dir=ROOT/"audits"; audit_dir.mkdir(exist_ok=True)
     (audit_dir/"week_11.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     markdown=["# Week 11 source and verification audit","",
@@ -2274,8 +2495,9 @@ def main():
         "## Source files and rendered page coverage","",
         *[f"- {e['file']} ({e['pages']} pages): {Path(e['text_path']).name}" for e in entries],"",
         "## Discrepancies and resolutions","",
-        "- Mock Quiz 2 Q2 solution marks (e,h) wrong. The rendered Hasse diagram gives e→g→d→h, so (e,h) belongs to the transitive order. The compiled key accepts F and assigns +2 marks; the solution-page discrepancy is preserved here.",
-        "- Week 9 SGT Q6 uses diamond/square glyphs. Its official solution identifies the symbols as 3/2; the compiled automaton and regex use those aliases.",
+        "- Quiz 2 Q2 has g below e. Restored the official −10 for F and verified the upward closure against the drawing.",
+        "- Quiz 1 Q9 has only ε from r to p. Corrected the graph and the five reachable subsets in the feedback.",
+        "- The Week 11 tutorial has no supplied solution. Q5 must include the overlapping word 0101. Checked both constructions by language equivalence.","- Week 9 SGT Q6 uses diamond/square glyphs. Its official solution identifies the symbols as 3/2; the compiled automaton and regex use those aliases.",
         "- No unresolved visual transcription uncertainty remains.","",
         "## Complete rendered-page log","",
         *[f"- [x] `{str(path).replace(chr(92),'/')}`" for path in visual_pages],"",

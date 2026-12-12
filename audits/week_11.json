@@ -65,15 +65,15 @@
     "wholeBankPercent": 47.5
   },
   "selectionMasksExhaustivelyChecked": 2400,
-  "readingMinutes": 62,
-  "practiceMinutes": 262,
-  "totalStudyMinutes": 324,
+  "readingMinutes": 105,
+  "practiceMinutes": 375,
+  "totalStudyMinutes": 480,
   "examLimitMinutes": 120,
   "sourceDiscrepancies": [
     {
       "source": "4CCS1FC1_mock_quiz_2_solutions.pdf, Question 2",
-      "finding": "The solution page marks (e,h) wrong, but the rendered Hasse diagram has the upward path e→g→d→h.",
-      "resolution": "Corrected option F to accepted with +2 marks; preserved the diagram and recorded the original -10-mark solution discrepancy."
+      "finding": "The earlier lesson reversed the cover from g to e.",
+      "resolution": "Follow upward edges. Option F is false and scores −10 as printed."
     },
     {
       "source": "Small_group_tutorial_exercises_week_9.pdf, Question 6(b)",

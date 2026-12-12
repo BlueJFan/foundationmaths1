@@ -8,7 +8,7 @@ All extracted Markdown files were read. Every source PDF page was rendered and v
 - Worked examples: 2
 - Multi-select: official 16/35 (45.7%), generated 12/24 (50.0%), full practice bank 28/59 (47.5%)
 - Exhaustive selection masks checked: 2400
-- Study estimate: 62 reading + 262 practice = 324 minutes; the exam limit remains 120 minutes.
+- Study estimate: 105 reading + 375 practice = 480 minutes; the exam limit remains 120 minutes.
 
 ## Source files and rendered page coverage
 
@@ -20,7 +20,9 @@ All extracted Markdown files were read. Every source PDF page was rendered and v
 
 ## Discrepancies and resolutions
 
-- Mock Quiz 2 Q2 solution marks (e,h) wrong. The rendered Hasse diagram gives e→g→d→h, so (e,h) belongs to the transitive order. The compiled key accepts F and assigns +2 marks; the solution-page discrepancy is preserved here.
+- Quiz 2 Q2 has g below e. Restored the official −10 for F and verified the upward closure against the drawing.
+- Quiz 1 Q9 has only ε from r to p. Corrected the graph and the five reachable subsets in the feedback.
+- The Week 11 tutorial has no supplied solution. Q5 must include the overlapping word 0101. Checked both constructions by language equivalence.
 - Week 9 SGT Q6 uses diamond/square glyphs. Its official solution identifies the symbols as 3/2; the compiled automaton and regex use those aliases.
 - No unresolved visual transcription uncertainty remains.
 
