@@ -2,7 +2,7 @@ import {Explain} from './Prompts'
 import {Origin} from './Origin'
 import {useState,useEffect} from 'react'
 import {ArrowRight,Flag as FlagIcon,Lightbulb,Pencil,RotateCcw} from 'lucide-react'
-import {attempted,grade,schedule,ratings,toggleCrossedOut as crossOption,type Confidence,type Task} from './core'
+import {attempted,grade,multiple,schedule,ratings,toggleCrossedOut as crossOption,type Confidence,type Task} from './core'
 import {Response} from './Widgets'
 import {Figure,MathText as M,Badge} from './Figure'
 import {Refs,Walkthrough} from './Learn'
@@ -10,6 +10,7 @@ import {Solution} from './Print'
 import type {RecordState} from './progress'
 
 import {topicTitle} from './topicTitle'
+import {questionShortcut,shouldHandleShortcut} from './hotkeys'
 
 type Props={task:Task;state:RecordState;save:(s:RecordState)=>void;next:()=>void;previous?:()=>void;nextItem?:()=>void;
   mode:'learn'|'practice'|'exam'|'review';position:string;last:boolean;first?:boolean;retry?:boolean;
@@ -38,15 +39,25 @@ export function Question({task,state,save,next,previous=()=>{},nextItem=()=>{},m
   const hint=()=>H(Math.min(hints+1,part.hints.length,3))
   useEffect(()=>{
     function shortcut(e:KeyboardEvent){
-      if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||!(e.target instanceof HTMLElement)||
-        e.target.matches('select, textarea, [type=file], summary')||document.querySelector('dialog[open]'))return
-      const focused=e.target.closest('button, summary')
-      if(e.key==='Enter'&&(e.target.matches('input')||!focused||!focused.matches(':focus-visible'))){
-        e.preventDefault();submit()
+      if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.isComposing||!shouldHandleShortcut(e.target,!!document.querySelector('[role="dialog"],dialog[open]')))return
+      const action=questionShortcut(e.key)
+      if(!action)return
+      if(typeof action==='object'){
+        if(submitted)return
+        const choice=r.choices[action.option]
+        if(!choice)return
+        e.preventDefault()
+        const ids=a.ids??[]
+        const nextIds=multiple(r)?ids.includes(choice.id)?ids.filter(id=>id!==choice.id):[...ids,choice.id]:ids.includes(choice.id)?[]:[choice.id]
+        if(!crossedOut.includes(choice.id))save({...state,answer:{ids:nextIds}})
+        return
       }
-      if(e.key.toLowerCase()==='h'&&!e.target.matches('input')&&!exam&&!submitted)hint()
-      if(e.key==='ArrowLeft'&&!e.target.matches('input')){e.preventDefault();previous()}
-      if(e.key==='ArrowRight'&&!e.target.matches('input')){e.preventDefault();nextItem()}
+      if(action==='check'){e.preventDefault();if(submitted)nextItem();else submit()}
+      if(action==='previous'){e.preventDefault();previous()}
+      if(action==='next'){e.preventDefault();nextItem()}
+      if(action==='hint'&&!exam&&!submitted){e.preventDefault();hint()}
+      if(action==='flag'&&(mode==='practice'||exam)){e.preventDefault();toggleFlag()}
+      if(action==='scratchpad'&&(mode==='practice'||mode==='learn'||exam)){e.preventDefault();toggleScratchpad()}
     }
     document.addEventListener('keydown',shortcut)
     return ()=>document.removeEventListener('keydown',shortcut)

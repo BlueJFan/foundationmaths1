@@ -97,6 +97,7 @@ export function Exam({list,again,session,setSession,revisit,isFlagged=()=>false,
       setCrossedOut={ids=>setSession(s=>s&&!s.complete?{...s,crossedOut:{...s.crossedOut,[key(task)]:ids}}:s)}
       onSubmitted={(state,correct)=>onSubmitted(task,state,correct)}
       state={records[key(task)]??{}} save={s=>{if(Date.now()<deadline)setSession({...session,records:{...records,[key(task)]:s}})}}
+      previous={()=>go(Math.max(0,index-1))} nextItem={()=>index===list.length-1?submit():go(index+1)}
       next={()=>index===list.length-1?submit():go(index+1)}/>
     <button className="ghost" onClick={()=>{
       if(confirm('End this mock and discard all its answers?')){

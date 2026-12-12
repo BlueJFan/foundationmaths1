@@ -51,6 +51,12 @@ def audit_js():
     return r"""() => {
       const issues=[];
       const raw=/\$|\\(?:begin\{|end\{|hline|frac)/;
+      if(document.documentElement.scrollWidth>window.innerWidth+1)issues.push('document horizontal overflow: '+(document.documentElement.scrollWidth-window.innerWidth)+'px');
+      const topbar=document.querySelector('.topbar');
+      if(topbar)for(const child of topbar.querySelectorAll('button,label,strong')){
+        const r=child.getBoundingClientRect();
+        if(r.width&&r.right>window.innerWidth+1)issues.push('topbar control outside viewport: '+child.className);
+      }
       const sidebar=document.querySelector('.outline');
       if(sidebar){
         if(raw.test(sidebar.textContent||''))issues.push('math sidebar text: '+(sidebar.textContent||'').slice(0,110));
@@ -128,6 +134,47 @@ def set_mode(page, name):
 
 def select_week(page, week):
     page.get_by_label("Quick Week Switcher").select_option(week)
+    page.wait_for_function("week => document.querySelector('main[data-active-week]')?.dataset.activeWeek === week", arg=week)
+
+
+def test_m3_shell(page, errors, where):
+    expected = "4CCS1FC1 Foundations of Computing 1 revision"
+    if page.title() != expected:
+        issue(errors, where, "document title does not use the 4CCS1FC1 revision brand")
+    manifest = page.locator('link[rel="manifest"]')
+    if manifest.count() != 1:
+        issue(errors, where, "PWA manifest link is missing")
+    help_button = page.get_by_role("button", name="Keyboard shortcuts")
+    help_button.click()
+    modal = page.get_by_role("dialog", name="Keyboard shortcuts")
+    modal.wait_for(state="visible")
+    if not modal.get_by_text("Toggle answer options A–F").count():
+        issue(errors, where, "keyboard shortcuts modal is missing answer controls")
+    page.keyboard.press("Escape")
+    if modal.count():
+        issue(errors, where, "Escape did not close the keyboard shortcuts modal")
+
+
+def test_pwa_offline_switch(page, errors, where, lessons):
+    try:
+        page.evaluate("async () => { await navigator.serviceWorker.ready; return true }")
+        cached = page.evaluate("async () => { const keys=await caches.keys(); const rows=await Promise.all(keys.map(async key=>(await caches.open(key)).keys())); const urls=rows.flat().map(request=>request.url); return {chunks:urls.filter(url=>/week_\\d+.*\\.js/.test(url)),downloads:urls.filter(url=>url.includes('/downloads/'))} }")
+        if len(set(cached["chunks"])) < 11:
+            issue(errors, where, f"PWA precache has {len(set(cached['chunks']))} weekly lesson chunks, expected 11")
+        if cached["downloads"]:
+            issue(errors, where, "PWA forced a download into the initial precache")
+        page.context.set_offline(True)
+        page.locator(".offline-indicator").wait_for(state="visible")
+        select_week(page, "week_02")
+        lesson = lessons["week_02"]
+        page.locator(".week-card").filter(has_text=lesson["title"]).get_by_role("button", name="Practice").click()
+        page.wait_for_function("title => document.querySelector('.heading h1')?.textContent === title", arg=lesson["title"])
+        if page.locator(".question").count() != 1:
+            issue(errors, where, "offline switching failed to load a cached weekly lesson")
+    except Exception as exc:
+        issue(errors, where, "production service worker offline smoke failed: " + str(exc))
+    finally:
+        page.context.set_offline(False)
 
 
 def check_links(page, seen, errors, where):
@@ -290,6 +337,7 @@ def test_m2_discovery(page, errors, where, lessons, shots=None):
         issue(errors, where, "Ctrl+K search did not index Week 7 question IDs")
     search.press("ArrowDown")
     search.press("Enter")
+    page.wait_for_function("document.querySelector('[aria-label=\"Quick Week Switcher\"]')?.value === 'week_07'")
     if "week_07" not in page.get_by_label("Quick Week Switcher").input_value():
         issue(errors, where, "search result did not navigate to Week 7")
     page.keyboard.press("Control+k")
@@ -303,7 +351,7 @@ def test_m2_discovery(page, errors, where, lessons, shots=None):
         return
     result.click()
     question_number = page.locator(".question .question-number")
-    question_number.wait_for()
+    page.wait_for_function("document.querySelector('.question .question-number')?.textContent.includes('T7.4-M3')")
     if "T7.4-M3" not in question_number.inner_text():
         issue(errors, where, "question search did not open the exact matching card")
     page.keyboard.press("Control+k")
@@ -330,6 +378,7 @@ def test_m2_discovery(page, errors, where, lessons, shots=None):
         page.screenshot(path=shots / "mistake-feedback-1440x900.png", full_page=False, animations="disabled")
     page.locator(".all-weeks").click()
     bank = page.get_by_role("region", name="Mistake Bank")
+    bank.get_by_text("T7.4-M3", exact=False).wait_for(state="visible")
     if "T7.4-M3" not in bank.inner_text() or "Trap feedback" not in bank.inner_text():
         issue(errors, where, "Mistake Bank does not show the missed item and trap feedback")
     if bank.get_by_role("button", name="Drill My Mistakes").is_disabled():
@@ -398,6 +447,7 @@ def test_review_practice_persistence(page, lesson, errors, where, shots, mobile=
     if page.locator(".hint p").count() != 1:
         issue(errors, where, "H hint shortcut button did not reveal the first hint")
     read_question(page, first_part, wrong_ids[:1])
+    page.locator(".question .prompt").click()
     page.keyboard.press("Enter")
     page.locator(".feedback").wait_for(state="visible")
     saved_feedback = page.locator(".feedback").inner_text()
@@ -481,6 +531,38 @@ def test_week_mock(page, lessons, week, errors, where, seen):
     check_links(page, seen, errors, where)
 
 
+def test_named_mock_attempts(page, errors, where):
+    for paper_id in ("mock_exam_1", "mock_exam_2"):
+        paper = json.loads((MODULE / "papers" / f"{paper_id}.json").read_text(encoding="utf-8"))
+        page.locator(".papers button").filter(has_text=paper["title"]).click()
+        start = page.get_by_role("button", name="Start timed mock")
+        start.wait_for(state="visible")
+        if page.locator(f'[data-download-paper="{paper_id}"] a[download]').count() != 1:
+            issue(errors, where, f"{paper_id} does not expose its paper-scoped offline file")
+        start.click()
+        nav = page.locator(".examnav button[aria-pressed]")
+        if nav.count() != 10:
+            issue(errors, where, f"{paper_id} has {nav.count()} navigator controls, expected 10")
+        if page.locator("a[download],.hintBtn,.solution").count():
+            issue(errors, where, f"{paper_id} attempt exposed a download, hint, or solution")
+        question = page.locator(".question")
+        question.locator(".prompt").click()
+        page.keyboard.press("1")
+        if not question.locator(".answer-option-row input").first.is_checked():
+            issue(errors, where, f"{paper_id} did not respond to the 1 option shortcut")
+        page.keyboard.press("ArrowRight")
+        if "Q2 of 10" not in page.locator(".question .question-number").inner_text():
+            issue(errors, where, f"{paper_id} ArrowRight did not advance to question 2")
+        page.keyboard.press("ArrowLeft")
+        if "Q1 of 10" not in page.locator(".question .question-number").inner_text():
+            issue(errors, where, f"{paper_id} ArrowLeft did not return to question 1")
+        nav.nth(9).click()
+        if "Q10 of 10" not in page.locator(".question .question-number").inner_text():
+            issue(errors, where, f"{paper_id} navigator did not open question 10")
+        page.get_by_role("button", name="Discard attempt").click()
+        page.get_by_role("button", name="Start timed mock").wait_for(state="visible")
+
+
 def run_week(browser, base_url, week, lesson, lessons, args, seen):
     page = browser.new_page(viewport={"width": args.width, "height": args.height},
                             permissions=["clipboard-read", "clipboard-write"])
@@ -488,7 +570,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     errors = Counter()
     attach_errors(page, errors, lambda: where)
     page.goto(base_url, wait_until="networkidle")
-    page.get_by_role("heading", name="All Weeks", exact=True).wait_for()
+    page.get_by_role("heading", name="4CCS1FC1 Foundations of Computing 1 revision", exact=True).wait_for()
     if page.locator(".week-card").count() != len(lessons):
         issue(errors, where, "Dashboard does not show every registered week")
     layout_scan(page, errors, where)
@@ -498,6 +580,9 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     if week == "week_01":
         check_copy(page, page.locator(".generator .copy button"), where, errors)
         test_m2_discovery(page, errors, where, lessons, args.shots if args.shots and args.width == 1440 else None)
+        test_m3_shell(page, errors, where)
+        if args.width == 1440:
+            test_pwa_offline_switch(page, errors, where, lessons)
 
     select_week(page, week)
     if page.get_by_label("Quick Week Switcher").input_value() != week:
@@ -601,6 +686,33 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
             if args.shots:
                 screenshot(page, args.shots, f"week_07-practice-T7.4-M3-{args.width}x{args.height}.png")
             layout_scan(page, errors, f"{where}/practice/T7.4-M3")
+            question = page.locator(".question")
+            question.locator(".prompt").click()
+            option = question.locator(".answer-option-row input").first
+            page.keyboard.press("1")
+            if not option.is_checked():
+                issue(errors, where, "1 shortcut did not select answer option A")
+            page.keyboard.press("1")
+            page.keyboard.press("f")
+            if question.locator(".flag-toggle").get_attribute("aria-pressed") != "true":
+                issue(errors, where, "F shortcut did not flag the active question")
+            page.keyboard.press("f")
+            page.keyboard.press("s")
+            if page.locator(".scratchpad-panel.open").count() != 1:
+                issue(errors, where, "S shortcut did not open the Scratchpad")
+            page.keyboard.press("s")
+            page.keyboard.press("h")
+            if page.locator(".hint p").count() != 1:
+                issue(errors, where, "H shortcut did not reveal the first hint")
+            page.locator(".focus-toggle").click()
+            if not page.locator(".studio.zen").count() or page.locator(".topbar").is_visible():
+                issue(errors, where, "Focus Mode did not hide the top chrome")
+            page.keyboard.press("?")
+            page.get_by_role("dialog", name="Keyboard shortcuts").wait_for(state="visible")
+            page.keyboard.press("Escape")
+            page.keyboard.press("Escape")
+            if page.locator(".studio.zen").count():
+                issue(errors, where, "Escape did not exit Focus Mode")
     test_m1_practice_tools(page, errors, where, args.width<=960)
     check_links(page, seen, errors, where)
 
@@ -641,6 +753,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
             if selector.count() != 1 or not selector.get_attribute("href").endswith(f"/mocks/{paper_id}_Mock_Exam.pdf"):
                 issue(errors, where, f"{paper_id} does not show its matching full-module PDF")
             check_links(page, seen, errors, where)
+        test_named_mock_attempts(page, errors, where)
 
     for key_name, count in errors.items():
         if count:

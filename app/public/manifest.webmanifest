@@ -1,0 +1,13 @@
+{
+  "name": "4CCS1FC1 Foundations of Computing 1 revision",
+  "short_name": "4CCS1FC1 Revision",
+  "description": "Offline revision for Foundations of Computing 1",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#101720",
+  "theme_color": "#101720",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

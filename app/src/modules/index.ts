@@ -1,29 +1,46 @@
 import {validate} from '../validate'
+import metadata from '../generated/courseMetadata.json'
+import {lessonLoaders} from '../generated/lessonLoaders'
 import type {Lesson} from '../types/lesson'
-import {tasks,key,mockEligible} from '../core'
+import type {Task} from '../core'
+import type {LessonMetadata,ModuleMetadata} from '../courseMeta'
 
-type Config={code:string;name:string;lessons:string[]}
-type Paper={title:string;ids:string[]}
-const configs=import.meta.glob<Config>('./*/module.json',{eager:true,import:'default'})
-const content=import.meta.glob<Lesson>(['../lessons/week_*.json','../lessons/reading_*.json','./*/lessons/*.json'],{eager:true,import:'default'})
-const papers=import.meta.glob<Paper>('./*/papers/*.json',{eager:true,import:'default'})
-export const modules=Object.entries(configs).map(([file,config])=>{
-  const slug=file.split('/')[1]
-  if(config.code.toLowerCase()!==slug||!config.lessons.length)throw Error('Invalid module '+file)
-  const lessons=config.lessons.map(path=>{
-    const id=path.startsWith('../../')?path.slice(3):'./'+slug+'/'+path.replace(/^\.\//,'')
-    return validate(content[id])
-  })
-  if(new Set(lessons.map(l=>l.id)).size!==lessons.length)throw Error('Duplicate lesson ID')
-  const pool=new Map(lessons.flatMap(tasks).filter(mockEligible).map(t=>[key(t),t]))
-  const exams=Object.entries(papers).filter(([path])=>path.startsWith('./'+slug+'/papers/')).map(([path,p])=>{
-    const id=path.split('/').at(-1)!.slice(0,-5)
-    const week=lessons.find(l=>l.week===id)
-    if(!p.ids.length||p.ids.length>10||new Set(p.ids).size!==p.ids.length||p.ids.some(k=>!pool.has(k)))throw Error('Invalid paper '+path)
-    return {id,title:p.title,week,list:p.ids.map(k=>pool.get(k)!)}
-  }).sort((a,b)=>Number(!!b.week)-Number(!!a.week))
-  return {...config,slug,lessons,exams}
-})
+export const modules=metadata.modules as ModuleMetadata[]
 export const current=modules.find(m=>m.slug===sessionStorage.getItem('studio:module'))??
   modules.find(m=>m.slug==='4ccs1fc1')??modules[0]
 export const downloadRoot=import.meta.env.BASE_URL+'downloads/'+current.slug+'/'
+const lessonCache=new Map<string,Lesson>()
+const cacheKey=(slug:string,id:string)=>slug+'/'+id
+
+export async function loadLesson(slug:string,id:string):Promise<Lesson>{
+  const key=cacheKey(slug,id),cached=lessonCache.get(key)
+  if(cached)return cached
+  const loader=lessonLoaders[key]
+  if(!loader)throw new Error('No lazy lesson loader registered for '+key)
+  const lesson=validate(await loader())
+  if(lesson.id!==id)throw new Error('Lesson chunk ID mismatch for '+key)
+  lessonCache.set(key,lesson)
+  return lesson
+}
+
+export async function loadLessons(slug:string,ids?:string[]):Promise<Lesson[]>{
+  const module=modules.find(item=>item.slug===slug)
+  if(!module)throw new Error('Unknown module '+slug)
+  const wanted=ids?new Set(ids):undefined
+  const selected=module.lessons.filter(item=>!wanted||wanted.has(item.id))
+  return Promise.all(selected.map(item=>loadLesson(slug,item.id)))
+}
+
+export async function loadTasksForIds(slug:string,ids:string[]):Promise<Task[]>{
+  const requested=new Set(ids)
+  const lessonIds=[...new Set(ids.map(id=>id.split('/')[0]))]
+  const lessons=await loadLessons(slug,lessonIds)
+  const byId=new Map(lessons.flatMap(lesson=>lesson.activities.flatMap(activity=>activity.parts.map(part=>[
+    lesson.id+'/'+part.id,{lesson,activity,part} satisfies Task,
+  ] as const))))
+  return ids.map(id=>byId.get(id)).filter((task):task is Task=>!!task&&requested.has(task.lesson.id+'/'+task.part.id))
+}
+
+export function taskMetadata(slug=current.slug):LessonMetadata['tasks']{
+  return modules.find(item=>item.slug===slug)?.lessons.flatMap(lesson=>lesson.tasks)??[]
+}

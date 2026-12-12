@@ -44,3 +44,10 @@ export function parseProgressForModule(text:string,module:string):Progress {
   }))
   return {...data,module,mcq:true}
 }
+
+export interface StorageLike{getItem:(key:string)=>string|null;setItem:(key:string,value:string)=>void}
+export function importProgressBackup(text:string,module:string,key:string,storage:StorageLike,commit=false):Progress{
+  const data=parseProgressForModule(text,module)
+  if(commit)storage.setItem(key,JSON.stringify(data))
+  return data
+}

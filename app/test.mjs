@@ -11,6 +11,7 @@ import week08 from './src/lessons/week_08.json' with {type:'json'}
 import week09 from './src/lessons/week_09.json' with {type:'json'}
 import week10 from './src/lessons/week_10.json' with {type:'json'}
 import week11 from './src/lessons/week_11.json' with {type:'json'}
+import courseMetadata from './src/generated/courseMetadata.json' with {type:'json'}
 import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes,toggleCrossedOut,key} from './src/core.ts'
 import {emptyProgress,parseProgressForModule} from './src/progressData.ts'
 import {buildSearchIndex,searchIndex,filterSprintTasks,mistakeTasks} from './src/discovery.ts'
@@ -95,7 +96,7 @@ test('backup import preserves new state and safely defaults older records',()=>{
 })
 
 test('global search finds definitions, question IDs and slide numbers across all weeks',()=>{
-  const index=buildSearchIndex(allWeeks)
+  const index=buildSearchIndex(courseMetadata.modules[0].lessons)
   const definition=searchIndex(index,'bijection')
   assert.ok(definition.some(row=>row.lesson.id==='week_03'&&row.kind==='concept'))
   assert.ok(searchIndex(index,'T7.4').some(row=>row.lesson.id==='week_07'&&row.targetId.startsWith('T7.4')))

@@ -1,11 +1,12 @@
 import {current} from './modules'
-import {emptyProgress,parseProgressForModule} from './progressData'
+import {emptyProgress,parseProgressForModule,importProgressBackup} from './progressData'
 import type {Progress} from './progressData'
 export type {AttemptRecord,RecordState,Progress} from './progressData'
 const legacyKey='revision-studio:local:1'
 export const storageKey=legacyKey+':mcq:'+current.slug
 export const empty=emptyProgress(current.code)
 export function parseProgress(text:string){return parseProgressForModule(text,current.code)}
+export function importBackup(text:string,commit=false){return importProgressBackup(text,current.code,storageKey,localStorage,commit)}
 export function loadProgress(){
   const text=localStorage.getItem(storageKey)??(current.slug==='4ccs1fc1'?localStorage.getItem(legacyKey+':mcq')??localStorage.getItem(legacyKey):null)
   return text?parseProgress(text):empty

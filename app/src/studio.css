@@ -445,7 +445,8 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
   .topbar .shell{height:auto;min-height:0;padding:9px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:center}
   .topbar-left{grid-column:1/-1;grid-row:1;gap:6px}
   .topbar nav{grid-column:1;grid-row:2;order:initial;width:auto;justify-content:flex-start;gap:2px}
-  .studio nav button{padding:7px 8px;font-size:11px;gap:5px}
+  .topbar nav{min-width:0;flex-wrap:wrap}
+  .studio nav button{flex:1 1 78px;min-width:0;white-space:normal;padding:7px 5px;font-size:11px;gap:5px}
   .studio nav button .lucide{width:15px;height:15px}
   .studio nav button b{font-size:9px}
   .topbar .tools{grid-column:2;grid-row:2;gap:5px}
@@ -692,3 +693,26 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
   .topbar .tools{grid-column:2;grid-row:1;gap:6px}
   .studio nav button{padding:7px 12px}
 }
+.site-brand{max-width:340px;color:var(--ink);font-size:12px;font-weight:850;line-height:1.25;letter-spacing:-.01em}
+.offline-indicator{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #bd8133;border-radius:8px;color:#d99c4f;font-size:11px;font-weight:750;white-space:nowrap}
+.offline-indicator .lucide{width:15px;height:15px}
+.loading-shell,.loading-indicator{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);padding:22px}
+.loading-indicator{position:sticky;top:112px;z-index:5;justify-content:flex-start;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 8px 24px #0002}
+.spin{animation:studio-spin 1s linear infinite}
+@keyframes studio-spin{to{transform:rotate(360deg)}}
+.focus-toggle{font-size:12px;white-space:nowrap}
+.focus-toggle kbd,.zen-exit kbd{font-size:10px}
+.zen-exit{position:fixed;right:18px;top:14px;z-index:90;box-shadow:0 8px 28px #0005}
+.studio.zen{min-height:100vh;padding-top:20px}
+.studio.zen .topbar,.studio.zen>.shell>.heading,.studio.zen .outline,.studio.zen .compact-nav,.studio.zen .downloads,.studio.zen .papers,.studio.zen .generator{display:none!important}
+.studio.zen main.shell{max-width:1040px;padding-top:28px}
+.studio.zen .layout{grid-template-columns:minmax(0,1fr)}
+.shortcuts-backdrop{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:#050a10bb;backdrop-filter:blur(5px)}
+.shortcuts-modal{width:min(500px,100%);padding:22px;box-shadow:0 24px 80px #0008}
+.shortcuts-modal h2{margin:0;font-size:21px}
+.shortcuts-modal dl{display:grid;gap:0;margin:12px 0 0}
+.shortcuts-modal dl>div{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid var(--line)}
+.shortcuts-modal dt,.shortcuts-modal dd{margin:0}
+.shortcuts-modal dd{color:var(--muted);font-size:13px}
+@media(max-width:960px){.site-brand{max-width:300px}.studio.zen main.shell{padding-top:18px}}
+@media(max-width:600px){.site-brand{max-width:160px;font-size:10px}.offline-indicator{font-size:0;padding:6px}.offline-indicator .lucide{width:17px;height:17px}.zen-exit{right:8px;top:8px}.shortcuts-modal{padding:16px}.shortcuts-modal dl>div{grid-template-columns:75px 1fr}}

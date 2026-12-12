@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node ../scripts/generate_app_metadata.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test test.mjs",
+    "pretest": "node ../scripts/generate_app_metadata.mjs",
+    "test": "node --test test.mjs && vitest run",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -28,6 +30,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,12 +1,12 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {BookOpen,Search,X} from 'lucide-react'
-import type {Lesson} from './types/lesson'
+import type {LessonMetadata} from './courseMeta'
 import type {SearchResult} from './discovery'
 import {buildSearchIndex,searchIndex} from './discovery'
 
 const weekLabel=(id:string)=>/^week_/.test(id)?'Week '+Number(id.slice(5)):id.replaceAll('_',' ')
 
-export function SearchPalette({lessons,open,onClose,onChoose}:{lessons:Lesson[];open:boolean;onClose:()=>void;onChoose:(result:SearchResult)=>void}){
+export function SearchPalette({lessons,open,onClose,onChoose}:{lessons:LessonMetadata[];open:boolean;onClose:()=>void;onChoose:(result:SearchResult)=>void}){
   const [query,setQuery]=useState(''),[active,setActive]=useState(0)
   const input=useRef<HTMLInputElement>(null)
   const index=useMemo(()=>buildSearchIndex(lessons),[lessons])
@@ -40,7 +40,7 @@ export function SearchPalette({lessons,open,onClose,onChoose}:{lessons:Lesson[];
   </div>
 }
 
-export function ReferencePage({lessons,onClose}:{lessons:Lesson[];onClose:()=>void}){
+export function ReferencePage({lessons,onClose}:{lessons:LessonMetadata[];onClose:()=>void}){
   const [week,setWeek]=useState('all'),[query,setQuery]=useState(''),[hideNotExam,setHideNotExam]=useState(true)
   const concepts=useMemo(()=>lessons.flatMap(lesson=>lesson.concepts.map(concept=>({lesson,concept}))),[lessons])
   const shown=concepts.filter(({lesson,concept})=>{
