@@ -35,6 +35,7 @@ export type Part = StudyInfo & {
   id: ID
   prompt: string
   origin: "official" | "generated" | "worked" | "extension"
+  originLabel: "Tutorial Exercise" | "Small Group Tutorial" | "Practice Work" | "AI-Generated Extra"
   mockEligible?: boolean
   scope: Scope
   difficulty: Difficulty
@@ -53,6 +54,7 @@ export type Lesson = StudyInfo & {
   id: ID
   week: Week
   title: string
+  keywords?: string[]
   objectives: string[]
   concepts: (StudyInfo & {
     id: ID; title: string; plainEnglish: string; courseRule: string; watchOut: string; notation?: string[]

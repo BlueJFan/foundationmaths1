@@ -1,0 +1,7 @@
+All 11 weeks (`week_01` through `week_11`) of `4CCS1FC1` are now compiled.
+
+1. Check `extracted/reading_week_2_6_nov/`: add any uncovered revision or exam-strategy guidance cleanly under `4CCS1FC1`.
+2. Regenerate BOTH **Full-Module Mock Exams** (`Mock Exam 1` and `Mock Exam 2`) so each draws 10 compulsory exam-scope problem-solving MCQs spread across Weeks 1–11 (120 minutes, zero written proofs, zero overlap between Mock 1 and Mock 2).
+3. Update both Full-Module Mock Exams in the web app AND re-export both offline PDFs (exam paper + full step-by-step "Why" mark scheme with slide references) plus `4CCS1FC1_All_Weeks_Offline_Bundle.zip` into `app/public/downloads/4ccs1fc1/mocks/`.
+4. Run `npm.cmd --prefix app run build`, lint, and all automated tests to confirm zero errors and zero broken downloads.
+5. Update `PROGRESS_CHECKPOINT.md` marking `STATUS: ALL_COMPLETE` and print a final `=== FINAL CHECKPOINT ===` summary block.

@@ -996,7 +996,8 @@
               "summaryNote": "Union includes either side and their overlap."
             }
           ],
-          "origin": "worked"
+          "origin": "worked",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 4,
@@ -1178,7 +1179,8 @@
               "summaryNote": "Use basis, recursive step and implicit exclusion."
             }
           ],
-          "origin": "worked"
+          "origin": "worked",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 4,
@@ -1365,7 +1367,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 2,
@@ -1500,7 +1503,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 2,
@@ -1635,7 +1639,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 2,
@@ -1770,7 +1775,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 2,
@@ -1905,7 +1911,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 2,
@@ -2040,7 +2047,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 3,
@@ -2166,7 +2174,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 2,
@@ -2294,7 +2303,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 3,
@@ -2421,7 +2431,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 3,
@@ -2556,7 +2567,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 3,
@@ -2697,7 +2709,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 3,
@@ -2839,7 +2852,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 4,
@@ -2973,7 +2987,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 3,
@@ -3108,7 +3123,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 4,
@@ -3243,7 +3259,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 4,
@@ -3378,7 +3395,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 5,
@@ -3523,7 +3541,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 5,
@@ -3684,7 +3703,8 @@
             }
           ],
           "origin": "official",
-          "mockEligible": false
+          "mockEligible": false,
+          "originLabel": "Tutorial Exercise"
         }
       ],
       "estimatedMinutes": 5,
@@ -3827,7 +3847,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Practice Work"
         }
       ],
       "estimatedMinutes": 2,
@@ -3962,7 +3983,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Practice Work"
         }
       ],
       "estimatedMinutes": 3,
@@ -4097,7 +4119,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Practice Work"
         }
       ],
       "estimatedMinutes": 4,
@@ -4241,7 +4264,8 @@
               "summaryNote": "Compare your reasoning with the official solution."
             }
           ],
-          "origin": "official"
+          "origin": "official",
+          "originLabel": "Practice Work"
         }
       ],
       "estimatedMinutes": 5,
@@ -4361,7 +4385,8 @@
               "summaryNote": "Distinguish the empty set from a singleton."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 2,
@@ -4467,7 +4492,8 @@
               "summaryNote": "Compare finite sets and the standard infinite number sets."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 2,
@@ -4557,7 +4583,8 @@
               "summaryNote": "Generate odd integers from both positive and negative inputs."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 2,
@@ -4653,7 +4680,8 @@
               "summaryNote": "Intersection keeps shared elements and tests disjointness."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 2,
@@ -4760,7 +4788,8 @@
               "summaryNote": "Distinguish the empty set from a singleton."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 3,
@@ -4867,7 +4896,8 @@
               "summaryNote": "Union includes either side and their overlap."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 3,
@@ -4974,7 +5004,8 @@
               "summaryNote": "Remove members of the right set from the left."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 3,
@@ -5087,7 +5118,8 @@
               "summaryNote": "Compare one-way progressions with two-way rules for odd integers."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 4,
@@ -5202,7 +5234,8 @@
               "summaryNote": "Use De Morgan’s laws and reverse inclusion under complementation."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 4,
@@ -5309,7 +5342,8 @@
               "summaryNote": "Distinguish the empty set from a singleton."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 4,
@@ -5416,7 +5450,8 @@
               "summaryNote": "Remove members of the right set from the left."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 5,
@@ -5531,7 +5566,8 @@
               "summaryNote": "Test inclusion one member at a time and distinguish proper subsets."
             }
           ],
-          "origin": "generated"
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 4,
@@ -5629,7 +5665,8 @@
               "summaryNote": "Self-membership makes this proposed definition contradictory."
             }
           ],
-          "origin": "extension"
+          "origin": "extension",
+          "originLabel": "AI-Generated Extra"
         }
       ],
       "estimatedMinutes": 3,
@@ -5771,7 +5808,8 @@
               "d",
               "f"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -5878,7 +5916,8 @@
             "accepted": [
               "c"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -6009,7 +6048,8 @@
               "c",
               "e"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -6116,7 +6156,8 @@
             "accepted": [
               "d"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -6247,7 +6288,8 @@
               "d",
               "e"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -6354,7 +6396,8 @@
             "accepted": [
               "b"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -6485,7 +6528,8 @@
               "c",
               "f"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     },
@@ -6592,7 +6636,8 @@
             "accepted": [
               "e"
             ]
-          }
+          },
+          "originLabel": "AI-Generated Extra"
         }
       ]
     }
@@ -6766,5 +6811,12 @@
     "Translate listings, set builders and recursive definitions.",
     "Distinguish membership, inclusion and power sets.",
     "Evaluate set expressions and test identities with witnesses."
+  ],
+  "keywords": [
+    "what is a set, notations",
+    "important sets",
+    "describing sets by listing, set builder notation and recursion",
+    "subset, power set",
+    "set operations: union, intersection, difference, complement"
   ]
 }

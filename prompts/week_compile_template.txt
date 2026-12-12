@@ -1,0 +1,12 @@
+Follow `AGENTS.md` strictly to compile `__WEEK__` under module `4CCS1FC1` from `extracted/__WEEK__/`.
+Read `PROGRESS_CHECKPOINT.md` if it exists. Do NOT modify `week_01` or any already-compiled weeks.
+
+1. Read ALL `.md` files in `extracted/__WEEK__/` AND visually inspect EVERY rendered `.png` diagram page in `extracted/__WEEK__/pages/`.
+2. Lock in exact course definitions, notation conventions, `[Not Exam Material]` tags, verified slide references (`sourceFile`, `slideNumbers`, `slideTitle`, `summaryNote`), plain-English explanations, animated SVG walkthrough steps, and realistic study time estimates.
+3. Make 100% of questions multiple choice with 5–6+ plausible options and ~40–50% multi-select ("Select ALL that apply", 2+ correct answers):
+   - Include ALL official Practice Work, Tutorial Exercises, and Small Group Tutorial questions + verified answers, badged with exact `origin` (`Practice Work`, `Tutorial Exercise`, `Small Group Tutorial`) and question number.
+   - Generate AT LEAST 22 fresh `AI-Generated Extra` exam-style MCQs (mixed Warmup / Exam-Level / Tricky) with step-by-step "Why" solutions and trap feedback on every option.
+4. Write and run an independent Python verification script (`.venv\Scripts\python.exe`) verifying 100% of official and generated answers mathematically.
+5. Save `__WEEK__.json` under module `4CCS1FC1`, register it in the `4CCS1FC1` module index, export its Guided Notes PDF, Question Bank & Detailed Solutions PDF, per-week Mock Exam PDF, and Offline Pack ZIP into `exports/4ccs1fc1/__WEEK__/` and `app/public/downloads/4ccs1fc1/__WEEK__/`, and visually inspect representative PDF pages.
+6. Run `npm.cmd --prefix app run build` and automated tests to confirm zero errors.
+7. Update `PROGRESS_CHECKPOINT.md` in the repo root listing all completed weeks, question counts, PDF/ZIP paths, remaining weeks, and `NEXT_WEEK_TO_RUN`. Print a compact `=== CHECKPOINT: __WEEK__ ===` summary block at the end.

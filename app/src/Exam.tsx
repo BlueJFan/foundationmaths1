@@ -1,3 +1,4 @@
+import {Origin} from './Origin'
 import {useEffect,useState} from 'react'
 import {Timer,GraduationCap} from 'lucide-react'
 import {Question} from './Question'
@@ -9,24 +10,25 @@ import {sessionKey,type Session} from './session'
 import {attempted,examMinutes,grade,key,type Task} from './core'
 import type {RecordState} from './progress'
 
-function Results({list,records,again,timeout}:{list:Task[];records:Record<string,RecordState>;again:()=>void;timeout:boolean}){
+type Revisit=(lesson:Task['lesson'],concept:Task['lesson']['concepts'][number])=>void
+function Results({list,records,again,timeout,revisit}:{revisit:Revisit;list:Task[];records:Record<string,RecordState>;again:()=>void;timeout:boolean}){
   const marks=list.map(t=>{
     const r=t.part.response,a=records[key(t)]?.answer??{}
     const result=grade(r,a)
     return attempted(r,a)?result:{...result,score:0,correct:false,detail:'Incomplete response · '+result.detail}
   })
   const weak=new Map(list.flatMap((t,i)=>marks[i].correct?[]:
-    t.lesson.concepts.filter(c=>t.activity.conceptIds.includes(c.id)).map(c=>[t.lesson.id+c.id,c] as const)))
+    t.lesson.concepts.filter(c=>t.activity.conceptIds.includes(c.id)).map(c=>[t.lesson.id+'/'+c.id,{lesson:t.lesson,c}] as const)))
   return <section className="card content stack">
     <h2>{timeout?'Time’s up · ':''}Exam results</h2>
     <p className="score">{marks.reduce((n,m)=>n+m.score,0)} / {marks.reduce((n,m)=>n+m.max,0)} marks</p>
     <h3>{weak.size?'Weak topics to revisit':'All questions correct'}</h3>
-    {[...weak].map(([id,c])=><div className="row callout flex-wrap" key={id}>{c.title}<Refs info={c}/></div>)}
+    {[...weak].map(([id,{lesson,c}])=><div className="row callout flex-wrap" key={id}><button onClick={()=>revisit(lesson,c)}>{c.title} · Quick Learn</button><Refs info={c}/></div>)}
     <h3>Question breakdown</h3>
     {list.map((t,i)=><details className="result" key={key(t)}><summary>Q{i+1} · <M text={t.activity.givens||t.part.id}/> <b>{marks[i].score} / {marks[i].max}</b></summary>
       <p><M text={t.part.prompt}/></p>
       {t.activity.figure&&<Figure d={t.activity.figure}/>}
-      <Refs info={t.part}/>
+      <Origin part={t.part}/><Refs info={t.part}/>
       {marks[i].detail&&<p><M text={marks[i].detail}/></p>}
       <fieldset disabled className="stack"><ResponseCopy task={t} state={records[key(t)]}/></fieldset>
       <Solution part={t.part}/>
@@ -38,7 +40,7 @@ function Results({list,records,again,timeout}:{list:Task[];records:Record<string
 function ResponseCopy({task,state}:{task:Task;state?:RecordState}){
   return <><small>Your response</small><Response r={task.part.response} a={state?.answer??{}} set={()=>{}}/></>
 }
-export function Exam({list,again,session,setSession}:{list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>}){
+export function Exam({list,again,session,setSession,revisit}:{revisit:Revisit;list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>}){
   const [now,update]=useState(()=>Date.now())
   const [notice,warn]=useState('')
   const stopAt=session?.complete?undefined:session?.deadline
@@ -65,7 +67,7 @@ export function Exam({list,again,session,setSession}:{list:Task[];again:()=>void
     }}>Start timed mock</button>
   </section>
   const {index,records,deadline}=session
-  if(session.complete)return <Results list={list} records={records} timeout={!!session.expired} again={()=>{sessionStorage.removeItem(sessionKey);again()}}/>
+  if(session.complete)return <Results revisit={revisit} list={list} records={records} timeout={!!session.expired} again={()=>{sessionStorage.removeItem(sessionKey);again()}}/>
   const seconds=Math.max(0,Math.ceil((deadline-now)/1000))
   const clock=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':')
   const task=list[index]

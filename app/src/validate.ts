@@ -66,6 +66,9 @@ export function validate(lesson: Lesson) {
         check(c.label.trim()&&c.explanation?.trim()&&Number.isFinite(c.marks)&&
           (r.accepted.includes(c.id)?c.marks>0:c.marks<0),p.id+' option '+c.id)
       }
+      check(p.origin==='official'?
+        ['Tutorial Exercise','Small Group Tutorial','Practice Work'].includes(p.originLabel)&&p.sourceRefs.some(r=>r.question):
+        p.originLabel==='AI-Generated Extra',p.id+' source badge')
       check(a.role==='worked'?p.origin==='worked':['official','generated','extension'].includes(p.origin),p.id+' origin')
     }
   }

@@ -67,3 +67,38 @@ test('weighted partial credit, missed answers and incorrect selections',()=>{
   assert.equal(grade(r,{ids:['b','d','e']}).score,0)
   assert.ok(grade(r,{ids:['c','b','a']}).correct)
 })
+
+test('official origins resolve to the worksheet and exact subpart',()=>{
+  for(const {part:p} of tasks(sets)){
+    const sheet=p.sourceRefs.find(r=>r.question)
+    if(p.origin==='official'){
+      assert.equal(p.originLabel,p.id.startsWith('T')?'Tutorial Exercise':'Practice Work')
+      assert.equal(sheet.question,p.id.slice(1).replace('-explain',''))
+    }else assert.equal(p.originLabel,'AI-Generated Extra')
+  }
+})
+
+test('published papers are eligible, distinct and reproduce the online question order',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  const seen=new Set()
+  const eligible=tasks(sets).filter(mockEligible)
+  for(const name of ['week_01','mock_exam_1','mock_exam_2']){
+    const file=new URL('./src/modules/4ccs1fc1/papers/'+name+'.json',import.meta.url)
+    const {ids}=JSON.parse(await readFile(file,'utf8'))
+    assert.equal(ids.length,10)
+    const list=ids.map(id=>eligible.find(t=>t.lesson.id+'/'+t.part.id===id))
+    assert.ok(list.every(Boolean))
+    assert.ok([4,5].includes(list.filter(t=>multiple(t.part.response)).length))
+    for(const id of ids){
+      assert.ok(!seen.has(id))
+      seen.add(id)
+    }
+  }
+})
+
+test('mock exclusions accept both local and lesson-qualified IDs',()=>{
+  const skip=['T1.1a','week_01/T1.1b']
+  const paper=exam([sets],()=>0.4,skip)
+  assert.equal(paper.length,10)
+  assert.ok(paper.every(t=>!['T1.1a','T1.1b'].includes(t.part.id)))
+})

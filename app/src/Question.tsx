@@ -1,3 +1,5 @@
+import {Explain} from './Prompts'
+import {Origin} from './Origin'
 import {useState,useEffect} from 'react'
 import {ArrowRight,Lightbulb,RotateCcw} from 'lucide-react'
 import {attempted,grade,schedule,ratings,type Task} from './core'
@@ -39,13 +41,14 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
   const concept=task.lesson.concepts.find(c=>activity.conceptIds.includes(c.id))
   return <section className="card question">
     <div className="row meta flex-wrap">
-      <div className="flex gap-2 items-center"><span className="pill">{position}</span>{!exam&&part.id} <Badge scope={part.scope}/></div>
+      <div className="flex flex-wrap gap-2 items-center"><span className="pill">{position}</span>{!exam&&part.id} <Badge scope={part.scope}/><Origin part={part}/></div>
       {exam?<span>~{part.estimatedMinutes} min · {mark.max} mk</span>:<Refs info={part}/>}
     </div>
     <h2><M text={activity.givens||concept?.title||part.id}/></h2>
     <p className="prompt"><M text={part.prompt}/></p>
     {activity.figure&&(activity.animationSteps&&!exam&&submitted?
       <Walkthrough d={activity.figure} steps={activity.animationSteps}/>:<div className="drawing"><Figure d={activity.figure}/></div>)}
+    {worked&&<Explain lesson={task.lesson} task={task} concepts={task.lesson.concepts.filter(c=>activity.conceptIds.includes(c.id))}/>}
     <div className="stack" key={round}>
       <fieldset disabled={submitted} className="stack"><Response r={r} a={a} set={answer=>{if(!submitted){E('');save({...state,answer})}}}/></fieldset>
       {hints>0&&!exam&&<div className="hint">{part.hints.slice(0,hints).map((v,i)=><p key={v}><b>{i+1}/3</b> <M text={v}/></p>)}</div>}

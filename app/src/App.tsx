@@ -1,5 +1,7 @@
 import {useState,useEffect,useRef} from 'react'
 import {ArrowRight,BookOpen,Brain,Check,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Play} from 'lucide-react'
+import {current,modules,downloadRoot} from './modules'
+import {Generator} from './Prompts'
 import {lessons} from './lessons'
 import {eligible,mockEligible,exam,examMinutes,forecast,key,tasks,tiers,visible,type Task} from './core'
 import {backup,empty,loadProgress,parseProgress,storageKey,type RecordState} from './progress'
@@ -16,32 +18,19 @@ type Mode=typeof modes[number][0]
 const label=(id:string)=>id==='demo'?'Demo lesson':id.replaceAll('_',' ').replace(/^w/,'W')
 
 const downloads=[
-  ['Guided_Notes.pdf','Download Revision Guide (PDF)'],
-  ['Practice_Workbook.pdf','Download Question Bank & Solutions (PDF)'],
-  ['Mock_Exam.pdf','Download Mock Exam (PDF)'],
-  ['Offline_Pack.zip','Download Full Offline Pack (.zip)']
+  ['Guided_Notes.pdf','Revision Guide (PDF)'],
+  ['Practice_Workbook.pdf','Question Bank & Detailed Solutions (PDF)'],
+  ['Mock_Exam.pdf','Mock Exam (PDF)'],
+  ['Offline_Pack.zip','Full Offline Pack (.zip)']
 ] as const
 function Downloads({week}:{week:string}){
-  const panel=useRef<HTMLDetailsElement>(null)
-  useEffect(()=>{
-    function outside(e:Event){
-      if(panel.current&&!panel.current.contains(e.target as Node))panel.current.open=false
-    }
-    document.addEventListener('click',outside)
-    return ()=>document.removeEventListener('click',outside)
-  },[])
-  return <details className="downloads" ref={panel} onKeyDown={e=>{
-    if(e.key==='Escape'&&panel.current)panel.current.open=false
-  }}>
-    <summary><Download/>Offline Version Download<ChevronDown/></summary>
-    <div className="menu card">
-      <strong>{label(week)} · Offline revision</strong>
-      {downloads.map(([suffix,title])=>{
-        const file=week+'_'+suffix
-        return <a key={suffix} download={file} href={import.meta.env.BASE_URL+'downloads/'+week+'/'+file}>{title}</a>
-      })}
-    </div>
-  </details>
+  return <section className="downloads card">
+    <h3><Download/> Offline Version Download · {label(week)}</h3>
+    <div>{downloads.map(([suffix,title])=>{
+      const file=week+'_'+suffix
+      return <a key={suffix} download={file} href={downloadRoot+week+'/'+file}>{title}</a>
+    })}</div>
+  </section>
 }
 
 function ReviewBar({counts}:{counts:number[]}){
@@ -52,7 +41,8 @@ function ReviewBar({counts}:{counts:number[]}){
 
 export default function App(){
   const [session,setSession]=useState<Session|undefined>(()=>restoreSession(pool.filter(mockEligible)))
-  const [paper,newPaper]=useState(()=>session?session.ids.map(id=>pool.find(t=>key(t)===id)!):exam(lessons))
+  const [paper,newPaper]=useState(()=>session?session.ids.map(id=>pool.find(t=>key(t)===id)!):current.exams[0]?.list??exam(lessons))
+  const selectedExam=current.exams.find(e=>e.list.length===paper.length&&e.list.every((t,i)=>key(t)===key(paper[i])))
   const [mode,change]=useState<Mode>(session?'exam':'home')
   const [lesson,choose]=useState(lessons[0])
   const [full,scope]=useState(false),[dark,theme]=useState(()=>localStorage.getItem('theme')==='dark')
@@ -63,6 +53,7 @@ export default function App(){
   const [now,tick]=useState(()=>Date.now())
   const [queue,setQueue]=useState<Task[]>([]),[retry,retryMode]=useState(false)
   const [attempt,record]=useState<RecordState>()
+  const picker=useRef<HTMLInputElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{
     const timer=setInterval(()=>tick(Date.now()),10000)
@@ -100,6 +91,7 @@ export default function App(){
   }
   function switchMode(m:Mode,i=0){
     if(running&&m!=='exam')return
+    if(m==='exam'&&mode!=='exam')newPaper(current.exams.find(e=>e.week===lesson)?.list??exam([lesson]))
     if(session?.complete&&m!=='exam'){
       sessionStorage.removeItem(sessionKey)
       setSession(undefined);newPaper(exam(lessons))
@@ -115,16 +107,30 @@ export default function App(){
   }
   function update(state:RecordState){
     if(review)record(state)
+    if(!retry)changed()
     if(!retry)save(prev=>({...prev,parts:{...prev.parts,[key(active)]:state}}))
+  }
+  const stampKey=storageKey+':backup'
+  const [stamp,setStamp]=useState(()=>localStorage.getItem(stampKey))
+  function stampBackup(){
+    backup(progress)
+    const value=new Date().toISOString()
+    localStorage.setItem(stampKey,value)
+    setStamp(value)
+  }
+  function changed(){
+    if(stamp){localStorage.removeItem(stampKey);setStamp(null)}
   }
   async function restore(file:File){
     try{
       const data=parseProgress(await file.text())
-      if(confirm('Replace your saved progress with this backup?')){
-        localStorage.setItem(storageKey,JSON.stringify(data))
-        save(data);switchMode('home');msg('Backup restored.')
-      }
-    }catch{msg('Could not import this backup. Check the file and available space.')}
+      const cards=Object.keys(data.parts)
+      const weeks=new Set([...cards,...Object.keys(data.keywords)].map(k=>k.split('/')[0]))
+      const summary=cards.length+' cards across '+weeks.size+' week(s) · '+Object.values(data.keywords).filter(Boolean).length+' mastered keywords'
+      if(!confirm('Replace saved '+current.code+' progress? '+summary))return
+      localStorage.setItem(storageKey,JSON.stringify(data))
+      changed();save(data);switchMode('home');msg('Backup restored. '+summary)
+    }catch{msg('Could not restore. Choose a valid '+current.code+' backup and check available space.')}
     dialog.current?.close()
   }
   const first=concepts[0]
@@ -142,22 +148,38 @@ export default function App(){
         <div className="brand"><img src="/favicon.svg" alt=""/>Revision Studio</div>
         <nav>{modes.map(([m,title,Icon])=><button key={m} disabled={!!running&&m!=='exam'} aria-current={mode===m?'page':undefined} onClick={()=>switchMode(m)}><Icon/>{title}</button>)}</nav>
         <div className="tools">
-          {!running&&<button className="icon" aria-label="Backup and restore" title="Backup and restore" onClick={()=>dialog.current?.showModal()}><Database/></button>}
+          {!running&&<button className="backup" title="Backup and restore" onClick={()=>dialog.current?.showModal()}><Database/> Backup Progress</button>}
           <button className="icon" aria-label="Toggle dark mode" onClick={()=>{localStorage.setItem('theme',dark?'light':'dark');theme(!dark)}}>{dark?<Sun/>:<Moon/>}</button>
         </div>
       </div></header>
       <main className="shell">
         <div className="heading row">
-          <div><div className="crumb">4CCS1FC1 <ChevronRight/>{mock||review?'All lessons':
-            <label>{label(lesson.id)} <ChevronDown/><select aria-label="Select lesson" value={lesson.id} onChange={e=>{choose(lessons.find(l=>l.id===e.target.value)!);jump(0)}}>
+          <div><div className="crumb"><label>{current.code} · {current.name} <ChevronDown/>
+            <select aria-label="Module Switcher" disabled={!!running} value={current.slug} onChange={e=>{
+              sessionStorage.setItem('studio:module',e.target.value);location.reload()
+            }}>{modules.map(m=><option key={m.slug} value={m.slug}>{m.code} · {m.name}</option>)}</select></label> <ChevronRight/>{review||session?'All lessons':
+            <label>{label(lesson.id)} <ChevronDown/><select aria-label="Select lesson" value={lesson.id} onChange={e=>{const nextLesson=lessons.find(l=>l.id===e.target.value)!
+              choose(nextLesson);jump(0)
+              if(mock)newPaper(current.exams.find(x=>x.week===nextLesson)?.list??exam([nextLesson]))}}>
               {lessons.map(l=><option key={l.id} value={l.id}>{label(l.id)} · {l.title}</option>)}</select></label>}</div>
             <h1>{mock?'Mock Exam':review?'Spaced Review':lesson.title}</h1></div>
           <div className="actions">
             {!mock&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
               <button key={v} aria-pressed={full===!!i} onClick={()=>{scope(!!i);jump(0);setQueue([]);retryMode(false)}}>{v}</button>)}</div></>}
-            {!running&&<Downloads week={lesson.week}/>}
+
           </div>
         </div>
+        {!running&&!review&&<Downloads week={lesson.week}/>}
+        {(home||mode==='practice')&&<Generator key={lesson.id} lesson={lesson}/>}
+        {mock&&!session&&<section className="card papers">
+          <h3>Choose a paper</h3>
+          <div className="flex flex-wrap gap-2">{current.exams.map(e=><button key={e.id} aria-pressed={selectedExam===e} onClick={()=>{
+            newPaper(e.list);if(e.week)choose(e.week)
+          }}>{e.title}</button>)}
+          <button aria-pressed={!selectedExam} onClick={()=>newPaper(exam(lessons))}>Shuffle all weeks</button></div>
+          <p>Coverage · {[...new Set(paper.map(t=>label(t.lesson.week)+' · '+t.lesson.title))].join(', ')}</p>
+          {selectedExam&&<a download href={downloadRoot+(selectedExam.week?selectedExam.id:'mocks')+'/'+selectedExam.id+'_Mock_Exam.pdf'}>{selectedExam.title} · PDF &amp; mark scheme</a>}
+        </section>}
         {message&&<div className="row callout" role="status">{message}<button onClick={()=>msg('')}><X/></button></div>}
         {home&&<div className="stack dashboard">
           <div className="launch">{info.map(([m,title,Icon,detail])=><button key={m} onClick={()=>switchMode(m)}>
@@ -179,7 +201,10 @@ export default function App(){
             <button onClick={()=>{switchMode('learn');checklist(true)}}><ListChecks/> Keywords {learnt}/{concepts.length}</button>
           </div>
         </div>}
-        {mock&&<Exam list={paper} session={session} setSession={setSession} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
+        {mock&&<Exam revisit={(l,c)=>{
+          choose(l);scope(false)
+          switchMode('learn',l.concepts.filter(item=>visible(item.scope,false)).indexOf(c))
+        }} list={paper} session={session} setSession={setSession} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
         {review&&<ReviewBar counts={counts}/>}
         {review&&!queue.length&&<section className="card intro content stack mt-4">
           <h2>{due.length?due.length+' due now':'You’re up to date'}</h2>
@@ -204,8 +229,8 @@ export default function App(){
             {keywords?<section className="card content stack"><h2>Keywords Mastery Checklist</h2>
               {concepts.map(c=>{
                 const id=lesson.id+'/'+c.id
-                return <label className="choice" key={id}><input type="checkbox" checked={!!progress.keywords[id]} onChange={e=>save({...progress,keywords:{...progress.keywords,[id]:e.target.checked}})}/>{c.title} <Badge scope={c.scope}/></label>
-              })}</section>:selected?<><Concept key={lesson.id+selected.id} c={selected}/>
+                return <label className="choice" key={id}><input type="checkbox" checked={!!progress.keywords[id]} onChange={e=>{changed();save({...progress,keywords:{...progress.keywords,[id]:e.target.checked}})}}/>{c.title} <Badge scope={c.scope}/></label>
+              })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected}/>
                 <div className="row mt-4"><button disabled={!index} onClick={()=>jump(index-1)}>Previous</button><button className="primary" onClick={next}>Next <ArrowRight/></button></div></>:active?
               <Question key={key(active)+mode} task={active} mode={mode} retry={retry} save={update} next={next} last={index===length-1}
                 position={(learn?'Worked example':active.part.difficulty)+' · '+(index+1)+' / '+length}
@@ -214,10 +239,16 @@ export default function App(){
           </div>
         </div>}
       </main>
-      <dialog className="card" ref={dialog}><div className="stack"><div className="row"><h3>Backup & restore</h3><button className="icon" onClick={()=>dialog.current?.close()}><X/></button></div>
-        <p>Progress and review schedules are saved in this browser.</p>
-        <button onClick={()=>backup(progress)}><Download/> Export Backup JSON</button>
-        <label className="choice"><Upload/> Import Backup JSON<input className="sr-only" type="file" accept=".json" onChange={e=>{const f=e.target.files?.[0];if(f)void restore(f);e.target.value=''}}/></label>
+      <dialog className="card" ref={dialog}><div className="stack"><div className="row"><h3>Backup & restore</h3><button aria-label="Close backup" className="icon" onClick={()=>dialog.current?.close()}><X/></button></div>
+        <p>{current.code} progress lives in this browser. Save a copy before moving to another device.</p>
+        <span className="pill" role="status">{stamp?'Last backed up · '+new Date(stamp).toLocaleString():'Save a backup to protect your latest progress.'}</span>
+        <button className="primary" onClick={stampBackup}><Download/> Download Backup (.json)</button>
+        <button className="drop" onClick={()=>picker.current?.click()} onDragOver={e=>e.preventDefault()} onDrop={e=>{
+          e.preventDefault()
+          const f=e.dataTransfer.files[0]
+          if(f)void restore(f)
+        }}><Upload/> Restore From Backup (.json)<small>Choose a file or drop it here</small></button>
+        <input ref={picker} hidden type="file" accept=".json" onChange={e=>{const f=e.target.files?.[0];if(f)void restore(f);e.target.value=''}}/>
       </div></dialog>
     </div>
   </>

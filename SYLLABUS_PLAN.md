@@ -82,6 +82,7 @@ export type Part = StudyInfo & {
   id: ID
   prompt: string
   origin: "official" | "generated" | "worked" | "extension"
+  originLabel: "Tutorial Exercise" | "Small Group Tutorial" | "Practice Work" | "AI-Generated Extra"
   mockEligible?: boolean
   scope: Scope
   difficulty: Difficulty
@@ -100,6 +101,7 @@ export type Lesson = StudyInfo & {
   id: ID
   week: Week
   title: string
+  keywords?: string[]
   objectives: string[]
   concepts: (StudyInfo & {
     id: ID; title: string; plainEnglish: string; courseRule: string; watchOut: string; notation?: string[]
@@ -128,4 +130,4 @@ All editions use full-width A4 portrait pages with 15 mm margins, selectable tex
 - Mock Exam papers include the time limit, compulsory question count, instructions and numbered tasks. Keep supporting slide references in the mark scheme to preserve closed-book conditions.
 - Use an allowlist of visible question fields. Show only prompts, givens, badges, permitted references, figures and unmarked options. Begin the answer key or mark scheme on a fresh page. Match every ID exactly once and include the highlighted answer, step-by-step why, trap feedback, reasoning and signed marks for each option and the exact slide reference. Check rendered pages, including alignment, breaks, mathematical labels and SVG arrowheads.
 
-Publish all three A4 PDFs and <week>_Offline_Pack.zip to both exports/<week>/ and app/public/downloads/<week>/ before building. Each ZIP must contain exactly that week's three named PDFs at its root. Verify the top-of-week and mock “Offline Version Download” panel by downloading all four files in development and production, comparing bytes and checking ZIP contents. Keep downloads unavailable during an active closed-book attempt. Never use window.print() for offline access.
+Publish all three A4 PDFs and <week>_Offline_Pack.zip to both exports/<week>/ and app/public/downloads/4ccs1fc1/<week>/ before building. Each ZIP must contain exactly that week's three named PDFs at its root. Verify the top-of-week and mock “Offline Version Download” panel by downloading all four files in development and production, comparing bytes and checking ZIP contents. Keep downloads unavailable during an active closed-book attempt. Never use window.print() for offline access.

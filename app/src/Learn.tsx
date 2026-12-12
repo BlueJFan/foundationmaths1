@@ -1,3 +1,4 @@
+import {Explain} from './Prompts'
 import {refName} from './core'
 import {useState,useEffect} from 'react'
 import type {Drawing,StudyInfo,AnimationStep,Lesson} from './types/lesson'
@@ -38,12 +39,13 @@ export function Walkthrough({d,steps}:{d:Drawing;steps:AnimationStep[]}){
     <p aria-live="polite"><MathText text={frame.caption}/></p>
   </div>
 }
-export function Concept({c}:{c:Lesson['concepts'][number]}){
+export function Concept({c,lesson}:{lesson:Lesson;c:Lesson['concepts'][number]}){
   return <article className="card content concept stack">
     <div className="row flex-wrap"><h2>{c.title}</h2><Badge scope={c.scope}/><Refs info={c}/></div>
     <div><h4>In plain words · The 10-second idea</h4><p><MathText text={c.plainEnglish}/></p></div>
     <div className="callout"><h4>The exact course rule</h4><p><MathText text={c.courseRule}/></p>
       {c.notation?.map(n=><p className="mt-2" key={n}><MathText text={n}/></p>)}</div>
+    <Explain lesson={lesson} concepts={[c]}/>
     <Walkthrough d={c.figure} steps={c.animationSteps}/>
     <div className="hint"><strong><TriangleAlert className="inline"/> Watch out </strong><MathText text={c.watchOut}/></div>
   </article>

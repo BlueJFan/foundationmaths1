@@ -1,0 +1,51 @@
+Keep `week_01` completely intact (do NOT delete or regress its verified content or slides). Upgrade the platform architecture, UI, PDF pipeline, and `AGENTS.md` with ALL of the requirements below, and wire `week_01` cleanly into the new structure:
+
+### 1. Multi-Module Architecture Under `4CCS1FC1`
+- Refactor the app so every lesson, mock exam, download pack, and spaced-repetition progress record is organized under a top-level module namespace, starting with **`4CCS1FC1` — Foundations of Computing 1**.
+- Create a clean module registry (e.g., `app/src/modules/index.ts` and `app/src/modules/4ccs1fc1/`) plus a clean **Module Switcher** in the header/home dashboard so I can plug in a second university module later by adding one new module folder without touching core app code.
+- Keep `week_01` registered under `4CCS1FC1` (moving/linking its JSON and downloads cleanly so nothing breaks).
+
+### 2. Easy-to-Access Offline Mode (Top of Every Week)
+- Replace browser `window.print()` buttons with a prominent **"Offline Version Download"** panel right at the **top of every week's page** (and on the `4CCS1FC1` Mock Exams view) with 1-click downloads:
+  - `Revision Guide (PDF)`
+  - `Question Bank & Detailed Solutions (PDF)`
+  - `Mock Exam (PDF)`
+  - `Full Offline Pack (.zip)`
+- Update `scripts/export_pdfs.py` and `scripts/export_mock_exam.py` so exports automatically copy into `app/public/downloads/4ccs1fc1/<week>/` AND build `<week>_Offline_Pack.zip` so downloads work immediately in both `npm run dev` and production builds.
+
+### 3. Easy Progress Backup With a Larger, Prominent Icon
+- Redesign the **Backup & Restore Progress** control so it sits prominently in the main top bar with a **noticeably larger, high-visibility icon** (at least `28px–32px` inside a clear pill button labeled `Backup Progress`) rather than a small secondary button.
+- Clicking it opens a clean, beginner-friendly Backup modal with:
+  - 1-click **Download Backup (.json)** (names file with date, e.g., `revision-studio-backup-YYYY-MM-DD.json`)
+  - 1-click **Restore From Backup (.json)** with drag-and-drop file picker and confirmation summary (showing how many cards/weeks were restored)
+  - Clear status badge showing **Last backed up** time (or a gentle nudge if progress changed since last backup).
+
+### 4. Clear Question Origin Badges + 100% Rich MCQ Rules (`AGENTS.md` + Schema)
+- Add a required `origin` metadata field on every question so students ALWAYS know where a question came from, rendered as a clear color-coded badge in both the web app and PDFs:
+  - `Tutorial Exercise` (with exact ref, e.g., `Tutorial 3 · Q3.2`)
+  - `Small Group Tutorial` (with exact ref, e.g., `SGT 3 · Q1`)
+  - `Practice Work` (with exact ref, e.g., `Practice 3 · Q2`)
+  - `AI-Generated Extra` (extra exam-style practice)
+- Update `week_01` questions with accurate `origin` badges right now (preserving all verified questions/answers).
+- Update `AGENTS.md` so every upcoming week (`week_02`–`week_11`) MUST:
+  - Format **100% of questions as multiple choice** with **5–6+ plausible options** and a strong mix (~40%–50%) of **multi-select ("Select ALL that apply", 2+ correct answers)** and single-select questions.
+  - Include **ALL** official questions from **Practice Work**, **Tutorial Exercises**, and **Small Group Tutorials** + their verified answers (labeled with their exact `origin` badge).
+  - Generate **at least 20–25 fresh `AI-Generated Extra` exam-style MCQs per week** (all mathematically verified by an independent Python script, with step-by-step "Why" solutions, trap feedback on every option, and verified slide references).
+
+### 5. Two Built-In Copyable AI Prompts (Clearly Visible & Explained)
+Add two high-value, zero-API-cost copyable prompt tools directly into the UI:
+1. **"Generate More Questions Like This" Banner (Top of Each Week & Question Bank):**
+   - Place a clear, friendly, impossible-to-miss banner/card near the **top of each week** explaining in plain English: *"Want unlimited extra questions? Copy this ready-made prompt and paste it into ChatGPT, Gemini, or Claude to generate more exam-style MCQs matched to this exact week's syllabus and slide conventions."*
+   - Provide a 1-click **"Copy Question-Generator Prompt"** button (with `Copied!` feedback and an expandable preview) that dynamically builds a complete prompt containing the current module (`4CCS1FC1`), week title, official keywords, course notation rules, `[Not Exam Material]` exclusions, and formatting instructions (5–6+ options, multi-select 2+ correct answers, step-by-step "Why" solutions, trap explanations).
+2. **"Explain This Section Even More Clearly" Button (On Every Concept & Worked Example):**
+   - Add a clearly labeled **"Copy 'Explain Clearly' AI Prompt"** button on **every concept card and every worked example**.
+   - Clicking it copies a tailored, self-contained prompt pre-filled with that exact section's title, plain-English summary, exact course rule/formula, notation conventions, and verified slide reference (`sourceFile` + slide numbers + slide title), instructing any AI assistant to break the concept down even more simply using intuitive analogies, step-by-step examples, and a quick check question without contradicting the lecturer's definitions.
+
+### 6. Multiple Mock Exams Support (Per-Week + Multiple Full-Module Mocks)
+- Upgrade the Mock Exam view under `4CCS1FC1` so it supports **multiple selectable Mock Exams** (e.g., per-week mini/full mocks PLUS **Full-Module Mock Exam 1** and **Full-Module Mock Exam 2**, each with 10 compulsory non-overlapping exam-scope problem-solving questions, 120-minute timer, instant grading, weak-topic slide links, and downloadable offline PDFs + mark schemes).
+- Update `scripts/export_mock_exam.py` to support exporting named multi-week mock exams (e.g., `--name mock_exam_1`, `--seed 101`, `--exclude-ids ...`) into `app/public/downloads/4ccs1fc1/mocks/` so Mock Exam 1 and Mock Exam 2 never repeat the same questions.
+
+### 7. Verify Everything Before Stopping
+- Re-export `week_01` PDFs + Offline Pack ZIP into `app/public/downloads/4ccs1fc1/week_01/`.
+- Run `npm.cmd --prefix app run build`, lint, automated tests, and verify in the browser that:
+  - `4CCS1FC1` module view, `week_01` content, larger Backup Progress icon + export/import flow, top Offline Version Download links, question origin badges, and both copyable AI prompt buttons work cleanly with zero errors.

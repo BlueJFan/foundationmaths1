@@ -1,3 +1,4 @@
+import {Origin} from './Origin'
 import {refName} from './core'
 import {useLayoutEffect,useRef} from 'react'
 import type {Lesson,Part,ResponseSpec,StudyInfo} from './types/lesson'
@@ -63,7 +64,7 @@ function Notes({l}:{l:Lesson}){
         <PrintRefs info={c}/>
       </article></div>})),
       ...tasks(l).filter(t=>t.activity.role==='worked').map(({activity:a,part:p})=>({scope:p.scope,card:<div key={p.id}><article>
-        <h2>Worked example · {p.id} <small>~{p.estimatedMinutes} min</small> <Badge scope={p.scope}/></h2>
+        <h2>Worked example · {p.id} <small>~{p.estimatedMinutes} min</small> <Badge scope={p.scope}/> <Origin part={p}/></h2>
         <div className="duo"><div><b><M text={a.givens}/></b><p><M text={p.prompt}/></p></div>{a.figure&&<Figure d={a.figure}/>}</div>
         <Blank r={p.response}/>
         <Solution part={p} printing/>
@@ -82,11 +83,11 @@ function Notes({l}:{l:Lesson}){
   </>
 }
 
-function Bank({list,mock,l}:{list:Task[];mock:boolean;l:Lesson}){
+function Bank({list,mock,l,title}:{title:string;list:Task[];mock:boolean;l:Lesson}){
   const label=(i:number)=>mock?'Q'+(i+1):list[i].part.id
   const marks=list.map(t=>grade(t.part.response,{}).max)
   const cover=mock?<div className="cover">
-    <h1>4CCS1FC1 · Mock Exam</h1>
+    <h1>{title}</h1>
     <b>{examMinutes(list.length)} minutes　 /　 {list.length} compulsory questions　 /　 {marks.reduce((n,m)=>n+m,0)} marks</b>
     <p>Closed book. Answer every question. Mark one circle for Single Answer. Tick all and only the correct boxes for Select ALL that apply. Wrong choices lose marks within that question, down to zero. No written proofs.</p>
   </div>:<div><h1>Question Bank <small>~{l.practiceMinutes} min</small></h1><p>{l.title} · {list.length} questions · Check your answers after the final question.</p></div>
@@ -99,7 +100,7 @@ function Bank({list,mock,l}:{list:Task[];mock:boolean;l:Lesson}){
         return <div key={key(t)} data-question={key(t)}>
           {!i&&cover}
           {!mock&&(!i||tier(list[i-1])!==tier(t))&&<h3>{groups[tier(t)]}</h3>}
-          <article><header><b>{label(i)}</b> <M text={a.givens}/> <Badge scope={p.scope}/>
+          <article><header><b>{label(i)}</b> <M text={a.givens}/> <Badge scope={p.scope}/> <Origin part={p}/>
             {!mock&&<small>{p.difficulty}</small>}<small>~{p.estimatedMinutes} min</small>
             {mock&&<b>{marks[i]} mk</b>}</header>
             <div className={figure?'duo':''}><div><p><M text={p.prompt}/></p>
@@ -114,7 +115,7 @@ function Bank({list,mock,l}:{list:Task[];mock:boolean;l:Lesson}){
       {list.map(({part:p},i)=><div data-key={key(list[i])} key={key(list[i])}>
         {!i&&<h1>{mock?'Full Mark Scheme & Step-by-Step Why':'Answer Key · Detailed Solutions'}</h1>}
         <article>
-          <header><b>{label(i)}</b> <M text={list[i].activity.givens}/> <Badge scope={p.scope}/><small>~{p.estimatedMinutes} min</small>{mock&&<b>{marks[i]} mk</b>}</header>
+          <header><b>{label(i)}</b> <M text={list[i].activity.givens}/> <Badge scope={p.scope}/> <Origin part={p}/><small>~{p.estimatedMinutes} min</small>{mock&&<b>{marks[i]} mk</b>}</header>
           <Solution part={p} printing/>
           {mock&&<p className="marks">Add the signed marks of selected options only. Minimum 0.</p>}
         </article>
@@ -142,7 +143,7 @@ function breaks(heights:number[],capacity:number,bank:boolean,headings:boolean[]
   return end
 }
 
-function paginate(source:HTMLElement,output:HTMLElement,title:string){
+function paginate(source:HTMLElement,output:HTMLElement,title:string,code:string){
   output.replaceChildren()
   for(const chapter of source.querySelectorAll<HTMLElement>('section[data-chapter]')){
     const blocks=Array.from(chapter.children)
@@ -156,7 +157,7 @@ function paginate(source:HTMLElement,output:HTMLElement,title:string){
       sheet.className='sheet'
       const header=document.createElement('div')
       header.className='running'
-      header.textContent='REVISION STUDIO    /    4CCS1FC1'
+      header.textContent='REVISION STUDIO    /    '+code
       const label=document.createElement('b')
       label.textContent=chapter.dataset.chapter!
       header.append(label)
@@ -194,7 +195,7 @@ function paginate(source:HTMLElement,output:HTMLElement,title:string){
   if(new Set(questions).size!==questions.length||JSON.stringify(questions)!==JSON.stringify(ids('data-key')))throw Error('Answer key mismatch')
 }
 
-export function Print({lesson,edition,ready,fail,paper}:{lesson:Lesson;edition:Edition;ready:()=>void;fail:(error:string)=>void;paper?:Task[]}){
+export function Print({lesson,edition,ready,fail,paper,code,title}:{code:string;title:string;lesson:Lesson;edition:Edition;ready:()=>void;fail:(error:string)=>void;paper?:Task[]}){
   const source=useRef<HTMLDivElement>(null),out=useRef<HTMLDivElement>(null)
   useLayoutEffect(()=>{
     let live=true
@@ -202,16 +203,16 @@ export function Print({lesson,edition,ready,fail,paper}:{lesson:Lesson;edition:E
     document.fonts.ready.then(()=>{
       if(!live)return
       try {
-        paginate(source.current!,out.current!,edition==='mock'?'Foundations of Computing I':lesson.title)
+        paginate(source.current!,out.current!,edition==='mock'?title:lesson.title,code)
         ready()
       }catch(err){fail(String(err))}
     })
     return ()=>{live=false}
-  },[edition,lesson,ready,fail,paper])
+  },[edition,lesson,ready,fail,paper,code,title])
   const mock=edition==='mock'
   const list=mock?paper!:tasks(lesson).filter(t=>t.activity.role==='practice').sort((a,b)=>tier(a)-tier(b))
   return <div className="print-root">
-    <div ref={source} className="manuscript">{edition==='notes'?<Notes l={lesson}/>:<Bank list={list} mock={mock} l={lesson}/>}</div>
+    <div ref={source} className="manuscript">{edition==='notes'?<Notes l={lesson}/>:<Bank title={title} list={list} mock={mock} l={lesson}/>}</div>
     <div ref={out} className="pages"/>
   </div>
 }

@@ -9,9 +9,10 @@ from zipfile import ZipFile
 root=Path(__file__).resolve().parents[1] / 'app/dist'
 with sync_playwright() as pw:
     b=pw.chromium.launch()
-    p=b.new_page()
+    p=b.new_page(permissions=['clipboard-read','clipboard-write'])
     p.set_default_timeout(6000)
     errors=[]
+    p.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.on('dialog',lambda d:d.accept())
     if len(sys.argv)>1:
@@ -31,7 +32,6 @@ with sync_playwright() as pw:
     assert 'Demo' not in body()
     p.locator('select[aria-label="Select lesson"]').select_option('week_01')
     def downloads():
-        p.get_by_text('Offline Version Download',exact=True).click()
         links=p.locator('.downloads a')
         assert links.count()==4
         files={}
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
             file=dl.suggested_filename
             data=dl.path().read_bytes()
             assert data==(root.parents[1]/'exports/week_01'/file).read_bytes()
-            assert data==(root.parent/'public/downloads/week_01'/file).read_bytes()
+            assert data==(root.parent/'public/downloads/4ccs1fc1/week_01'/file).read_bytes()
             if file.endswith('.pdf'):
                 assert data.startswith(b'%PDF')
                 files[file]=data
@@ -50,9 +50,18 @@ with sync_playwright() as pw:
                 with ZipFile(dl.path()) as z:
                     assert len(files)==3 and set(files)==set(z.namelist())
                     assert all(z.read(n)==v for n,v in files.items())
-        p.get_by_text('Offline Version Download',exact=True).click()
     downloads()
     print('Verified all four downloads')
+    assert '4CCS1FC1' in body()
+    def copied(label):
+        click(label)
+        p.get_by_text('Copied!',exact=True).first.wait_for()
+        return p.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')
+    prompt=copied('Copy Question-Generator Prompt')
+    assert all(term in prompt for term in ['4CCS1FC1','Sets','Russell','[Not Exam Material]','Select ALL','Why'])
+    p.locator('.generator summary').click()
+    assert p.locator('.generator pre').text_content()==prompt
+    p.locator('.generator summary').click()
     click('Open Quick Learn')
     assert 'Russell' not in body()
     click('Play')
@@ -63,6 +72,8 @@ with sync_playwright() as pw:
     assert 'Russell' in body()
     for i in range(11):
         p.locator('aside button').nth(i).click()
+        explanation=copied("Copy 'Explain Clearly' AI Prompt")
+        assert 'Lecture_slides_week_1.pdf' in explanation and 'Slides ' in explanation
         if i>=9:
             assert p.locator('fieldset input').count()>=5
             p.locator('fieldset input').first.check()
@@ -81,14 +92,28 @@ with sync_playwright() as pw:
     click('Exam Only')
     p.locator('aside button').last.click()
     p.locator('.choice input[type=checkbox]').first.check()
-    click('Backup and restore')
-    with p.expect_download() as dl:click('Export Backup JSON')
+    assert p.locator('.backup svg').bounding_box()['width']>=28
+    click('Backup Progress')
+    with p.expect_download() as dl:click('Download Backup (.json)')
+    assert dl.value.suggested_filename.startswith('revision-studio-backup-20')
+    assert 'Last backed up' in body()
     data=dl.value.path().read_bytes()
     assert json.loads(data)['keywords']['week_01/listing']
     p.locator('input[type=file]').set_input_files(dict(name='backup.json',mimeType='application/json',buffer=data))
-    p.get_by_text('Backup restored.').wait_for()
+    p.get_by_text('Backup restored.',exact=False).wait_for()
+    assert json.loads(data)['module']=='4CCS1FC1'
+    click('Backup Progress')
+    p.locator('.drop').evaluate('''(el, text) => {
+      const dataTransfer=new DataTransfer()
+      dataTransfer.items.add(new File([text],'progress.json',{type:'application/json'}))
+      el.dispatchEvent(new DragEvent('drop',{dataTransfer,bubbles:true}))
+    }''',data.decode())
+    p.locator('dialog').wait_for(state='hidden')
+    assert 'Backup restored.' in body()
     nav('Practice')
     p.locator('aside button').filter(has_text='T1.8 ·').click()
+    assert 'Tutorial Exercise · Tutorial 1 · Q1.8' in body()
+    assert copied('Copy Question-Generator Prompt')==prompt
     assert 'Select ALL that apply' in body()
     boxes=p.locator('fieldset input[type=checkbox]')
     assert boxes.count()==6
@@ -115,6 +140,10 @@ with sync_playwright() as pw:
     nav('Mock Exam')
     assert '120 minutes' in body()
     downloads()
+    for n in (1,2):
+        click(f'Full-Module Mock Exam {n}')
+        with p.expect_download() as event:p.locator('.papers a').click()
+        assert event.value.path().read_bytes()==(root.parent/'public/downloads/4ccs1fc1/mocks'/f'mock_exam_{n}_Mock_Exam.pdf').read_bytes()
     click('Start timed mock')
     assert p.locator('.examnav button').count()==11
     click('10')
@@ -139,6 +168,8 @@ with sync_playwright() as pw:
     p.evaluate("Date.now = ((t)=>()=>t+7201000)(Date.now())")
     p.get_by_text('Time’s up',exact=False).wait_for()
     assert p.locator('.score').inner_text().startswith('0 /')
+    p.locator('.callout button').filter(has_text='Quick Learn').first.click()
+    p.locator('.concept').wait_for()
     assert not errors,errors
     print('mock, reload, compulsory responses, submission, references and timeout passed')
     b.close()

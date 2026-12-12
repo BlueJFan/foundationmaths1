@@ -23,10 +23,10 @@ export function eligible({part, activity, lesson}: Task, full=false) {
   return full || (visible(part.scope,false) &&
     activity.conceptIds.every(id => lesson.concepts.find(c=>c.id===id)?.scope === 'unmarked'))
 }
-export function shuffle<T>(list: T[]) {
+export function shuffle<T>(list: T[],random=Math.random) {
   const copy = [...list]
   for(let i=copy.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1))
+    const j = Math.floor(random()*(i+1))
     ;[copy[i],copy[j]] = [copy[j],copy[i]]
   }
   return copy
@@ -35,10 +35,10 @@ export const mockEligible=(t:Task)=>eligible(t)&&t.activity.role==='practice'&&t
 export const multiple=(r:ResponseSpec)=>r.accepted.length>1
 export const selectionLabel=(r:ResponseSpec)=>multiple(r)?'Select ALL that apply':'Single Answer'
 
-export function exam(lessons: Lesson[]) {
-  const pools=shuffle(lessons).map(l=>shuffle(tasks(l).filter(mockEligible)))
+export function exam(lessons: Lesson[],random=Math.random,exclude:string[]=[]) {
+  const pools=shuffle(lessons,random).map(l=>shuffle(tasks(l).filter(t=>mockEligible(t)&&!exclude.includes(key(t))&&!exclude.includes(t.part.id)),random))
   const selected:Task[]=[]
-  const multiTarget=4+Math.floor(Math.random()*2)
+  const multiTarget=4+Math.floor(random()*2)
   while(selected.length<10&&pools.some(p=>p.length)){
     for(const pool of pools){
       if(!pool.length||selected.length===10)continue

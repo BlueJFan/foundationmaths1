@@ -35,7 +35,7 @@ Assert complete source coverage, correct scope, real slide headings and numbers,
 
 ## 5. Register, render and test
 
-Write app/src/lessons/<week>.json using app/src/types/lesson.ts. Register it in app/src/lessons/index.ts alongside existing lessons. Substitute the requested week in the following commands.
+Write app/src/lessons/<week>.json using app/src/types/lesson.ts. Register its relative path in app/src/modules/4ccs1fc1/module.json alongside existing lessons. The registry and app/src/lessons/index.ts discover these automatically. Substitute the requested week in the following commands.
 
     .\.venv\Scripts\python.exe scripts\export_pdfs.py app/src/lessons/week_06.json
     .\.venv\Scripts\python.exe scripts\export_mock_exam.py app/src/lessons/week_06.json
@@ -43,8 +43,15 @@ Write app/src/lessons/<week>.json using app/src/types/lesson.ts. Register it in 
     npm.cmd --prefix app run lint
     npm.cmd --prefix app test
 
-Publish all three A4 PDFs and <week>_Offline_Pack.zip to both exports/<week>/ and app/public/downloads/<week>/ before building. Each ZIP must contain exactly that week's three named PDFs at its root. Verify the top-of-week and mock “Offline Version Download” panel by downloading all four files in development and production, comparing bytes and checking ZIP contents. Keep downloads unavailable during an active closed-book attempt. Never use window.print() for offline access.
+Publish all three A4 PDFs and <week>_Offline_Pack.zip to both exports/<week>/ and app/public/downloads/4ccs1fc1/<week>/ before building. Each ZIP must contain exactly that week's three named PDFs at its root. Verify the top-of-week and mock “Offline Version Download” panel by downloading all four files in development and production, comparing bytes and checking ZIP contents. Keep downloads unavailable during an active closed-book attempt. Never use window.print() for offline access.
 
 The mock exporter accepts multiple selected lesson paths or no paths for all registered weeks. Check all three A4 PDFs under exports/<week>/. Render at least 2–3 representative pages per PDF to PNG and inspect them visually. Include the page-one timed review plan, single final exam cheat sheet, dense question pages and separate key or mark scheme. Check diagrams, text collisions, labels, subscripts, option spacing, slide badges, and page breaks. Aim for 2–3 cards per question page. Keep exclusions last and visibly badged. Match every question ID to a single key entry. No solutions or hidden hints may reach exam pages.
 
 Check dashboard navigation, Quick Learn, Exam Only vs Full Week, keywords, backups, the four live review intervals and queue. Test the 10-question closed-book mock, navigator, timeout, no hints before submission, zero-floor marking, detailed why and weak-topic references. Fix errors and rerun. Report coverage, generated count, source discrepancies, test results and all output paths. Never claim verification for unchecked content.
+
+## Module and assessment release checks
+
+- For week_02 through week_11 require 100% rich MCQs. Include every official Practice Work, Tutorial Exercise and Small Group Tutorial part with verified answers. Add 20–25 or more fresh in-scope AI-Generated Extra questions per week. Independently verify every choice in Python. Require 5–6 or more plausible options, 40–50% Select ALL that apply with at least two accepted IDs in both the complete bank and new set, step-by-step Why solutions, trap feedback on every option and verified slide references.
+- Include the official keywords in lesson.keywords. Populate origin and originLabel on every part. Use Tutorial Exercise, Practice Work or Small Group Tutorial with origin official and the original worksheet PDF and exact subpart in the first question reference. Use AI-Generated Extra for original generated material, including studio worked examples and extensions. Preserve their distinct origin codes. Verify the displayed sheet number and question in the app and PDFs.
+- Scope browser progress, exam sessions, paper manifests, backups and download URLs by module. A new module lives in app/src/modules/<lowercase-code>/ with module.json containing code, name and lessons (relative paths such as lessons/week_01.json). Put lesson files in its lessons directory. Pass --module <lowercase-code> to both exporters. The FC1 registry links its original lesson files.
+- Export the weekly pack before building. Check exports/4ccs1fc1/<week>/ and its compatibility copy in exports/<week>/. Refresh named papers with scripts/export_mock_exam.py --name mock_exam_1 --seed 101 and --name mock_exam_2 --seed 202. Pass --exclude-ids with space-separated lesson/part IDs for extra exclusions. Commit generated papers/*.json and the matching downloads under app/public/downloads/4ccs1fc1/mocks/. Check ten distinct eligible questions per named paper, no overlap and matching app/PDF order. Verify actual week coverage, prompt preview and clipboard text, dated backup and confirmed restore in both development and production.
