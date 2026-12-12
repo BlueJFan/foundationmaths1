@@ -35,7 +35,7 @@ footer.running{position:absolute;width:100%;bottom:0;border:0;border-top:1px sol
 .print-root .columns{columns:2;column-gap:4mm;font-size:10pt}
 .print-root .columns article{display:inline-block;width:100%;padding:3mm}
 .print-root .columns h2{font-size:12pt}
-.print-root .columns small{font-size:10pt;display:block;background:none;padding:1mm 0}
+.print-root .columns small{font-size:10pt;display:block;background:none;padding:1mm 0;white-space:normal;overflow-wrap:anywhere}
 .print-root .columns .figure{max-height:26mm}
 .print-root article header{display:flex;gap:2mm;align-items:center;border-bottom:1px solid #cdd6e4;font-weight:650;padding-bottom:2mm;margin-bottom:1mm}
 .print-root header b{color:#4635ae}

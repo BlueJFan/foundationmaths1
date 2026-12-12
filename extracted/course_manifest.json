@@ -664,7 +664,8 @@
         "pages": 2,
         "text_path": "extracted/week_09/Small_group_tutorial_exercises_week_9.md",
         "visual_pages": [
-          "extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_02.png"
+          "extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_02.png",
+          "extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_01.png"
         ],
         "is_keywords": false
       },
@@ -683,7 +684,9 @@
         "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 9 (30 Nov-4 Dec)\\Solutions_to_small_group_tutorial_exercises_week_9.pdf",
         "pages": 3,
         "text_path": "extracted/week_09/Solutions_to_small_group_tutorial_exercises_week_9.md",
-        "visual_pages": [],
+        "visual_pages": [
+          "extracted/week_09/pages/Solutions_to_small_group_tutorial_exercises_week_9/page_01.png"
+        ],
         "is_keywords": false
       },
       {
