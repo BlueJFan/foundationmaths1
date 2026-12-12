@@ -89,12 +89,14 @@ test('published papers are eligible, distinct and reproduce the online question 
     const file=new URL('./src/modules/4ccs1fc1/papers/'+name+'.json',import.meta.url)
     const {ids}=JSON.parse(await readFile(file,'utf8'))
     assert.equal(ids.length,10)
+    assert.equal(new Set(ids).size,10)
     const list=ids.map(id=>eligible.find(t=>t.lesson.id+'/'+t.part.id===id))
     assert.ok(list.every(Boolean))
     const weeks=[...new Set(list.map(t=>t.lesson.id))].sort()
-    assert.deepEqual(weeks,name.startsWith('week_')?[name]:lessons.map(l=>l.id).sort().slice(0,10))
+    if(name.startsWith('week_'))assert.deepEqual(weeks,[name])
+    else assert.equal(weeks.length,10)
     assert.ok([4,5].includes(list.filter(t=>multiple(t.part.response)).length))
-    for(const id of ids){
+    if(name.startsWith('mock_exam_'))for(const id of ids){
       assert.ok(!seen.has(id))
       seen.add(id)
     }

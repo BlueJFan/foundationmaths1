@@ -239,6 +239,7 @@ export default function App(){
           <button aria-pressed={!selectedExam} onClick={()=>newPaper(exam(lessons))}>Shuffle all weeks</button></div>
           <p>Coverage · {[...new Set(paper.map(t=>label(t.lesson.week)+' · '+t.lesson.title))].join(', ')}</p>
           {selectedExam&&<a download href={downloadRoot+(selectedExam.week?selectedExam.id:'mocks')+'/'+selectedExam.id+'_Mock_Exam.pdf'}>{selectedExam.title} · PDF &amp; mark scheme</a>}
+          <a download href={downloadRoot+'mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip'}>All 11 Weeks Offline Bundle (.zip)</a>
         </section>}
         {message&&<div className="row callout" role="status">{message}<button onClick={()=>msg('')}><X/></button></div>}
         {home&&<div className="stack dashboard">

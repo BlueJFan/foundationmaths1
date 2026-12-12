@@ -1139,7 +1139,7 @@ def build_sgt_parts():
     # Q6 uses the exact Week 9 SGT Q5 DFA and the Week 11 input words.
     m6=make_dfa(["x","y","z"],["0","1"],"x",["z"],
         {"x":{"0":"z","1":"y"},"y":{"0":"z","1":"z"},"z":{"0":"z","1":"z"}})
-    m6fig=make_machine_figure(m6,{"x":(160,500),"y":(500,500),"z":(840,500)},
+    m6fig=make_machine_figure(m6,positions={"x":(150,500),"y":(500,250),"z":(850,500)},
         alt="Week 9 SGT Question 5 automaton: x initial; z favourable; 0 takes x to z; 1 takes x to y; both symbols lead y to z; z loops on both.")
     trace6={"1101":(["x","y","z","z","z"],True),
             "010100":(["x","z","z","z","z","z","z"],True),
@@ -1736,7 +1736,9 @@ def build_lesson():
         if fig and steps is None: steps=figure_animation(fig)
         if fig: validate_animation(fig,steps)
         source_givens=data.get("givens")
-        if not source_givens:
+        if len(parts)==1 and source_givens==parts[0]["prompt"]:
+            source_givens=None
+        if source_givens is None:
             if group.startswith("mock-"):
                 source_givens="Official Mock Quiz source question; use its displayed givens and read-only diagram or table."
             elif group.startswith("sgt-q2a"):
@@ -1745,6 +1747,8 @@ def build_lesson():
                 source_givens="The Week 9 SGT Question 5 DFA, reconstructed from its original page."
             elif group.startswith("sgt-"):
                 source_givens="Official Small Group Tutorial task; use the displayed givens and read-only diagram."
+            elif group.startswith("extra-"):
+                source_givens=""
             else: source_givens="Official source task."
         act=activity("activity-"+group,"Revision concepts",data["concepts"],source_givens,parts,refs,
                      figure=fig,animation=steps,role="worked" if is_worked else "practice",minutes=minutes)

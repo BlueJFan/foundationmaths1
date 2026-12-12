@@ -16,10 +16,21 @@ Week 01 was already compiled. Its workspace snapshot is listed below. Original c
 | week_10 | 84cd72d247240958ef754f3af014c8a8d982986d | 23 | 24 | 23 / 47 |
 | week_11 | 74d7361c92cf9e415a7de4a199f94623630f42db | 35 | 24 | 28 / 59 |
 
-Week 11 is compiled, verified, and committed. Remaining: Part B (Reading Week, two full-module mocks, and the complete offline bundle).
+STATUS: ALL_COMPLETE
 Later syllabus weeks outside this request — none.
 
-NEXT_WEEK_TO_RUN: part_b_reading_week
+NEXT_WEEK_TO_RUN: complete
+
+Week 11 received a final print correction in the release commit: the Week 9 DFA now has distinct, readable transition paths, and repeated generated prompt text is not printed twice. Its verifier and PDFs were rerun.
+
+## Reading Week and full-module release
+
+- Reading Week source audit: [audits/reading_week_2_6_nov.md](audits/reading_week_2_6_nov.md). All eight rendered solution pages were inspected. It adds no unique exam rule or uncovered topic, so no lesson was added. The source's equal-prior assumption for Q9 is documented.
+- Mock Exam 1 (seed 101): 10 distinct weeks, 5 multi-select questions; Weeks 1, 2, 3, 5, 6, 7, 8, 9, 10, 11.
+- Mock Exam 2 (seed 202): 10 distinct weeks, 4 multi-select questions; Weeks 1, 2, 4, 5, 6, 7, 8, 9, 10, 11. Week 3 IDs were excluded from this seeded draw so Week 4 appears in the pair; the two papers have zero overlap and together cover all 11 weeks.
+- Paper PDFs: [Mock Exam 1](exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf) · [Mock Exam 2](exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf). Published copies are in `app/public/downloads/4ccs1fc1/mocks/`.
+- Full bundle: [13-file ZIP](exports/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip), with an identical public copy at `app/public/downloads/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip`.
+- Final validation: app build, lint, all 9 tests, paper checks, mock/bundle verifier, and production Chromium audits at 1440×900, 820×1024, and 390×844 passed. Each browser audit checked 47 offline links with zero errors. Development downloads matched exported and published bytes; the active mock showed no downloads. PDF pages and final app screenshots were visually inspected.
 
 Source coverage and discrepancies are in audits/week_NN.md for the newly compiled weeks. Week 02 corrects the sign in Tutorial 2.7 case 4. Week 11 documents that Mock Quiz 2 Q2 solutions mis-mark (e,h); the inspected Hasse diagram and independent verifier confirm the path e→g→d→h. Week 9 SGT diagram corrections are documented in its audit. Week 11 build, lint, all 9 tests, and production Chromium audits at 1440×900, 820×1024, and 390×844 passed; development and production downloads matched byte-for-byte. The bundle size advisory is non-fatal.
 

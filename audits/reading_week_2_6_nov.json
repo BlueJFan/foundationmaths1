@@ -1,0 +1,24 @@
+{
+  "sourceFile": "Solutions_to_midterm_practice_quiz.pdf",
+  "sourcePath": "C:/Users/webit/Downloads/4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)/Reading week (2-6 Nov)/Solutions_to_midterm_practice_quiz.pdf",
+  "pageCount": 8,
+  "markdownRead": "extracted/reading_week_2_6_nov/Solutions_to_midterm_practice_quiz.md",
+  "renderedPages": [
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_01.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_02.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_03.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_04.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_05.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_06.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_07.png",
+    "extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_08.png"
+  ],
+  "visualPagesInspected": 8,
+  "uncoveredGuidance": [],
+  "addedLesson": false,
+  "notes": [
+    "Existing Weeks 1-6 and Week 11 material cover all reviewed techniques and exam rules.",
+    "Reading Week Q8 contains a minor prose typo: \"no not use\".",
+    "Q9 explicitly supplies equal spam and not-spam priors; use 1/2 despite training-set counts."
+  ]
+}
