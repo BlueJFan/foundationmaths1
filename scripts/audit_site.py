@@ -153,7 +153,7 @@ def contrast_js():
       const linear=value=>{value/=255;return value<=.04045?value/12.92:Math.pow((value+.055)/1.055,2.4)};
       const luminance=color=>.2126*linear(color[0])+.7152*linear(color[1])+.0722*linear(color[2]);
       const issues=[];
-      const selector='.studio small,.studio .muted,.studio .prompt,.studio .meta,.studio .meta *, .studio .pill,.studio .badge,.studio .crumb,.studio .actions,.studio .ghost';
+      const selector='.studio small,.studio .muted,.studio .prompt,.studio .meta,.studio .meta *, .studio .pill,.studio .badge,.studio .crumb,.studio .actions,.studio .ghost,.offline-indicator';
       for(const element of document.querySelectorAll(selector)){
         if(!element.getClientRects().length)continue;
         const ownText=[...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join(' ').trim();
@@ -185,8 +185,24 @@ def test_contrast_modes(page, errors, where):
             toggle.click()
             page.wait_for_function("Boolean(document.querySelector('.studio.dark')) === "+("true" if dark else "false"))
             page.wait_for_timeout(200)
-        for finding in page.evaluate(contrast_js()):
-            issue(errors, where, f"contrast {'dark' if dark else 'light'} {finding['ratio']}:1 < {finding['threshold']}:1 for {finding['selector']} text {finding['text']!r} on {finding['background']}")
+        injected_status = page.evaluate("""() => {
+          if (document.querySelector('.offline-indicator')) return false;
+          const status = document.createElement('span');
+          status.className = 'offline-indicator';
+          status.textContent = 'Offline';
+          status.style.position = 'fixed';
+          status.style.top = '0';
+          status.style.left = '0';
+          status.dataset.contrastFixture = 'true';
+          document.querySelector('.topbar').append(status);
+          return true;
+        }""")
+        try:
+            for finding in page.evaluate(contrast_js()):
+                issue(errors, where, f"contrast {'dark' if dark else 'light'} {finding['ratio']}:1 < {finding['threshold']}:1 for {finding['selector']} text {finding['text']!r} on {finding['background']}")
+        finally:
+            if injected_status:
+                page.locator('[data-contrast-fixture="true"]').evaluate('(element) => element.remove()')
     if (page.locator(".studio.dark").count() > 0) != original_dark:
         toggle.click()
 

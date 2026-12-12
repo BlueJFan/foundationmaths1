@@ -4,7 +4,7 @@ The six manuscripts and 22 images agree on the task coverage. The printed alphab
 
 All five T10.5 conditions are now explicit. Shortest triples include all valid ties. The generated equivalence choices use alternative constructions instead of cosmetic parentheses. G10-16 tests both endpoints and G10-24 combines even parity with a fixed suffix. The two flagged pairs originally had different languages. The revisions address repetitive practice.
 
-The verifier reconstructs the solution-page NFAs for T10.7(a–c), re-parses displayed candidate tables and performs product searches. It covers the generated G10-01 through G10-24 range explicitly. All 49 parts, 247 options and 1,632 masks passed. Learn takes an estimated 66 minutes, practice 321 and the weekly mock 72. Samples included notes 1/4/7, workbook 1/9/25/47 and mock 1/4/5. The shared answer separator was corrected and both affected packs reissued.
+The verifier reconstructs the solution-page NFAs for T10.7(a–c), re-parses displayed candidate tables and performs product searches. It covers the generated G10-01 through G10-24 range explicitly. The verifier checks 49 practice parts and 1,632 selection masks. Together with two worked examples, the lesson has 263 options across its response parts. Learn takes an estimated 66 minutes, practice 343 and the weekly mock 72. Samples included notes 1/4/7, workbook 1/9/25/47 and mock 1/4/5. The shared answer separator was corrected and both affected packs reissued.
 
 ## Earlier compilation record
 

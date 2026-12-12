@@ -7928,7 +7928,7 @@
         "tree_review"
       ],
       "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -7969,7 +7969,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -21578,8 +21578,8 @@
     }
   ],
   "readingMinutes": 67,
-  "practiceMinutes": 402,
-  "estimatedMinutes": 469,
+  "practiceMinutes": 403,
+  "estimatedMinutes": 470,
   "sourceRefs": [
     {
       "sourceFile": "Lecture_slides_week_9.pdf",

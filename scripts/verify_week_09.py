@@ -2049,5 +2049,17 @@ for w in ('abb','abbbb','aabb'):
     solutions={tuple(re.findall(r'\((\w+), (\w+)\)',line)) for line in TS.splitlines() if line.startswith(f'(s, {w})')}
     assert solutions=={tuple((state,show(w[idx:])) for state,idx in path) for path in all_runs(t95,w)}
 
+# The official tree question presents twenty candidate answers. Four minutes
+# allows time to inspect the diagram and compare the listed child sets.
+for activity in lesson['activities']:
+    for part in activity['parts']:
+        if part['id']=='S9.1(d)':
+            part['estimatedMinutes']=4
+    activity['estimatedMinutes']=sum(part['estimatedMinutes'] for part in activity['parts'])
+lesson['readingMinutes']=sum(concept['estimatedMinutes'] for concept in lesson['concepts'])
+lesson['readingMinutes']+=sum(activity['estimatedMinutes'] for activity in lesson['activities'] if activity['role']=='worked')
+lesson['practiceMinutes']=sum(activity['estimatedMinutes'] for activity in lesson['activities'] if activity['role']=='practice')
+lesson['estimatedMinutes']=lesson['readingMinutes']+lesson['practiceMinutes']
+
 if __name__=='__main__':
     finish(EXPECTED_OFFICIAL,oracle)
