@@ -4,6 +4,12 @@ Generated: 2026-12-12T20:41:01+00:00
 Scope: inspect, quote, measure, and map. This pass did not edit lessons, answers, mock papers, exported PDFs, or ZIPs.
 Limit: regex and PDF extraction findings are candidates for Astra to verify against source PDFs/PNGs and independent mathematics; they are not asserted errors.
 
+## Current dashboard and navigation addendum (2026-12-12)
+
+The D4 dashboard screenshots and dashboard-stack note below are historical M4 evidence. This addendum supersedes that note. The current Dashboard uses a concise heading, compact Readiness strip above the 11-week grid, All-Weeks Cheat Sheet link, and collapsed-by-default AI prompt banner. The top Week dropdown opens the selected week in Quick Learn from Dashboard and preserves the current study tab when switching weeks; Dashboard does not show a stale Practice count. The 820x1024 top mode labels stay on one line.
+
+Verification after this change: production build passed with no chunk over 500 kB (largest weekly JavaScript chunk 348.31 kB); lint passed; Node tests 13/13 and Vitest tests 10/10 passed. `scripts/audit_site.py` passed all 11 registered weeks at 1440x900 and 820x1024 with zero errors in each run and 47 unique offline links checked. The regression selects Week 4 from Dashboard, confirms the week grid disappears, checks direct Quick Learn entry and smooth return to the top, checks there is no sprint/mistake UI or loader text, verifies Week 4 Practice count against its 49 question parts, and confirms the badge is hidden on Dashboard. Lesson JSON, answers, mock papers, and exported PDFs/ZIPs were not changed.
+
 ## Executive red-flag counts
 
 | Area | Count | Evidence |
@@ -5904,7 +5910,7 @@ PDF text extraction parity is a diagnostic only; image-based or clipped IDs need
 
 ## D. Website and PDF design audit
 
-Production bundle served from `app/dist` with Playwright Chromium. Three viewport runs: 1440×900 desktop, 1280×720 laptop, and 820×1024 tablet. Each was tested in isolated browser storage with a deliberately seeded missed/flagged card so the Mistake Bank/Review states are visible. No source lesson file was edited.
+Production bundle served from `app/dist` with Playwright Chromium. Three viewport runs: 1440×900 desktop, 1280×720 laptop, and 820×1024 tablet. Each was tested in isolated browser storage with a deliberately seeded missed/flagged card so the readiness and Review states are visible. No source lesson file was edited.
 Captured view screenshots: **66**; browser errors, request failures, or console errors: **0**.
 
 ### D1. Automated shell geometry and contrast sample
@@ -6052,10 +6058,10 @@ Lowest sampled computed contrast ratios (sampling is limited to visible text com
 Temporary captures live under `tmp/design_audit/` and must be removed after review.
 ### D4. Visual findings to fix
 
-- **P1 — 820×1024 header mode labels wrap.** Component: `app/src/App.tsx` `.topbar nav button`; stylesheet: `app/src/studio.css` rules under `@media(max-width:960px)` for `.topbar nav` and `.studio nav button`. Screenshot evidence: `dashboard-tablet-820x1024.png`. The long brand is visible but the four mode labels consume a second line and split “Quick Learn” / “Mock Exams”; improve tablet navigation hierarchy and control density.
+- **Resolved - 820x1024 header mode labels.** The current top navigation keeps its mode labels on one line; preserve this compact layout.
 - **P1 — sampled small muted text falls just below 4.5:1 contrast.** Components: shared `.studio small` / `.muted` / `.meta` text on the lavender `--tint` surface, including the backup caption and dashboard count badges. Stylesheet: `app/src/studio.css` `.studio` variables (`--muted:#666f88`, `--tint:#efedff`) and `.pill,.badge`. Sample: foreground `rgb(102,111,136)` on `rgb(239,237,255)`, ratio **4.35:1** in desktop and tablet light-theme samples; the laptop capture uses dark theme, so confirm each actual pairing, including dark mode, and raise normal-size text to WCAG AA contrast.
-- **P2 — dashboard study actions precede analytics while the analytics strip falls below the first viewport.** Component: `app/src/App.tsx` `.week-grid` then `.readiness`; stylesheet: `app/src/studio.css` `.week-grid`, `.readiness`, `.dashboard`. Evidence: `dashboard-desktop-1440x900.png` and `dashboard-tablet-820x1024.png`; prioritize a compact readiness summary without hiding weekly actions.
-- **P2 — custom Sprint, Mistake Bank, Readiness and prompt tools create a long dashboard stack.** Components: `app/src/DashboardTools.tsx` (`.readiness`, `.sprint-builder`, `.mistake-bank`) and `app/src/Prompts.tsx` (`.generator`). Evidence: the corresponding `readiness`, `sprint-builder`, and `mistake-bank` viewport captures. Consider tighter grouping and a shorter initial dashboard path.
+- **Resolved - dashboard hierarchy.** The current Dashboard places a compact Readiness strip before the 11-week grid and keeps its AI prompt banner collapsed by default.
+- **Resolved in the current dashboard.** The D4 dashboard-stack finding is superseded by the addendum at the top of this inventory; keep the compact Readiness strip, 11-week grid, collapsed prompt banner, and direct Week-dropdown navigation.
 - PDF page-level findings are listed in B2. Representative rendered PDF pages are listed below; Astra should check typography, whitespace, question/key breaks, figures and mark-scheme scanability before export regeneration.
 
 ### D5. Representative exported PDF pages rendered and visually inspected

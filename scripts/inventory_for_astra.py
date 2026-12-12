@@ -671,13 +671,6 @@ def run_design_browser(lessons, errors_out):
 
                 snap("dashboard")
                 page.locator(".readiness").scroll_into_view_if_needed(); snap("readiness")
-                page.locator(".sprint-builder").scroll_into_view_if_needed(); snap("sprint-builder")
-                page.locator(".mistake-bank").scroll_into_view_if_needed()
-                try:
-                    page.locator(".mistake-row").first.wait_for(state="visible", timeout=8000)
-                except Exception:
-                    pass
-                snap("mistake-bank")
                 page.locator(".readiness .reference-link").click()
                 page.wait_for_selector(".reference-page")
                 snap("cheat-sheet", ".reference-page")
@@ -943,7 +936,7 @@ def render_report(data):
 
     design = data["design"]
     lines += ["## D. Website and PDF design audit", "",
-              "Production bundle served from `app/dist` with Playwright Chromium. Three viewport runs: 1440×900 desktop, 1280×720 laptop, and 820×1024 tablet. Each was tested in isolated browser storage with a deliberately seeded missed/flagged card so the Mistake Bank/Review states are visible. No source lesson file was edited.",
+              "Production bundle served from `app/dist` with Playwright Chromium. Three viewport runs: 1440×900 desktop, 1280×720 laptop, and 820×1024 tablet. Each was tested in isolated browser storage with a deliberately seeded missed/flagged card so the readiness and Review states are visible. No source lesson file was edited.",
               f"Captured view screenshots: **{len(design['screenshots'])}**; browser errors, request failures, or console errors: **{len(design['errors'])}**.", "",
               "### D1. Automated shell geometry and contrast sample", "", render_bullet_findings(design["metrics"]),
               "Lowest sampled computed contrast ratios (sampling is limited to visible text components and inherits the nearest opaque background); samples below 4.5:1 need a WCAG AA review for normal-size text:", "",
@@ -952,10 +945,9 @@ def render_report(data):
               "### D3. Screenshot review set", "", *[f"- `{path}`" for path in design["screenshots"]], "",
               "Temporary captures live under `tmp/design_audit/` and must be removed after review.",
               "### D4. Visual findings to fix", "",
-              "- **P1 \u2014 820\u00d71024 header mode labels wrap.** Component: `app/src/App.tsx` `.topbar nav button`; stylesheet: `app/src/studio.css` rules under `@media(max-width:960px)` for `.topbar nav` and `.studio nav button`. Screenshot evidence: `dashboard-tablet-820x1024.png`. The long brand is visible but the four mode labels consume a second line and split \u201cQuick Learn\u201d / \u201cMock Exams\u201d; improve tablet navigation hierarchy and control density.",
-              "- **P1 \u2014 sampled small muted text falls just below 4.5:1 contrast.** Components: shared `.studio small` / `.muted` / `.meta` text on the lavender `--tint` surface, including the backup caption and dashboard count badges. Stylesheet: `app/src/studio.css` `.studio` variables (`--muted:#666f88`, `--tint:#efedff`) and `.pill,.badge`. Sample: foreground `rgb(102,111,136)` on `rgb(239,237,255)`, ratio **4.35:1** in desktop and tablet light-theme samples; the laptop capture uses dark theme, so confirm each actual pairing, including dark mode, and raise normal-size text to WCAG AA contrast.",
-              "- **P2 \u2014 dashboard study actions precede analytics while the analytics strip falls below the first viewport.** Component: `app/src/App.tsx` `.week-grid` then `.readiness`; stylesheet: `app/src/studio.css` `.week-grid`, `.readiness`, `.dashboard`. Evidence: `dashboard-desktop-1440x900.png` and `dashboard-tablet-820x1024.png`; prioritize a compact readiness summary without hiding weekly actions.",
-              '- **P2 — custom Sprint, Mistake Bank, Readiness and prompt tools create a long dashboard stack.** Components: `app/src/DashboardTools.tsx` (`.readiness`, `.sprint-builder`, `.mistake-bank`) and `app/src/Prompts.tsx` (`.generator`). Evidence: the corresponding `readiness`, `sprint-builder`, and `mistake-bank` viewport captures. Consider tighter grouping and a shorter initial dashboard path.',
+              "- **Resolved - 820x1024 header mode labels.** The current top navigation keeps its mode labels on one line; preserve this compact layout.",
+              "- **P1 - sampled small muted text falls just below 4.5:1 contrast.** Components: shared `.studio small` / `.muted` / `.meta` text on the lavender `--tint` surface, including the backup caption and dashboard count badges. Stylesheet: `app/src/studio.css` `.studio` variables (`--muted:#666f88`, `--tint:#efedff`) and `.pill,.badge`. Sample: foreground `rgb(102,111,136)` on `rgb(239,237,255)`, ratio **4.35:1** in desktop and tablet light-theme samples; the laptop capture uses dark theme, so confirm each actual pairing, including dark mode, and raise normal-size text to WCAG AA contrast.",
+              "- **Resolved - dashboard hierarchy and week navigation.** The current dashboard places a compact Readiness strip before the week grid, keeps prompt tools collapsed initially, and opens the selected week directly from the top dropdown. Preserve this streamlined behavior.",
               "- PDF page-level findings are listed in B2. Representative rendered PDF pages are listed below; Astra should check typography, whitespace, question/key breaks, figures and mark-scheme scanability before export regeneration.", ""]
 
     lines += ["### D5. Representative exported PDF pages rendered and visually inspected", "",

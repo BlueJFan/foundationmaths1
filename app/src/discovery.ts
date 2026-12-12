@@ -1,5 +1,4 @@
 import type {LessonMetadata,TaskMetadata} from './courseMeta'
-import type {Task} from './core.ts'
 import type {Progress} from './progressData'
 
 export type SearchResult={
@@ -56,55 +55,4 @@ export function filterPracticeMetadata(items:TaskMetadata[],progress:Progress,fi
   })
 }
 
-export type SprintPool='wrong'|'flagged'|'lucky'|'official'|'extra'|'multi'|'all'
-export type SprintTimer=10|20|30|0
-export function filterSprintTasks(items:Task[],progress:Progress,weeks:string[],pool:SprintPool):Task[]{
-  const weekSet=new Set(weeks)
-  return items.filter(task=>{
-    if(task.activity.role!=='practice'||!weekSet.has(task.lesson.id))return false
-    const state=progress.parts[task.lesson.id+'/'+task.part.id]
-    const everWrong=state?.correct===false||state?.history?.some(attempt=>!attempt.correct)
-    const lucky=state?.correct===true&&state.confidence==='guessed'||state?.history?.some(attempt=>attempt.correct&&attempt.confidence==='guessed')
-    if(pool==='wrong')return !!everWrong
-    if(pool==='flagged')return !!state?.flagged
-    if(pool==='lucky')return !!lucky
-    if(pool==='official')return task.part.origin==='official'
-    if(pool==='extra')return task.part.origin==='generated'
-    if(pool==='multi')return task.part.response.accepted.length>1
-    return true
-  })
-}
-
-export function filterSprintMetadata(items:TaskMetadata[],progress:Progress,weeks:string[],pool:SprintPool):TaskMetadata[]{
-  const weekSet=new Set(weeks)
-  return items.filter(task=>{
-    if(task.activityRole!=='practice'||!weekSet.has(task.lessonId))return false
-    const state=progress.parts[task.key]
-    const everWrong=state?.correct===false||state?.history?.some(attempt=>!attempt.correct)
-    const lucky=state?.correct===true&&state.confidence==='guessed'||state?.history?.some(attempt=>attempt.correct&&attempt.confidence==='guessed')
-    if(pool==='wrong')return !!everWrong
-    if(pool==='flagged')return !!state?.flagged
-    if(pool==='lucky')return !!lucky
-    if(pool==='official')return task.origin==='official'
-    if(pool==='extra')return task.origin==='generated'
-    if(pool==='multi')return task.multiSelect
-    return true
-  })
-}
-
-export function mistakeTasks(items:Task[],progress:Progress):Task[]{
-  return items.filter(task=>{
-    if(task.activity.role!=='practice')return false
-    const state=progress.parts[task.lesson.id+'/'+task.part.id]
-    return state?.correct===false||!!state?.history?.some(attempt=>!attempt.correct)
-  })
-}
-
-export function mistakeMetadata(items:TaskMetadata[],progress:Progress):TaskMetadata[]{
-  return items.filter(task=>{
-    if(task.activityRole!=='practice')return false
-    const state=progress.parts[task.key]
-    return state?.correct===false||!!state?.history?.some(attempt=>!attempt.correct)
-  })
-}
 

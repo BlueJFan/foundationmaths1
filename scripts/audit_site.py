@@ -167,7 +167,7 @@ def test_pwa_offline_switch(page, errors, where, lessons):
         page.locator(".offline-indicator").wait_for(state="visible")
         select_week(page, "week_02")
         lesson = lessons["week_02"]
-        page.locator(".week-card").filter(has_text=lesson["title"]).get_by_role("button", name="Practice").click()
+        set_mode(page, "Practice")
         page.wait_for_function("title => document.querySelector('.heading h1')?.textContent === title", arg=lesson["title"])
         if page.locator(".question").count() != 1:
             issue(errors, where, "offline switching failed to load a cached weekly lesson")
@@ -319,6 +319,42 @@ def test_m1_practice_tools(page, errors, where, compact=False):
     scratchpad_smoke(page, errors, where, ".question .scratchpad-toggle")
 
 
+def test_dashboard_week_navigation(page, errors, where, lessons):
+    """Dashboard Week 4 selection must enter that lesson without the week grid."""
+    if page.locator(".week-card").count() != 11:
+        issue(errors, where, "Week selector regression did not start on the All Weeks dashboard")
+        return
+    page.evaluate("window.scrollTo({top: 520, behavior: 'instant'})")
+    page.get_by_label("Quick Week Switcher").select_option("week_04")
+    page.wait_for_function("document.querySelector('main[data-active-week=\\\"week_04\\\"]') !== null")
+    page.wait_for_function("window.scrollY <= 4", timeout=5000)
+    if page.locator(".week-grid").count():
+        issue(errors, where, "Week 4 dropdown left the user on the All Weeks grid")
+    if page.locator("main h1").inner_text() != lessons["week_04"]["title"]:
+        issue(errors, where, "Week 4 dropdown did not open the selected lesson view")
+    learn = page.locator('nav[aria-label="Study modes"] button[aria-current="page"]')
+    if not learn.filter(has_text="Quick Learn").count():
+        issue(errors, where, "Dashboard Week selection did not open Quick Learn")
+    prohibited = re.compile(r"Loading sprint questions|Custom Sprint|Mistake Bank", re.I)
+    if prohibited.search(page.locator("body").inner_text()):
+        issue(errors, where, "removed study-tool text remains in the rendered page")
+    if page.locator('[class*="sprint" i], [class*="mistake-bank" i]').count():
+        issue(errors, where, "removed study-tool UI remains in the DOM")
+
+    page.locator('nav[aria-label="Study modes"] button').filter(has_text="Practice").click()
+    practice_count = sum(len(activity["parts"]) for activity in lessons["week_04"]["activities"]
+                         if activity["role"] == "practice")
+    badge = page.locator('nav[aria-label="Study modes"] button').filter(has_text="Practice").locator("b")
+    if badge.count() != 1 or badge.inner_text().split("/")[-1] != str(practice_count):
+        issue(errors, where, f"Week 4 Practice badge is not scoped to its {practice_count} questions")
+    page.locator(".all-weeks").click()
+    practice_badge = page.locator('nav[aria-label="Study modes"] button').filter(has_text="Practice").locator("b")
+    if practice_badge.count():
+        issue(errors, where, "Dashboard shows a stale active-week Practice badge")
+    if page.locator(".week-card").count() != 11:
+        issue(errors, where, "Dashboard did not return after the Week 4 badge check")
+
+
 def test_m2_discovery(page, errors, where, lessons, shots=None):
     readiness = page.get_by_role("region", name="Revision readiness analytics")
     if readiness.count() != 1:
@@ -359,39 +395,9 @@ def test_m2_discovery(page, errors, where, lessons, shots=None):
     if page.get_by_role("dialog", name="Search all weeks").count():
         issue(errors, where, "Escape did not close the search palette")
 
-    target = next((task for task in [
-        {"lesson": lesson, "activity": activity, "part": part}
-        for lesson in lessons.values() for activity in lesson["activities"] for part in activity["parts"]
-    ] if task["lesson"]["id"] == "week_07" and task["part"]["id"] == "T7.4-M3"), None)
-    if not target:
-        issue(errors, where, "audit source bank has no T7.4-M3 task")
-        return
-    wrong = next((i for i, choice in enumerate(target["part"]["response"]["choices"])
-                  if choice["id"] not in target["part"]["response"]["accepted"]), None)
-    if wrong is None:
-        issue(errors, where, "T7.4-M3 has no distractor for Mistake Bank smoke test")
-        return
-    page.locator(".question .answer-option-row input").nth(wrong).check()
-    page.get_by_role("button", name=re.compile("Check answer")).click()
-    page.get_by_role("heading", name="Review your answer").wait_for()
-    if shots:
-        page.screenshot(path=shots / "mistake-feedback-1440x900.png", full_page=False, animations="disabled")
     page.locator(".all-weeks").click()
-    bank = page.get_by_role("region", name="Mistake Bank")
-    bank.get_by_text("T7.4-M3", exact=False).wait_for(state="visible")
-    if "T7.4-M3" not in bank.inner_text() or "Trap feedback" not in bank.inner_text():
-        issue(errors, where, "Mistake Bank does not show the missed item and trap feedback")
-    if bank.get_by_role("button", name="Drill My Mistakes").is_disabled():
-        issue(errors, where, "Drill My Mistakes is disabled with a recorded missed answer")
-    if shots:
-        bank.scroll_into_view_if_needed()
-        page.screenshot(path=shots / "mistake-bank-1440x900.png", full_page=False, animations="disabled")
-    bank.get_by_role("button", name="Drill My Mistakes").click()
-    if page.locator(".sprint-run-heading").count() != 1 or "Question 1 of 1" not in page.locator(".sprint-run-heading").inner_text():
-        issue(errors, where, "Drill My Mistakes did not launch a one-question sprint")
-    page.get_by_role("button", name="End Sprint", exact=True).click()
-    page.get_by_role("heading", name="Session breakdown").wait_for()
-    page.get_by_role("button", name=re.compile("Back to Dashboard")).click()
+    if page.locator(".week-card").count() != 11:
+        issue(errors, where, "Dashboard navigation did not return from search")
 
     if page.locator(".readiness .reference-link").count() != 1:
         issue(errors, where, "All-Weeks Cheat Sheet route is missing")
@@ -409,25 +415,6 @@ def test_m2_discovery(page, errors, where, lessons, shots=None):
     if shots:
         page.screenshot(path=shots / "cheat-sheet-1440x900.png", full_page=False, animations="disabled")
     page.locator(".reference-heading button").click()
-
-    builder = page.get_by_role("region", name="Custom Sprint builder")
-    builder.locator(".sprint-week-actions").get_by_role("button", name="Clear", exact=True).click()
-    builder.locator(".sprint-weeks label").filter(has_text="W7").locator("input").check()
-    builder.get_by_label("Question pool").select_option("official")
-    if builder.get_by_label("Question pool").input_value() != "official" or builder.get_by_role("button", name="Start Custom Sprint").is_disabled():
-        issue(errors, where, "Custom Sprint cannot build an Official Only Week 7 pool")
-    if shots:
-        builder.scroll_into_view_if_needed()
-        page.screenshot(path=shots / "sprint-builder-1440x900.png", full_page=False, animations="disabled")
-    builder.get_by_role("button", name="Start Custom Sprint").click()
-    if page.locator(".sprint-run").count() != 1 or page.get_by_role("timer").count() != 1:
-        issue(errors, where, "Custom Sprint did not launch with a visible timer")
-    if shots:
-        page.screenshot(path=shots / "sprint-live-1440x900.png", full_page=False, animations="disabled")
-    page.get_by_role("button", name="End Sprint", exact=True).click()
-    page.get_by_role("heading", name="Session breakdown").wait_for()
-    page.get_by_role("button", name=re.compile("Back to Dashboard")).click()
-
 
 def test_review_practice_persistence(page, lesson, errors, where, shots, mobile=False):
     practice = parts_for(lesson, "practice")
@@ -570,7 +557,8 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     errors = Counter()
     attach_errors(page, errors, lambda: where)
     page.goto(base_url, wait_until="networkidle")
-    page.get_by_role("heading", name="4CCS1FC1 Foundations of Computing 1 revision", exact=True).wait_for()
+    page.get_by_text("4CCS1FC1 Foundations of Computing 1 revision", exact=True).wait_for()
+    page.get_by_role("heading", name="Dashboard", exact=True).wait_for()
     if page.locator(".week-card").count() != len(lessons):
         issue(errors, where, "Dashboard does not show every registered week")
     layout_scan(page, errors, where)
@@ -578,7 +566,15 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
         screenshot(page, args.shots, f"dashboard-{args.width}x{args.height}.png")
     check_links(page, seen, errors, where)
     if week == "week_01":
+        prompt_banner = page.locator(".prompt-banner")
+        if prompt_banner.count() != 1 or prompt_banner.get_attribute("open") is not None:
+            issue(errors, where, "Dashboard AI prompt banner is not collapsed by default")
+        else:
+            prompt_banner.locator("summary").first.click()
         check_copy(page, page.locator(".generator .copy button"), where, errors)
+        if prompt_banner.count() and prompt_banner.get_attribute("open") is not None:
+            prompt_banner.locator("summary").first.click()
+        test_dashboard_week_navigation(page, errors, where, lessons)
         test_m2_discovery(page, errors, where, lessons, args.shots if args.shots and args.width == 1440 else None)
         test_m3_shell(page, errors, where)
         if args.width == 1440:
@@ -731,6 +727,14 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     select_week(page, other_week)
     if page.get_by_label("Quick Week Switcher").input_value() != other_week:
         issue(errors, where, "Quick Week Switcher failed while inside Practice")
+    active_mode = page.locator('nav[aria-label="Study modes"] button[aria-current="page"]')
+    if not active_mode.filter(has_text="Practice").count() or page.locator(".week-grid").count():
+        issue(errors, where, "Week dropdown did not preserve the active Practice view")
+    other_count = sum(len(activity["parts"]) for activity in lessons[other_week]["activities"]
+                      if activity["role"] == "practice")
+    other_badge = page.locator('nav[aria-label="Study modes"] button').filter(has_text="Practice").locator("b")
+    if other_badge.count() != 1 or other_badge.inner_text().split("/")[-1] != str(other_count):
+        issue(errors, where, f"{other_week} Practice badge does not match its question count")
     select_week(page, week)
     if week == "week_01":
         page.locator(".all-weeks").click()

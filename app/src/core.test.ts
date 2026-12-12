@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest'
 import metadata from './generated/courseMetadata.json'
 import {grade,schedule,toggleCrossedOut} from './core'
 import {emptyProgress,importProgressBackup,type Progress} from './progressData'
-import {buildSearchIndex,filterPracticeMetadata,filterSprintMetadata,searchIndex,type SprintPool} from './discovery'
+import {buildSearchIndex,filterPracticeMetadata,searchIndex} from './discovery'
 import {questionShortcut,shouldHandleShortcut} from './hotkeys'
 import type {LessonMetadata,TaskMetadata} from './courseMeta'
 
@@ -92,7 +92,7 @@ describe('practice filters and option elimination',()=>{
   })
 })
 
-describe('generated global search and sprint pools',()=>{
+describe('generated global search',()=>{
   const index=buildSearchIndex(lessons)
   it('finds a title, a definition, a question ID, and slide 160 across all weeks',()=>{
     expect(searchIndex(index,'bijection').length).toBeGreaterThan(0)
@@ -100,19 +100,6 @@ describe('generated global search and sprint pools',()=>{
     expect(searchIndex(index,'T7.4').some(row=>row.lesson.id==='week_07')).toBe(true)
     expect(searchIndex(index,'Slide 160').length).toBeGreaterThan(0)
     expect(new Set(index.map(row=>row.lesson.id)).size).toBe(11)
-  })
-  it('filters sprint pools by history, flags, origin, multiplicity, and week',()=>{
-    const tasks=[baseTask('wrong'),baseTask('flagged',{lessonId:'week_02',key:'week_02/flagged'}),
-      baseTask('lucky',{origin:'generated',originLabel:'AI-Generated Extra'}),baseTask('multi',{multiSelect:true})]
-    const progress=emptyProgress('4CCS1FC1')
-    progress.parts['week_01/wrong']={correct:false,history:[{at:1,correct:false}]}
-    progress.parts['week_02/flagged']={flagged:true}
-    progress.parts['week_01/lucky']={correct:true,confidence:'guessed'}
-    const pools:SprintPool[]=['wrong','flagged','lucky','official','extra','multi','all']
-    expect(pools.map(pool=>filterSprintMetadata(tasks,progress,['week_01'],pool).map(t=>t.partId))).toEqual([
-      ['wrong'],[],['lucky'],['wrong','multi'],['lucky'],['multi'],['wrong','lucky','multi'],
-    ])
-    expect(filterSprintMetadata(tasks,progress,['week_02'],'flagged').map(t=>t.partId)).toEqual(['flagged'])
   })
 })
 

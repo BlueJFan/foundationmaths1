@@ -1,27 +1,26 @@
 import {Fragment,useState,useEffect,useRef,useCallback} from 'react'
-import {ArrowLeft,ArrowRight,BookOpen,Brain,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Play,Menu,Search,CircleHelp,WifiOff,LoaderCircle} from 'lucide-react'
+import {ArrowLeft,ArrowRight,BookOpen,Brain,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Menu,Search,CircleHelp,WifiOff,LoaderCircle} from 'lucide-react'
 import {current,modules,downloadRoot,loadLesson,loadLessons,loadTasksForIds} from './modules'
 import {Generator} from './Prompts'
 import {lessons} from './lessons'
 import {eligible,exam,forecast,key,tasks,tiers,visible,type Task} from './core'
 import {backup,empty,loadProgress,importBackup,storageKey,type RecordState} from './progress'
-import {Concept,Refs,Walkthrough} from './Learn'
+import {Concept} from './Learn'
 import {Badge} from './Figure'
 import {sidebarLabel,topicTitle} from './topicTitle'
 import {Question} from './Question'
 import {Exam} from './Exam'
 import {readStoredSession,restoreSession,type Session,sessionKey} from './session'
 import {Scratchpad} from './Scratchpad'
-import {ReadinessAnalytics,SprintBuilder,MistakeBank} from './DashboardTools'
+import {ReadinessAnalytics} from './DashboardTools'
 import {SearchPalette,ReferencePage} from './DiscoveryViews'
-import {SprintRun} from './SprintRun'
-import {filterPracticeMetadata,type SearchResult,type SprintTimer,type PracticeFilter} from './discovery'
+import {filterPracticeMetadata,type SearchResult,type PracticeFilter} from './discovery'
 import type {Lesson} from './types/lesson'
 import {shouldHandleShortcut} from './hotkeys'
 import './studio.css'
 
 const modes=[['learn','Quick Learn',BookOpen],['practice','Practice',ListChecks],['review','Review',Brain],['exam','Mock Exams',GraduationCap]] as const
-type Mode=typeof modes[number][0]|'sprint'|'reference'
+type Mode=typeof modes[number][0]|'reference'
 const label=(id:string)=>id==='demo'?'Demo lesson':/^week_\d+$/.test(id)?'Week '+Number(id.slice(5)):id.replaceAll('_',' ').replace(/^w/,'W')
 const moduleTaskMetadata=lessons.flatMap(lesson=>lesson.tasks)
 const courseTitle='4CCS1FC1 Foundations of Computing 1 revision'
@@ -71,9 +70,6 @@ export default function App(){
   const [scratchpadOpen,setScratchpadOpen]=useState(false)
   const [scratchpadKey,setScratchpadKey]=useState('')
   const [searchOpen,setSearchOpen]=useState(false)
-  const [sprintTasks,setSprintTasks]=useState<Task[]>([])
-  const [sprintDeadline,setSprintDeadline]=useState<number|undefined>()
-  const [sprintComplete,setSprintComplete]=useState(false)
   const picker=useRef<HTMLInputElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
   const [zen,setZen]=useState(false),[shortcutsOpen,setShortcutsOpen]=useState(false),[online,setOnline]=useState(()=>navigator.onLine)
@@ -120,8 +116,10 @@ export default function App(){
   const worked=all.filter(t=>t.activity.role==='worked')
   const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):3
   const practice=all.filter(t=>t.activity.role==='practice').sort((a,b)=>tier(a)-tier(b))
-  const learnt=concepts.filter(c=>!!lesson&&progress.keywords[lesson.id+'/'+c.id]).length
   const correct=practice.filter(t=>progress.parts[key(t)]?.correct).length
+  const learnt=concepts.filter(c=>!!lesson&&progress.keywords[lesson.id+'/'+c.id]).length
+  const activeWeekPractice=moduleTaskMetadata.filter(t=>t.lessonId===activeWeekId&&t.activityRole==='practice')
+  const activeWeekCorrect=activeWeekPractice.filter(t=>progress.parts[t.key]?.correct).length
   const available=moduleTaskMetadata.filter(t=>t.activityRole==='practice'&&(full||t.mockEligible))
   const dueAt=(t:(typeof available)[number])=>{
     const s=progress.parts[t.key]
@@ -134,24 +132,23 @@ export default function App(){
   const fresh=freshMeta
   const weak=weakMeta
   const counts=forecast(available.map(dueAt),now)
-  const learn=mode==='learn',review=mode==='review',home=mode==='home',mock=mode==='exam',sprint=mode==='sprint',reference=mode==='reference'
+  const learn=mode==='learn',review=mode==='review',home=mode==='home',mock=mode==='exam',reference=mode==='reference'
   const running=session&&!session.complete
-  const sprintRunning=sprint&&!!sprintTasks.length&&!sprintComplete
   const selectedExam=current.exams.find(e=>e.id===selectedExamId)
   const mockPaper=paper
   useEffect(()=>{
     function shortcut(e:KeyboardEvent){
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&shouldHandleShortcut(e.target,searchOpen||shortcutsOpen||!!document.querySelector('dialog[open]'))){
         e.preventDefault()
-        if(!running&&!sprintRunning)setSearchOpen(true)
+        if(!running)setSearchOpen(true)
       }
     }
     document.addEventListener('keydown',shortcut)
     return ()=>document.removeEventListener('keydown',shortcut)
-  },[running,sprintRunning,searchOpen,shortcutsOpen])
+  },[running,searchOpen,shortcutsOpen])
   const allowedPractice=new Set(filterPracticeMetadata(moduleTaskMetadata.filter(t=>t.lessonId===lesson?.id),progress,practiceFilter,full).map(t=>t.key))
   const filteredPractice=practice.filter(t=>allowedPractice.has(key(t)))
-  const cards=sprint?sprintTasks:review?queue:learn?worked:filteredPractice
+  const cards=review?queue:learn?worked:filteredPractice
   const active=cards[learn?index-concepts.length:index]
   const selected=learn?concepts[index]:undefined
   const length=cards.length+(learn?concepts.length:0)
@@ -163,13 +160,11 @@ export default function App(){
     if(offset<0||offset+row.offsetHeight>panel.clientHeight)
       panel.scrollTop+=offset-panel.clientHeight/2
   },[mode,index,keywords,lesson,full])
-  function jump(i:number){
-    go(i);record(undefined);checklist(false);setDrawerOpen(false);window.scrollTo(0,0)
+  function jump(i:number,smooth=false){
+    go(i);record(undefined);checklist(false);setDrawerOpen(false);window.scrollTo({top:0,behavior:smooth?'smooth':'instant'})
   }
   function switchMode(m:Mode|'home',i=0){
     if(running&&m!=='exam')return
-    if(sprintRunning&&m!=='sprint')return
-    if(m==='sprint'&&!sprintTasks.length)return
     if(m==='exam'&&mode!=='exam'&&lesson){
       const weekly=current.exams.find(e=>e.weekId===lesson.id)
       if(weekly){setSelectedExamId(weekly.id);void loadIds(weekly.ids).then(newPaper)}
@@ -190,10 +185,13 @@ export default function App(){
     if(running)return
     const target=lessons.find(l=>l.id===id)
     if(!target)return
+    if(mode==='home')change('learn')
     setActiveWeekId(id);setLoadingTarget(id)
+    choose(undefined)
+    window.scrollTo({top:0,behavior:'smooth'})
     try{
       const nextLesson=await loadLesson(current.slug,id)
-      choose(nextLesson);setLoadingTarget('');scope(false);setPracticeFilter('all');jump(0)
+      choose(nextLesson);setLoadingTarget('');scope(false);setPracticeFilter('all');jump(0,true)
       if(mock&&!session?.complete){
         const weekly=current.exams.find(e=>e.weekId===id)
         setSelectedExamId(weekly?.id)
@@ -202,15 +200,9 @@ export default function App(){
     }catch{setLoadingTarget('Unable to load lesson data')}
   }
   async function launchLesson(target:(typeof lessons)[number],m:'learn'|'practice'){
-    setActiveWeekId(target.id);setLoadingTarget(target.id)
+    setActiveWeekId(target.id);setLoadingTarget(target.id);change(m);choose(undefined);window.scrollTo({top:0,behavior:'smooth'})
     try{const loaded=await loadLesson(current.slug,target.id);choose(loaded);setLoadingTarget('');scope(false);setPracticeFilter('all');switchMode(m)}
     catch{setLoadingTarget('Unable to load lesson data')}
-  }
-  async function startSprint(items:(typeof moduleTaskMetadata)[number][],minutes:SprintTimer){
-    setLoadingTarget('Loading sprint questions…')
-    const loadedTasks=await loadIds(items.map(item=>item.key))
-    setSprintTasks(loadedTasks);setSprintDeadline(minutes?Date.now()+minutes*60000:undefined);setSprintComplete(false);setLoadingTarget('')
-    setQueue([]);retryMode(false);change('sprint');jump(0);setCrossedOut({})
   }
   function next(){
     if(index+1<length)jump(index+1)
@@ -276,12 +268,6 @@ export default function App(){
     }
     window.scrollTo(0,0)
   }
-  async function openTask(task:Task){
-    const target=await loadLesson(current.slug,task.lesson.id)
-    const ordered=tasks(target).filter(t=>eligible(t,true)&&t.activity.role==='practice')
-      .sort((a,b)=>tiers.indexOf(a.part.difficulty)-tiers.indexOf(b.part.difficulty))
-    choose(target);setActiveWeekId(target.id);scope(true);setPracticeFilter('all');change('practice');jump(ordered.findIndex(t=>t.part.id===task.part.id))
-  }
   const stampKey=storageKey+':backup'
   const [stamp,setStamp]=useState(()=>localStorage.getItem(stampKey))
   function stampBackup(){
@@ -306,7 +292,6 @@ export default function App(){
     }catch{msg('Could not restore. Choose a valid '+current.code+' backup and check available space.')}
     dialog.current?.close()
   }
-  const first=concepts[0]
   useEffect(()=>{
     if(!selected||!learn||keywords)return
     function shortcut(e:KeyboardEvent){
@@ -329,7 +314,7 @@ export default function App(){
     document.addEventListener('keydown',onGlobalKey)
     return ()=>document.removeEventListener('keydown',onGlobalKey)
   },[zen,searchOpen,shortcutsOpen])
-  if(!lesson)return <div className="studio loading-shell"><LoaderCircle className="spin"/> Loading {current.code} lessons…</div>
+  if(!lesson)return <div className="studio loading-shell" data-active-week={activeWeekId} role="status"><LoaderCircle className="spin"/> {loadingTarget.startsWith('week_')?'Loading '+label(loadingTarget)+'…':loadingTarget||'Loading '+current.code+' lessons…'}</div>
   const outline=[...(learn?concepts.map(c=>({title:sidebarLabel(c.title),minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id],incorrect:false,id:c.id})):[]),
     ...cards.map(t=>{const state=progress.parts[key(t)];return {title:[t.part.id,topicTitle(t)].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:state?.correct===true,incorrect:!!state?.submitted&&state.correct===false,id:t.part.id}})]
   return <>
@@ -338,39 +323,39 @@ export default function App(){
         <div className="topbar-left">
           <strong className="site-brand">{courseTitle}</strong>
           <label className="module-switch"><span>{current.code}</span><ChevronDown/>
-            <select aria-label="Module Switcher" disabled={!!running||sprintRunning} value={current.slug} onChange={e=>{
+            <select aria-label="Module Switcher" disabled={!!running} value={current.slug} onChange={e=>{
               sessionStorage.setItem('studio:module',e.target.value);location.reload()
             }}>{modules.map(m=><option key={m.slug} value={m.slug}>{m.code} · {m.name}</option>)}</select>
           </label>
-          <button className="all-weeks" disabled={!!running||sprintRunning} onClick={()=>switchMode('home')}><LayoutDashboard/> Dashboard / All Weeks</button>
-          <label className="quick-week" title="Quick Week Switcher"><span>{label(activeWeekId)}</span><ChevronDown/>
-            <select aria-label="Quick Week Switcher" disabled={!!running||sprintRunning} value={activeWeekId} onChange={e=>void chooseWeek(e.target.value)}>
+          <button className="all-weeks" aria-current={home?'page':undefined} disabled={!!running} onClick={()=>switchMode('home')}><LayoutDashboard/> Dashboard / All Weeks</button>
+          <label className="quick-week" title="Quick Week Switcher"><span>{home?'Choose week':label(activeWeekId)}</span><ChevronDown/>
+            <select aria-label="Quick Week Switcher" disabled={!!running} value={activeWeekId} onChange={e=>void chooseWeek(e.target.value)}>
               {lessons.map(l=><option key={l.id} value={l.id}>{label(l.id)} · {l.title}</option>)}
             </select>
           </label>
         </div>
-        <nav aria-label="Study modes">{modes.map(([m,title,Icon])=><button key={m} disabled={!!running&&m!=='exam'||sprintRunning} aria-current={mode===m?'page':undefined} onClick={()=>switchMode(m)}>
-          <Icon/>{title}{m==='review'&&due.length>0&&<b title="Cards due now">{due.length}</b>}{m==='practice'&&<b title="Correct practice questions">{correct}/{practice.length}</b>}
+        <nav aria-label="Study modes">{modes.map(([m,title,Icon])=><button key={m} disabled={!!running&&m!=='exam'} aria-current={mode===m?'page':undefined} onClick={()=>switchMode(m)}>
+          <Icon/>{title}{m==='review'&&due.length>0&&<b title="Cards due now">{due.length}</b>}{m==='practice'&&!home&&!review&&!mock&&!reference&&<b title="Correct practice questions">{activeWeekCorrect}/{activeWeekPractice.length}</b>}
         </button>)}</nav>
         <div className="tools">
           {!online&&<span className="offline-indicator" role="status"><WifiOff/> Offline</span>}
-          {!running&&!sprintRunning&&<button className="search-trigger" aria-label="Search all weeks" title="Search all weeks · Ctrl K" onClick={()=>setSearchOpen(true)}><Search/> Search <kbd>Ctrl K</kbd></button>}
+          {!running&&<button className="search-trigger" aria-label="Search all weeks" title="Search all weeks · Ctrl K" onClick={()=>setSearchOpen(true)}><Search/> Search <kbd>Ctrl K</kbd></button>}
           <button className="icon keyboard-help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)" onClick={()=>setShortcutsOpen(true)}><CircleHelp/></button>
-          {!running&&!sprintRunning&&<button className="backup" title="Backup and restore" onClick={()=>dialog.current?.showModal()}><Database/><span>Backup Progress<small>{stamp?'Backup saved':'Not backed up'}</small></span></button>}
+          {!running&&<button className="backup" title="Backup and restore" onClick={()=>dialog.current?.showModal()}><Database/><span>Backup Progress<small>{stamp?'Backup saved':'Not backed up'}</small></span></button>}
           <button className="icon" aria-label="Toggle dark mode" onClick={()=>{localStorage.setItem('theme',dark?'light':'dark');theme(!dark)}}>{dark?<Sun/>:<Moon/>}</button>
         </div>
       </div></header>
-      <main className="shell" data-active-week={lesson.id}>
+      <main className="shell" data-active-week={activeWeekId}>
         {!reference&&<div className="heading row">
-          <div><div className="crumb">{current.code} <ChevronRight/>{home?'All Weeks':reference?'Reference':sprint?'Custom Sprint':review||session?'All lessons':label(lesson.id)}</div>
-            <h1>{home?courseTitle:reference?'All-Weeks Cheat Sheet':sprint?'Custom Sprint':mock?'Mock Exams':review?'Spaced Review':lesson.title}</h1></div>
+          <div><div className="crumb">{current.code} <ChevronRight/>{home?'All Weeks':reference?'Reference':review||session?'All lessons':label(lesson.id)}</div>
+            <h1>{home?'Dashboard':reference?'All-Weeks Cheat Sheet':mock?'Mock Exams':review?'Spaced Review':lesson.title}</h1></div>
           <div className="actions">
-            {(mode==='practice'||sprint||mock)&&<button className="focus-toggle" aria-pressed={zen} onClick={()=>setZen(value=>!value)}>{zen?'Exit Focus Mode':'Focus Mode'} <kbd>Esc</kbd></button>}
-            {!mock&&!home&&!reference&&!sprint&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
+            {(mode==='practice'||mock)&&<button className="focus-toggle" aria-pressed={zen} onClick={()=>setZen(value=>!value)}>{zen?'Exit Focus Mode':'Focus Mode'} <kbd>Esc</kbd></button>}
+            {!mock&&!home&&!reference&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
               <button key={v} aria-pressed={full===!!i} onClick={()=>{scope(!!i);jump(0);setQueue([]);retryMode(false)}}>{v}</button>)}</div></>}
           </div>
         </div>}
-        {!running&&!review&&!home&&!mock&&!sprint&&!reference&&<Downloads week={lesson.week}/>}
+        {!running&&!review&&!home&&!mock&&!reference&&<Downloads week={lesson.week}/>}
         {mock&&!session&&!running&&selectedExam?.weekId&&<Downloads week={selectedExam.weekId}/>}
         {mock&&!session&&!selectedExam?.weekId&&selectedExam&&<section className="downloads card paper-download" data-download-paper={selectedExam.id}>
           <h3><Download/> {selectedExam.title} · Offline Version</h3>
@@ -395,8 +380,8 @@ export default function App(){
         </section>}
         {message&&<div className="row callout" role="status">{message}<button onClick={()=>msg('')}><X/></button></div>}
         {reference&&<ReferencePage lessons={lessons} onClose={()=>switchMode('home')}/>}
-        {loadingTarget&&<div className="loading-indicator" role="status"><LoaderCircle className="spin"/> {loadingTarget.startsWith('week_')?'Loading '+label(loadingTarget)+'…':loadingTarget}</div>}
         {home&&<div className="stack dashboard">
+          <ReadinessAnalytics lessons={lessons} progress={progress} onReference={()=>switchMode('reference')}/>
           <section className="week-grid" aria-label="Weeks">
             {lessons.map(l=>{
               const questions=l.tasks.filter(t=>t.activityRole==='practice')
@@ -416,30 +401,13 @@ export default function App(){
               </article>
             })}
           </section>
-          <ReadinessAnalytics lessons={lessons} progress={progress} onReference={()=>switchMode('reference')}/>
-          <div className="dashboard-tools-grid">
-            <SprintBuilder lessons={lessons} items={moduleTaskMetadata} progress={progress} onLaunch={startSprint}/>
-            <MistakeBank items={moduleTaskMetadata} progress={progress} loadTasks={loadIds} onDrill={items=>void startSprint(items,20)} onOpen={task=>void openTask(task)}/>
-          </div>
-          <Generator key={lesson.id} lesson={lesson}/>
-          <ReviewBar counts={counts}/>
-          <div className="feature card">
-            <div className="stack">
-              <h4><Play/> Visual walkthrough</h4>
-              <h2>{first?.title??lesson.title}</h2>
-              <p>{first?.plainEnglish??lesson.objectives[0]}</p>
-              <Refs info={first??lesson}/>
-              <button className="primary" onClick={()=>switchMode('learn')}>Open Quick Learn <ArrowRight/></button>
-            </div>
-            {first&&<Walkthrough key={lesson.id} d={first.figure} steps={first.animationSteps}/>}
-          </div>
-          <div className="row overview flex-wrap"><strong>Full lesson</strong><Refs info={lesson}/>
-            <span>Read ~{lesson.readingMinutes} min · Practice ~{lesson.practiceMinutes} min</span>
-            <button onClick={()=>{switchMode('learn');checklist(true)}}><ListChecks/> Keywords {learnt}/{concepts.length}</button>
-          </div>
+          <details className="card prompt-banner">
+            <summary>AI question prompts</summary>
+            <Generator key={lesson.id} lesson={lesson}/>
+          </details>
         </div>}
         {mock&&<Exam revisit={(l,c)=>{
-          choose(l);scope(false)
+          choose(l);setActiveWeekId(l.id);scope(false)
           switchMode('learn',l.concepts.filter(item=>visible(item.scope,false)).indexOf(c))
         }} list={mockPaper} session={session} setSession={setSession} isFlagged={task=>!!progress.parts[key(task)]?.flagged}
           toggleFlag={toggleFlag} onSubmitted={recordMockOutcome} scratchpadKey={scratchpadOpen?scratchpadKey:''}
@@ -447,10 +415,6 @@ export default function App(){
             if(selectedExam)void loadIds(selectedExam.ids).then(newPaper)
             else void loadLessons(current.slug).then(fullLessons=>newPaper(exam(fullLessons)))
           }}/>}
-        {sprint&&!!sprintTasks.length&&<SprintRun items={sprintTasks} deadline={sprintDeadline} complete={sprintComplete}
-          progress={progress} onSave={(task,state,fresh)=>updateTask(task,state,fresh)} onFlag={toggleFlag} onDashboard={()=>{setSprintComplete(true);change('home');jump(0)}}
-          onOpen={task=>{setSprintComplete(true);openTask(task)}} onFinish={()=>setSprintComplete(true)} crossedOut={crossedOut}
-          setCrossedOut={setQuestionCrossed} scratchpadKey={scratchpadOpen?scratchpadKey:''} toggleScratchpad={task=>toggleScratchpadFor(key(task))}/>}
         {review&&<ReviewBar counts={counts}/>}
         {review&&!queue.length&&<section className="card intro content stack mt-4">
           <h2>{due.length?due.length+' due now':'You’re up to date'}</h2>
@@ -459,7 +423,7 @@ export default function App(){
           {!!fresh.length&&<button onClick={()=>void loadIds(freshMeta.map(t=>t.key)).then(setQueue)}>Start new cards ({fresh.length})</button>}
           {!!weak.length&&<button onClick={()=>{retryMode(true);void loadIds(weakMeta.map(t=>t.key)).then(setQueue)}}>Retry weak spots ({weak.length})</button>}
         </section>}
-        {!home&&!mock&&!reference&&!sprint&&(!review||!!queue.length)&&<div className={'layout'+(review?' single mt-4':'')}>
+        {!home&&!mock&&!reference&&(!review||!!queue.length)&&<div className={'layout'+(review?' single mt-4':'')}>
           {!review&&!keywords&&<div className="compact-nav" aria-label="Item navigation">
             <button className="topics-toggle" onClick={()=>setDrawerOpen(true)}><Menu/> Topics / Questions</button>
             <button aria-label="Previous item" disabled={!index} onClick={()=>jump(Math.max(0,index-1))}><ArrowLeft/> Prev</button>
