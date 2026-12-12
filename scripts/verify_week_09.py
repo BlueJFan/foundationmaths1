@@ -86,9 +86,9 @@ def all_runs(d,w):
             if s==state and ((c=='ε') or (i<len(w) and c==w[i])):
                 j=i if c=='ε' else i+1
                 for v in sorted(dest): outgoing.append((v,j,c))
-        if not outgoing:
+        if not outgoing or i == len(w):
             out.append(path)
-        else:
+        if outgoing:
             for v,j,c in reversed(outgoing):
                 # All Week 9 source NFAs are epsilon-acyclic; the path guard
                 # also prevents a malformed epsilon cycle from looping forever.
@@ -608,7 +608,7 @@ def t91_claims(w):
       'A final state alone omits the required computation and cannot establish the requested trace.',
       'This formatting skips or corrupts a configuration; the full trace must include every consumed symbol.']
     ask('T9.1(b)-'+w,'nfa',
-        f'For input {show(w)}, select all correct computation and acceptance statements for the pictured machine.',
+        f'For input {show(w)}, which option shows the complete computation from the initial state and the correct verdict?',
         opts,{correct},
         'Start in s and follow one uniquely determined arrow for each symbol.|Read the whole word; only the final state f is favourable.',
         reasons,lambda x:valid_dfa_trace_claim(x,t91,w),level=1,sub='9.1(b)',nums=[199],minutes=3,
@@ -674,13 +674,13 @@ def parity_claim(label):
     if label=='Every state is favourable because every word has a parity.':
         return len(parity['machine']['favourable'])==4
     return False
-ask('T9.2','memory','Design the requested DFA using states EE, OE, EO and OO (parities of a-count, then b-count). Select all facts that together specify a correct answer.',
+ask('T9.2','memory','Select the state meanings and transitions for a DFA that accepts exactly words with an even number of a’s and an odd number of b’s.',
     labels92,good92,
     'The empty word has even counts of both symbols, so begin at EE.|Each a toggles only the first parity and each b toggles only the second; accept even a and odd b.',
     [ ('This gives the required meaning of the first state.' if v else 'The stated parity meaning is inconsistent with its label.')
       for _,v in parity_claims],
     parity_claim,level=1,sub='9.2',nums=[186],minutes=7,
-    givens='A transition table and equivalent state diagram are represented by the selected state meanings and transition facts.')
+    givens='Alphabet {a,b}. The first letter of each state records a parity, the second b parity. E means even and O means odd.')
 
 # Tutorial 9.3(a): nonempty binary strings.
 t93a=dfa('sq','01',{('s','0'):'q',('s','1'):'q',('q','0'):'q',('q','1'):'q'},'s','q',[(0,0),(190,0)])
@@ -722,7 +722,7 @@ ask('T9.3(a)','memory','For the language of all binary strings except ε, select
      'Both 0 and 1 reach q and are accepted.',
      'ε is the empty word, not an alphabet symbol.'],
     claim93a,level=0,sub='9.3(a)',nums=[177,179],minutes=4,
-    givens='The alphabet is {0,1}; the task excludes only the empty string.')
+    givens='Use two states, s for the empty prefix and q for a nonempty prefix.')
 
 # Tutorial 9.3(b): begin with 2 and end with 3.
 t93b=dfa('sqrd','23',{('s','2'):'q',('s','3'):'d',('q','2'):'q',('q','3'):'r',
@@ -774,7 +774,7 @@ ask('T9.3(b)','memory','For strings over {2,3} that begin with 2 and end with 3,
      'No symbol has been read, so the prefix requirement fails.',
      'Both the first and last symbol conditions must hold.'],
     claim93b,level=1,sub='9.3(b)',nums=[189],minutes=5,
-    givens='The starting symbol must be 2, and the last symbol must be 3.')
+    givens='Use 2 for □ and 3 for ◇. Start in s. Use d as the trap, q for a valid prefix ending in 2 and r for a valid prefix ending in 3.')
 
 # Tutorial 9.4: all words with at least three u symbols.
 t94=dfa('pqrs','uv',{('p','u'):'p',('p','v'):'p',('q','u'):'r',('q','v'):'q',
@@ -880,20 +880,51 @@ def nfa_computation_choices(id,w):
         elif last in t95['machine']['favourable']: trace+=' → complete and favourable'
         else: trace+=' → complete but non-favourable'
         runlabels.append(trace)
-    # Add realistic false paths until there are five options. Actual runs are
-    # sorted and checked against a separate reachability set below.
+    # Stopping after the last input is legal even with an available ε edge.
+    # Keep previous valid option IDs stable and append the missing stop at t.
     options=list(dict.fromkeys(runlabels))
-    while len(options)<6:
-        options.append(f'Claimed run: ({["s","p","q","r","h","t"][len(options)%6]}, {show(w)}) → impossible transition')
-    correct=set(runlabels)
-    reasons=[('This branch follows only arrows in the source diagram; it '+('consumes all input and reaches d.' if 'complete and favourable' in x else 'does not by itself establish acceptance.')) if x in correct
-             else 'This sequence uses a transition that is absent from the diagram.' for x in options]
+    correct=set(options)
+    errors = {
+        f'(s, {w}) → (p, {w[1:]}) → (r, {w[2:]}) → (d, {show(w[3:])}) → complete and favourable':
+            'The jump from s to p leaves the entire word unread.',
+        f'(s, {w}) → (h, {w[1:]}) → (t, {w[1:]}) → (d, {w[1:]}) → stuck with {w[1:]} unread':
+            'The arrow from h to t needs another a. It cannot leave the suffix unchanged.',
+        f'(s, {w}) → (p, {w}) → (q, {w[1:]}) → (d, {w[2:]}) → stuck with {w[2:]} unread':
+            'From q the b arrows lead to p and r. Neither goes straight to d.'
+    }
+    if w=='aabb':
+        options.sort(key=lambda x: 'complete but' in x)
+    options.extend(list(errors)[:max(2,6-len(options))])
     accept=nfa_accept(t95,w)
-    ask(id,'nfa',f'For input {w}, select all computation branches of the pictured NFA. The word is '+('accepted if one complete branch reaches d.' if accept else 'rejected if no complete branch reaches d.'),
+    verdict='accepted' if accept else 'rejected'
+    for status in ('accepted','rejected'):
+        label=f'The word is {status}.'
+        options.append(label)
+        if status==verdict: correct.add(label)
+    def reason(label):
+        if label in errors: return errors[label]
+        if label.startswith('The word'):
+            return ('A complete run reaches d with no input left.' if accept else
+                    'Every branch stops with unread symbols, even those that reach d.')
+        if 'stuck' in label:
+            state,rem=re.findall(r'\((\w+), (\w+)\)',label)[-1]
+            return f'At {state} there is no move for the next {rem[0]}. The unread suffix is {rem}.'
+        if 'non-favourable' in label:
+            return 'All input is read. Stopping at this point is legal even if an ε-jump is available.'
+        return 'This path consumes the whole word and finishes at the favourable state d.'
+    def judge(label):
+        if label.startswith('The word'):
+            return label == ('The word is accepted.' if nfa_accept(t95,w) else 'The word is rejected.')
+        return valid_nfa_run_claim(label,t95,w)
+    assert len(runs)=={'abb':3,'abbbb':3,'aabb':6}[w]
+    ask(id,'nfa',f'For {w}, select every possible computation (including stuck branches) and the correct verdict.',
         options,correct,
-        'At s, the ε branch enters p while the a branch enters h.|At q on b there are two branches; accept only if a branch consumes all input and ends at d.',
-        reasons,lambda x:valid_nfa_run_claim(x,t95,w),level=2,sub='9.5(c)',nums=[199,200],minutes=7,
-        givens='A branch that gets stuck is still a computation but cannot accept the input.',
+        'Split at s. Jump to p without reading anything, or consume a to reach h.|'
+        + {'abb':'From q on b, choose r to reach d on the last b. Choosing p ends at r.',
+           'abbbb':'Both routes to d arrive too early. One leaves bb unread and the other leaves b.',
+           'aabb':'Read aa to reach t and loop twice on b. Stop at t or jump to d after the last b.'}[w],
+        [reason(x) for x in options],judge,level=2,sub='9.5(c)',nums=[199,200],minutes=7,
+        givens='Each pair shows the current state and unread input.',
         extra=machine_steps(t95))
 for w in ('abb','abbbb','aabb'):
     nfa_computation_choices('T9.5(c)-'+w,w)
@@ -922,7 +953,7 @@ ask('T9.6','substring','Choose all deterministic or nondeterministic automata th
     ['The DFA state tracks the longest relevant pattern prefix; the final transition completes bbab.',
      'The NFA keeps a search branch and starts a candidate match at each b.',
      'This accepts words with any b, even when bbab never appears.',
-     'The proposed branch expects bbba, not bbab.',
+     'The proposed branch spells abba. It misses the required bbab.',
      'Without fallback or loops, it misses valid occurrences after earlier symbols.'],
     lambda x: (lambda m: bool(m) and equivalent_automata(m,pattern_matcher(['bbab'],'ab')))(parse_machine_description(x,'ab')),
     level=2,sub='9.6',nums=[192,203],minutes=7,
@@ -1032,7 +1063,7 @@ p92nfa=nfa('sabcdf','01',{
  [(0,0),(170,-100),(340,-100),(170,120),(340,120),(510,0)])
 optsP92=[
  'DFA rows (0,1): s=(s,p), p=(q,t), q=(s,r), t=(q,r), r=(r,r); start s, final r.',
- 'NFA: start search state s loops on 0 and 1; on 1 it may also begin either 111 or 101; after a match, f loops on 0,1.',
+ 'NFA: s loops on both bits. Paths labelled 111 and 101 lead from s to favourable f, which loops on both bits.',
  'DFA rows: s=(s,p), p=(q,t), q=(s,r), t=(q,q), r=(r,r); start s, final r.',
  'NFA with a branch that accepts after reading 110 or 100.',
  'DFA rows: s=(p,p), p=(q,t), q=(s,r), t=(q,r), r=(r,r); start s, final r.']
@@ -1054,7 +1085,7 @@ ask('P9.2(a)','substring','Design a DFA or NFA for binary words containing 111 o
     'The DFA tracks the longest suffix that is a prefix of either target; the NFA guesses the start of either pattern.|After a full target appears, remain favourable for every continuation.',
     ['The transitions track prefixes 1, 11 and 10, and the final state is absorbing.',
      'This NFA has a search branch and separate paths for 111 and 101.',
-     'From t after 10, input 1 must accept 101, so t on 1 cannot return to q.',
+     'After 11 the machine is at t. A third 1 must reach r to accept 111.',
      'The required patterns end in 1, not 0.',
      'A leading 0 should leave the no-prefix state unchanged.'],
     p92_machine_claim,level=2,sub='9.2(a)',nums=[192,203],minutes=7,
@@ -1070,7 +1101,7 @@ tableP92=[
  ('q on 0 goes to q.',False),('t on 1 goes to t.',False),
  ('s on 0 goes to p.',False),('r on 0 goes to q.',False)]
 goodTP92={x for x,v in tableP92 if v and x not in fixedP92}
-ask('P9.2(b)','substring','Fill the missing entries of the five-state DFA table. Select each correct missing cell value.',
+ask('P9.2(b)','substring','Complete the DFA for binary words containing 111 or 101 as a substring. Select each correct missing cell value.',
     [x for x,_ in tableP92],goodTP92,
     'Use the state meanings for partial matches of 111 and 101.|The provided entries are p on 1→t and s on 1→p; all other listed cells fill the remaining table.',
     [ 'The table gives this transition.' if v else 'This transition differs from the required prefix update.'
@@ -1095,7 +1126,7 @@ tree_fig=dict(
  alt='Rooted tree: a is root; children are a→b,c,d; b→e,f,g; e→j,k; g→l,m; d→h,i; h→n; i→o,p; o→q,r,s.')
 tree_steps=draw_steps(tree_fig,[[i] for i in range(len(tree_edges))],
  [f'Reveal the parent-child edge {a} to {b}; child order is read left to right.' for a,b in tree_edges])
-tree_givens='Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.'
+tree_givens='Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.'
 tree_children,tree_parent,tree_level=tree_relations(tree_nodes,tree_edges,'a')
 def tree_claim(part_id,label):
     if part_id=='S9.1(a)':return label=='a' and tree_parent[label] is None
@@ -1178,38 +1209,50 @@ ask('S9.1(h)','tree_review','Select all descendants of b (do not include b itsel
 # punctuation, matching the official worked solution's displayed tree.
 bst_order=re.findall(r'[A-Za-z]+','Old programmers never die, they just lose their memories.'.lower())
 bst_parent,bst_side,bst_children=bst_from_insertion(bst_order)
-def bst_description(root,relations):
-    return root+' root; '+'; '.join(f'{v} {side} of {parent}' for v,(parent,side) in relations.items())+'.'
-bst_correct=bst_description(bst_order[0],{v:(bst_parent[v],bst_side[v]) for v in bst_order[1:]})
-bst_wrong=[]
-for a,b in [('never','programmers'),('just','die'),('memories','lose'),('their','they')]:
-    rel={v:(bst_parent[v],bst_side[v]) for v in bst_order[1:]}
-    rel[a],rel[b]=rel[b],rel[a]
-    bst_wrong.append(bst_description(bst_order[0],rel))
-bst_labels=[bst_correct,*bst_wrong,'old root; every later word is inserted as a child of old.']
-def bst_valid(x):
-    m=re.match(r'^(\w+) root;',x)
-    relations=re.findall(r'(\w+) (left|right) of (\w+)',x)
-    claimed={v:(parent,side) for v,side,parent in relations}
-    expected={v:(bst_parent[v],bst_side[v]) for v in bst_order[1:]}
-    return bool(m) and m[1]==bst_order[0] and len(relations)==len(expected) and claimed==expected
+# Encode each insertion by the parent and side of its first free slot.
+def bst_label(relations):
+    return ' · '.join(parent+'-'+side[0].upper() for parent,side in relations)
+
+slots=[(bst_parent[v],bst_side[v]) for v in bst_order[1:]]
+bst_correct=bst_label(slots)
+bst_labels=[bst_correct]
+for i in (1,4,5,6,7):
+    variant=slots.copy()
+    parent,side=variant[i]
+    variant[i]=(parent,'left' if side=='right' else 'right')
+    if i==1: variant[0]=('old','left')
+    bst_labels.append(bst_label(variant))
+
+def bst_valid(label):
+    # Replay insertions from the sentence without consulting the built tree.
+    children={}
+    for key,claim in zip(bst_order[1:],label.split(' · '),strict=True):
+        node=bst_order[0]
+        while True:
+            side='L' if key<node else 'R'
+            if (node,side) not in children:break
+            node=children[node,side]
+        if claim!=node+'-'+side:return False
+        children[node,side]=key
+    return True
+
 bst_fig=fig(['old','never','programmers','die','they','just','their','lose','memories'],
  [(0,1),(0,2),(1,3),(2,4),(3,5),(5,7),(7,8),(4,6)],True,
  [(350,0),(120,130),(580,130),(40,260),(700,260),(100,390),(800,390),(160,520),(220,650)],
  'Lexicographic BST with old at root, never left, programmers right, die below never, they below programmers, and each remaining word placed by comparison.')
 bst_steps=draw_steps(bst_fig,[[i] for i in range(len(bst_fig['edges']))],
  ['Insert the next word by following lexicographic comparisons.' for _ in bst_fig['edges']])
-ask('S9.2(a)','tree_review','Using lexicographic order, select the correct BST for the sentence. Follow the course solution convention: lowercase words and ignore punctuation.',
+ask('S9.2(a)','tree_review','Insert the lowercase words in order, ignoring punctuation. Which list gives the parent and side of each insertion after old?',
     bst_labels,{bst_correct},
-    'Insert the words in sentence order, comparing lexicographically at each node.|The official tree places old at the root; each later left/right relation follows the first differing letter.',
-    ['This matches the insertion order and every comparison in the solution.',
-     'The first two words are reversed relative to old.',
-     'just is greater than die, so it belongs to die’s right.',
-     'memories is greater than lose at the first differing letter.',
-     'their sorts before they, so it is a left child.',
-     'Later words are not all children of the root.'],
-    bst_valid,level=1,sub='2(a)',nums=[151,152,153,154,155,156,157,158,159],minutes=7,
-    givens='Sentence words: Old programmers never die, they just lose their memories.',extra=bst_steps)
+    'Start at old. Route programmers right and never left.|Follow never → die → just → lose to insert memories. On the other branch, their goes left of they.',
+    ['Every parent and side matches the first free slot on the search path.',
+     'programmers sorts after old and never sorts before it.',
+     'just follows die in alphabetical order, so turn right at die.',
+     'lose follows just in alphabetical order, so it goes on the right.',
+     'their and they agree on the. The next letters i and y put their on the left.',
+     'memories begins with m, which follows the l of lose.'],
+    bst_valid,level=1,sub='2(a)',nums=[151,152,153,154,155,156,157,158,159],minutes=8,
+    givens='“Old programmers never die, they just lose their memories.” For example, key-L means left child of key.')
 cmp_options=['2 comparisons','3 comparisons','4 comparisons','5 comparisons','6 comparisons']
 for suffix,target,count,first,why in [
  ('lose','lose',5,'old','Compare old, never, die, just, then lose itself.'),
@@ -1245,7 +1288,7 @@ for name,correct in orders.items():
       'a b e j k f g l m c d h n i o q r s p',
       'j e k b f l g m a c n h d q o r s i p']
     labels=list(dict.fromkeys([f'{name}: {correct}',*[f'{name}: {x}' for x in candidates if x!=correct]]))[:5]
-    ask('S9.3('+letter+')','tree_review',f'Choose the {name} order for the vertices of the pictured tree.',
+    ask('S9.3('+letter+')','tree_review',f'Choose the {name} traversal for the vertices of the pictured tree.',
         labels,{labels[0]},
         ('Preorder visits a vertex before its ordered child subtrees.|Repeat the same visit rule recursively within each subtree.' if name=='preorder' else
          'Inorder visits the leftmost subtree, then the vertex, then remaining subtrees left to right.|Apply this same convention recursively at every internal vertex.' if name=='inorder' else
@@ -1281,7 +1324,7 @@ def run_claims(id,d,w,concept_id,sub,nums):
       'The path is correct, but this option reverses the acceptance decision.',
       'A computation must show its initial configuration as well as each later one.',
       'The stated favourability contradicts the endpoint in the trace.']
-    ask(id,concept_id,f'For input {show(w)}, select all correct computation and acceptance statements.',
+    ask(id,concept_id,f'For input {show(w)}, which option gives the full computation from the initial state and the correct verdict?',
       opts,{correct},'Follow the transition from the current state once per symbol.|At the end, check the current state against the favourable set.',
       reasons,lambda x:valid_dfa_trace_claim(x,d,w),level=1,sub=sub,nums=nums,minutes=3,
       givens='The automaton diagram supplied with this small-group question is read-only.',
@@ -1541,7 +1584,7 @@ def x22_claim(label):
         return any(j!=i and t in tx.get((s,'\u03b5'),set()) for path in all_runs(t95,'abb') for (s,i),(t,j) in zip(path,path[1:]))
     if label.startswith('A word may have multiple computations'):
         return len(all_runs(t95,'abb'))>1
-    if label.startswith('An NFA accepts when every computation'):
+    if label.startswith('An NFA accepts only when every computation'):
         runs=all_runs(t95,'abb');final=set(t95['machine']['favourable'])
         return all(path[-1][1]==3 and path[-1][0] in final for path in runs)
     if label.startswith('The empty word may be accepted'):
@@ -1595,7 +1638,7 @@ ask('X01','memory','For the DFA whose language consists of binary words ending i
     lambda x:dfa_accept(end11,x),level=0,nums=[190],minutes=2)
 
 ask('X02','memory','Over the alphabet {2,3}, select every word whose length is divisible by three.',
-    ['ε','223','333333','22','2303','23232'],
+    ['ε','223','333333','22','2323','23232'],
     {'ε','223','333333'},
     'The DFA state tracks length modulo three.|The empty word has length zero; the other accepted examples have lengths three and six.',
     ['Zero is divisible by three; the initial state is favourable.',
@@ -1604,7 +1647,7 @@ ask('X02','memory','Over the alphabet {2,3}, select every word whose length is d
      'Length two has residue two.',
      'Length four has residue one.',
      'Length five has residue two.'],
-    lambda x:len(word(x))%3==0,level=0,nums=[191],minutes=2)
+    lambda x:dfa_accept(mod3,word(x)),level=0,nums=[191],minutes=2)
 
 nfa_facts=[
  ('One complete computation ending in a favourable state is enough to accept.',True),
@@ -1839,7 +1882,7 @@ facts22=[
  ('An NFA must have exactly one initial state.',True),
  ('An ε-jump consumes the next input symbol.',False),
  ('A word may have multiple computations in an NFA.',True),
- ('An NFA accepts when every computation is favourable.',False),
+ ('An NFA accepts only when every computation is favourable.',False),
  ('The empty word may be accepted without consuming a symbol.',True)]
 good22={x for x,v in facts22 if v}
 ask('X22','nfa','Select every correct structural fact about Week 9 NFAs.',
@@ -1856,7 +1899,7 @@ ask('X22','nfa','Select every correct structural fact about Week 9 NFAs.',
 ask('X23','substring','Which input is accepted by the DFA for words containing bbab as a substring?',
     ['abbbab','abbba','bbba','babbb','aababb'],{'abbbab'},
     'Search for the consecutive block b,b,a,b.|Only abbbab contains that block.',
-    ['Positions 2–5 are bbab.','This contains bbba, not bbab.','The final four symbols are bbba.','This contains bbbb but no following a before the end.','The word ends with babb, not bbab.'],
+    ['Positions 3–6 spell bbab. The first two symbols can be skipped.','This contains bbba, not bbab.','The final four symbols are bbba.','The only a comes before the final bbb. No bb is followed by ab.','The word ends with babb, not bbab.'],
     lambda x:dfa_accept(bbab_dfa,x),level=1,nums=[192,203],minutes=3)
 
 facts24=[
@@ -1904,6 +1947,107 @@ assert all(dfa_accept(bbab_dfa,''.join(w)) == ('bbab' in ''.join(w))
            for n in range(8) for w in product('ab',repeat=n))
 assert set(run for run in all_runs(t95,'abb'))
 assert nfa_accept(t95,'abb') and not nfa_accept(t95,'abbbb') and nfa_accept(t95,'aabb')
+
+from study_edits import calibrate, answer
+
+lesson['concepts']=list(cs.values())
+activities={a['parts'][0]['id']:a for a in acts}
+parts={i:a['parts'][0] for i,a in activities.items()}
+assert set(oracles)==set(parts)
+durations = {
+ 'W1':6,'W2':7,'T9.1(a)':3,'T9.1(c)':6,'T9.2':11,'T9.3(a)':7,'T9.3(b)':10,'T9.4':10,
+ 'T9.5(a)':5,'T9.5(b)':12,'T9.6':10,'T9.7':12,'P9.1':12,'P9.2(a)':10,'P9.2(b)':11,
+ 'S9.2(a)':9,'S9.2(b)-lose':4,'S9.2(b)-java':4,'S9.4(b)':6,'S9.5(b)':5,'S9.6(b)':8,
+ **{f'S9.1({k})':v for k,v in zip('abcdefgh',[2,5,5,3,2,3,4,5])},
+ **{f'S9.3({k})':v for k,v in zip('abc',[7,9,8])},
+ **{f'X{j:02}':v for j,v in enumerate([4,4,5,3,4,6,6,3,4,5,3,4,3,4,5,3,5,5,5,2,4,5,3,6],1)}
+}
+for i,p in parts.items():
+    if i.startswith('T9.5(c)'):
+        durations[i]=11 if i.endswith('aabb') else 10
+        w=i.split('-')[1]
+        answer(p,f'{len(all_runs(t95,w))} branches. '+('Accepted via d.' if nfa_accept(t95,w) else 'Rejected. Every branch gets stuck.'))
+    elif '(a)-' in i or '(b)-' in i and i.startswith('T'):
+        durations[i]=3 if len(i.split('-')[-1])<=2 else 5 if len(i.split('-')[-1])>=6 else 4
+    if i.startswith('S9.6') or i=='X02':
+        activities[i]['givens']+=' The sheet uses □ for 2 and ◇ for 3.'
+calibrate(lesson,dict(memory=8,substring=10,nfa=10,subset=14,tree_review=12),durations)
+for k,example in zip(cs,[
+ 'For a word ending in 11, a final 0 clears any progress.',
+ 'In aaa, the last two letters still give you aa towards aab.',
+ 'For example, one path may get stuck while another reads baba and finishes at s.',
+ 'If s can jump to q, start with {s,q} before reading anything.',
+ 'For example, never comes before old, so it goes left.']):
+    cs[k]['plainEnglish']+=' '+example
+
+for i,drawing in {'T9.5(a)':t95,'X04':nfa_example,'X06':t97,'X10':p91,'X18':t97,
+                  'X19':tree_fig,'X21':bst_fig,'S9.2(b)-java':bst_fig,'S9.2(b)-lose':bst_fig}.items():
+    activities[i]['figure']=drawing
+for i in ('T9.1(a)','T9.5(a)'):
+    activities[i]['figure']=dict(activities[i]['figure'],alt='Start at s. '+activities[i]['givens'])
+activities['X15']['givens']='Accept even a-count and odd b-count. State letters give a parity first and b parity second.'
+activities['T9.6']['givens']='Start at s. Only u is favourable. The substring may occur anywhere.'
+parts['T9.7']['response']['choices'][3]['explanation']='Both s and p reach q on b. Their union contains q once.'
+parts['T9.3(b)']['response']['choices'][4]['explanation']='After a leading 3 no suffix can repair the first symbol. Both loops stay in d.'
+parts['X08']['solution']['trapFeedback']='A DFA has one column per symbol and no ε column.'
+for i in ['S9.2(b)-lose','S9.2(b)-java','X21']:
+    path={'X21':'old → programmers → they → their','S9.2(b)-lose':'old → never → die → just → lose',
+          'S9.2(b)-java':'old → never → die → just'}[i]
+    parts[i]['solution']['why']=['Compare the target at each stored key.',path+'. Count each visited key once.']
+    for o in parts[i]['response']['choices']:
+        diff=int(o['label'][0])-len(path.split(' → '))
+        o['explanation']=('This misses a comparison.' if diff<0 else 'This counts extra keys.' if diff else 'This counts each key once.')+' The search visits '+path+'.'
+
+for i,summary in {
+ 'T9.2':'Start EE. Accept only EO. Toggle the first letter on a and the second on b.',
+ 'T9.5(b)':'Read columns a, b, ε. The branching cells are (q,b) and (h,a). Only s and t have ε exits.',
+ 'P9.1':'Start {s,p}. Favourable subsets are {r}, {p,r} and {s,p,r}. The remaining reachable state is ∅.',
+ 'S9.2(a)':'Root old. Left branch never → die → just → lose → memories. Right branch programmers → they → their.'
+}.items():answer(parts[i],summary)
+for o in parts['T9.2']['response']['choices']:
+    label=o['label']
+    if ' on ' in label:
+        state,_,symbol,*_=label.split()
+        dest=transitions(parity)[state,symbol]
+        o['explanation']=f'Reading {symbol} changes only its own parity. From {state} this gives {dest}.'
+    elif label.startswith('State'):
+        st=label.split()[1]
+        o['explanation']=f'The first letter {st[0]} describes a and the second {st[1]} describes b. E is even and O is odd.'
+    else:o['explanation']='At ε both counts are zero (EE). Only EO meets the target parities.'
+for o in parts['T9.5(b)']['response']['choices']:
+    st,_,sym,*_=o['label'].split()
+    if sym=='no':o['explanation']='No arrow leaves d, so all three cells of its row are empty.'
+    else:
+        targets=sorted(nfa_transitions(t95).get((st,sym),[]))
+        o['explanation']=f'From {st} follow every arrow labelled {sym}. '+('The destinations are '+', '.join(targets)+'.' if targets else 'No such arrow leaves this state.')
+for o in parts['P9.2(b)']['response']['choices']:
+    st,_,sym,*_=o['label'].split()
+    dest=transitions(p92dfa)[st,sym]
+    why=dict(s='No useful prefix remains.',p='The useful suffix is 1.',q='The useful suffix is 10.',t='The useful suffix is 11.',r='A match has already occurred.')
+    o['explanation']=('This cell is already given, so leave it out.' if o['label'] in fixedP92 else f'From {st}, reading {sym} gives {dest}. '+why[dest])
+parts['P9.2(b)']['solution']['why']=['Track the longest useful suffix. States p, q and t represent 1, 10 and 11.',
+    'Reading 1 from q or t completes a match. Stay in r thereafter.','Omit the two cells already printed on the sheet.']
+for i,detail in {
+ 'W1':'A final 0 resets the count of trailing ones.', 'W2':'The empty input cannot yet contain aab.',
+ 'T9.3(a)':'The initial state must reject the empty input.',
+ 'T9.7':'Collect all destinations, using ∅ only if none exist.',
+ 'S9.1(a)':'Only the top vertex a has no parent.', 'S9.1(e)':'The edge entering h starts at d.',
+ 'S9.1(f)':'A sibling must share the parent i with o.',
+ 'X08':'Each of seven rows needs exactly three symbol columns.', 'X10':'The two b moves from p reach p and r.',
+ 'X12':'A favourable subset must include at least one original favourable state.',
+ 'X15':'Each pair of identical symbols restores that count to even parity.',
+ 'X16':'Each of four states can be included or excluded independently.',
+ 'X20':'The immediate edge into o starts at i.', 'X22':'Both configurations have the same unread suffix.'
+}.items():
+    for o in parts[i]['response']['choices']:
+        if len(o['explanation'].split())<8:o['explanation']+=' '+detail
+for i in ('X01','X13'):
+    for o in parts[i]['response']['choices']:
+        w=o['label']
+        o['explanation']=f'{w} ends in {w[-2:]}. The DFA finishes at {dfa_trace(end11,w)[-1]}. Only p accepts.'
+for w in ('abb','abbbb','aabb'):
+    solutions={tuple(re.findall(r'\((\w+), (\w+)\)',line)) for line in TS.splitlines() if line.startswith(f'(s, {w})')}
+    assert solutions=={tuple((state,show(w[idx:])) for state,idx in path) for path in all_runs(t95,w)}
 
 if __name__=='__main__':
     finish(EXPECTED_OFFICIAL,oracle)

@@ -30,7 +30,7 @@
         "memory"
       ],
       "givens": "Lecture example: states remember the suffix needed to decide whether the processed word ends with 11.",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -57,7 +57,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -89,13 +89,13 @@
                 "id": "a",
                 "label": "ε",
                 "marks": -1,
-                "explanation": "The empty input ends at s."
+                "explanation": "The empty input ends at s. A final 0 resets the count of trailing ones."
               },
               {
                 "id": "b",
                 "label": "0",
                 "marks": -1,
-                "explanation": "The input ends at s."
+                "explanation": "The input ends at s. A final 0 resets the count of trailing ones."
               },
               {
                 "id": "c",
@@ -256,7 +256,7 @@
         "substring"
       ],
       "givens": "Lecture example: a DFA that remembers progress through the substring aab.",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -275,7 +275,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -299,19 +299,19 @@
                 "id": "a",
                 "label": "aab",
                 "marks": 1,
-                "explanation": "The final aab completes the pattern."
+                "explanation": "The final aab completes the pattern. The empty input cannot yet contain aab."
               },
               {
                 "id": "b",
                 "label": "baab",
                 "marks": 1,
-                "explanation": "The final three symbols are aab."
+                "explanation": "The final three symbols are aab. The empty input cannot yet contain aab."
               },
               {
                 "id": "c",
                 "label": "aba",
                 "marks": -1,
-                "explanation": "The longest matched prefix is only a."
+                "explanation": "The longest matched prefix is only a. The empty input cannot yet contain aab."
               },
               {
                 "id": "d",
@@ -323,7 +323,7 @@
                 "id": "e",
                 "label": "ε",
                 "marks": -1,
-                "explanation": "No symbol has been read."
+                "explanation": "No symbol has been read. The empty input cannot yet contain aab."
               }
             ],
             "accepted": [
@@ -482,7 +482,7 @@
         "nfa"
       ],
       "givens": "States s and q are single; f is favourable. Arrows are s-a→q, s-b→f, q-a→f, q-b→s, and f loops on a and b.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -515,7 +515,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -659,7 +659,7 @@
             "f"
           ]
         },
-        "alt": "DFA over {a, b}. Initial state s; favourable states f."
+        "alt": "Start at s. States s and q are single; f is favourable. Arrows are s-a→q, s-b→f, q-a→f, q-b→s, and f loops on a and b."
       },
       "animationSteps": [
         {
@@ -793,7 +793,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input ba, select all correct computation and acceptance statements for the pictured machine.",
+          "prompt": "For input ba, which option shows the complete computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -1010,7 +1010,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input aa, select all correct computation and acceptance statements for the pictured machine.",
+          "prompt": "For input aa, which option shows the complete computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -1169,7 +1169,7 @@
         "nfa"
       ],
       "givens": "The transition diagram in Tutorial Exercise 9.1 is the read-only input.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1202,7 +1202,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1227,7 +1227,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input ababab, select all correct computation and acceptance statements for the pictured machine.",
+          "prompt": "For input ababab, which option shows the complete computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -1426,7 +1426,7 @@
         "nfa"
       ],
       "givens": "The transition diagram in Tutorial Exercise 9.1 is the read-only input.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1459,7 +1459,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1484,7 +1484,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input ababa, select all correct computation and acceptance statements for the pictured machine.",
+          "prompt": "For input ababa, which option shows the complete computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -1673,7 +1673,7 @@
         "nfa"
       ],
       "givens": "The transition diagram in Tutorial Exercise 9.1 is the read-only input.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1706,7 +1706,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1731,7 +1731,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input ababb, select all correct computation and acceptance statements for the pictured machine.",
+          "prompt": "For input ababb, which option shows the complete computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -1920,7 +1920,7 @@
         "nfa"
       ],
       "givens": "A computation is accepted only after every input symbol has been read.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -1953,7 +1953,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2172,8 +2172,8 @@
       "conceptIds": [
         "memory"
       ],
-      "givens": "A transition table and equivalent state diagram are represented by the selected state meanings and transition facts.",
-      "estimatedMinutes": 7,
+      "givens": "Alphabet {a,b}. The first letter of each state records a parity, the second b parity. E means even and O means odd.",
+      "estimatedMinutes": 11,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2206,7 +2206,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 11,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2231,7 +2231,7 @@
               "summaryNote": "Choose state meanings first; then fill every state-symbol transition."
             }
           ],
-          "prompt": "Design the requested DFA using states EE, OE, EO and OO (parities of a-count, then b-count). Select all facts that together specify a correct answer.",
+          "prompt": "Select the state meanings and transitions for a DFA that accepts exactly words with an even number of a’s and an odd number of b’s.",
           "hints": [
             "A state is a compact memory of the part of the word already read.",
             "For a language ending in 11, remember whether the processed prefix ends in no 1, one relevant 1, or 11. For length divisible by 3, remember the length residue.",
@@ -2244,103 +2244,103 @@
                 "id": "a",
                 "label": "State EE means even a-count and even b-count.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "The first letter E describes a and the second E describes b. E is even and O is odd."
               },
               {
                 "id": "b",
                 "label": "State OE means odd a-count and even b-count.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "The first letter O describes a and the second E describes b. E is even and O is odd."
               },
               {
                 "id": "c",
                 "label": "State EO means even a-count and odd b-count.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "The first letter E describes a and the second O describes b. E is even and O is odd."
               },
               {
                 "id": "d",
                 "label": "State OO means odd a-count and odd b-count.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "The first letter O describes a and the second O describes b. E is even and O is odd."
               },
               {
                 "id": "e",
                 "label": "The initial state is EE and the sole favourable state is EO.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "At ε both counts are zero (EE). Only EO meets the target parities."
               },
               {
                 "id": "f",
                 "label": "EE on a goes to OE.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading a changes only its own parity. From EE this gives OE."
               },
               {
                 "id": "g",
                 "label": "EE on b goes to EO.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading b changes only its own parity. From EE this gives EO."
               },
               {
                 "id": "h",
                 "label": "OE on a goes to EE.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading a changes only its own parity. From OE this gives EE."
               },
               {
                 "id": "i",
                 "label": "OE on b goes to OO.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading b changes only its own parity. From OE this gives OO."
               },
               {
                 "id": "j",
                 "label": "EO on a goes to OO.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading a changes only its own parity. From EO this gives OO."
               },
               {
                 "id": "k",
                 "label": "EO on b goes to EE.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading b changes only its own parity. From EO this gives EE."
               },
               {
                 "id": "l",
                 "label": "OO on a goes to EO.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading a changes only its own parity. From OO this gives EO."
               },
               {
                 "id": "m",
                 "label": "OO on b goes to OE.",
                 "marks": 1,
-                "explanation": "This gives the required meaning of the first state."
+                "explanation": "Reading b changes only its own parity. From OO this gives OE."
               },
               {
                 "id": "n",
                 "label": "The initial state is EO because the empty word has an odd number of b symbols.",
                 "marks": -1,
-                "explanation": "The stated parity meaning is inconsistent with its label."
+                "explanation": "At ε both counts are zero (EE). Only EO meets the target parities."
               },
               {
                 "id": "o",
                 "label": "OO on b goes to EE.",
                 "marks": -1,
-                "explanation": "The stated parity meaning is inconsistent with its label."
+                "explanation": "Reading b changes only its own parity. From OO this gives OE."
               },
               {
                 "id": "p",
                 "label": "OE on a goes to EO.",
                 "marks": -1,
-                "explanation": "The stated parity meaning is inconsistent with its label."
+                "explanation": "Reading a changes only its own parity. From OE this gives EE."
               },
               {
                 "id": "q",
                 "label": "Every state is favourable because every word has a parity.",
                 "marks": -1,
-                "explanation": "The stated parity meaning is inconsistent with its label."
+                "explanation": "At ε both counts are zero (EE). Only EO meets the target parities."
               }
             ],
             "accepted": [
@@ -2360,7 +2360,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m · State EE means even a-count and even b-count. / State OE means odd a-count and even b-count. / State EO means even a-count and odd b-count. / State OO means odd a-count and odd b-count. / The initial state is EE and the sole favourable state is EO. / EE on a goes to OE. / EE on b goes to EO. / OE on a goes to EE. / OE on b goes to OO. / EO on a goes to OO. / EO on b goes to EE. / OO on a goes to EO. / OO on b goes to OE.",
+            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m ? Start EE. Accept only EO. Toggle the first letter on a and the second on b.",
             "why": [
               "The empty word has even counts of both symbols, so begin at EE.",
               "Each a toggles only the first parity and each b toggles only the second; accept even a and odd b."
@@ -2376,8 +2376,8 @@
       "conceptIds": [
         "memory"
       ],
-      "givens": "The alphabet is {0,1}; the task excludes only the empty string.",
-      "estimatedMinutes": 4,
+      "givens": "Use two states, s for the empty prefix and q for a nonempty prefix.",
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2418,7 +2418,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2470,7 +2470,7 @@
                 "id": "b",
                 "label": "q is favourable.",
                 "marks": 1,
-                "explanation": "At least one input symbol is required."
+                "explanation": "At least one input symbol is required. The initial state must reject the empty input."
               },
               {
                 "id": "c",
@@ -2482,13 +2482,13 @@
                 "id": "d",
                 "label": "s on 1 goes to q.",
                 "marks": 1,
-                "explanation": "The same transition handles either first symbol."
+                "explanation": "The same transition handles either first symbol. The initial state must reject the empty input."
               },
               {
                 "id": "e",
                 "label": "q loops on 0 and on 1.",
                 "marks": 1,
-                "explanation": "Once nonempty, every continuation stays accepted."
+                "explanation": "Once nonempty, every continuation stays accepted. The initial state must reject the empty input."
               },
               {
                 "id": "f",
@@ -2506,7 +2506,7 @@
                 "id": "h",
                 "label": "s is favourable.",
                 "marks": -1,
-                "explanation": "That would accept ε."
+                "explanation": "That would accept ε. The initial state must reject the empty input."
               },
               {
                 "id": "i",
@@ -2554,8 +2554,8 @@
       "conceptIds": [
         "memory"
       ],
-      "givens": "The starting symbol must be 2, and the last symbol must be 3.",
-      "estimatedMinutes": 5,
+      "givens": "Use 2 for □ and 3 for ◇. Start in s. Use d as the trap, q for a valid prefix ending in 2 and r for a valid prefix ending in 3.",
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2588,7 +2588,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2650,7 +2650,7 @@
                 "id": "e",
                 "label": "d loops on both 2 and 3.",
                 "marks": 1,
-                "explanation": "A later 2 removes the ending-3 status."
+                "explanation": "After a leading 3 no suffix can repair the first symbol. Both loops stay in d."
               },
               {
                 "id": "f",
@@ -2723,7 +2723,7 @@
         "memory"
       ],
       "givens": "States p,q,r,s; initial state s; sole favourable state p; s on u goes to q.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2764,7 +2764,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2915,7 +2915,7 @@
         "nfa"
       ],
       "givens": "The input alphabet is {a,b}; d is the only favourable state.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -2964,7 +2964,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -3060,7 +3060,128 @@
             "trapFeedback": "Getting stuck in a favourable state before the unread suffix is empty is not acceptance."
           }
         }
-      ]
+      ],
+      "figure": {
+        "directed": true,
+        "nodes": [
+          {
+            "id": "s",
+            "label": "s",
+            "x": 0,
+            "y": 150
+          },
+          {
+            "id": "p",
+            "label": "p",
+            "x": 180,
+            "y": 20
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "x": 360,
+            "y": 120
+          },
+          {
+            "id": "r",
+            "label": "r",
+            "x": 520,
+            "y": 220
+          },
+          {
+            "id": "d",
+            "label": "d",
+            "x": 180,
+            "y": 300
+          },
+          {
+            "id": "h",
+            "label": "h",
+            "x": 390,
+            "y": 300
+          },
+          {
+            "id": "t",
+            "label": "t",
+            "x": 660,
+            "y": 170
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "h",
+            "label": "a"
+          },
+          {
+            "from": "s",
+            "to": "p",
+            "label": "ε"
+          },
+          {
+            "from": "p",
+            "to": "q",
+            "label": "a"
+          },
+          {
+            "from": "p",
+            "to": "r",
+            "label": "b"
+          },
+          {
+            "from": "q",
+            "to": "p",
+            "label": "b"
+          },
+          {
+            "from": "q",
+            "to": "r",
+            "label": "b"
+          },
+          {
+            "from": "r",
+            "to": "r",
+            "label": "a"
+          },
+          {
+            "from": "r",
+            "to": "d",
+            "label": "b"
+          },
+          {
+            "from": "h",
+            "to": "h",
+            "label": "a"
+          },
+          {
+            "from": "h",
+            "to": "t",
+            "label": "a"
+          },
+          {
+            "from": "t",
+            "to": "t",
+            "label": "b"
+          },
+          {
+            "from": "t",
+            "to": "d",
+            "label": "ε"
+          }
+        ],
+        "machine": {
+          "kind": "NFA",
+          "alphabet": [
+            "a",
+            "b"
+          ],
+          "initial": "s",
+          "favourable": [
+            "d"
+          ]
+        },
+        "alt": "Start at s. The input alphabet is {a,b}; d is the only favourable state."
+      }
     },
     {
       "id": "activity-T9.5(b)",
@@ -3069,7 +3190,7 @@
         "nfa"
       ],
       "givens": "States s,p,q,r,d,h,t; alphabet {a,b}; s is initial and d is favourable.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 12,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -3102,7 +3223,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 12,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -3140,121 +3261,121 @@
                 "id": "a",
                 "label": "s on a goes to {h}.",
                 "marks": 1,
-                "explanation": "The diagram has h destination(s) in this cell."
+                "explanation": "From s follow every arrow labelled a. The destinations are h."
               },
               {
                 "id": "b",
                 "label": "s on b has no destination.",
                 "marks": 1,
-                "explanation": "The diagram has no destination(s) in this cell."
+                "explanation": "From s follow every arrow labelled b. No such arrow leaves this state."
               },
               {
                 "id": "c",
                 "label": "s on ε goes to {p}.",
                 "marks": 1,
-                "explanation": "The diagram has p destination(s) in this cell."
+                "explanation": "From s follow every arrow labelled ε. The destinations are p."
               },
               {
                 "id": "d",
                 "label": "p on a goes to {q}.",
                 "marks": 1,
-                "explanation": "The diagram has q destination(s) in this cell."
+                "explanation": "From p follow every arrow labelled a. The destinations are q."
               },
               {
                 "id": "e",
                 "label": "p on b goes to {r}.",
                 "marks": 1,
-                "explanation": "The diagram has r destination(s) in this cell."
+                "explanation": "From p follow every arrow labelled b. The destinations are r."
               },
               {
                 "id": "f",
                 "label": "q on a has no destination.",
                 "marks": 1,
-                "explanation": "The diagram has no destination(s) in this cell."
+                "explanation": "From q follow every arrow labelled a. No such arrow leaves this state."
               },
               {
                 "id": "g",
                 "label": "q on b goes to {p,r}.",
                 "marks": 1,
-                "explanation": "The diagram has p, r destination(s) in this cell."
+                "explanation": "From q follow every arrow labelled b. The destinations are p, r."
               },
               {
                 "id": "h",
                 "label": "r on a goes to {r}.",
                 "marks": 1,
-                "explanation": "The diagram has r destination(s) in this cell."
+                "explanation": "From r follow every arrow labelled a. The destinations are r."
               },
               {
                 "id": "i",
                 "label": "r on b goes to {d}.",
                 "marks": 1,
-                "explanation": "The diagram has d destination(s) in this cell."
+                "explanation": "From r follow every arrow labelled b. The destinations are d."
               },
               {
                 "id": "j",
                 "label": "d has no outgoing transitions.",
                 "marks": 1,
-                "explanation": "The diagram has no destination(s) in this cell."
+                "explanation": "No arrow leaves d, so all three cells of its row are empty."
               },
               {
                 "id": "k",
                 "label": "h on a goes to {h,t}.",
                 "marks": 1,
-                "explanation": "The diagram has h, t destination(s) in this cell."
+                "explanation": "From h follow every arrow labelled a. The destinations are h, t."
               },
               {
                 "id": "l",
                 "label": "h on b has no destination.",
                 "marks": 1,
-                "explanation": "The diagram has no destination(s) in this cell."
+                "explanation": "From h follow every arrow labelled b. No such arrow leaves this state."
               },
               {
                 "id": "m",
                 "label": "t on a has no destination.",
                 "marks": 1,
-                "explanation": "The diagram has no destination(s) in this cell."
+                "explanation": "From t follow every arrow labelled a. No such arrow leaves this state."
               },
               {
                 "id": "n",
                 "label": "t on b goes to {t}.",
                 "marks": 1,
-                "explanation": "The diagram has t destination(s) in this cell."
+                "explanation": "From t follow every arrow labelled b. The destinations are t."
               },
               {
                 "id": "o",
                 "label": "t on ε goes to {d}.",
                 "marks": 1,
-                "explanation": "The diagram has d destination(s) in this cell."
+                "explanation": "From t follow every arrow labelled ε. The destinations are d."
               },
               {
                 "id": "p",
                 "label": "s on a goes to {p}.",
                 "marks": -1,
-                "explanation": "The diagram has p destination(s) in this cell."
+                "explanation": "From s follow every arrow labelled a. The destinations are h."
               },
               {
                 "id": "q",
                 "label": "q on b goes only to {p}.",
                 "marks": -1,
-                "explanation": "The diagram has p destination(s) in this cell."
+                "explanation": "From q follow every arrow labelled b. The destinations are p, r."
               },
               {
                 "id": "r",
                 "label": "r on b goes to {r}.",
                 "marks": -1,
-                "explanation": "The diagram has r destination(s) in this cell."
+                "explanation": "From r follow every arrow labelled b. The destinations are d."
               },
               {
                 "id": "s",
                 "label": "h on a goes only to {h}.",
                 "marks": -1,
-                "explanation": "The diagram has h destination(s) in this cell."
+                "explanation": "From h follow every arrow labelled a. The destinations are h, t."
               },
               {
                 "id": "t",
                 "label": "d on ε goes to {s}.",
                 "marks": -1,
-                "explanation": "The diagram has s destination(s) in this cell."
+                "explanation": "From d follow every arrow labelled ε. No such arrow leaves this state."
               }
             ],
             "accepted": [
@@ -3276,7 +3397,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m, n, o · s on a goes to {h}. / s on b has no destination. / s on ε goes to {p}. / p on a goes to {q}. / p on b goes to {r}. / q on a has no destination. / q on b goes to {p,r}. / r on a goes to {r}. / r on b goes to {d}. / d has no outgoing transitions. / h on a goes to {h,t}. / h on b has no destination. / t on a has no destination. / t on b goes to {t}. / t on ε goes to {d}.",
+            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m, n, o ? Read columns a, b, ε. The branching cells are (q,b) and (h,a). Only s and t have ε exits.",
             "why": [
               "Read each arrow by its source, label and destination; list multiple arrows in the same cell.",
               "The ε column contains s→p and t→d; a and b cells may be empty or contain several states."
@@ -3544,8 +3665,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "A branch that gets stuck is still a computation but cannot accept the input.",
-      "estimatedMinutes": 7,
+      "givens": "Each pair shows the current state and unread input.",
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -3586,7 +3707,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -3619,11 +3740,11 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input abb, select all computation branches of the pictured NFA. The word is accepted if one complete branch reaches d.",
+          "prompt": "For abb, select every possible computation (including stuck branches) and the correct verdict.",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
-            "At s, the ε branch enters p while the a branch enters h."
+            "Split at s. Jump to p without reading anything, or consume a to reach h."
           ],
           "response": {
             "kind": "recall",
@@ -3632,50 +3753,63 @@
                 "id": "a",
                 "label": "(s, abb) → (h, bb) → stuck with bb unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At h there is no move for the next b. The unread suffix is bb."
               },
               {
                 "id": "b",
                 "label": "(s, abb) → (p, abb) → (q, bb) → (p, b) → (r, ε) → complete but non-favourable",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "All input is read. Stopping at this point is legal even if an ε-jump is available."
               },
               {
                 "id": "c",
                 "label": "(s, abb) → (p, abb) → (q, bb) → (r, b) → (d, ε) → complete and favourable",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it consumes all input and reaches d."
+                "explanation": "This path consumes the whole word and finishes at the favourable state d."
               },
               {
                 "id": "d",
-                "label": "Claimed run: (r, abb) → impossible transition",
+                "label": "(s, abb) → (p, bb) → (r, b) → (d, ε) → complete and favourable",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "The jump from s to p leaves the entire word unread."
               },
               {
                 "id": "e",
-                "label": "Claimed run: (h, abb) → impossible transition",
+                "label": "(s, abb) → (h, bb) → (t, bb) → (d, bb) → stuck with bb unread",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "The arrow from h to t needs another a. It cannot leave the suffix unchanged."
               },
               {
                 "id": "f",
-                "label": "Claimed run: (t, abb) → impossible transition",
+                "label": "(s, abb) → (p, abb) → (q, bb) → (d, b) → stuck with b unread",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "From q the b arrows lead to p and r. Neither goes straight to d."
+              },
+              {
+                "id": "g",
+                "label": "The word is accepted.",
+                "marks": 1,
+                "explanation": "A complete run reaches d with no input left."
+              },
+              {
+                "id": "h",
+                "label": "The word is rejected.",
+                "marks": -1,
+                "explanation": "A complete run reaches d with no input left."
               }
             ],
             "accepted": [
               "a",
               "b",
-              "c"
+              "c",
+              "g"
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c · (s, abb) → (h, bb) → stuck with bb unread / (s, abb) → (p, abb) → (q, bb) → (p, b) → (r, ε) → complete but non-favourable / (s, abb) → (p, abb) → (q, bb) → (r, b) → (d, ε) → complete and favourable",
+            "finalAnswer": "a, b, c, g ? 3 branches. Accepted via d.",
             "why": [
-              "At s, the ε branch enters p while the a branch enters h.",
-              "At q on b there are two branches; accept only if a branch consumes all input and ends at d."
+              "Split at s. Jump to p without reading anything, or consume a to reach h.",
+              "From q on b, choose r to reach d on the last b. Choosing p ends at r."
             ],
             "trapFeedback": "Getting stuck in a favourable state before the unread suffix is empty is not acceptance."
           }
@@ -3940,8 +4074,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "A branch that gets stuck is still a computation but cannot accept the input.",
-      "estimatedMinutes": 7,
+      "givens": "Each pair shows the current state and unread input.",
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -3982,7 +4116,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -4015,11 +4149,11 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input abbbb, select all computation branches of the pictured NFA. The word is rejected if no complete branch reaches d.",
+          "prompt": "For abbbb, select every possible computation (including stuck branches) and the correct verdict.",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
-            "At s, the ε branch enters p while the a branch enters h."
+            "Split at s. Jump to p without reading anything, or consume a to reach h."
           ],
           "response": {
             "kind": "recall",
@@ -4028,50 +4162,63 @@
                 "id": "a",
                 "label": "(s, abbbb) → (h, bbbb) → stuck with bbbb unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At h there is no move for the next b. The unread suffix is bbbb."
               },
               {
                 "id": "b",
                 "label": "(s, abbbb) → (p, abbbb) → (q, bbbb) → (p, bbb) → (r, bb) → (d, b) → stuck with b unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At d there is no move for the next b. The unread suffix is b."
               },
               {
                 "id": "c",
                 "label": "(s, abbbb) → (p, abbbb) → (q, bbbb) → (r, bbb) → (d, bb) → stuck with bb unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At d there is no move for the next b. The unread suffix is bb."
               },
               {
                 "id": "d",
-                "label": "Claimed run: (r, abbbb) → impossible transition",
+                "label": "(s, abbbb) → (p, bbbb) → (r, bbb) → (d, bb) → complete and favourable",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "The jump from s to p leaves the entire word unread."
               },
               {
                 "id": "e",
-                "label": "Claimed run: (h, abbbb) → impossible transition",
+                "label": "(s, abbbb) → (h, bbbb) → (t, bbbb) → (d, bbbb) → stuck with bbbb unread",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "The arrow from h to t needs another a. It cannot leave the suffix unchanged."
               },
               {
                 "id": "f",
-                "label": "Claimed run: (t, abbbb) → impossible transition",
+                "label": "(s, abbbb) → (p, abbbb) → (q, bbbb) → (d, bbb) → stuck with bbb unread",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "From q the b arrows lead to p and r. Neither goes straight to d."
+              },
+              {
+                "id": "g",
+                "label": "The word is accepted.",
+                "marks": -1,
+                "explanation": "Every branch stops with unread symbols, even those that reach d."
+              },
+              {
+                "id": "h",
+                "label": "The word is rejected.",
+                "marks": 1,
+                "explanation": "Every branch stops with unread symbols, even those that reach d."
               }
             ],
             "accepted": [
               "a",
               "b",
-              "c"
+              "c",
+              "h"
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c · (s, abbbb) → (h, bbbb) → stuck with bbbb unread / (s, abbbb) → (p, abbbb) → (q, bbbb) → (p, bbb) → (r, bb) → (d, b) → stuck with b unread / (s, abbbb) → (p, abbbb) → (q, bbbb) → (r, bbb) → (d, bb) → stuck with bb unread",
+            "finalAnswer": "a, b, c, h ? 3 branches. Rejected. Every branch gets stuck.",
             "why": [
-              "At s, the ε branch enters p while the a branch enters h.",
-              "At q on b there are two branches; accept only if a branch consumes all input and ends at d."
+              "Split at s. Jump to p without reading anything, or consume a to reach h.",
+              "Both routes to d arrive too early. One leaves bb unread and the other leaves b."
             ],
             "trapFeedback": "Getting stuck in a favourable state before the unread suffix is empty is not acceptance."
           }
@@ -4336,8 +4483,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "A branch that gets stuck is still a computation but cannot accept the input.",
-      "estimatedMinutes": 7,
+      "givens": "Each pair shows the current state and unread input.",
+      "estimatedMinutes": 11,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -4378,7 +4525,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 11,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -4411,11 +4558,11 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input aabb, select all computation branches of the pictured NFA. The word is accepted if one complete branch reaches d.",
+          "prompt": "For aabb, select every possible computation (including stuck branches) and the correct verdict.",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
-            "At s, the ε branch enters p while the a branch enters h."
+            "Split at s. Jump to p without reading anything, or consume a to reach h."
           ],
           "response": {
             "kind": "recall",
@@ -4424,37 +4571,61 @@
                 "id": "a",
                 "label": "(s, aabb) → (h, abb) → (h, bb) → stuck with bb unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At h there is no move for the next b. The unread suffix is bb."
               },
               {
                 "id": "b",
                 "label": "(s, aabb) → (h, abb) → (t, bb) → (t, b) → (t, ε) → (d, ε) → complete and favourable",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it consumes all input and reaches d."
+                "explanation": "This path consumes the whole word and finishes at the favourable state d."
               },
               {
                 "id": "c",
                 "label": "(s, aabb) → (h, abb) → (t, bb) → (t, b) → (d, b) → stuck with b unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At d there is no move for the next b. The unread suffix is b."
               },
               {
                 "id": "d",
                 "label": "(s, aabb) → (h, abb) → (t, bb) → (d, bb) → stuck with bb unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At d there is no move for the next b. The unread suffix is bb."
               },
               {
                 "id": "e",
                 "label": "(s, aabb) → (p, aabb) → (q, abb) → stuck with abb unread",
                 "marks": 1,
-                "explanation": "This branch follows only arrows in the source diagram; it does not by itself establish acceptance."
+                "explanation": "At q there is no move for the next a. The unread suffix is abb."
               },
               {
                 "id": "f",
-                "label": "Claimed run: (t, aabb) → impossible transition",
+                "label": "(s, aabb) → (h, abb) → (t, bb) → (t, b) → (t, ε) → complete but non-favourable",
+                "marks": 1,
+                "explanation": "All input is read. Stopping at this point is legal even if an ε-jump is available."
+              },
+              {
+                "id": "g",
+                "label": "(s, aabb) → (p, abb) → (r, bb) → (d, b) → complete and favourable",
                 "marks": -1,
-                "explanation": "This sequence uses a transition that is absent from the diagram."
+                "explanation": "The jump from s to p leaves the entire word unread."
+              },
+              {
+                "id": "h",
+                "label": "(s, aabb) → (h, abb) → (t, abb) → (d, abb) → stuck with abb unread",
+                "marks": -1,
+                "explanation": "The arrow from h to t needs another a. It cannot leave the suffix unchanged."
+              },
+              {
+                "id": "i",
+                "label": "The word is accepted.",
+                "marks": 1,
+                "explanation": "A complete run reaches d with no input left."
+              },
+              {
+                "id": "j",
+                "label": "The word is rejected.",
+                "marks": -1,
+                "explanation": "A complete run reaches d with no input left."
               }
             ],
             "accepted": [
@@ -4462,14 +4633,16 @@
               "b",
               "c",
               "d",
-              "e"
+              "e",
+              "f",
+              "i"
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e · (s, aabb) → (h, abb) → (h, bb) → stuck with bb unread / (s, aabb) → (h, abb) → (t, bb) → (t, b) → (t, ε) → (d, ε) → complete and favourable / (s, aabb) → (h, abb) → (t, bb) → (t, b) → (d, b) → stuck with b unread / (s, aabb) → (h, abb) → (t, bb) → (d, bb) → stuck with bb unread / (s, aabb) → (p, aabb) → (q, abb) → stuck with abb unread",
+            "finalAnswer": "a, b, c, d, e, f, i ? 6 branches. Accepted via d.",
             "why": [
-              "At s, the ε branch enters p while the a branch enters h.",
-              "At q on b there are two branches; accept only if a branch consumes all input and ends at d."
+              "Split at s. Jump to p without reading anything, or consume a to reach h.",
+              "Read aa to reach t and loop twice on b. Stop at t or jump to d after the last b."
             ],
             "trapFeedback": "Getting stuck in a favourable state before the unread suffix is empty is not acceptance."
           }
@@ -4734,8 +4907,8 @@
       "conceptIds": [
         "substring"
       ],
-      "givens": "The target substring is bbab; symbols before and after it are unrestricted.",
-      "estimatedMinutes": 7,
+      "givens": "Start at s. Only u is favourable. The substring may occur anywhere.",
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -4776,7 +4949,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -4840,7 +5013,7 @@
                 "id": "d",
                 "label": "NFA: s loops on a,b; on a it branches to p, then p-b→q, q-b→r, r-a→u.",
                 "marks": -1,
-                "explanation": "The proposed branch expects bbba, not bbab."
+                "explanation": "The proposed branch spells abba. It misses the required bbab."
               },
               {
                 "id": "e",
@@ -4872,7 +5045,7 @@
         "subset"
       ],
       "givens": "The NFA has s initial, q favourable, s-a→s and p, s-ε→p, s-b→q, p-b→q, q-a→p and q.",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 12,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_9.pdf",
@@ -4929,7 +5102,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 8,
+          "estimatedMinutes": 12,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_9.pdf",
@@ -5009,19 +5182,19 @@
                 "id": "d",
                 "label": "{s,p} on b goes to {q}.",
                 "marks": 1,
-                "explanation": "Only s on b contributes q."
+                "explanation": "Both s and p reach q on b. Their union contains q once."
               },
               {
                 "id": "e",
                 "label": "{q} on a goes to {p,q}.",
                 "marks": 1,
-                "explanation": "q on a reaches itself and p."
+                "explanation": "q on a reaches itself and p. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "f",
                 "label": "{q} on b goes to ∅.",
                 "marks": 1,
-                "explanation": "There is no b-arrow from q."
+                "explanation": "There is no b-arrow from q. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "g",
@@ -5033,19 +5206,19 @@
                 "id": "h",
                 "label": "{p,q} on b goes to {q}.",
                 "marks": 1,
-                "explanation": "Only p on b contributes q."
+                "explanation": "Only p on b contributes q. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "i",
                 "label": "∅ loops to itself on both a and b.",
                 "marks": 1,
-                "explanation": "No original state is reachable from ∅."
+                "explanation": "No original state is reachable from ∅. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "j",
                 "label": "The initial state is {s}; ε-closure adds no other state.",
                 "marks": -1,
-                "explanation": "The ε closure contains p."
+                "explanation": "The ε closure contains p. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "k",
@@ -5057,19 +5230,19 @@
                 "id": "l",
                 "label": "{q} on b goes to {p}.",
                 "marks": -1,
-                "explanation": "q has no b transition."
+                "explanation": "q has no b transition. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "m",
                 "label": "{p,q} on b goes to ∅.",
                 "marks": -1,
-                "explanation": "p on b reaches q."
+                "explanation": "p on b reaches q. Collect all destinations, using ∅ only if none exist."
               },
               {
                 "id": "n",
                 "label": "Every subset is favourable.",
                 "marks": -1,
-                "explanation": "Only subsets containing q are favourable."
+                "explanation": "Only subsets containing q are favourable. Collect all destinations, using ∅ only if none exist."
               }
             ],
             "accepted": [
@@ -5251,7 +5424,7 @@
         "subset"
       ],
       "givens": "Worksheet NFA: s initial, r favourable; s-a→r, s-b→r, s-ε→p; p-a→r, p-b→p,r; r-a→s.",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 12,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_9.pdf",
@@ -5308,7 +5481,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 8,
+          "estimatedMinutes": 12,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_9.pdf",
@@ -5478,7 +5651,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "b, c, d, e, f, g, h, i, j, k, l · The initial subset is {s,p}. / {s,p} on a goes to {r}. / {s,p} on b goes to {p,r}. / {r} on a goes to {s,p}. / {r} on b goes to ∅. / {p,r} on a goes to {s,p,r}. / {p,r} on b goes to {p,r}. / {s,p,r} on a goes to {s,p,r}. / {s,p,r} on b goes to {p,r}. / ∅ loops on a and b. / Only subsets containing r are favourable.",
+            "finalAnswer": "b, c, d, e, f, g, h, i, j, k, l ? Start {s,p}. Favourable subsets are {r}, {p,r} and {s,p,r}. The remaining reachable state is ∅.",
             "why": [
               "The ε-closure of s is {s,p}.",
               "Move each member on the same symbol, close again, and mark every subset containing r as favourable."
@@ -5645,7 +5818,7 @@
         "substring"
       ],
       "givens": "The original task explicitly permits either a deterministic or nondeterministic finite automaton.",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_9.pdf",
@@ -5686,7 +5859,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_9.pdf",
@@ -5736,7 +5909,7 @@
               },
               {
                 "id": "b",
-                "label": "NFA: start search state s loops on 0 and 1; on 1 it may also begin either 111 or 101; after a match, f loops on 0,1.",
+                "label": "NFA: s loops on both bits. Paths labelled 111 and 101 lead from s to favourable f, which loops on both bits.",
                 "marks": 1,
                 "explanation": "This NFA has a search branch and separate paths for 111 and 101."
               },
@@ -5744,7 +5917,7 @@
                 "id": "c",
                 "label": "DFA rows: s=(s,p), p=(q,t), q=(s,r), t=(q,q), r=(r,r); start s, final r.",
                 "marks": -1,
-                "explanation": "From t after 10, input 1 must accept 101, so t on 1 cannot return to q."
+                "explanation": "After 11 the machine is at t. A third 1 must reach r to accept 111."
               },
               {
                 "id": "d",
@@ -5765,7 +5938,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b · DFA rows (0,1): s=(s,p), p=(q,t), q=(s,r), t=(q,r), r=(r,r); start s, final r. / NFA: start search state s loops on 0 and 1; on 1 it may also begin either 111 or 101; after a match, f loops on 0,1.",
+            "finalAnswer": "a, b · DFA rows (0,1): s=(s,p), p=(q,t), q=(s,r), t=(q,r), r=(r,r); start s, final r. / NFA: s loops on both bits. Paths labelled 111 and 101 lead from s to favourable f, which loops on both bits.",
             "why": [
               "The DFA tracks the longest suffix that is a prefix of either target; the NFA guesses the start of either pattern.",
               "After a full target appears, remain favourable for every continuation."
@@ -5782,7 +5955,7 @@
         "substring"
       ],
       "givens": "The state order is p,q,r,s,t; start s; only favourable state r; fixed cells: p on 1→t and s on 1→p.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 11,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_9.pdf",
@@ -5823,7 +5996,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 11,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_9.pdf",
@@ -5856,7 +6029,7 @@
               "summaryNote": "Update the remembered pattern prefix after each symbol."
             }
           ],
-          "prompt": "Fill the missing entries of the five-state DFA table. Select each correct missing cell value.",
+          "prompt": "Complete the DFA for binary words containing 111 or 101 as a substring. Select each correct missing cell value.",
           "hints": [
             "Track the longest suffix seen so far that is also a prefix of the target pattern.",
             "For aab, s has no useful prefix, qa has a pending a, qaa has a pending aa, and qaab has found the substring and remains favourable.",
@@ -5869,85 +6042,85 @@
                 "id": "a",
                 "label": "p on 0 goes to q.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From p, reading 0 gives q. The useful suffix is 10."
               },
               {
                 "id": "b",
                 "label": "p on 1 goes to t.",
                 "marks": -1,
-                "explanation": "The table gives this transition."
+                "explanation": "This cell is already given, so leave it out."
               },
               {
                 "id": "c",
                 "label": "q on 0 goes to s.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From q, reading 0 gives s. No useful prefix remains."
               },
               {
                 "id": "d",
                 "label": "q on 1 goes to r.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From q, reading 1 gives r. A match has already occurred."
               },
               {
                 "id": "e",
                 "label": "r on 0 goes to r.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From r, reading 0 gives r. A match has already occurred."
               },
               {
                 "id": "f",
                 "label": "r on 1 goes to r.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From r, reading 1 gives r. A match has already occurred."
               },
               {
                 "id": "g",
                 "label": "s on 0 goes to s.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From s, reading 0 gives s. No useful prefix remains."
               },
               {
                 "id": "h",
                 "label": "s on 1 goes to p.",
                 "marks": -1,
-                "explanation": "The table gives this transition."
+                "explanation": "This cell is already given, so leave it out."
               },
               {
                 "id": "i",
                 "label": "t on 0 goes to q.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From t, reading 0 gives q. The useful suffix is 10."
               },
               {
                 "id": "j",
                 "label": "t on 1 goes to r.",
                 "marks": 1,
-                "explanation": "The table gives this transition."
+                "explanation": "From t, reading 1 gives r. A match has already occurred."
               },
               {
                 "id": "k",
                 "label": "q on 0 goes to q.",
                 "marks": -1,
-                "explanation": "This transition differs from the required prefix update."
+                "explanation": "From q, reading 0 gives s. No useful prefix remains."
               },
               {
                 "id": "l",
                 "label": "t on 1 goes to t.",
                 "marks": -1,
-                "explanation": "This transition differs from the required prefix update."
+                "explanation": "From t, reading 1 gives r. A match has already occurred."
               },
               {
                 "id": "m",
                 "label": "s on 0 goes to p.",
                 "marks": -1,
-                "explanation": "This transition differs from the required prefix update."
+                "explanation": "From s, reading 0 gives s. No useful prefix remains."
               },
               {
                 "id": "n",
                 "label": "r on 0 goes to q.",
                 "marks": -1,
-                "explanation": "This transition differs from the required prefix update."
+                "explanation": "From r, reading 0 gives r. A match has already occurred."
               }
             ],
             "accepted": [
@@ -5964,8 +6137,9 @@
           "solution": {
             "finalAnswer": "a, c, d, e, f, g, i, j · p on 0 goes to q. / q on 0 goes to s. / q on 1 goes to r. / r on 0 goes to r. / r on 1 goes to r. / s on 0 goes to s. / t on 0 goes to q. / t on 1 goes to r.",
             "why": [
-              "Use the state meanings for partial matches of 111 and 101.",
-              "The provided entries are p on 1→t and s on 1→p; all other listed cells fill the remaining table."
+              "Track the longest useful suffix. States p, q and t represent 1, 10 and 11.",
+              "Reading 1 from q or t completes a match. Stay in r thereafter.",
+              "Omit the two cells already printed on the sheet."
             ],
             "trapFeedback": "After a mismatch, retain any overlapping suffix that could begin a new match."
           }
@@ -5978,7 +6152,7 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
       "estimatedMinutes": 2,
       "sourceRefs": [
         {
@@ -6072,25 +6246,25 @@
                 "id": "b",
                 "label": "b",
                 "marks": -1,
-                "explanation": "b is below a."
+                "explanation": "b is below a. Only the top vertex a has no parent."
               },
               {
                 "id": "c",
                 "label": "c",
                 "marks": -1,
-                "explanation": "c is a child of a."
+                "explanation": "c is a child of a. Only the top vertex a has no parent."
               },
               {
                 "id": "d",
                 "label": "d",
                 "marks": -1,
-                "explanation": "d is a child of a."
+                "explanation": "d is a child of a. Only the top vertex a has no parent."
               },
               {
                 "id": "e",
                 "label": "e",
                 "marks": -1,
-                "explanation": "e is below b."
+                "explanation": "e is below b. Only the top vertex a has no parent."
               }
             ],
             "accepted": [
@@ -6508,8 +6682,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 3,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -6550,7 +6724,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -7129,8 +7303,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 3,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -7171,7 +7345,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -7753,8 +7927,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 2,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -7795,7 +7969,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -8373,7 +8547,7 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
       "estimatedMinutes": 2,
       "sourceRefs": [
         {
@@ -8467,25 +8641,25 @@
                 "id": "b",
                 "label": "b",
                 "marks": -1,
-                "explanation": "b is on another branch."
+                "explanation": "b is on another branch. The edge entering h starts at d."
               },
               {
                 "id": "c",
                 "label": "c",
                 "marks": -1,
-                "explanation": "c is a leaf child of a."
+                "explanation": "c is a leaf child of a. The edge entering h starts at d."
               },
               {
                 "id": "d",
                 "label": "d",
                 "marks": 1,
-                "explanation": "The edge d→h gives the parent."
+                "explanation": "The edge d→h gives the parent. The edge entering h starts at d."
               },
               {
                 "id": "e",
                 "label": "i",
                 "marks": -1,
-                "explanation": "i is a sibling of h."
+                "explanation": "i is a sibling of h. The edge entering h starts at d."
               }
             ],
             "accepted": [
@@ -8903,8 +9077,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 2,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -8945,7 +9119,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -8991,31 +9165,31 @@
                 "id": "a",
                 "label": "h",
                 "marks": -1,
-                "explanation": "h has parent d."
+                "explanation": "h has parent d. A sibling must share the parent i with o."
               },
               {
                 "id": "b",
                 "label": "n",
                 "marks": -1,
-                "explanation": "n has parent h."
+                "explanation": "n has parent h. A sibling must share the parent i with o."
               },
               {
                 "id": "c",
                 "label": "p",
                 "marks": 1,
-                "explanation": "p shares parent i with o."
+                "explanation": "p shares parent i with o. A sibling must share the parent i with o."
               },
               {
                 "id": "d",
                 "label": "q",
                 "marks": -1,
-                "explanation": "q is a child of o."
+                "explanation": "q is a child of o. A sibling must share the parent i with o."
               },
               {
                 "id": "e",
                 "label": "r",
                 "marks": -1,
-                "explanation": "r is a child of o."
+                "explanation": "r is a child of o. A sibling must share the parent i with o."
               }
             ],
             "accepted": [
@@ -9433,8 +9607,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 3,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -9475,7 +9649,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -10049,8 +10223,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 3,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -10091,7 +10265,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -10669,8 +10843,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Sentence words: Old programmers never die, they just lose their memories.",
-      "estimatedMinutes": 7,
+      "givens": "“Old programmers never die, they just lose their memories.” For example, key-L means left child of key.",
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -10767,7 +10941,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -10856,50 +11030,50 @@
               "summaryNote": "Keep the source child order when traversing."
             }
           ],
-          "prompt": "Using lexicographic order, select the correct BST for the sentence. Follow the course solution convention: lowercase words and ignore punctuation.",
+          "prompt": "Insert the lowercase words in order, ignoring punctuation. Which list gives the parent and side of each insertion after old?",
           "hints": [
             "Parent links determine ancestry; a search tree compares each new word along one path.",
             "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
-            "Insert the words in sentence order, comparing lexicographically at each node."
+            "Start at old. Route programmers right and never left."
           ],
           "response": {
             "kind": "recall",
             "choices": [
               {
                 "id": "a",
-                "label": "old root; programmers right of old; never left of old; die left of never; they right of programmers; just right of die; lose right of just; their left of they; memories right of lose.",
+                "label": "old-R · old-L · never-L · programmers-R · die-R · just-R · they-L · lose-R",
                 "marks": 1,
-                "explanation": "This matches the insertion order and every comparison in the solution."
+                "explanation": "Every parent and side matches the first free slot on the search path."
               },
               {
                 "id": "b",
-                "label": "old root; programmers left of old; never right of old; die left of never; they right of programmers; just right of die; lose right of just; their left of they; memories right of lose.",
+                "label": "old-L · old-R · never-L · programmers-R · die-R · just-R · they-L · lose-R",
                 "marks": -1,
-                "explanation": "The first two words are reversed relative to old."
+                "explanation": "programmers sorts after old and never sorts before it."
               },
               {
                 "id": "c",
-                "label": "old root; programmers right of old; never left of old; die right of die; they right of programmers; just left of never; lose right of just; their left of they; memories right of lose.",
+                "label": "old-R · old-L · never-L · programmers-R · die-L · just-R · they-L · lose-R",
                 "marks": -1,
-                "explanation": "just is greater than die, so it belongs to die’s right."
+                "explanation": "just follows die in alphabetical order, so turn right at die."
               },
               {
                 "id": "d",
-                "label": "old root; programmers right of old; never left of old; die left of never; they right of programmers; just right of die; lose right of lose; their left of they; memories right of just.",
+                "label": "old-R · old-L · never-L · programmers-R · die-R · just-L · they-L · lose-R",
                 "marks": -1,
-                "explanation": "memories is greater than lose at the first differing letter."
+                "explanation": "lose follows just in alphabetical order, so it goes on the right."
               },
               {
                 "id": "e",
-                "label": "old root; programmers right of old; never left of old; die left of never; they left of they; just right of die; lose right of just; their right of programmers; memories right of lose.",
+                "label": "old-R · old-L · never-L · programmers-R · die-R · just-R · they-R · lose-R",
                 "marks": -1,
-                "explanation": "their sorts before they, so it is a left child."
+                "explanation": "their and they agree on the. The next letters i and y put their on the left."
               },
               {
                 "id": "f",
-                "label": "old root; every later word is inserted as a child of old.",
+                "label": "old-R · old-L · never-L · programmers-R · die-R · just-R · they-L · lose-L",
                 "marks": -1,
-                "explanation": "Later words are not all children of the root."
+                "explanation": "memories begins with m, which follows the l of lose."
               }
             ],
             "accepted": [
@@ -10907,10 +11081,178 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a · old root; programmers right of old; never left of old; die left of never; they right of programmers; just right of die; lose right of just; their left of they; memories right of lose.",
+            "finalAnswer": "a ? Root old. Left branch never → die → just → lose → memories. Right branch programmers → they → their.",
             "why": [
-              "Insert the words in sentence order, comparing lexicographically at each node.",
-              "The official tree places old at the root; each later left/right relation follows the first differing letter."
+              "Start at old. Route programmers right and never left.",
+              "Follow never → die → just → lose to insert memories. On the other branch, their goes left of they."
+            ],
+            "trapFeedback": "Do not treat every tree as binary when applying the FC1 inorder convention."
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-S9.2(b)-lose",
+      "role": "practice",
+      "conceptIds": [
+        "tree_review"
+      ],
+      "givens": "Use the course solution BST, with lowercase tokens and punctuation removed.",
+      "estimatedMinutes": 4,
+      "sourceRefs": [
+        {
+          "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
+          "slideNumbers": [],
+          "slideTitle": "Small Group Tutorial",
+          "question": "2(b)",
+          "summaryNote": "Original task and givens for 2(b)."
+        },
+        {
+          "sourceFile": "Solutions_to_small_group_tutorial_exercises_week_9.pdf",
+          "slideNumbers": [],
+          "slideTitle": "Solutions · Small Group Tutorial",
+          "question": "2(b)",
+          "summaryNote": "Check the reasoning for 2(b)."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            150
+          ],
+          "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
+          "summaryNote": "Keep the source child order when traversing."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            151
+          ],
+          "slideTitle": "Example linear order: lexicographical order on words",
+          "summaryNote": "Keep the source child order when traversing."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            160
+          ],
+          "slideTitle": "Binary search trees: locating or adding items I",
+          "summaryNote": "Keep the source child order when traversing."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            161
+          ],
+          "slideTitle": "Binary search trees: locating or adding items II",
+          "summaryNote": "Keep the source child order when traversing."
+        }
+      ],
+      "parts": [
+        {
+          "id": "S9.2(b)-lose",
+          "origin": "official",
+          "originLabel": "Small Group Tutorial",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "estimatedMinutes": 4,
+          "sourceRefs": [
+            {
+              "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
+              "slideNumbers": [],
+              "slideTitle": "Small Group Tutorial",
+              "question": "2(b)",
+              "summaryNote": "Original task and givens for 2(b)."
+            },
+            {
+              "sourceFile": "Solutions_to_small_group_tutorial_exercises_week_9.pdf",
+              "slideNumbers": [],
+              "slideTitle": "Solutions · Small Group Tutorial",
+              "question": "2(b)",
+              "summaryNote": "Check the reasoning for 2(b)."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                150
+              ],
+              "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
+              "summaryNote": "Keep the source child order when traversing."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                151
+              ],
+              "slideTitle": "Example linear order: lexicographical order on words",
+              "summaryNote": "Keep the source child order when traversing."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                160
+              ],
+              "slideTitle": "Binary search trees: locating or adding items I",
+              "summaryNote": "Keep the source child order when traversing."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                161
+              ],
+              "slideTitle": "Binary search trees: locating or adding items II",
+              "summaryNote": "Keep the source child order when traversing."
+            }
+          ],
+          "prompt": "In the official BST, how many comparisons locate lose or add it if absent, starting from the root?",
+          "hints": [
+            "Parent links determine ancestry; a search tree compares each new word along one path.",
+            "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
+            "Follow one root-to-position path and count each stored key compared."
+          ],
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "2 comparisons",
+                "marks": -1,
+                "explanation": "This misses a comparison. The search visits old → never → die → just → lose."
+              },
+              {
+                "id": "b",
+                "label": "3 comparisons",
+                "marks": -1,
+                "explanation": "This misses a comparison. The search visits old → never → die → just → lose."
+              },
+              {
+                "id": "c",
+                "label": "4 comparisons",
+                "marks": -1,
+                "explanation": "This misses a comparison. The search visits old → never → die → just → lose."
+              },
+              {
+                "id": "d",
+                "label": "5 comparisons",
+                "marks": 1,
+                "explanation": "This counts each key once. The search visits old → never → die → just → lose."
+              },
+              {
+                "id": "e",
+                "label": "6 comparisons",
+                "marks": -1,
+                "explanation": "This counts extra keys. The search visits old → never → die → just → lose."
+              }
+            ],
+            "accepted": [
+              "d"
+            ]
+          },
+          "solution": {
+            "finalAnswer": "d · 5 comparisons",
+            "why": [
+              "Compare the target at each stored key.",
+              "old → never → die → just → lose. Count each visited key once."
             ],
             "trapFeedback": "Do not treat every tree as binary when applying the FC1 inorder convention."
           }
@@ -11009,265 +11351,7 @@
         ],
         "directed": true,
         "alt": "Lexicographic BST with old at root, never left, programmers right, die below never, they below programmers, and each remaining word placed by comparison."
-      },
-      "animationSteps": [
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "0",
-            "1"
-          ],
-          "activeEdges": [
-            0
-          ],
-          "revealThrough": 1
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "0",
-            "2"
-          ],
-          "activeEdges": [
-            1
-          ],
-          "revealThrough": 2
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "1",
-            "3"
-          ],
-          "activeEdges": [
-            2
-          ],
-          "revealThrough": 3
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "2",
-            "4"
-          ],
-          "activeEdges": [
-            3
-          ],
-          "revealThrough": 4
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "3",
-            "5"
-          ],
-          "activeEdges": [
-            4
-          ],
-          "revealThrough": 5
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "5",
-            "7"
-          ],
-          "activeEdges": [
-            5
-          ],
-          "revealThrough": 6
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "7",
-            "8"
-          ],
-          "activeEdges": [
-            6
-          ],
-          "revealThrough": 7
-        },
-        {
-          "caption": "Insert the next word by following lexicographic comparisons.",
-          "activeNodes": [
-            "4",
-            "6"
-          ],
-          "activeEdges": [
-            7
-          ],
-          "revealThrough": 8
-        }
-      ]
-    },
-    {
-      "id": "activity-S9.2(b)-lose",
-      "role": "practice",
-      "conceptIds": [
-        "tree_review"
-      ],
-      "givens": "Use the course solution BST, with lowercase tokens and punctuation removed.",
-      "estimatedMinutes": 3,
-      "sourceRefs": [
-        {
-          "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
-          "slideNumbers": [],
-          "slideTitle": "Small Group Tutorial",
-          "question": "2(b)",
-          "summaryNote": "Original task and givens for 2(b)."
-        },
-        {
-          "sourceFile": "Solutions_to_small_group_tutorial_exercises_week_9.pdf",
-          "slideNumbers": [],
-          "slideTitle": "Solutions · Small Group Tutorial",
-          "question": "2(b)",
-          "summaryNote": "Check the reasoning for 2(b)."
-        },
-        {
-          "sourceFile": "Lecture_slides_week_7.pdf",
-          "slideNumbers": [
-            150
-          ],
-          "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
-          "summaryNote": "Keep the source child order when traversing."
-        },
-        {
-          "sourceFile": "Lecture_slides_week_7.pdf",
-          "slideNumbers": [
-            151
-          ],
-          "slideTitle": "Example linear order: lexicographical order on words",
-          "summaryNote": "Keep the source child order when traversing."
-        },
-        {
-          "sourceFile": "Lecture_slides_week_7.pdf",
-          "slideNumbers": [
-            160
-          ],
-          "slideTitle": "Binary search trees: locating or adding items I",
-          "summaryNote": "Keep the source child order when traversing."
-        },
-        {
-          "sourceFile": "Lecture_slides_week_7.pdf",
-          "slideNumbers": [
-            161
-          ],
-          "slideTitle": "Binary search trees: locating or adding items II",
-          "summaryNote": "Keep the source child order when traversing."
-        }
-      ],
-      "parts": [
-        {
-          "id": "S9.2(b)-lose",
-          "origin": "official",
-          "originLabel": "Small Group Tutorial",
-          "scope": "unmarked",
-          "mockEligible": true,
-          "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
-          "sourceRefs": [
-            {
-              "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
-              "slideNumbers": [],
-              "slideTitle": "Small Group Tutorial",
-              "question": "2(b)",
-              "summaryNote": "Original task and givens for 2(b)."
-            },
-            {
-              "sourceFile": "Solutions_to_small_group_tutorial_exercises_week_9.pdf",
-              "slideNumbers": [],
-              "slideTitle": "Solutions · Small Group Tutorial",
-              "question": "2(b)",
-              "summaryNote": "Check the reasoning for 2(b)."
-            },
-            {
-              "sourceFile": "Lecture_slides_week_7.pdf",
-              "slideNumbers": [
-                150
-              ],
-              "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
-              "summaryNote": "Keep the source child order when traversing."
-            },
-            {
-              "sourceFile": "Lecture_slides_week_7.pdf",
-              "slideNumbers": [
-                151
-              ],
-              "slideTitle": "Example linear order: lexicographical order on words",
-              "summaryNote": "Keep the source child order when traversing."
-            },
-            {
-              "sourceFile": "Lecture_slides_week_7.pdf",
-              "slideNumbers": [
-                160
-              ],
-              "slideTitle": "Binary search trees: locating or adding items I",
-              "summaryNote": "Keep the source child order when traversing."
-            },
-            {
-              "sourceFile": "Lecture_slides_week_7.pdf",
-              "slideNumbers": [
-                161
-              ],
-              "slideTitle": "Binary search trees: locating or adding items II",
-              "summaryNote": "Keep the source child order when traversing."
-            }
-          ],
-          "prompt": "In the official BST, how many comparisons locate lose or add it if absent, starting from the root?",
-          "hints": [
-            "Parent links determine ancestry; a search tree compares each new word along one path.",
-            "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
-            "Follow one root-to-position path and count each stored key compared."
-          ],
-          "response": {
-            "kind": "recall",
-            "choices": [
-              {
-                "id": "a",
-                "label": "2 comparisons",
-                "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
-              },
-              {
-                "id": "b",
-                "label": "3 comparisons",
-                "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
-              },
-              {
-                "id": "c",
-                "label": "4 comparisons",
-                "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
-              },
-              {
-                "id": "d",
-                "label": "5 comparisons",
-                "marks": 1,
-                "explanation": "This path has 5 key comparisons."
-              },
-              {
-                "id": "e",
-                "label": "6 comparisons",
-                "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
-              }
-            ],
-            "accepted": [
-              "d"
-            ]
-          },
-          "solution": {
-            "finalAnswer": "d · 5 comparisons",
-            "why": [
-              "Follow one root-to-position path and count each stored key compared.",
-              "For an insertion, the final comparison that identifies the empty child position is not an additional key comparison."
-            ],
-            "trapFeedback": "Do not treat every tree as binary when applying the FC1 inorder convention."
-          }
-        }
-      ]
+      }
     },
     {
       "id": "activity-S9.2(b)-java",
@@ -11276,7 +11360,7 @@
         "tree_review"
       ],
       "givens": "Use the course solution BST, with lowercase tokens and punctuation removed.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -11333,7 +11417,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -11395,31 +11479,31 @@
                 "id": "a",
                 "label": "2 comparisons",
                 "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
+                "explanation": "This misses a comparison. The search visits old → never → die → just."
               },
               {
                 "id": "b",
                 "label": "3 comparisons",
                 "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
+                "explanation": "This misses a comparison. The search visits old → never → die → just."
               },
               {
                 "id": "c",
                 "label": "4 comparisons",
                 "marks": 1,
-                "explanation": "This path has 4 key comparisons."
+                "explanation": "This counts each key once. The search visits old → never → die → just."
               },
               {
                 "id": "d",
                 "label": "5 comparisons",
                 "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
+                "explanation": "This counts extra keys. The search visits old → never → die → just."
               },
               {
                 "id": "e",
                 "label": "6 comparisons",
                 "marks": -1,
-                "explanation": "This count omits or adds a visited key comparison."
+                "explanation": "This counts extra keys. The search visits old → never → die → just."
               }
             ],
             "accepted": [
@@ -11429,13 +11513,107 @@
           "solution": {
             "finalAnswer": "c · 4 comparisons",
             "why": [
-              "Follow one root-to-position path and count each stored key compared.",
-              "For an insertion, the final comparison that identifies the empty child position is not an additional key comparison."
+              "Compare the target at each stored key.",
+              "old → never → die → just. Count each visited key once."
             ],
             "trapFeedback": "Do not treat every tree as binary when applying the FC1 inorder convention."
           }
         }
-      ]
+      ],
+      "figure": {
+        "nodes": [
+          {
+            "id": "0",
+            "label": "old",
+            "x": 350,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "label": "never",
+            "x": 120,
+            "y": 130
+          },
+          {
+            "id": "2",
+            "label": "programmers",
+            "x": 580,
+            "y": 130
+          },
+          {
+            "id": "3",
+            "label": "die",
+            "x": 40,
+            "y": 260
+          },
+          {
+            "id": "4",
+            "label": "they",
+            "x": 700,
+            "y": 260
+          },
+          {
+            "id": "5",
+            "label": "just",
+            "x": 100,
+            "y": 390
+          },
+          {
+            "id": "6",
+            "label": "their",
+            "x": 800,
+            "y": 390
+          },
+          {
+            "id": "7",
+            "label": "lose",
+            "x": 160,
+            "y": 520
+          },
+          {
+            "id": "8",
+            "label": "memories",
+            "x": 220,
+            "y": 650
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1"
+          },
+          {
+            "from": "0",
+            "to": "2"
+          },
+          {
+            "from": "1",
+            "to": "3"
+          },
+          {
+            "from": "2",
+            "to": "4"
+          },
+          {
+            "from": "3",
+            "to": "5"
+          },
+          {
+            "from": "5",
+            "to": "7"
+          },
+          {
+            "from": "7",
+            "to": "8"
+          },
+          {
+            "from": "4",
+            "to": "6"
+          }
+        ],
+        "directed": true,
+        "alt": "Lexicographic BST with old at root, never left, programmers right, die below never, they below programmers, and each remaining word placed by comparison."
+      }
     },
     {
       "id": "activity-S9.3(a)",
@@ -11443,8 +11621,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 5,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -11501,7 +11679,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -11550,7 +11728,7 @@
               "summaryNote": "Keep the source child order when traversing."
             }
           ],
-          "prompt": "Choose the preorder order for the vertices of the pictured tree.",
+          "prompt": "Choose the preorder traversal for the vertices of the pictured tree.",
           "hints": [
             "Parent links determine ancestry; a search tree compares each new word along one path.",
             "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
@@ -12005,8 +12183,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 5,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -12063,7 +12241,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -12112,7 +12290,7 @@
               "summaryNote": "Keep the source child order when traversing."
             }
           ],
-          "prompt": "Choose the inorder order for the vertices of the pictured tree.",
+          "prompt": "Choose the inorder traversal for the vertices of the pictured tree.",
           "hints": [
             "Parent links determine ancestry; a search tree compares each new word along one path.",
             "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
@@ -12567,8 +12745,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 5,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -12625,7 +12803,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -12674,7 +12852,7 @@
               "summaryNote": "Keep the source child order when traversing."
             }
           ],
-          "prompt": "Choose the postorder order for the vertices of the pictured tree.",
+          "prompt": "Choose the postorder traversal for the vertices of the pictured tree.",
           "hints": [
             "Parent links determine ancestry; a search tree compares each new word along one path.",
             "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
@@ -13130,7 +13308,7 @@
         "nfa"
       ],
       "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13171,7 +13349,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13204,7 +13382,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input aaaa, select all correct computation and acceptance statements.",
+          "prompt": "For input aaaa, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -13383,7 +13561,7 @@
         "nfa"
       ],
       "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13424,7 +13602,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13457,7 +13635,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input ababa, select all correct computation and acceptance statements.",
+          "prompt": "For input ababa, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -13646,7 +13824,7 @@
         "nfa"
       ],
       "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13687,7 +13865,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13720,7 +13898,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input aabb, select all correct computation and acceptance statements.",
+          "prompt": "For input aabb, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -13899,7 +14077,7 @@
         "nfa"
       ],
       "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13940,7 +14118,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -13973,7 +14151,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input aaa, select all correct computation and acceptance statements.",
+          "prompt": "For input aaa, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -14142,7 +14320,7 @@
         "nfa"
       ],
       "givens": "Only s is favourable; both transitions from p loop at p.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -14183,7 +14361,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -14412,7 +14590,7 @@
         "nfa"
       ],
       "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -14453,7 +14631,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -14486,7 +14664,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input 1101, select all correct computation and acceptance statements.",
+          "prompt": "For input 1101, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -14665,7 +14843,7 @@
         "nfa"
       ],
       "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -14706,7 +14884,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -14739,7 +14917,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input 010100, select all correct computation and acceptance statements.",
+          "prompt": "For input 010100, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -15012,7 +15190,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input 1, select all correct computation and acceptance statements.",
+          "prompt": "For input 1, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -15161,7 +15339,7 @@
         "nfa"
       ],
       "givens": "The only favourable state is z; z loops on 0 and 1.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -15202,7 +15380,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -15430,8 +15608,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "givens": "The automaton diagram supplied with this small-group question is read-only. The sheet uses □ for 2 and ◇ for 3.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -15472,7 +15650,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -15505,7 +15683,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input 322332, select all correct computation and acceptance statements.",
+          "prompt": "For input 322332, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -15703,8 +15881,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "givens": "The automaton diagram supplied with this small-group question is read-only. The sheet uses □ for 2 and ◇ for 3.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -15745,7 +15923,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -15778,7 +15956,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input 2323233, select all correct computation and acceptance statements.",
+          "prompt": "For input 2323233, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -15986,8 +16164,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "The automaton diagram supplied with this small-group question is read-only.",
-      "estimatedMinutes": 3,
+      "givens": "The automaton diagram supplied with this small-group question is read-only. The sheet uses □ for 2 and ◇ for 3.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -16028,7 +16206,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -16061,7 +16239,7 @@
               "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
             }
           ],
-          "prompt": "For input 3223223, select all correct computation and acceptance statements.",
+          "prompt": "For input 3223223, which option gives the full computation from the initial state and the correct verdict?",
           "hints": [
             "An NFA can follow several paths, and one complete favourable path is enough.",
             "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
@@ -16269,8 +16447,8 @@
       "conceptIds": [
         "nfa"
       ],
-      "givens": "The state r is favourable and has loops on both 2 and 3.",
-      "estimatedMinutes": 7,
+      "givens": "The state r is favourable and has loops on both 2 and 3. The sheet uses □ for 2 and ◇ for 3.",
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -16311,7 +16489,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_9.pdf",
@@ -16539,7 +16717,7 @@
         "memory"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16558,7 +16736,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16582,37 +16760,37 @@
                 "id": "a",
                 "label": "11",
                 "marks": 1,
-                "explanation": "The word ends in 11."
+                "explanation": "11 ends in 11. The DFA finishes at p. Only p accepts."
               },
               {
                 "id": "b",
                 "label": "011",
                 "marks": 1,
-                "explanation": "The word ends in 11."
+                "explanation": "011 ends in 11. The DFA finishes at p. Only p accepts."
               },
               {
                 "id": "c",
                 "label": "1011",
                 "marks": 1,
-                "explanation": "The word ends in 11."
+                "explanation": "1011 ends in 11. The DFA finishes at p. Only p accepts."
               },
               {
                 "id": "d",
                 "label": "111",
                 "marks": 1,
-                "explanation": "The final two symbols are 11."
+                "explanation": "111 ends in 11. The DFA finishes at p. Only p accepts."
               },
               {
                 "id": "e",
                 "label": "1010",
                 "marks": -1,
-                "explanation": "The word ends in 10."
+                "explanation": "1010 ends in 10. The DFA finishes at s. Only p accepts."
               },
               {
                 "id": "f",
                 "label": "10010",
                 "marks": -1,
-                "explanation": "The word ends in 10."
+                "explanation": "10010 ends in 10. The DFA finishes at s. Only p accepts."
               }
             ],
             "accepted": [
@@ -16639,8 +16817,8 @@
       "conceptIds": [
         "memory"
       ],
-      "givens": "",
-      "estimatedMinutes": 2,
+      "givens": " The sheet uses □ for 2 and ◇ for 3.",
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16659,7 +16837,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16705,7 +16883,7 @@
               },
               {
                 "id": "e",
-                "label": "2303",
+                "label": "2323",
                 "marks": -1,
                 "explanation": "Length four has residue one."
               },
@@ -16740,7 +16918,7 @@
         "nfa"
       ],
       "givens": "",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16767,7 +16945,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16956,7 +17134,74 @@
             "trapFeedback": "Close again after each consumed symbol. The empty subset is a valid dead state."
           }
         }
-      ]
+      ],
+      "figure": {
+        "directed": true,
+        "nodes": [
+          {
+            "id": "s",
+            "label": "s",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "x": 180,
+            "y": 0
+          },
+          {
+            "id": "r",
+            "label": "r",
+            "x": 360,
+            "y": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "r",
+            "label": "b"
+          },
+          {
+            "from": "s",
+            "to": "q",
+            "label": "ε"
+          },
+          {
+            "from": "q",
+            "to": "s",
+            "label": "a"
+          },
+          {
+            "from": "r",
+            "to": "q",
+            "label": "a"
+          },
+          {
+            "from": "r",
+            "to": "r",
+            "label": "a"
+          },
+          {
+            "from": "r",
+            "to": "q",
+            "label": "b"
+          }
+        ],
+        "machine": {
+          "kind": "NFA",
+          "alphabet": [
+            "a",
+            "b"
+          ],
+          "initial": "s",
+          "favourable": [
+            "s"
+          ]
+        },
+        "alt": "NFA over {a, b}. Initial state s; favourable states s."
+      }
     },
     {
       "id": "activity-X05",
@@ -16965,7 +17210,7 @@
         "substring"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -16984,7 +17229,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17065,7 +17310,7 @@
         "subset"
       ],
       "givens": "",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17100,7 +17345,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17180,7 +17425,79 @@
             "trapFeedback": "Close again after each consumed symbol. The empty subset is a valid dead state."
           }
         }
-      ]
+      ],
+      "figure": {
+        "directed": true,
+        "nodes": [
+          {
+            "id": "s",
+            "label": "s",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "p",
+            "label": "p",
+            "x": 220,
+            "y": 0
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "x": 440,
+            "y": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "s",
+            "label": "a"
+          },
+          {
+            "from": "s",
+            "to": "p",
+            "label": "a"
+          },
+          {
+            "from": "s",
+            "to": "p",
+            "label": "ε"
+          },
+          {
+            "from": "s",
+            "to": "q",
+            "label": "b"
+          },
+          {
+            "from": "p",
+            "to": "q",
+            "label": "b"
+          },
+          {
+            "from": "q",
+            "to": "p",
+            "label": "a"
+          },
+          {
+            "from": "q",
+            "to": "q",
+            "label": "a"
+          }
+        ],
+        "machine": {
+          "kind": "NFA",
+          "alphabet": [
+            "a",
+            "b"
+          ],
+          "initial": "s",
+          "favourable": [
+            "q"
+          ]
+        },
+        "alt": "NFA over {a, b}. Initial state s; favourable states q."
+      }
     },
     {
       "id": "activity-X07",
@@ -17189,7 +17506,7 @@
         "substring"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17224,7 +17541,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17315,7 +17632,7 @@
         "nfa"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -17342,7 +17659,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -17374,25 +17691,25 @@
                 "id": "a",
                 "label": "7",
                 "marks": -1,
-                "explanation": "This counts only states."
+                "explanation": "This counts only states. Each of seven rows needs exactly three symbol columns."
               },
               {
                 "id": "b",
                 "label": "14",
                 "marks": -1,
-                "explanation": "This uses two symbols rather than three."
+                "explanation": "This uses two symbols rather than three. Each of seven rows needs exactly three symbol columns."
               },
               {
                 "id": "c",
                 "label": "21",
                 "marks": 1,
-                "explanation": "7 × 3 = 21."
+                "explanation": "7 × 3 = 21. Each of seven rows needs exactly three symbol columns."
               },
               {
                 "id": "d",
                 "label": "28",
                 "marks": -1,
-                "explanation": "This uses four symbols."
+                "explanation": "This uses four symbols. Each of seven rows needs exactly three symbol columns."
               },
               {
                 "id": "e",
@@ -17411,7 +17728,7 @@
               "There is one cell for each state-symbol pair.",
               "Seven rows times three symbol columns gives 21 cells."
             ],
-            "trapFeedback": "Getting stuck in a favourable state before the unread suffix is empty is not acceptance."
+            "trapFeedback": "A DFA has one column per symbol and no ε column."
           }
         }
       ]
@@ -17423,7 +17740,7 @@
         "nfa"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17450,7 +17767,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17532,7 +17849,7 @@
         "subset"
       ],
       "givens": "",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17567,7 +17884,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17613,25 +17930,25 @@
                 "id": "b",
                 "label": "{p,r}",
                 "marks": 1,
-                "explanation": "The union of destinations is {p,r}."
+                "explanation": "The union of destinations is {p,r}. The two b moves from p reach p and r."
               },
               {
                 "id": "c",
                 "label": "{s,p}",
                 "marks": -1,
-                "explanation": "No b-arrow returns to s."
+                "explanation": "No b-arrow returns to s. The two b moves from p reach p and r."
               },
               {
                 "id": "d",
                 "label": "{s,p,r}",
                 "marks": -1,
-                "explanation": "This adds s without a transition."
+                "explanation": "This adds s without a transition. The two b moves from p reach p and r."
               },
               {
                 "id": "e",
                 "label": "∅",
                 "marks": -1,
-                "explanation": "There are two reachable destinations, not zero."
+                "explanation": "There are two reachable destinations, not zero. The two b moves from p reach p and r."
               }
             ],
             "accepted": [
@@ -17647,7 +17964,79 @@
             "trapFeedback": "Close again after each consumed symbol. The empty subset is a valid dead state."
           }
         }
-      ]
+      ],
+      "figure": {
+        "directed": true,
+        "nodes": [
+          {
+            "id": "s",
+            "label": "s",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "p",
+            "label": "p",
+            "x": 190,
+            "y": 180
+          },
+          {
+            "id": "r",
+            "label": "r",
+            "x": 380,
+            "y": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "r",
+            "label": "a"
+          },
+          {
+            "from": "s",
+            "to": "r",
+            "label": "b"
+          },
+          {
+            "from": "s",
+            "to": "p",
+            "label": "ε"
+          },
+          {
+            "from": "p",
+            "to": "r",
+            "label": "a"
+          },
+          {
+            "from": "p",
+            "to": "p",
+            "label": "b"
+          },
+          {
+            "from": "p",
+            "to": "r",
+            "label": "b"
+          },
+          {
+            "from": "r",
+            "to": "s",
+            "label": "a"
+          }
+        ],
+        "machine": {
+          "kind": "NFA",
+          "alphabet": [
+            "a",
+            "b"
+          ],
+          "initial": "s",
+          "favourable": [
+            "r"
+          ]
+        },
+        "alt": "NFA over {a, b}. Initial state s; favourable states r."
+      }
     },
     {
       "id": "activity-X11",
@@ -17656,7 +18045,7 @@
         "nfa"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17675,7 +18064,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17748,7 +18137,7 @@
         "subset"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17767,7 +18156,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17791,37 +18180,37 @@
                 "id": "a",
                 "label": "{q}",
                 "marks": 1,
-                "explanation": "This contains q."
+                "explanation": "This contains q. A favourable subset must include at least one original favourable state."
               },
               {
                 "id": "b",
                 "label": "{p,q}",
                 "marks": 1,
-                "explanation": "This contains q."
+                "explanation": "This contains q. A favourable subset must include at least one original favourable state."
               },
               {
                 "id": "c",
                 "label": "{s,q}",
                 "marks": 1,
-                "explanation": "This contains q."
+                "explanation": "This contains q. A favourable subset must include at least one original favourable state."
               },
               {
                 "id": "d",
                 "label": "{s,p,q}",
                 "marks": 1,
-                "explanation": "This contains q."
+                "explanation": "This contains q. A favourable subset must include at least one original favourable state."
               },
               {
                 "id": "e",
                 "label": "{s,p}",
                 "marks": -1,
-                "explanation": "This omits q."
+                "explanation": "This omits q. A favourable subset must include at least one original favourable state."
               },
               {
                 "id": "f",
                 "label": "∅",
                 "marks": -1,
-                "explanation": "The empty set contains no state."
+                "explanation": "The empty set contains no state. A favourable subset must include at least one original favourable state."
               }
             ],
             "accepted": [
@@ -17849,7 +18238,7 @@
         "memory"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17868,7 +18257,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -17892,31 +18281,31 @@
                 "id": "a",
                 "label": "0011",
                 "marks": 1,
-                "explanation": "The final two symbols are 11."
+                "explanation": "0011 ends in 11. The DFA finishes at p. Only p accepts."
               },
               {
                 "id": "b",
                 "label": "1100",
                 "marks": -1,
-                "explanation": "The word ends in 00."
+                "explanation": "1100 ends in 00. The DFA finishes at s. Only p accepts."
               },
               {
                 "id": "c",
                 "label": "1010",
                 "marks": -1,
-                "explanation": "The word ends in 10."
+                "explanation": "1010 ends in 10. The DFA finishes at s. Only p accepts."
               },
               {
                 "id": "d",
                 "label": "0101",
                 "marks": -1,
-                "explanation": "The word ends in 01."
+                "explanation": "0101 ends in 01. The DFA finishes at q. Only p accepts."
               },
               {
                 "id": "e",
                 "label": "1000",
                 "marks": -1,
-                "explanation": "The word ends in 00."
+                "explanation": "1000 ends in 00. The DFA finishes at s. Only p accepts."
               }
             ],
             "accepted": [
@@ -18032,8 +18421,8 @@
       "conceptIds": [
         "memory"
       ],
-      "givens": "",
-      "estimatedMinutes": 3,
+      "givens": "Accept even a-count and odd b-count. State letters give a parity first and b parity second.",
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -18052,7 +18441,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -18076,31 +18465,31 @@
                 "id": "a",
                 "label": "The word abba has an even number of a symbols.",
                 "marks": 1,
-                "explanation": "There are two a symbols."
+                "explanation": "There are two a symbols. Each pair of identical symbols restores that count to even parity."
               },
               {
                 "id": "b",
                 "label": "The word abba has an even number of b symbols.",
                 "marks": 1,
-                "explanation": "There are two b symbols."
+                "explanation": "There are two b symbols. Each pair of identical symbols restores that count to even parity."
               },
               {
                 "id": "c",
                 "label": "The parity state after abba is EE.",
                 "marks": 1,
-                "explanation": "Both parities are even, giving EE."
+                "explanation": "Both parities are even, giving EE. Each pair of identical symbols restores that count to even parity."
               },
               {
                 "id": "d",
                 "label": "The word abba is accepted by the DFA for even a and odd b.",
                 "marks": -1,
-                "explanation": "The required b-parity is odd."
+                "explanation": "The required b-parity is odd. Each pair of identical symbols restores that count to even parity."
               },
               {
                 "id": "e",
                 "label": "Reading a changes the b-parity.",
                 "marks": -1,
-                "explanation": "An a toggles only the a-parity."
+                "explanation": "An a toggles only the a-parity. Each pair of identical symbols restores that count to even parity."
               }
             ],
             "accepted": [
@@ -18186,25 +18575,25 @@
                 "id": "a",
                 "label": "4",
                 "marks": -1,
-                "explanation": "This counts the original NFA states only."
+                "explanation": "This counts the original NFA states only. Each of four states can be included or excluded independently."
               },
               {
                 "id": "b",
                 "label": "8",
                 "marks": -1,
-                "explanation": "This is 2^3."
+                "explanation": "This is 2^3. Each of four states can be included or excluded independently."
               },
               {
                 "id": "c",
                 "label": "12",
                 "marks": -1,
-                "explanation": "There is no fixed 12-state subset bound."
+                "explanation": "There is no fixed 12-state subset bound. Each of four states can be included or excluded independently."
               },
               {
                 "id": "d",
                 "label": "16",
                 "marks": 1,
-                "explanation": "2^4 = 16."
+                "explanation": "2^4 = 16. Each of four states can be included or excluded independently."
               },
               {
                 "id": "e",
@@ -18235,7 +18624,7 @@
         "subset"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -18270,7 +18659,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -18367,7 +18756,7 @@
         "subset"
       ],
       "givens": "",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -18402,7 +18791,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -18482,7 +18871,79 @@
             "trapFeedback": "Close again after each consumed symbol. The empty subset is a valid dead state."
           }
         }
-      ]
+      ],
+      "figure": {
+        "directed": true,
+        "nodes": [
+          {
+            "id": "s",
+            "label": "s",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "p",
+            "label": "p",
+            "x": 220,
+            "y": 0
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "x": 440,
+            "y": 0
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "s",
+            "label": "a"
+          },
+          {
+            "from": "s",
+            "to": "p",
+            "label": "a"
+          },
+          {
+            "from": "s",
+            "to": "p",
+            "label": "ε"
+          },
+          {
+            "from": "s",
+            "to": "q",
+            "label": "b"
+          },
+          {
+            "from": "p",
+            "to": "q",
+            "label": "b"
+          },
+          {
+            "from": "q",
+            "to": "p",
+            "label": "a"
+          },
+          {
+            "from": "q",
+            "to": "q",
+            "label": "a"
+          }
+        ],
+        "machine": {
+          "kind": "NFA",
+          "alphabet": [
+            "a",
+            "b"
+          ],
+          "initial": "s",
+          "favourable": [
+            "q"
+          ]
+        },
+        "alt": "NFA over {a, b}. Initial state s; favourable states q."
+      }
     },
     {
       "id": "activity-X19",
@@ -18491,7 +18952,7 @@
         "tree_review"
       ],
       "givens": "",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -18526,7 +18987,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -18692,7 +19153,201 @@
             "trapFeedback": "Do not treat every tree as binary when applying the FC1 inorder convention."
           }
         }
-      ]
+      ],
+      "figure": {
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a",
+            "x": 340,
+            "y": 0
+          },
+          {
+            "id": "b",
+            "label": "b",
+            "x": 160,
+            "y": 130
+          },
+          {
+            "id": "c",
+            "label": "c",
+            "x": 340,
+            "y": 130
+          },
+          {
+            "id": "d",
+            "label": "d",
+            "x": 520,
+            "y": 130
+          },
+          {
+            "id": "e",
+            "label": "e",
+            "x": 60,
+            "y": 260
+          },
+          {
+            "id": "f",
+            "label": "f",
+            "x": 160,
+            "y": 260
+          },
+          {
+            "id": "g",
+            "label": "g",
+            "x": 260,
+            "y": 260
+          },
+          {
+            "id": "h",
+            "label": "h",
+            "x": 460,
+            "y": 260
+          },
+          {
+            "id": "i",
+            "label": "i",
+            "x": 580,
+            "y": 260
+          },
+          {
+            "id": "j",
+            "label": "j",
+            "x": 10,
+            "y": 390
+          },
+          {
+            "id": "k",
+            "label": "k",
+            "x": 110,
+            "y": 390
+          },
+          {
+            "id": "l",
+            "label": "l",
+            "x": 210,
+            "y": 390
+          },
+          {
+            "id": "m",
+            "label": "m",
+            "x": 310,
+            "y": 390
+          },
+          {
+            "id": "n",
+            "label": "n",
+            "x": 410,
+            "y": 390
+          },
+          {
+            "id": "o",
+            "label": "o",
+            "x": 530,
+            "y": 390
+          },
+          {
+            "id": "p",
+            "label": "p",
+            "x": 630,
+            "y": 390
+          },
+          {
+            "id": "q",
+            "label": "q",
+            "x": 470,
+            "y": 520
+          },
+          {
+            "id": "r",
+            "label": "r",
+            "x": 530,
+            "y": 520
+          },
+          {
+            "id": "s",
+            "label": "s",
+            "x": 590,
+            "y": 520
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "a",
+            "to": "d"
+          },
+          {
+            "from": "b",
+            "to": "e"
+          },
+          {
+            "from": "b",
+            "to": "f"
+          },
+          {
+            "from": "b",
+            "to": "g"
+          },
+          {
+            "from": "e",
+            "to": "j"
+          },
+          {
+            "from": "e",
+            "to": "k"
+          },
+          {
+            "from": "g",
+            "to": "l"
+          },
+          {
+            "from": "g",
+            "to": "m"
+          },
+          {
+            "from": "d",
+            "to": "h"
+          },
+          {
+            "from": "d",
+            "to": "i"
+          },
+          {
+            "from": "h",
+            "to": "n"
+          },
+          {
+            "from": "i",
+            "to": "o"
+          },
+          {
+            "from": "i",
+            "to": "p"
+          },
+          {
+            "from": "o",
+            "to": "q"
+          },
+          {
+            "from": "o",
+            "to": "r"
+          },
+          {
+            "from": "o",
+            "to": "s"
+          }
+        ],
+        "directed": true,
+        "alt": "Rooted tree: a is root; children are a→b,c,d; b→e,f,g; e→j,k; g→l,m; d→h,i; h→n; i→o,p; o→q,r,s."
+      }
     },
     {
       "id": "activity-X20",
@@ -18700,8 +19355,8 @@
       "conceptIds": [
         "tree_review"
       ],
-      "givens": "Use the rooted tree shown. Its root is a; child order is left to right. The full vertex set is a through s.",
-      "estimatedMinutes": 3,
+      "givens": "Use the rooted tree shown. Read the tree from the top. The child order is left to right. The full vertex set is a through s.",
+      "estimatedMinutes": 2,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -18728,7 +19383,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 2,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -18760,13 +19415,13 @@
                 "id": "a",
                 "label": "h",
                 "marks": -1,
-                "explanation": "h is on the neighbouring branch."
+                "explanation": "h is on the neighbouring branch. The immediate edge into o starts at i."
               },
               {
                 "id": "b",
                 "label": "i",
                 "marks": 1,
-                "explanation": "The parent-child edge is i→o."
+                "explanation": "The parent-child edge is i→o. The immediate edge into o starts at i."
               },
               {
                 "id": "c",
@@ -18784,7 +19439,7 @@
                 "id": "e",
                 "label": "o is the root",
                 "marks": -1,
-                "explanation": "The root is a, not o."
+                "explanation": "The root is a, not o. The immediate edge into o starts at i."
               }
             ],
             "accepted": [
@@ -19203,7 +19858,7 @@
         "tree_review"
       ],
       "givens": "Use the lowercase, punctuation-stripped tree from the official solution.",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -19246,7 +19901,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -19294,31 +19949,31 @@
                 "id": "a",
                 "label": "1",
                 "marks": -1,
-                "explanation": "This stops at old."
+                "explanation": "This misses a comparison. The search visits old → programmers → they → their."
               },
               {
                 "id": "b",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This stops at programmers."
+                "explanation": "This misses a comparison. The search visits old → programmers → they → their."
               },
               {
                 "id": "c",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This stops at they."
+                "explanation": "This misses a comparison. The search visits old → programmers → they → their."
               },
               {
                 "id": "d",
                 "label": "4",
                 "marks": 1,
-                "explanation": "The match at their is the fourth comparison."
+                "explanation": "This counts each key once. The search visits old → programmers → they → their."
               },
               {
                 "id": "e",
                 "label": "5",
                 "marks": -1,
-                "explanation": "There are only four nodes on the search path."
+                "explanation": "This counts extra keys. The search visits old → programmers → they → their."
               }
             ],
             "accepted": [
@@ -19328,13 +19983,107 @@
           "solution": {
             "finalAnswer": "d · 4",
             "why": [
-              "Follow old → programmers → they → their.",
-              "Count each key that is compared, including the matching key."
+              "Compare the target at each stored key.",
+              "old → programmers → they → their. Count each visited key once."
             ],
             "trapFeedback": "Do not treat every tree as binary when applying the FC1 inorder convention."
           }
         }
-      ]
+      ],
+      "figure": {
+        "nodes": [
+          {
+            "id": "0",
+            "label": "old",
+            "x": 350,
+            "y": 0
+          },
+          {
+            "id": "1",
+            "label": "never",
+            "x": 120,
+            "y": 130
+          },
+          {
+            "id": "2",
+            "label": "programmers",
+            "x": 580,
+            "y": 130
+          },
+          {
+            "id": "3",
+            "label": "die",
+            "x": 40,
+            "y": 260
+          },
+          {
+            "id": "4",
+            "label": "they",
+            "x": 700,
+            "y": 260
+          },
+          {
+            "id": "5",
+            "label": "just",
+            "x": 100,
+            "y": 390
+          },
+          {
+            "id": "6",
+            "label": "their",
+            "x": 800,
+            "y": 390
+          },
+          {
+            "id": "7",
+            "label": "lose",
+            "x": 160,
+            "y": 520
+          },
+          {
+            "id": "8",
+            "label": "memories",
+            "x": 220,
+            "y": 650
+          }
+        ],
+        "edges": [
+          {
+            "from": "0",
+            "to": "1"
+          },
+          {
+            "from": "0",
+            "to": "2"
+          },
+          {
+            "from": "1",
+            "to": "3"
+          },
+          {
+            "from": "2",
+            "to": "4"
+          },
+          {
+            "from": "3",
+            "to": "5"
+          },
+          {
+            "from": "5",
+            "to": "7"
+          },
+          {
+            "from": "7",
+            "to": "8"
+          },
+          {
+            "from": "4",
+            "to": "6"
+          }
+        ],
+        "directed": true,
+        "alt": "Lexicographic BST with old at root, never left, programmers right, die below never, they below programmers, and each remaining word placed by comparison."
+      }
     },
     {
       "id": "activity-X22",
@@ -19343,7 +20092,7 @@
         "nfa"
       ],
       "givens": "",
-      "estimatedMinutes": 3,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -19378,7 +20127,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 3,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -19418,7 +20167,7 @@
                 "id": "a",
                 "label": "An NFA may have no destination from a state on a symbol.",
                 "marks": 1,
-                "explanation": "Missing transitions are allowed."
+                "explanation": "Missing transitions are allowed. Both configurations have the same unread suffix."
               },
               {
                 "id": "b",
@@ -19430,25 +20179,25 @@
                 "id": "c",
                 "label": "An ε-jump consumes the next input symbol.",
                 "marks": -1,
-                "explanation": "ε consumes no symbol."
+                "explanation": "ε consumes no symbol. Both configurations have the same unread suffix."
               },
               {
                 "id": "d",
                 "label": "A word may have multiple computations in an NFA.",
                 "marks": 1,
-                "explanation": "Multiple paths can arise from choices."
+                "explanation": "Multiple paths can arise from choices. Both configurations have the same unread suffix."
               },
               {
                 "id": "e",
-                "label": "An NFA accepts when every computation is favourable.",
+                "label": "An NFA accepts only when every computation is favourable.",
                 "marks": -1,
-                "explanation": "Only one successful complete path is required."
+                "explanation": "Only one successful complete path is required. Both configurations have the same unread suffix."
               },
               {
                 "id": "f",
                 "label": "The empty word may be accepted without consuming a symbol.",
                 "marks": 1,
-                "explanation": "A favourable initial state can accept ε."
+                "explanation": "A favourable initial state can accept ε. Both configurations have the same unread suffix."
               }
             ],
             "accepted": [
@@ -19535,7 +20284,7 @@
                 "id": "a",
                 "label": "abbbab",
                 "marks": 1,
-                "explanation": "Positions 2–5 are bbab."
+                "explanation": "Positions 3–6 spell bbab. The first two symbols can be skipped."
               },
               {
                 "id": "b",
@@ -19553,7 +20302,7 @@
                 "id": "d",
                 "label": "babbb",
                 "marks": -1,
-                "explanation": "This contains bbbb but no following a before the end."
+                "explanation": "The only a comes before the final bbb. No bb is followed by ab."
               },
               {
                 "id": "e",
@@ -19584,7 +20333,7 @@
         "subset"
       ],
       "givens": "",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_9.pdf",
@@ -19627,7 +20376,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 5,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_9.pdf",
@@ -19739,7 +20488,7 @@
     {
       "id": "memory",
       "title": "States remember the useful past",
-      "plainEnglish": "A state is a compact memory of the part of the word already read.",
+      "plainEnglish": "A state is a compact memory of the part of the word already read. For a word ending in 11, a final 0 clears any progress.",
       "courseRule": "For a language ending in 11, remember whether the processed prefix ends in no 1, one relevant 1, or 11. For length divisible by 3, remember the length residue.",
       "notation": [
         "For suffix 11: s means no trailing 1, q means one trailing 1, p means trailing 11. The initial state is s and p is favourable."
@@ -19771,7 +20520,7 @@
           "summaryNote": "Choose state meanings first; then fill every state-symbol transition."
         }
       ],
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 8,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -19914,7 +20663,7 @@
     {
       "id": "substring",
       "title": "Remember a pending substring",
-      "plainEnglish": "Track the longest suffix seen so far that is also a prefix of the target pattern.",
+      "plainEnglish": "Track the longest suffix seen so far that is also a prefix of the target pattern. In aaa, the last two letters still give you aa towards aab.",
       "courseRule": "For aab, s has no useful prefix, qa has a pending a, qaa has a pending aa, and qaab has found the substring and remains favourable.",
       "notation": [
         "States s, qa, qaa, qaab correspond to progress 0, 1, 2, and complete."
@@ -19938,7 +20687,7 @@
           "summaryNote": "Update the remembered pattern prefix after each symbol."
         }
       ],
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 10,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -20117,7 +20866,7 @@
     {
       "id": "nfa",
       "title": "Nondeterministic choices and acceptance",
-      "plainEnglish": "An NFA can follow several paths, and one complete favourable path is enough.",
+      "plainEnglish": "An NFA can follow several paths, and one complete favourable path is enough. For example, one path may get stuck while another reads baba and finishes at s.",
       "courseRule": "An NFA may have multiple destinations, no destination, or an ε-jump. It accepts w if some computation reads all of w and ends in a favourable state.",
       "notation": [
         "ε consumes no symbol. A configuration is (state, unread suffix)."
@@ -20165,7 +20914,7 @@
           "summaryNote": "Search for one complete favourable run; other bad runs do not cancel it."
         }
       ],
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 10,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -20309,7 +21058,7 @@
     {
       "id": "subset",
       "title": "Subset construction makes every NFA choice explicit",
-      "plainEnglish": "A DFA state stores all NFA states that could currently be active.",
+      "plainEnglish": "A DFA state stores all NFA states that could currently be active. If s can jump to q, start with {s,q} before reading anything.",
       "courseRule": "Begin with the ε-closure of the NFA start. For each symbol, collect all destinations and then take their ε-closure. Mark a subset favourable when it contains an original favourable state.",
       "notation": [
         "δD(P,x) = ε-closure({q : q is reachable from some p in P by x}); the initial subset is ε-closure({s})."
@@ -20389,7 +21138,7 @@
           "summaryNote": "Move all active states together, then apply ε-closure."
         }
       ],
-      "estimatedMinutes": 10,
+      "estimatedMinutes": 14,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -20645,7 +21394,7 @@
     {
       "id": "tree_review",
       "title": "Read rooted trees and search paths",
-      "plainEnglish": "Parent links determine ancestry; a search tree compares each new word along one path.",
+      "plainEnglish": "Parent links determine ancestry; a search tree compares each new word along one path. For example, never comes before old, so it goes left.",
       "courseRule": "A rooted tree has one root. Internal vertices have children; leaves do not. In a binary search tree, smaller keys go left and larger keys go right. FC1 inorder for a general rooted tree visits the leftmost subtree, root, then the remaining subtrees left to right.",
       "notation": [
         "Preorder is root then subtrees; postorder is subtrees then root. Lexicographic comparison is character-by-character."
@@ -20741,7 +21490,7 @@
           "summaryNote": "Keep the source child order when traversing."
         }
       ],
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 12,
       "scope": "unmarked",
       "figure": {
         "nodes": [
@@ -20828,6 +21577,9 @@
       }
     }
   ],
+  "readingMinutes": 67,
+  "practiceMinutes": 402,
+  "estimatedMinutes": 469,
   "sourceRefs": [
     {
       "sourceFile": "Lecture_slides_week_9.pdf",
@@ -21061,8 +21813,5 @@
       "slideTitle": "Postorder traversal",
       "summaryNote": "Keep the source child order when traversing."
     }
-  ],
-  "readingMinutes": 50,
-  "practiceMinutes": 271,
-  "estimatedMinutes": 321
+  ]
 }

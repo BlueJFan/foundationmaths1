@@ -1,3 +1,13 @@
+# Week 9 remediation
+
+Rechecked all eight Markdown files and the 31 manifest images listed below. Also inspected the original small-group solution pages 2 and 3. The sheets use □ and ◇ where the extracted text has 2 and 3. Explicit aliases retain the trace IDs.
+
+Tutorial 9.5(c) permits stopping at (t, ε) before the optional final jump to d. The verifier now matches each entire branch against the official solution, including all six for aabb. The three items ask for the verdict explicitly. Tutorial 9.2 and Practice 9.2(b) now state the missing target language. Tutorial 9.5(a) and the dependent tree and machine questions include their inputs. The root and BST construction no longer appear in the givens. The BST candidates encode insertion slots and are checked by replaying the sentence. X23 now identifies positions 3–6 and explains why babbb fails. X02 stays inside the stated alphabet.
+
+The 48 official, 24 generated and two worked parts have 553 options. Learn takes an estimated 67 minutes and practice 402. The weekly timer is 70 minutes. The verifier enumerated 4,966,016 masks. Visual samples covered notes 1/4/6, workbook 1/58/59 and mock 1/5/7.
+
+## Earlier compilation record
+
 # week_09 source coverage
 
 The course manifest listed eight Week 9 PDFs and all eight extracted Markdown files were read. The manifest and extracted file set match. There are 43 original PDF pages across these sources and 31 rendered PNGs; every listed PNG was visually inspected, including solution pages.

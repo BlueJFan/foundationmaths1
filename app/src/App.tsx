@@ -323,7 +323,7 @@ export default function App(){
               sessionStorage.setItem('studio:module',e.target.value);location.reload()
             }}>{modules.map(m=><option key={m.slug} value={m.slug}>{m.code} · {m.name}</option>)}</select>
           </label>
-          <button className="all-weeks" aria-current={home?'page':undefined} disabled={!!running} onClick={()=>switchMode('home')}><LayoutDashboard/> Dashboard / All Weeks</button>
+          <button className="all-weeks" aria-label="Dashboard / All Weeks" title="Dashboard / All Weeks" aria-current={home?'page':undefined} disabled={!!running} onClick={()=>switchMode('home')}><LayoutDashboard/> Dashboard / All Weeks</button>
           <label className="quick-week" title="Quick Week Switcher"><span>{home?'Choose week':label(activeWeekId)}</span><ChevronDown/>
             <select aria-label="Quick Week Switcher" disabled={!!running} value={activeWeekId} onChange={e=>void chooseWeek(e.target.value)}>
               {lessons.map(l=><option key={l.id} value={l.id}>{label(l.id)} · {l.title}</option>)}

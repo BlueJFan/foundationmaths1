@@ -639,3 +639,16 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
 .shortcuts-modal dd{color:var(--muted);font-size:13px}
 @media(max-width:960px){.site-brand{max-width:300px}.studio.zen main.shell{padding-top:18px}}
 @media(max-width:600px){.site-brand{max-width:160px;font-size:10px}.offline-indicator{font-size:0;padding:6px}.offline-indicator .lucide{width:17px;height:17px}.zen-exit{right:8px;top:8px}.shortcuts-modal{padding:16px}.shortcuts-modal dl>div{grid-template-columns:75px 1fr}}
+
+
+/* Keep the transparent module select inside its own cell, away from the tools. */
+@media(max-width:600px){
+  .topbar .shell{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+  .topbar-left{display:contents}
+  .site-brand{grid-area:1/1/2/3}
+  .topbar .tools{grid-area:1/3;align-items:center}
+  .module-switch{grid-area:2/1}
+  .studio .all-weeks{grid-area:2/2;font-size:0;gap:0;justify-content:center}
+  .topbar .quick-week{grid-area:2/3;justify-content:center}
+  .topbar .shell nav{grid-row:3}
+}

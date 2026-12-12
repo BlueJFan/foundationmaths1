@@ -16,7 +16,7 @@ Week 01 was already compiled. Its workspace snapshot is listed below. Original c
 | week_10 | 84cd72d247240958ef754f3af014c8a8d982986d | 23 | 24 | 23 / 47 |
 | week_11 | 74d7361c92cf9e415a7de4a199f94623630f42db | 35 | 24 | 28 / 59 |
 
-STATUS: ALL_COMPLETE
+STATUS: ASTRA_IN_PROGRESS
 Later syllabus weeks outside this request — none.
 
 NEXT_WEEK_TO_RUN: complete
