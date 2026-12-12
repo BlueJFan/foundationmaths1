@@ -6,7 +6,9 @@ to capture the requested review screens; remove that directory after inspection.
 """
 import argparse
 import json
+import math
 import re
+import sys
 import threading
 from collections import Counter
 from functools import partial
@@ -15,6 +17,9 @@ from pathlib import Path
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="backslashreplace")
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
@@ -47,10 +52,38 @@ def parts_for(lesson, role=None):
     ]
 
 
+def study_totals(lesson):
+    learn = sum(item["estimatedMinutes"] for item in lesson["concepts"])
+    practice = 0
+    for activity in lesson["activities"]:
+        minutes = sum(part["estimatedMinutes"] for part in activity["parts"])
+        if activity["role"] == "worked":
+            learn += minutes
+        elif activity["role"] == "practice":
+            practice += minutes
+    return learn, practice, learn + practice
+
+
+def expected_mock_duration(total):
+    if not total:
+        return 0
+    lower = math.ceil(total * 1.10 / 5) * 5
+    upper = math.floor(total * 1.15 / 5) * 5
+    target = math.floor(total * 1.12 + 0.5)
+    if lower <= upper:
+        nearest_five = math.floor(total * 1.12 / 5 + 0.5) * 5
+        return min(upper, max(lower, nearest_five))
+    return max(total + 1, target)
+
+
 def audit_js():
     return r"""() => {
       const issues=[];
       const raw=/\$|\\(?:begin\{|end\{|hline|frac)/;
+      const scratchpadButtons=[...document.querySelectorAll('button')].filter(button=>/scratchpad/i.test([button.innerText,button.getAttribute('aria-label'),button.title].join(' ')));
+      if(scratchpadButtons.length)issues.push('removed Scratchpad button remains in DOM');
+      if(document.querySelector('canvas'))issues.push('removed drawing canvas remains in DOM');
+      if(/scratchpad/i.test(document.body.innerText||''))issues.push('removed Scratchpad text remains visible');
       if(document.documentElement.scrollWidth>window.innerWidth+1)issues.push('document horizontal overflow: '+(document.documentElement.scrollWidth-window.innerWidth)+'px');
       const topbar=document.querySelector('.topbar');
       if(topbar)for(const child of topbar.querySelectorAll('button,label,strong')){
@@ -107,6 +140,55 @@ def issue(errors, where, message):
 def layout_scan(page, errors, where):
     for message in page.evaluate(audit_js()):
         issue(errors, where, "layout " + message)
+
+
+def contrast_js():
+    return r"""() => {
+      const parse=value=>{
+        const match=value.match(/rgba?\(([^)]+)\)/);
+        if(!match)return null;
+        const values=match[1].split(',').map(item=>parseFloat(item.trim()));
+        return [values[0],values[1],values[2],values.length>3?values[3]:1];
+      };
+      const linear=value=>{value/=255;return value<=.04045?value/12.92:Math.pow((value+.055)/1.055,2.4)};
+      const luminance=color=>.2126*linear(color[0])+.7152*linear(color[1])+.0722*linear(color[2]);
+      const issues=[];
+      const selector='.studio small,.studio .muted,.studio .prompt,.studio .meta,.studio .meta *, .studio .pill,.studio .badge,.studio .crumb,.studio .actions,.studio .ghost';
+      for(const element of document.querySelectorAll(selector)){
+        if(!element.getClientRects().length)continue;
+        const ownText=[...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join(' ').trim();
+        if(!ownText)continue;
+        const style=getComputedStyle(element),foreground=parse(style.color);
+        if(!foreground)continue;
+        let background=[255,255,255];
+        const chain=[];
+        for(let node=element;node&&node!==document.documentElement;node=node.parentElement)chain.push(node);
+        for(const node of chain.reverse()){
+          const color=parse(getComputedStyle(node).backgroundColor);
+          if(color&&color[3]>0)background=color.slice(0,3).map((channel,index)=>channel*color[3]+background[index]*(1-color[3]));
+        }
+        const fg=luminance(foreground),bg=luminance(background),ratio=(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+        const size=parseFloat(style.fontSize),weight=parseInt(style.fontWeight,10)||400;
+        const threshold=size>=24||(size>=18.67&&weight>=700)?3:4.5;
+        if(ratio+1e-6<threshold)issues.push({selector:element.tagName.toLowerCase()+(element.className&&typeof element.className==='string'?'.'+element.className.trim().replace(/\s+/g,'.'):''),text:ownText.slice(0,50),ratio:Number(ratio.toFixed(2)),threshold,foreground:style.color,background:`rgb(${background.map(Math.round).join(', ')})`});
+      }
+      return issues;
+    }"""
+
+
+def test_contrast_modes(page, errors, where):
+    original_dark = page.locator(".studio.dark").count() > 0
+    toggle = page.get_by_role("button", name="Toggle dark mode")
+    for dark in (False, True):
+        active_dark = page.locator(".studio.dark").count() > 0
+        if active_dark != dark:
+            toggle.click()
+            page.wait_for_function("Boolean(document.querySelector('.studio.dark')) === "+("true" if dark else "false"))
+            page.wait_for_timeout(200)
+        for finding in page.evaluate(contrast_js()):
+            issue(errors, where, f"contrast {'dark' if dark else 'light'} {finding['ratio']}:1 < {finding['threshold']}:1 for {finding['selector']} text {finding['text']!r} on {finding['background']}")
+    if (page.locator(".studio.dark").count() > 0) != original_dark:
+        toggle.click()
 
 
 def activate_row(page, index, errors, where):
@@ -250,31 +332,6 @@ def click_check(page):
     page.locator(".feedback").wait_for(state="visible")
 
 
-def scratchpad_smoke(page, errors, where, selector, shot=None):
-    page.locator(selector).click()
-    panel = page.locator(".scratchpad-panel.open")
-    if panel.count() != 1 or not panel.is_visible():
-        issue(errors, where, "Scratchpad did not open")
-        return
-    canvas = panel.locator("canvas")
-    box = canvas.bounding_box()
-    if not box or box["width"] < 100 or box["height"] < 100:
-        issue(errors, where, "Scratchpad canvas has no usable drawing area")
-    else:
-        page.mouse.move(box["x"] + 25, box["y"] + 25)
-        page.mouse.down()
-        page.mouse.move(box["x"] + 80, box["y"] + 50, steps=4)
-        page.mouse.up()
-        page.wait_for_function("Object.keys(sessionStorage).some(k => k.startsWith('revision-studio:scratch:'))")
-    if panel.locator("button[aria-label='Blue ink']").count() != 1:
-        issue(errors, where, "Scratchpad ink palette is missing")
-    if shot:
-        page.screenshot(path=shot, full_page=False, animations="disabled")
-    page.locator(".scratchpad-panel button[aria-label='Close scratchpad']").click()
-    if page.locator(".scratchpad-panel.open").count():
-        issue(errors, where, "Scratchpad did not close")
-
-
 def test_m1_practice_tools(page, errors, where, compact=False):
     rows = page.locator(".outline-item")
     if not rows.count():
@@ -316,7 +373,6 @@ def test_m1_practice_tools(page, errors, where, compact=False):
     question.get_by_role("button", name="Guessed", exact=True).click()
     if question.get_by_role("button", name="Guessed", exact=True).get_attribute("aria-pressed") != "true":
         issue(errors, where, "Confidence selection did not become active")
-    scratchpad_smoke(page, errors, where, ".question .scratchpad-toggle")
 
 
 def test_dashboard_week_navigation(page, errors, where, lessons):
@@ -324,6 +380,11 @@ def test_dashboard_week_navigation(page, errors, where, lessons):
     if page.locator(".week-card").count() != 11:
         issue(errors, where, "Week selector regression did not start on the All Weeks dashboard")
         return
+    learn_minutes, practice_minutes, total_minutes = study_totals(lessons["week_04"])
+    expected_breakdown = f"Learn ~{learn_minutes} min · Practice ~{practice_minutes} min"
+    week_four_card = page.locator(".week-card").filter(has=page.get_by_text("Week 4", exact=True))
+    if week_four_card.count() != 1 or expected_breakdown not in week_four_card.inner_text() or f"~{total_minutes} min total" not in week_four_card.inner_text():
+        issue(errors, where, "Week 4 dashboard timing rollup does not match its per-item estimates")
     page.evaluate("window.scrollTo({top: 520, behavior: 'instant'})")
     page.get_by_label("Quick Week Switcher").select_option("week_04")
     page.wait_for_function("document.querySelector('main[data-active-week=\\\"week_04\\\"]') !== null")
@@ -332,6 +393,8 @@ def test_dashboard_week_navigation(page, errors, where, lessons):
         issue(errors, where, "Week 4 dropdown left the user on the All Weeks grid")
     if page.locator("main h1").inner_text() != lessons["week_04"]["title"]:
         issue(errors, where, "Week 4 dropdown did not open the selected lesson view")
+    if page.locator(".week-time-summary").inner_text() != f"Learn ~{learn_minutes} min · Practice ~{practice_minutes} min · Total ~{total_minutes} min":
+        issue(errors, where, "Week 4 header timing rollup does not match its per-item estimates")
     learn = page.locator('nav[aria-label="Study modes"] button[aria-current="page"]')
     if not learn.filter(has_text="Quick Learn").count():
         issue(errors, where, "Dashboard Week selection did not open Quick Learn")
@@ -503,7 +566,6 @@ def test_week_mock(page, lessons, week, errors, where, seen):
             if options.first.is_checked():issue(errors,where,"Mock cross-out did not unselect the option")
             cross.click()
             question.get_by_role("button",name="Unsure",exact=True).click()
-            scratchpad_smoke(page,errors,where,".question .scratchpad-toggle")
         read_question(page, part)
         layout_scan(page, errors, f"{where}/Q{index+1}")
     page.locator(".examnav").get_by_role("button", name="Submit exam", exact=True).click()
@@ -518,12 +580,26 @@ def test_week_mock(page, lessons, week, errors, where, seen):
     check_links(page, seen, errors, where)
 
 
+def test_week_mock_timer(page, lessons, week, errors, where):
+    paper = json.loads((MODULE / "papers" / f"{week}.json").read_text(encoding="utf-8"))
+    parts = {f"{week}/{part['id']}": part for _activity, part in parts_for(lessons)}
+    total = sum(parts[item]["estimatedMinutes"] for item in paper["ids"] if item in parts)
+    expected = expected_mock_duration(total)
+    set_mode(page, "Mock Exams")
+    page.wait_for_function("expected => document.querySelector('.intro h2')?.textContent === expected",
+                           arg=f"{len(paper['ids'])} compulsory questions · {expected} minutes")
+    set_mode(page, "Practice")
+
+
 def test_named_mock_attempts(page, errors, where):
     for paper_id in ("mock_exam_1", "mock_exam_2"):
         paper = json.loads((MODULE / "papers" / f"{paper_id}.json").read_text(encoding="utf-8"))
         page.locator(".papers button").filter(has_text=paper["title"]).click()
         start = page.get_by_role("button", name="Start timed mock")
         start.wait_for(state="visible")
+        page.wait_for_function("() => document.querySelector('.intro h2')?.textContent.includes('120 minutes')")
+        if not re.search(r"\b10 compulsory questions · 120 minutes\b", page.locator(".intro h2").inner_text()):
+            issue(errors, where, f"{paper_id} timer is not fixed at 120 minutes")
         if page.locator(f'[data-download-paper="{paper_id}"] a[download]').count() != 1:
             issue(errors, where, f"{paper_id} does not expose its paper-scoped offline file")
         start.click()
@@ -606,11 +682,6 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
         if index == 0:
             walk_controls(page, errors, f"{where}/learn/walkthrough")
             check_copy(page, page.locator(".concept .copy button").first, where, errors)
-            scratchpad_smoke(
-                page, errors, where, ".concept .scratchpad-toggle",
-                args.shots / "scratchpad-week_01-1440x900.png"
-                if args.shots and args.width == 1440 and week == "week_01" else None,
-            )
             if args.shots and args.width == 1440 and week in {"week_02", "week_06", "week_07", "week_08"}:
                 screenshot(page, args.shots, f"{week}-concept-diagram-1440x900.png")
     if week == "week_07":
@@ -634,6 +705,8 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
 
     page.locator('nav[aria-label="Study modes"] button').filter(has_text="Practice").click()
     page.get_by_role("button", name="Full Week", exact=True).click()
+    if week == "week_01":
+        test_contrast_modes(page, errors, where)
     practice = parts_for(lesson, "practice")
     rows = page.locator(".outline-item")
     if rows.count() != len(practice):
@@ -693,10 +766,6 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
             if question.locator(".flag-toggle").get_attribute("aria-pressed") != "true":
                 issue(errors, where, "F shortcut did not flag the active question")
             page.keyboard.press("f")
-            page.keyboard.press("s")
-            if page.locator(".scratchpad-panel.open").count() != 1:
-                issue(errors, where, "S shortcut did not open the Scratchpad")
-            page.keyboard.press("s")
             page.keyboard.press("h")
             if page.locator(".hint p").count() != 1:
                 issue(errors, where, "H shortcut did not reveal the first hint")
@@ -710,6 +779,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
             if page.locator(".studio.zen").count():
                 issue(errors, where, "Escape did not exit Focus Mode")
     test_m1_practice_tools(page, errors, where, args.width<=960)
+    test_week_mock_timer(page, lesson, week, errors, where)
     check_links(page, seen, errors, where)
 
     if args.width <= 960:

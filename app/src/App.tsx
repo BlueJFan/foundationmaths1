@@ -11,12 +11,12 @@ import {sidebarLabel,topicTitle} from './topicTitle'
 import {Question} from './Question'
 import {Exam} from './Exam'
 import {readStoredSession,restoreSession,type Session,sessionKey} from './session'
-import {Scratchpad} from './Scratchpad'
 import {ReadinessAnalytics} from './DashboardTools'
 import {SearchPalette,ReferencePage} from './DiscoveryViews'
 import {filterPracticeMetadata,type SearchResult,type PracticeFilter} from './discovery'
 import type {Lesson} from './types/lesson'
 import {shouldHandleShortcut} from './hotkeys'
+import {mockDurationMinutes,studyTiming} from './timing'
 import './studio.css'
 
 const modes=[['learn','Quick Learn',BookOpen],['practice','Practice',ListChecks],['review','Review',Brain],['exam','Mock Exams',GraduationCap]] as const
@@ -67,8 +67,6 @@ export default function App(){
   const [practiceFilter,setPracticeFilter]=useState<PracticeFilter>('all')
   const [drawerOpen,setDrawerOpen]=useState(false)
   const [crossedOut,setCrossedOut]=useState<Record<string,string[]>>({})
-  const [scratchpadOpen,setScratchpadOpen]=useState(false)
-  const [scratchpadKey,setScratchpadKey]=useState('')
   const [searchOpen,setSearchOpen]=useState(false)
   const picker=useRef<HTMLInputElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
@@ -136,6 +134,7 @@ export default function App(){
   const running=session&&!session.complete
   const selectedExam=current.exams.find(e=>e.id===selectedExamId)
   const mockPaper=paper
+  const mockMinutes=mockDurationMinutes(mockPaper,selectedExamId==='mock_exam_1'||selectedExamId==='mock_exam_2')
   useEffect(()=>{
     function shortcut(e:KeyboardEvent){
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&shouldHandleShortcut(e.target,searchOpen||shortcutsOpen||!!document.querySelector('dialog[open]'))){
@@ -244,10 +243,6 @@ export default function App(){
     })
   }
   function setQuestionCrossed(task:Task,ids:string[]){setCrossedOut(prev=>({...prev,[key(task)]:ids}))}
-  function toggleScratchpadFor(id:string){
-    if(scratchpadOpen&&scratchpadKey===id){setScratchpadOpen(false);return}
-    setScratchpadKey(id);setScratchpadOpen(true)
-  }
   async function navigateSearch(result:SearchResult){
     const targetMeta=lessons.find(item=>item.id===result.lesson.id)
     if(!targetMeta)return
@@ -315,6 +310,7 @@ export default function App(){
     return ()=>document.removeEventListener('keydown',onGlobalKey)
   },[zen,searchOpen,shortcutsOpen])
   if(!lesson)return <div className="studio loading-shell" data-active-week={activeWeekId} role="status"><LoaderCircle className="spin"/> {loadingTarget.startsWith('week_')?'Loading '+label(loadingTarget)+'…':loadingTarget||'Loading '+current.code+' lessons…'}</div>
+  const weekTiming=studyTiming(lesson.concepts,tasks(lesson).map(t=>({role:t.activity.role,estimatedMinutes:t.part.estimatedMinutes})))
   const outline=[...(learn?concepts.map(c=>({title:sidebarLabel(c.title),minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id],incorrect:false,id:c.id})):[]),
     ...cards.map(t=>{const state=progress.parts[key(t)];return {title:[t.part.id,topicTitle(t)].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:state?.correct===true,incorrect:!!state?.submitted&&state.correct===false,id:t.part.id}})]
   return <>
@@ -348,7 +344,8 @@ export default function App(){
       <main className="shell" data-active-week={activeWeekId}>
         {!reference&&<div className="heading row">
           <div><div className="crumb">{current.code} <ChevronRight/>{home?'All Weeks':reference?'Reference':review||session?'All lessons':label(lesson.id)}</div>
-            <h1>{home?'Dashboard':reference?'All-Weeks Cheat Sheet':mock?'Mock Exams':review?'Spaced Review':lesson.title}</h1></div>
+            <h1>{home?'Dashboard':reference?'All-Weeks Cheat Sheet':mock?'Mock Exams':review?'Spaced Review':lesson.title}</h1>
+            {!home&&!reference&&!mock&&!review&&<p className="week-time-summary">Learn ~{weekTiming.learn} min · Practice ~{weekTiming.practice} min · Total ~{weekTiming.total} min</p>}</div>
           <div className="actions">
             {(mode==='practice'||mock)&&<button className="focus-toggle" aria-pressed={zen} onClick={()=>setZen(value=>!value)}>{zen?'Exit Focus Mode':'Focus Mode'} <kbd>Esc</kbd></button>}
             {!mock&&!home&&!reference&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
@@ -386,11 +383,12 @@ export default function App(){
             {lessons.map(l=>{
               const questions=l.tasks.filter(t=>t.activityRole==='practice')
               const mastered=questions.filter(t=>progress.parts[t.key]?.correct).length
-              const total=l.readingMinutes+l.practiceMinutes
+              const timing=studyTiming(l.concepts,l.tasks)
               const file=l.week+'_Offline_Pack.zip'
               return <article className="card week-card" key={l.id}>
-                <div className="week-card-top"><span className="week-number">{label(l.id)}</span><span className="study-time">~{total} min study</span></div>
+                <div className="week-card-top"><span className="week-number">{label(l.id)}</span><span className="study-time">~{timing.total} min total</span></div>
                 <h2>{l.title}</h2>
+                <p className="study-breakdown">Learn ~{timing.learn} min · Practice ~{timing.practice} min</p>
                 <div className="week-progress-label"><span>Practice progress</span><b>{mastered}/{questions.length}</b></div>
                 <progress value={mastered} max={questions.length||1}/>
                 <div className="week-actions">
@@ -406,12 +404,11 @@ export default function App(){
             <Generator key={lesson.id} lesson={lesson}/>
           </details>
         </div>}
-        {mock&&<Exam revisit={(l,c)=>{
+        {mock&&<Exam durationMinutes={mockMinutes} revisit={(l,c)=>{
           choose(l);setActiveWeekId(l.id);scope(false)
           switchMode('learn',l.concepts.filter(item=>visible(item.scope,false)).indexOf(c))
         }} list={mockPaper} session={session} setSession={setSession} isFlagged={task=>!!progress.parts[key(task)]?.flagged}
-          toggleFlag={toggleFlag} onSubmitted={recordMockOutcome} scratchpadKey={scratchpadOpen?scratchpadKey:''}
-          toggleScratchpad={task=>toggleScratchpadFor(key(task))} again={()=>{setSession(undefined);setCrossedOut({});
+          toggleFlag={toggleFlag} onSubmitted={recordMockOutcome} again={()=>{setSession(undefined);setCrossedOut({});
             if(selectedExam)void loadIds(selectedExam.ids).then(newPaper)
             else void loadLessons(current.slug).then(fullLessons=>newPaper(exam(fullLessons)))
           }}/>}
@@ -466,21 +463,19 @@ export default function App(){
               {concepts.map(c=>{
                 const id=lesson.id+'/'+c.id
                 return <label className="choice" key={id}><input type="checkbox" checked={!!progress.keywords[id]} onChange={e=>{changed();save({...progress,keywords:{...progress.keywords,[id]:e.target.checked}})}}/>{c.title} <Badge scope={c.scope}/></label>
-              })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected} scratchpadOpen={scratchpadOpen&&scratchpadKey===lesson.id+'/'+selected.id} toggleScratchpad={()=>toggleScratchpadFor(lesson.id+'/'+selected.id)}/>
+              })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected}/>
                 <div className="row mt-4 item-controls"><button disabled={!index} onClick={()=>jump(index-1)}>← Previous item</button><button className="primary" onClick={next}>Next item <ArrowRight/></button></div></>:active?
               <Question key={key(active)+mode} task={active} mode={mode} retry={retry} save={update} next={next} previous={()=>jump(Math.max(0,index-1))} nextItem={()=>index+1<length?jump(index+1):next()} first={!index} last={index===length-1}
                 position={(learn?'Worked example':active.part.difficulty)+' · '+(index+1-(learn?concepts.length:0))+' / '+cards.length}
                 state={review?attempt??{review:progress.parts[key(active)]?.review}:progress.parts[key(active)]??{}}
                 flagged={!!progress.parts[key(active)]?.flagged} toggleFlag={()=>toggleFlag(active)}
-                crossedOut={crossedOut[key(active)]??[]} setCrossedOut={ids=>setQuestionCrossed(active,ids)}
-                scratchpadOpen={scratchpadOpen&&scratchpadKey===key(active)} toggleScratchpad={()=>toggleScratchpadFor(key(active))}/>:<p>No items in this scope.</p>}
+                crossedOut={crossedOut[key(active)]??[]} setCrossedOut={ids=>setQuestionCrossed(active,ids)}/>:<p>No items in this scope.</p>}
             {review&&<button className="mt-3" onClick={()=>{setQueue([]);jump(0);retryMode(false)}}>Back to review plan</button>}
           </div>
         </div>}
         {mode==='practice'&&<Generator key={lesson.id} lesson={lesson}/>}
       </main>
       {zen&&<button className="zen-exit" onClick={()=>setZen(false)}>Exit Focus Mode <kbd>Esc</kbd></button>}
-      <Scratchpad key={scratchpadKey||lesson.id} open={scratchpadOpen} itemKey={scratchpadKey||lesson.id} onClose={()=>setScratchpadOpen(false)} dark={dark}/>
       <dialog className="card" ref={dialog}><div className="stack"><div className="row"><h3>Backup & restore</h3><button aria-label="Close backup" className="icon" onClick={()=>dialog.current?.close()}><X/></button></div>
         <p>{current.code} progress lives in this browser. Save a copy before moving to another device.</p>
         <span className="pill" role="status">{stamp?'Last backed up · '+new Date(stamp).toLocaleString():'Save a backup to protect your latest progress.'}</span>
@@ -495,7 +490,7 @@ export default function App(){
       {shortcutsOpen&&<div className="shortcuts-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShortcutsOpen(false)}}>
         <section className="shortcuts-modal card" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();setShortcutsOpen(false)}}}>
           <div className="row"><h2>Keyboard shortcuts</h2><button className="icon" aria-label="Close keyboard shortcuts" onClick={()=>setShortcutsOpen(false)}><X/></button></div>
-          <dl>{[['1–6','Toggle answer options A–F'],['Enter','Check answer; press again to advance'],['← / →','Previous or next item'],['H','Show next hint'],['F','Flag or unflag question'],['S','Open or close scratchpad'],['?','Open or close this guide'],['Esc','Exit Focus Mode']].map(([shortcut,description])=><div key={shortcut}><dt><kbd>{shortcut}</kbd></dt><dd>{description}</dd></div>)}</dl>
+          <dl>{[['1–6','Toggle answer options A–F'],['Enter','Check answer; press again to advance'],['← / →','Previous or next item'],['H','Show next hint'],['F','Flag or unflag question'],['?','Open or close this guide'],['Esc','Exit Focus Mode']].map(([shortcut,description])=><div key={shortcut}><dt><kbd>{shortcut}</kbd></dt><dd>{description}</dd></div>)}</dl>
         </section>
       </div>}
       <SearchPalette lessons={lessons} open={searchOpen} onClose={()=>setSearchOpen(false)} onChoose={navigateSearch}/>

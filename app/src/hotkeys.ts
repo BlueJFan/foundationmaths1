@@ -6,7 +6,7 @@ export function shouldHandleShortcut(target:EventTarget|null,modalOpen=false):bo
   return true
 }
 
-export type QuestionShortcut='check'|'next'|'previous'|'hint'|'flag'|'scratchpad'|'toggle-shortcut-help'|{option:number}
+export type QuestionShortcut='check'|'next'|'previous'|'hint'|'flag'|'toggle-shortcut-help'|{option:number}
 export function questionShortcut(key:string):QuestionShortcut|undefined{
   if(/^[1-6]$/.test(key))return {option:Number(key)-1}
   if(key==='Enter')return 'check'
@@ -15,6 +15,5 @@ export function questionShortcut(key:string):QuestionShortcut|undefined{
   const normalized=key.toLowerCase()
   if(normalized==='h')return 'hint'
   if(normalized==='f')return 'flag'
-  if(normalized==='s')return 'scratchpad'
   if(key==='?')return 'toggle-shortcut-help'
 }

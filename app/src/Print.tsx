@@ -2,8 +2,9 @@ import {Origin} from './Origin'
 import {refName} from './core'
 import {useLayoutEffect,useRef} from 'react'
 import type {Lesson,Part,ResponseSpec,StudyInfo} from './types/lesson'
-import {tasks,selectionLabel,multiple,tiers,eligible,examMinutes,grade,key,type Task,type Answer} from './core'
+import {tasks,selectionLabel,multiple,tiers,eligible,grade,key,type Task,type Answer} from './core'
 import {Figure,MathText as M,Badge} from './Figure'
+import {mockDurationMinutes,studyTiming} from './timing'
 import './print.css'
 
 export type Edition='notes'|'workbook'|'mock'
@@ -42,10 +43,10 @@ function Blank({r}:{r:ResponseSpec}){
 
 const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):3
 const groups=['Warmup Checks','Exam-Style Problems','Tricky / Edge Cases','Beyond the exam']
-function Plan({l}:{l:Lesson}){
+function Plan({timing}:{timing:ReturnType<typeof studyTiming>}){
   return <div className="plan">
     <h2>Spaced Revision Plan</h2>
-    <b>Read guide ~{l.readingMinutes} min　 /　 Do practice bank ~{l.practiceMinutes} min</b>
+    <b>Learn ~{timing.learn} min　 ·　 Practice ~{timing.practice} min　 ·　 Total ~{timing.total} min</b>
     <div>{['Day 1|Learn + warmups|25','Day 3|Rapid recall|10','Day 7|Mixed exam questions|15','Pre-exam|Cheat sheet + weak spots|10'].map(stage=>{
       const [day,action,time]=stage.split('|')
       return <div key={day}><b>{day} · ~{time}m</b><p>{action}</p><small>□　___ / ___</small></div>
@@ -54,10 +55,11 @@ function Plan({l}:{l:Lesson}){
 }
 
 function Notes({l}:{l:Lesson}){
+  const timing=studyTiming(l.concepts,tasks(l).map(t=>({role:t.activity.role,estimatedMinutes:t.part.estimatedMinutes})))
   const cheat=l.concepts.filter(c=>c.cheat&&c.scope==='unmarked').sort((a,b)=>a.cheat!.rank-b.cheat!.rank)
   return <>
     <section data-chapter="Guided Notes">
-      <div><h1>{l.title} <small>~{l.estimatedMinutes} min total</small></h1><Plan l={l}/></div>
+      <div><h1>{l.title} <small>~{timing.total} min total</small></h1><Plan timing={timing}/></div>
       {[...l.concepts.map(c=>({scope:c.scope,card:<div key={c.id}><article>
         <h2>{c.title} <small>~{c.estimatedMinutes} min</small> <Badge scope={c.scope}/></h2>
         <div className="duo"><div>
@@ -91,11 +93,13 @@ function Notes({l}:{l:Lesson}){
 function Bank({list,mock,l,title}:{title:string;list:Task[];mock:boolean;l:Lesson}){
   const label=(i:number)=>mock?'Q'+(i+1):list[i].part.id
   const marks=list.map(t=>grade(t.part.response,{}).max)
+  const timing=studyTiming(l.concepts,tasks(l).map(t=>({role:t.activity.role,estimatedMinutes:t.part.estimatedMinutes})))
+  const mockMinutes=mockDurationMinutes(list,title==='Full-Module Mock Exam 1'||title==='Full-Module Mock Exam 2')
   const cover=mock?<div className="cover">
     <h1>{title}</h1>
-    <b>{examMinutes(list.length)} minutes　 /　 {list.length} compulsory questions　 /　 {marks.reduce((n,m)=>n+m,0)} marks</b>
+    <b>{mockMinutes} minutes　 /　 {list.length} compulsory questions　 /　 {marks.reduce((n,m)=>n+m,0)} marks</b>
     <p>Closed book. Answer every question. Mark one circle for Single Answer. Tick all and only the correct boxes for Select ALL that apply. Wrong choices lose marks within that question, down to zero. No written proofs.</p>
-  </div>:<div><h1>Question Bank <small>~{l.practiceMinutes} min</small></h1><p>{l.title} · {list.length} questions · Check your answers after the final question.</p></div>
+  </div>:<div><h1>Question Bank <small>Learn ~{timing.learn} min · Practice ~{timing.practice} min · Total ~{timing.total} min</small></h1><p>{l.title} · {list.length} questions · Check your answers after the final question.</p></div>
   return <>
     <section data-chapter={mock?'Mock Exam':'Question Bank'} data-bank="true">
       {list.map((t,i)=>{

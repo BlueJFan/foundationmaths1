@@ -3,7 +3,7 @@ import {refName} from './core'
 import {useState,useEffect} from 'react'
 import type {Drawing,StudyInfo,AnimationStep,Lesson} from './types/lesson'
 import {MathText,Figure,Badge} from './Figure'
-import {Play,Pause,SkipBack,SkipForward,RotateCcw,Clock3,BookMarked,TriangleAlert,Pencil} from 'lucide-react'
+import {Play,Pause,SkipBack,SkipForward,RotateCcw,Clock3,BookMarked,TriangleAlert} from 'lucide-react'
 export function Refs({info,compact=false}:{info:StudyInfo;compact?:boolean}){
   const first=info.sourceRefs[0]
   const sourceTitle=first?.summaryNote||first?.slideTitle||'Source reference'
@@ -41,9 +41,9 @@ export function Walkthrough({d,steps}:{d:Drawing;steps:AnimationStep[]}){
     <p aria-live="polite"><MathText text={frame.caption}/></p>
   </div>
 }
-export function Concept({c,lesson,scratchpadOpen=false,toggleScratchpad=()=>{}}:{lesson:Lesson;c:Lesson['concepts'][number];scratchpadOpen?:boolean;toggleScratchpad?:()=>void}){
+export function Concept({c,lesson}:{lesson:Lesson;c:Lesson['concepts'][number]}){
   return <article className="card content concept stack">
-    <div className="row flex-wrap"><h2>{c.title}</h2><Badge scope={c.scope}/><Refs info={c}/><button className="scratchpad-toggle" aria-pressed={scratchpadOpen} onClick={toggleScratchpad}><Pencil/> Scratchpad</button></div>
+    <div className="row flex-wrap"><h2>{c.title}</h2><Badge scope={c.scope}/><Refs info={c}/></div>
     <div><h4>In plain words · The 10-second idea</h4><p><MathText text={c.plainEnglish}/></p></div>
     <div className="callout"><h4>The exact course rule</h4><p><MathText text={c.courseRule}/></p>
       {c.notation?.map(n=><p className="mt-2" key={n}><MathText text={n}/></p>)}</div>

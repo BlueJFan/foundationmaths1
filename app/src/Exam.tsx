@@ -7,7 +7,7 @@ import {Refs} from './Learn'
 import {Figure,MathText as M} from './Figure'
 import {Response} from './Widgets'
 import {sessionKey,type Session} from './session'
-import {attempted,examMinutes,grade,key,type Task} from './core'
+import {attempted,grade,key,type Task} from './core'
 import type {RecordState} from './progress'
 
 type Revisit=(lesson:Task['lesson'],concept:Task['lesson']['concepts'][number])=>void
@@ -42,8 +42,8 @@ function Results({list,records,again,timeout,revisit}:{revisit:Revisit;list:Task
 function ResponseCopy({task,state}:{task:Task;state?:RecordState}){
   return <><small>Your response</small><Response r={task.part.response} a={state?.answer??{}} set={()=>{}}/></>
 }
-export function Exam({list,again,session,setSession,revisit,isFlagged=()=>false,toggleFlag=()=>{},onSubmitted=()=>{},scratchpadKey='',toggleScratchpad=()=>{}}:{revisit:Revisit;list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>;
-  isFlagged?:(task:Task)=>boolean;toggleFlag?:(task:Task)=>void;onSubmitted?:(task:Task,state:RecordState,correct:boolean)=>void;scratchpadKey?:string;toggleScratchpad?:(task:Task)=>void}){
+export function Exam({list,again,session,setSession,revisit,durationMinutes,isFlagged=()=>false,toggleFlag=()=>{},onSubmitted=()=>{}}:{revisit:Revisit;list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>;durationMinutes:number;
+  isFlagged?:(task:Task)=>boolean;toggleFlag?:(task:Task)=>void;onSubmitted?:(task:Task,state:RecordState,correct:boolean)=>void}){
   const [now,update]=useState(()=>Date.now())
   const [notice,warn]=useState('')
   const stopAt=session?.complete?undefined:session?.deadline
@@ -61,12 +61,12 @@ export function Exam({list,again,session,setSession,revisit,isFlagged=()=>false,
     else sessionStorage.removeItem(sessionKey)
   },[session])
   if(!session)return <section className="card intro content stack">
-    <GraduationCap/><h2>{list.length} compulsory questions · {examMinutes(list.length)} minutes</h2>
+    <GraduationCap/><h2>{list.length} compulsory questions · {durationMinutes} minutes</h2>
     <p>Closed book. Answer every question. Choose one radio button for Single Answer. For Select ALL that apply, tick every correct box. Each wrong selection costs marks within that question, down to zero.</p>
     <p>The clock keeps running when you switch tabs. Answers submit automatically at zero. Hints, slide references and solutions appear after submission.</p>
     <button className="primary" disabled={!list.length} onClick={()=>{
       const start=Date.now()
-      update(start);setSession({ids:list.map(key),deadline:start+examMinutes(list.length)*60000,index:0,records:{},crossedOut:{}})
+      update(start);setSession({ids:list.map(key),deadline:start+durationMinutes*60000,index:0,records:{},crossedOut:{}})
     }}>Start timed mock</button>
   </section>
   const {index,records,deadline}=session
@@ -92,7 +92,7 @@ export function Exam({list,again,session,setSession,revisit,isFlagged=()=>false,
     </div>
     {notice&&<p role="alert">{notice}</p>}
     <Question key={key(task)} task={task} mode="exam" last={index===list.length-1} position={'Q'+(index+1)+' of '+list.length}
-      flagged={isFlagged(task)} toggleFlag={()=>toggleFlag(task)} scratchpadOpen={scratchpadKey===key(task)} toggleScratchpad={()=>toggleScratchpad(task)}
+      flagged={isFlagged(task)} toggleFlag={()=>toggleFlag(task)}
       crossedOut={session.crossedOut?.[key(task)]??[]}
       setCrossedOut={ids=>setSession(s=>s&&!s.complete?{...s,crossedOut:{...s.crossedOut,[key(task)]:ids}}:s)}
       onSubmitted={(state,correct)=>onSubmitted(task,state,correct)}

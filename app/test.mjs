@@ -2,7 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import sets from './src/lessons/week_01.json' with {type:'json'}
 import courseMetadata from './src/generated/courseMetadata.json' with {type:'json'}
-import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes,toggleCrossedOut} from './src/core.ts'
+import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,toggleCrossedOut} from './src/core.ts'
+import {mockDurationMinutes} from './src/timing.ts'
 import {emptyProgress,parseProgressForModule} from './src/progressData.ts'
 import {buildSearchIndex,searchIndex} from './src/discovery.ts'
 
@@ -98,8 +99,10 @@ test('mixed mock is capped and excludes written extensions and examples',()=>{
   assert.equal(list.length,10)
   assert.equal(new Set(list.map(t=>t.lesson.id)).size,3)
   assert.ok(list.every(mockEligible))
-  assert.equal(examMinutes(list.length),120)
-  assert.equal(examMinutes(5),60)
+  const solvingMinutes=list.reduce((sum,task)=>sum+task.part.estimatedMinutes,0)
+  const weeklyDuration=mockDurationMinutes(list)
+  assert.ok(weeklyDuration>=solvingMinutes*1.1&&weeklyDuration<=solvingMinutes*1.15)
+  assert.equal(mockDurationMinutes(list,true),120)
   assert.equal(exam([{...sets,activities:sets.activities.filter(a=>!mockEligible({lesson:sets,activity:a,part:a.parts[0]}))}]).length,0)
   assert.ok([4,5].includes(list.filter(t=>multiple(t.part.response)).length))
 })

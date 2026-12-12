@@ -4,6 +4,7 @@ import {grade,schedule,toggleCrossedOut} from './core'
 import {emptyProgress,importProgressBackup,type Progress} from './progressData'
 import {buildSearchIndex,filterPracticeMetadata,searchIndex} from './discovery'
 import {questionShortcut,shouldHandleShortcut} from './hotkeys'
+import {mockDurationMinutes,studyTiming} from './timing'
 import type {LessonMetadata,TaskMetadata} from './courseMeta'
 
 const lessons=(metadata as {modules:{lessons:LessonMetadata[]}[]}).modules[0].lessons
@@ -122,7 +123,21 @@ describe('keyboard shortcut guards',()=>{
     expect(questionShortcut('ArrowRight')).toBe('next')
     expect(questionShortcut('h')).toBe('hint')
     expect(questionShortcut('F')).toBe('flag')
-    expect(questionShortcut('s')).toBe('scratchpad')
     expect(questionShortcut('?')).toBe('toggle-shortcut-help')
+  })
+})
+
+describe('dynamic study and mock timing',()=>{
+  it('sums concepts and worked examples into Learn and practice parts into Practice',()=>{
+    expect(studyTiming([{estimatedMinutes:8},{estimatedMinutes:5}],[
+      {role:'worked',estimatedMinutes:7},{role:'practice',estimatedMinutes:4},{role:'practice',estimatedMinutes:6},
+    ])).toEqual({learn:20,practice:10,total:30})
+  })
+  it('adds a rounded 10–15% checking buffer and pins the two full-module mocks to 120 minutes',()=>{
+    const list=[10,8,7,9].map(estimatedMinutes=>({part:{estimatedMinutes}}))
+    const duration=mockDurationMinutes(list)
+    expect(duration).toBeGreaterThanOrEqual(34*1.1)
+    expect(duration).toBeLessThanOrEqual(34*1.15)
+    expect(mockDurationMinutes(list,true)).toBe(120)
   })
 })

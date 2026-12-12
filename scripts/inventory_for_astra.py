@@ -707,9 +707,6 @@ def run_design_browser(lessons, errors_out):
                 page.wait_for_function("() => document.querySelector('.question .question-number')?.textContent.includes('T7.4-M3')")
                 snap("practice-unchecked", ".question")
                 page.locator(".downloads").scroll_into_view_if_needed(); snap("offline-download-bar", ".downloads")
-                page.locator(".question .scratchpad-toggle").click()
-                snap("practice-scratchpad", ".scratchpad-panel.open")
-                page.locator(".scratchpad-panel.open [aria-label='Close scratchpad']").click()
                 target = task_by_id.get("week_07/T7.4-M3")
                 for choice_index, choice in enumerate(target["part"]["response"]["choices"]):
                     if choice["id"] in target["part"]["response"]["accepted"]:

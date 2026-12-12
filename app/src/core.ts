@@ -75,7 +75,6 @@ export function grade(r:ResponseSpec,a:Answer){
   return {score,max,correct:!missed.length&&!wrong.length,missed,wrong,detail}
 }
 
-export const examMinutes=(count:number)=>count*12
 export const tiers=['Warmup','Exam-Level','Tricky'] as const
 export const ratings=[['Again',1],['Hard',3],['Good',4],['Easy',5]] as const
 export function forecast(times:number[],now:number){

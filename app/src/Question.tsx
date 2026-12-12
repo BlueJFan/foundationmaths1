@@ -1,7 +1,7 @@
 import {Explain} from './Prompts'
 import {Origin} from './Origin'
 import {useState,useEffect} from 'react'
-import {ArrowRight,Flag as FlagIcon,Lightbulb,Pencil,RotateCcw} from 'lucide-react'
+import {ArrowRight,Flag as FlagIcon,Lightbulb,RotateCcw} from 'lucide-react'
 import {attempted,grade,multiple,schedule,ratings,toggleCrossedOut as crossOption,type Confidence,type Task} from './core'
 import {Response} from './Widgets'
 import {Figure,MathText as M,Badge} from './Figure'
@@ -14,10 +14,10 @@ import {questionShortcut,shouldHandleShortcut} from './hotkeys'
 
 type Props={task:Task;state:RecordState;save:(s:RecordState)=>void;next:()=>void;previous?:()=>void;nextItem?:()=>void;
   mode:'learn'|'practice'|'exam'|'review';position:string;last:boolean;first?:boolean;retry?:boolean;
-  flagged?:boolean;toggleFlag?:()=>void;scratchpadOpen?:boolean;toggleScratchpad?:()=>void;
+  flagged?:boolean;toggleFlag?:()=>void;
   crossedOut?:string[];setCrossedOut?:(ids:string[])=>void;onSubmitted?:(s:RecordState,correct:boolean)=>void}
 export function Question({task,state,save,next,previous=()=>{},nextItem=()=>{},mode,position,last,first=false,retry,
-  flagged=false,toggleFlag=()=>{},scratchpadOpen=false,toggleScratchpad=()=>{},crossedOut=[],setCrossedOut=()=>{},onSubmitted}:Props){
+  flagged=false,toggleFlag=()=>{},crossedOut=[],setCrossedOut=()=>{},onSubmitted}:Props){
   const {part,activity}=task,r=part.response
   const a=state.answer??{}
   const [hints,H]=useState(0),[error,E]=useState(''),[round,R]=useState(0)
@@ -57,7 +57,6 @@ export function Question({task,state,save,next,previous=()=>{},nextItem=()=>{},m
       if(action==='next'){e.preventDefault();nextItem()}
       if(action==='hint'&&!exam&&!submitted){e.preventDefault();hint()}
       if(action==='flag'&&(mode==='practice'||exam)){e.preventDefault();toggleFlag()}
-      if(action==='scratchpad'&&(mode==='practice'||mode==='learn'||exam)){e.preventDefault();toggleScratchpad()}
     }
     document.addEventListener('keydown',shortcut)
     return ()=>document.removeEventListener('keydown',shortcut)
@@ -68,7 +67,6 @@ export function Question({task,state,save,next,previous=()=>{},nextItem=()=>{},m
       <div className="flex flex-wrap gap-2 items-center"><span className="pill question-number">{!exam&&part.id+' · '}{position}</span><Badge scope={part.scope}/>{!worked&&!exam&&<Origin part={part}/>}</div>
       <div className="question-tools">
         {(mode==='practice'||exam)&&<button className={'flag-toggle'+(flagged?' flagged':'')} aria-pressed={flagged} onClick={toggleFlag}><FlagIcon/>{flagged?'Flagged':'Flag'}</button>}
-        {(mode==='practice'||mode==='learn'||exam)&&<button className="scratchpad-toggle" aria-pressed={scratchpadOpen} onClick={toggleScratchpad}><Pencil/> Scratchpad</button>}
         {exam?<span>~{part.estimatedMinutes} min · {mark.max} mk</span>:<Refs info={part} compact={mode==='review'}/>}
       </div>
     </div>

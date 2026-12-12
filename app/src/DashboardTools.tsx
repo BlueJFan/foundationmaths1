@@ -30,7 +30,7 @@ export function ReadinessAnalytics({lessons,progress,onReference}:{lessons:Lesso
   }
   const remaining=lessons.reduce((sum,lesson)=>sum+
     lesson.concepts.filter(concept=>!progress.keywords[lesson.id+'/'+concept.id]).reduce((n,concept)=>n+concept.estimatedMinutes,0)+
-    lesson.tasks.filter(task=>task.activityRole==='practice'&&!progress.parts[task.key]?.correct).reduce((n,task)=>n+task.estimatedMinutes,0),0)
+    lesson.tasks.filter(task=>!progress.parts[task.key]?.correct).reduce((n,task)=>n+task.estimatedMinutes,0),0)
   const origins=['official','generated'] as const
   const originStats=origins.map(origin=>{
     const set=practice.filter(task=>task.origin===origin)
