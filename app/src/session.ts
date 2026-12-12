@@ -1,6 +1,6 @@
 import {key,type Task} from './core'
 import type {RecordState} from './progress'
-export const sessionKey='revision-studio:exam'
+export const sessionKey='revision-studio:exam:mcq'
 export type Session={ids:string[];deadline:number;index:number;records:Record<string,RecordState>;complete?:boolean;expired?:boolean}
 export function restoreSession(pool:Task[]):Session|undefined{
   try{

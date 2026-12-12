@@ -1,4 +1,3 @@
-import {equalSet, grade, orderedSteps, writing} from './core'
 import type {Lesson, Drawing, StudyInfo, Scope, AnimationStep} from './types/lesson'
 
 export function validate(lesson: Lesson) {
@@ -57,51 +56,25 @@ export function validate(lesson: Lesson) {
     for(const p of a.parts) {
       info(p)
       const r=p.response
-      check(p.prompt && p.solution.finalAnswer && p.solution.why?.length>=2 && p.solution.why.every(Boolean) && p.solution.trapFeedback && p.hints.length===3 && ['Warmup','Exam-Level','Tricky'].includes(p.difficulty) && (!writing(r)||p.solution.rubric?.length),p.id)
-      switch(r.kind){
-        case 'diagram': {
-          drawing(r.given)
-          const items=[...r.given.nodes,...r.given.regions??[]]
-          if(Array.isArray(r.target))check(r.target.every(id=>items.some(x=>x.id===id)),p.id)
-          else {
-            drawing(r.target)
-            check(equalSet(r.target.nodes.map(n=>n.id),r.given.nodes.map(n=>n.id)),p.id)
-          }
-          break
-        }
-        case 'grid':
-          check(r.rows.length && r.columns.length && [r.given,r.completed].every(table=>
-            table.length===r.rows.length&&table.every(row=>row.length===r.columns.length)) &&
-            r.completed.flat().every((c,i)=>r.given.flat()[i]===null?c && (!r.allowed||r.allowed.includes(c)):r.given.flat()[i]===c),p.id)
-          break
-        case 'steps': {
-          const all=ids(r.steps,p.id)
-          check(r.blanks.every(id=>all.has(id)),p.id)
-          orderedSteps(r)
-          break
-        }
-        case 'map': {
-          const left=ids(r.left,p.id),right=ids(r.right,p.id)
-          check(r.example.every(([x,y])=>left.has(x)&&right.has(y)) &&
-            r.given.every(([x,y])=>r.example.some(([u,v])=>x===u&&y===v)) &&
-            grade(r,{pairs:r.example}).correct,p.id)
-          break
-        }
-        case 'recall': {
-          check(r.accepted.length && new Set(r.accepted).size===r.accepted.length,p.id)
-          if(r.choices){
-            const all=ids(r.choices,p.id)
-            check(r.accepted.every(id=>all.has(id)),p.id)
-            for(const c of r.choices) {
-              if(c.figure)drawing(c.figure)
-              if(c.marks!==undefined)check(r.accepted.includes(c.id)?c.marks>0:c.marks<0,p.id)
-            }
-          }
-          break
-        }
-        default: throw Error('Unknown response for '+p.id)
+      check(p.prompt && p.solution.finalAnswer && p.solution.why?.length>=2 && p.solution.why.every(Boolean) && p.solution.trapFeedback && p.hints.length===3 && p.hints.every(Boolean) && ['Warmup','Exam-Level','Tricky'].includes(p.difficulty) ,p.id)
+      check(r.kind==='recall'&&r.choices?.length>=5&&r.accepted?.length>0&&
+        r.accepted.length<r.choices.length&&new Set(r.accepted).size===r.accepted.length,p.id+' MCQ')
+      const options=ids(r.choices,p.id)
+      check(r.accepted.every(id=>options.has(id))&&new Set(r.choices.map(c=>c.label.trim())).size===options.size,p.id+' choices')
+      for(const c of r.choices){
+        if(c.figure)drawing(c.figure)
+        check(c.label.trim()&&c.explanation?.trim()&&Number.isFinite(c.marks)&&
+          (r.accepted.includes(c.id)?c.marks>0:c.marks<0),p.id+' option '+c.id)
       }
+      check(a.role==='worked'?p.origin==='worked':['official','generated','extension'].includes(p.origin),p.id+' origin')
     }
+  }
+  const bank=lesson.activities.filter(a=>a.role==='practice').flatMap(a=>a.parts)
+  const fresh=bank.filter(p=>p.origin==='generated'&&p.scope==='unmarked'&&p.mockEligible!==false)
+  check(fresh.length>=20&&new Set(fresh.map(p=>p.difficulty)).size===3,'generated coverage')
+  for(const parts of [bank,fresh]){
+    const count=parts.filter(p=>p.response.accepted.length>1).length
+    check(count>=Math.ceil(parts.length*.4)&&count<=Math.floor(parts.length*.5),'multi-select proportion')
   }
   return lesson
 }

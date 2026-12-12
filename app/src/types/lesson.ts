@@ -16,8 +16,6 @@ export type AnimationStep = {
 }
 export type Difficulty = "Warmup" | "Exam-Level" | "Tricky"
 export type Scope = "unmarked" | "not-exam" | "unresolved"
-export type Step = { id: ID; statement: string; reason: string; requires: ID[] }
-export type Pair = [ID, ID]
 export type Item = { id: ID; label: string }
 export type Drawing = {
   nodes: (Item & { x: number; y: number })[]
@@ -27,21 +25,17 @@ export type Drawing = {
   regions?: (Item & { svgPath: string })[]
   alt: string
 }
-export type ResponseSpec =
-  | { kind: "diagram"; given: Drawing; inputWord?: string; action: "edit" | "trace" | "select";
-      target: Drawing | ID[]; check: "edges" | "order" | "sequence" | "selection" | "rubric" }
-  | { kind: "grid"; rows: string[]; columns: string[];
-      given: (string | null)[][]; completed: string[][]; allowed?: string[] }
-  | { kind: "steps"; mode: "order" | "complete" | "write";
-      steps: Step[]; blanks: ID[] }
-  | { kind: "map"; left: Item[]; right: Item[]; given: Pair[];
-      rule: "exact" | "function" | "injection" | "surjection" | "bijection"; example: Pair[] }
-  | { kind: "recall"; choices?: (Item & { figure?: Drawing; marks?: number })[]
-      accepted: string[] }
+export type ResponseSpec = {
+  kind: "recall"
+  choices: (Item & { figure?: Drawing; marks: number; explanation: string })[]
+  accepted: ID[]
+}
 
 export type Part = StudyInfo & {
   id: ID
   prompt: string
+  origin: "official" | "generated" | "worked" | "extension"
+  mockEligible?: boolean
   scope: Scope
   difficulty: Difficulty
   response: ResponseSpec
@@ -50,7 +44,7 @@ export type Part = StudyInfo & {
     finalAnswer: string
     why: string[]
     trapFeedback: string
-    rubric?: string[]
+
   }
 }
 export type Lesson = StudyInfo & {

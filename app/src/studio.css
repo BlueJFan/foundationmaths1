@@ -9,7 +9,7 @@
   color-scheme:dark;--surface:#1c2133;--bg:#131725;--soft:#161b2b;--tint:#302c56;--ink:#f1f3ff;--muted:#adb5cf;--accent:#afa5ff;--green:#59dfba;--mint:#193936;--line:#343c54;--dots:#343b54
 }
 .studio :is(button,input,select,textarea,summary,label.choice){transition:background .15s,border-color .15s,color .15s}
-.studio button,.studio input:not([type=checkbox],[type=range]),.studio textarea,.studio select,.choice {
+.studio button,.studio input:not([type=checkbox],[type=radio],[type=range]),.studio textarea,.studio select,.choice {
   padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);
 }
 
@@ -48,14 +48,26 @@
 .row {justify-content:space-between}
 .heading {padding:32px 0 25px;align-items:flex-end}
 .crumb {font-weight:600}
-.crumb .lucide,.printbtn .lucide:last-child {width:14px;height:14px}
+.crumb .lucide {width:14px;height:14px}
 .crumb label {display:flex;align-items:center;gap:6px;color:var(--accent);position:relative}
 .crumb select {position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .actions {gap:12px;padding-bottom:3px}
 .segment {border-radius:10px;padding:3px;gap:1px;background:var(--line)}
 .studio .segment button {color:var(--muted);border:none;padding:7px 13px;border-radius:7px;background:transparent}
 .studio .segment button[aria-pressed=true] {color:var(--accent);background:var(--surface);box-shadow:0 1px 4px #1a21421a}
-.studio .printbtn {margin-left:6px}
+.downloads{position:relative}
+.downloads summary{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#5143be;color:white;font-weight:650;border-radius:10px;cursor:pointer}
+.downloads .menu{width:min(340px,90vw);background:var(--surface)}
+.downloads :is(a,strong){display:block;padding:11px 12px;border-radius:7px}
+.downloads a{color:var(--ink)}
+.downloads a:last-child,.downloads a:hover{background:var(--tint);color:var(--accent)}
+.studio .choice:has(input:checked){background:var(--tint);border-color:var(--accent)}
+.studio .choice span{min-width:0;overflow-wrap:anywhere}
+.studio .choice .figure{max-height:220px}
+.studio .option-key p{padding-block:6px}
+.studio fieldset{min-width:0}
+.studio fieldset legend{margin-bottom:12px}
+@media(max-width:760px){.studio .actions{flex-wrap:wrap}.downloads{width:100%}.downloads summary{justify-content:center}.downloads .menu{left:0;right:auto}}
 .studio .card {border:1px solid var(--line);background:var(--surface);border-radius:18px;box-shadow:var(--shadow)}
 .studio .menu {position:absolute;right:0;top:calc(100% + 8px);padding:6px;z-index:3;box-shadow:0 10px 25px #15163620;border-radius:12px}
 .menu button {width:100%;justify-content:start}
@@ -123,7 +135,7 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
 .studio .mapper {display:grid;grid-template-columns:auto 1fr auto;max-width:450px;width:100%;margin:auto}
 .studio .mapper button {height:50px;margin-bottom:8px;min-width:68px}
 .studio .choice {padding:14px;cursor:pointer;gap:12px}
-.studio input[type=checkbox] {accent-color:var(--accent);width:18px;height:18px}
+.studio input:is([type=checkbox],[type=radio]) {flex:none;accent-color:var(--accent);width:18px;height:18px}
 .studio input[type=range] {vertical-align:middle}
 .studio textarea {resize:vertical;min-height:100px}
 .studio dialog {margin:auto;width:min(420px,92vw);padding:24px;color:var(--ink)}

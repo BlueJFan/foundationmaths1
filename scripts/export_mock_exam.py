@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from export_pdfs import render
+from export_pdfs import EDITIONS, render
 
 
 def main():
@@ -13,7 +13,7 @@ def main():
     name = args.name or (args.lessons[0].stem if len(args.lessons) == 1 else "mixed")
     if name in {".", ".."} or Path(name).name != name:
         parser.error("Provide a file stem for --name")
-    render(args.lessons, name, [("mock", "Mock_Exam")])
+    render(args.lessons, name, [("mock", EDITIONS["mock"])])
 
 
 if __name__ == "__main__":

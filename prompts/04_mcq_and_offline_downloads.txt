@@ -1,0 +1,31 @@
+Before we compile Weeks 2–11, upgrade the app, PDF pipeline, `AGENTS.md`, and `week_01` with these exact changes:
+
+### 1. 100% Multiple-Choice Questions (Rich Options + Multi-Select)
+- Every single question across the entire app, question bank, mock exams, and PDFs must be **multiple choice**—no free-text inputs, no open-ended written self-assessment boxes, and no grid-typing inputs required to answer a question.
+- Convert any official Practice Work, Tutorial, or Small Group Tutorial question that was originally short-answer, table-fill, diagram-trace, or open-ended into a rigorous **multiple-choice** question while preserving 100% of the official question content, diagrams, and official answers.
+- **Many Options (5–6+ choices per question):** Give questions 5 to 6 (or more where natural, e.g., 6–8) carefully crafted, plausible options so students genuinely have to know the concept rather than guessing from 4 obvious choices.
+- **Multi-Select Support ("Select ALL that apply"):** Make a strong proportion (~40%–50%) of questions **multi-select** with **2, 3, or more correct selections** (clearly badged `Select ALL that apply` in both the web app and PDFs, with checkboxes instead of radio buttons, and exact scoring/feedback showing missed correct options and wrongly picked distractors). Single-select questions must be clearly badged `Single Answer`.
+- Every single option (both correct and wrong) must have clear reasoning—explaining **why** the correct selections hold and **why** each distractor is a trap—backed by step-by-step "Why" solutions and exact slide references.
+
+### 2. Higher Question Volume (All Official + At Least 20 New Per Week)
+Update `AGENTS.md` and `SYLLABUS_PLAN.md` so every compiled week (`week_01`–`week_11`) MUST include:
+- **ALL** official questions from that week's **Practice Work**, **Tutorials**, and **Small Group Tutorials** (plus their verified answers, all formatted as rich 5–6+ option single-select or multi-select MCQs).
+- **PLUS at least 20 newly generated** exam-style multiple-choice questions per week (mixed `Warmup`, `Exam-Level`, and `Tricky`, covering every keyword and common exam trap, with plenty of 2+ correct multi-select questions, all mathematically verified in Python).
+
+### 3. Replace "Print" With "Offline Version Download" at the Top of Each Week
+- Remove all browser "Print Guided Notes" / "Print Blank Workbook" / "Print Mock Exam" (`window.print()`) buttons from the UI.
+- Replace them with a prominent **"Offline Version Download"** button/panel right at the **top of each week's page** (and in the Mock Exam view) so anyone can directly download the pre-built A4 PDFs for offline revision:
+  - `Download Revision Guide (PDF)` (`<week>_Guided_Notes.pdf`)
+  - `Download Question Bank & Solutions (PDF)` (`<week>_Practice_Workbook.pdf`)
+  - `Download Mock Exam (PDF)` (`<week>_Mock_Exam.pdf`)
+  - Plus a 1-click `Download Full Offline Pack (.zip)` containing all PDFs for that week.
+- Update `scripts/export_pdfs.py` and `scripts/export_mock_exam.py` so whenever PDFs are generated for a week, they are automatically saved/copied into `app/public/downloads/<week>/` AND bundled into `app/public/downloads/<week>/<week>_Offline_Pack.zip` so the download links work seamlessly in both `npm run dev` and production builds (`npm run build`) with zero backend.
+- Update the Practice Workbook & Mock Exam PDF templates so all 5–6+ option single-select (`○`) and multi-select (`☐ Select ALL that apply`) MCQs render cleanly with zero option collisions and crisp step-by-step "Why" solutions.
+
+### 4. Retrofit `week_01` Immediately & Verify Everything
+- Upgrade `app/src/lessons/week_01.json` right now to follow all new rules:
+  - Confirm ALL official Practice Work, Tutorial, and Small Group Tutorial questions from `extracted/week_01/` are included as 5–6+ option MCQs (converting any non-MCQ / self-assessment questions into rich single-select or multi-select MCQs).
+  - Expand newly generated exam-style questions for `week_01` from 12 to **at least 20** (all mathematically verified in Python, mixing single-select and 2+ correct multi-select).
+- Re-run the independent Python math verifier on 100% of `week_01` questions.
+- Re-generate `week_01`'s Guided Notes PDF, Practice Workbook PDF, Mock Exam PDF, and Offline ZIP pack into both `exports/week_01/` and `app/public/downloads/week_01/`.
+- Run `npm.cmd --prefix app run build`, lint, automated tests, and verify in the browser that clicking **"Offline Version Download"** at the top of Week 1 downloads the real files cleanly and that multi-select / 5–6+ option MCQs work smoothly.

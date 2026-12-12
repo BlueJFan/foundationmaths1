@@ -1,15 +1,19 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import demo from './src/lessons/demo.json' with {type:'json'}
 import sets from './src/lessons/week_01.json' with {type:'json'}
-import {schedule,forecast,grade,exam,tasks,eligible,examMinutes} from './src/core.ts'
+import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes} from './src/core.ts'
 
-test('Week 1 listings preserve nesting, ignore duplicates and accept either minus sign',()=>{
-  const check=(id,text)=>grade(tasks(sets).find(t=>t.part.id===id).part.response,{text}).correct
-  assert.ok(check('T1.6b','{{5, 3, 3}}'))
-  assert.ok(check('P1.1c','{{b,a}, {}, {a}, {b}}'))
-  assert.ok(check('T1.2b','{5, -7, 1, −3}'))
-  for(const text of ['{3,5}','{{3,5},}','{{3,5}}x','{{35}}','{{3,5}'])assert.ok(!check('T1.6b',text))
+test('every question including worked examples has rich explained choices',()=>{
+  const bank=tasks(sets)
+  assert.ok(bank.filter(t=>t.part.origin==='generated').length>=20)
+  for(const {part:{response:r}} of bank){
+    assert.equal(r.kind,'recall')
+    assert.ok(r.choices.length>=5&&r.choices.every(c=>c.explanation.trim()))
+    assert.equal(attempted(r,{text:'abc'}),false)
+    assert.equal(attempted(r,{ids:['a','a']}),false)
+    assert.equal(attempted(r,{ids:['a','b']}),multiple(r))
+    assert.equal(grade(r,{ids:['bad']}).score,0)
+  }
 })
 
 test('Week 1 mock selection and all signed option combinations',()=>{
@@ -17,7 +21,7 @@ test('Week 1 mock selection and all signed option combinations',()=>{
   assert.equal(new Set(paper.map(t=>t.part.id)).size,10)
   assert.ok(paper.every(t=>t.part.response.kind==='recall'&&t.part.scope==='unmarked'&&t.activity.role==='practice'))
   for(const {part:{response:r}} of tasks(sets)){
-    if(!r.choices)continue
+    assert.ok(r.choices)
     for(let mask=0;mask<2**r.choices.length;mask++){
       const ids=r.choices.filter((_,i)=>mask&(1<<i)).map(c=>c.id)
       const hits=ids.filter(id=>r.accepted.includes(id)).length
@@ -42,20 +46,24 @@ test('initial intervals, lapse, ease floor and local review buckets',()=>{
   assert.equal(failed.repetitions,0)
 })
 test('mixed mock is capped and excludes written extensions and examples',()=>{
-  const lessons=[demo,{...demo,id:'b'},{...demo,id:'c'}]
+  const lessons=[sets,{...sets,id:'b'},{...sets,id:'c'}]
   const list=exam(lessons)
   assert.equal(list.length,10)
   assert.equal(new Set(list.map(t=>t.lesson.id)).size,3)
-  assert.ok(list.every(t=>eligible(t)&&t.activity.role==='practice'&&t.part.response.kind!=='steps'))
+  assert.ok(list.every(mockEligible))
   assert.equal(examMinutes(list.length),120)
   assert.equal(examMinutes(5),60)
-  assert.equal(exam([{...demo,activities:demo.activities.slice(-2)}]).length,0)
+  assert.equal(exam([{...sets,activities:sets.activities.filter(a=>!mockEligible({lesson:sets,activity:a,part:a.parts[0]}))}]).length,0)
+  assert.ok([4,5].includes(list.filter(t=>multiple(t.part.response)).length))
 })
-test('signed choices, explicit variants and alternative valid mappings',()=>{
-  const r=id=>tasks(demo).find(t=>t.part.id===id).part.response
-  assert.equal(grade(r('D05'),{ids:['b','d']}).score,0)
-  assert.equal(grade(r('D05'),{ids:['a','c']}).score,3)
-  assert.equal(grade(r('D05'),{ids:['a','b']}).score,1)
-  assert.equal(grade(r('D04'),{text:'04'}).correct,false)
-  assert.ok(grade(r('D03'),{pairs:[['a','2'],['b','3'],['c','1']]}).correct)
+test('weighted partial credit, missed answers and incorrect selections',()=>{
+  const r=structuredClone(tasks(sets).find(t=>t.part.id==='T1.8').part.response)
+  r.choices[0].marks=2
+  const partial=grade(r,{ids:['a','d']})
+  assert.equal(partial.score,1)
+  assert.equal(partial.max,4)
+  assert.deepEqual(partial.missed,['b','c'])
+  assert.deepEqual(partial.wrong,['d'])
+  assert.equal(grade(r,{ids:['b','d','e']}).score,0)
+  assert.ok(grade(r,{ids:['c','b','a']}).correct)
 })

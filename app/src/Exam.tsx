@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Timer,Printer,GraduationCap} from 'lucide-react'
+import {Timer,GraduationCap} from 'lucide-react'
 import {Question} from './Question'
 import {Solution} from './Print'
 import {Refs} from './Learn'
@@ -13,7 +13,7 @@ function Results({list,records,again,timeout}:{list:Task[];records:Record<string
   const marks=list.map(t=>{
     const r=t.part.response,a=records[key(t)]?.answer??{}
     const result=grade(r,a)
-    return attempted(r,a)?result:{...result,score:0,correct:false,detail:'Incomplete response'}
+    return attempted(r,a)?result:{...result,score:0,correct:false,detail:'Incomplete response · '+result.detail}
   })
   const weak=new Map(list.flatMap((t,i)=>marks[i].correct?[]:
     t.lesson.concepts.filter(c=>t.activity.conceptIds.includes(c.id)).map(c=>[t.lesson.id+c.id,c] as const)))
@@ -38,7 +38,7 @@ function Results({list,records,again,timeout}:{list:Task[];records:Record<string
 function ResponseCopy({task,state}:{task:Task;state?:RecordState}){
   return <><small>Your response</small><Response r={task.part.response} a={state?.answer??{}} set={()=>{}}/></>
 }
-export function Exam({list,print,again,session,setSession}:{list:Task[];print:()=>void;again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>}){
+export function Exam({list,again,session,setSession}:{list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>}){
   const [now,update]=useState(()=>Date.now())
   const [notice,warn]=useState('')
   const stopAt=session?.complete?undefined:session?.deadline
@@ -57,13 +57,12 @@ export function Exam({list,print,again,session,setSession}:{list:Task[];print:()
   },[session])
   if(!session)return <section className="card intro content stack">
     <GraduationCap/><h2>{list.length} compulsory questions · {examMinutes(list.length)} minutes</h2>
-    <p>Closed book. Answer every question. Choose all correct options on multiple-choice questions. Each wrong selection costs marks within that question, down to zero.</p>
+    <p>Closed book. Answer every question. Choose one radio button for Single Answer. For Select ALL that apply, tick every correct box. Each wrong selection costs marks within that question, down to zero.</p>
     <p>The clock keeps running when you switch tabs. Answers submit automatically at zero. Hints, slide references and solutions appear after submission.</p>
     <button className="primary" disabled={!list.length} onClick={()=>{
       const start=Date.now()
       update(start);setSession({ids:list.map(key),deadline:start+examMinutes(list.length)*60000,index:0,records:{}})
     }}>Start timed mock</button>
-    <button disabled={!list.length} onClick={print}><Printer/> Print Mock Exam</button>
   </section>
   const {index,records,deadline}=session
   if(session.complete)return <Results list={list} records={records} timeout={!!session.expired} again={()=>{sessionStorage.removeItem(sessionKey);again()}}/>

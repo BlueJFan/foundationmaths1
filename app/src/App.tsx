@@ -1,11 +1,10 @@
-import {useState,useEffect,useCallback,useRef} from 'react'
-import {ArrowRight,BookOpen,Brain,Check,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Printer,Sun,Upload,X,CalendarClock,Play} from 'lucide-react'
+import {useState,useEffect,useRef} from 'react'
+import {ArrowRight,BookOpen,Brain,Check,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Play} from 'lucide-react'
 import {lessons} from './lessons'
-import {eligible,exam,examMinutes,forecast,key,tasks,tiers,visible,type Task} from './core'
+import {eligible,mockEligible,exam,examMinutes,forecast,key,tasks,tiers,visible,type Task} from './core'
 import {backup,empty,loadProgress,parseProgress,storageKey,type RecordState} from './progress'
 import {Concept,Refs,Walkthrough} from './Learn'
 import {Badge} from './Figure'
-import {Print,type Edition} from './Print'
 import {Question} from './Question'
 import {Exam} from './Exam'
 import {restoreSession,type Session,sessionKey} from './session'
@@ -16,6 +15,35 @@ const modes=[['home','Dashboard',LayoutDashboard],['learn','Quick Learn',BookOpe
 type Mode=typeof modes[number][0]
 const label=(id:string)=>id==='demo'?'Demo lesson':id.replaceAll('_',' ').replace(/^w/,'W')
 
+const downloads=[
+  ['Guided_Notes.pdf','Download Revision Guide (PDF)'],
+  ['Practice_Workbook.pdf','Download Question Bank & Solutions (PDF)'],
+  ['Mock_Exam.pdf','Download Mock Exam (PDF)'],
+  ['Offline_Pack.zip','Download Full Offline Pack (.zip)']
+] as const
+function Downloads({week}:{week:string}){
+  const panel=useRef<HTMLDetailsElement>(null)
+  useEffect(()=>{
+    function outside(e:Event){
+      if(panel.current&&!panel.current.contains(e.target as Node))panel.current.open=false
+    }
+    document.addEventListener('click',outside)
+    return ()=>document.removeEventListener('click',outside)
+  },[])
+  return <details className="downloads" ref={panel} onKeyDown={e=>{
+    if(e.key==='Escape'&&panel.current)panel.current.open=false
+  }}>
+    <summary><Download/>Offline Version Download<ChevronDown/></summary>
+    <div className="menu card">
+      <strong>{label(week)} · Offline revision</strong>
+      {downloads.map(([suffix,title])=>{
+        const file=week+'_'+suffix
+        return <a key={suffix} download={file} href={import.meta.env.BASE_URL+'downloads/'+week+'/'+file}>{title}</a>
+      })}
+    </div>
+  </details>
+}
+
 function ReviewBar({counts}:{counts:number[]}){
   return <div className="card reviewbar"><h3><CalendarClock/> Spaced revision</h3>
     {['Due now','Today','Tomorrow','This week'].map((s,i)=><div key={s} title={['Ready to review','Later today','Tomorrow','Following five days'][i]}>
@@ -23,7 +51,7 @@ function ReviewBar({counts}:{counts:number[]}){
 }
 
 export default function App(){
-  const [session,setSession]=useState<Session|undefined>(()=>restoreSession(pool.filter(t=>eligible(t)&&t.part.response.kind!=='steps')))
+  const [session,setSession]=useState<Session|undefined>(()=>restoreSession(pool.filter(mockEligible)))
   const [paper,newPaper]=useState(()=>session?session.ids.map(id=>pool.find(t=>key(t)===id)!):exam(lessons))
   const [mode,change]=useState<Mode>(session?'exam':'home')
   const [lesson,choose]=useState(lessons[0])
@@ -35,7 +63,6 @@ export default function App(){
   const [now,tick]=useState(()=>Date.now())
   const [queue,setQueue]=useState<Task[]>([]),[retry,retryMode]=useState(false)
   const [attempt,record]=useState<RecordState>()
-  const [edition,print]=useState<Edition>(),[menu,showMenu]=useState(false)
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{
     const timer=setInterval(()=>tick(Date.now()),10000)
@@ -46,12 +73,10 @@ export default function App(){
     try{localStorage.setItem(storageKey,JSON.stringify(progress))}
     catch{queueMicrotask(()=>msg('Local storage is full. Export a backup to keep your progress.'))}
   },[progress,loaded])
-  const printReady=useCallback(()=>{window.print();print(undefined)},[])
-  const printFail=useCallback((error:string)=>{print(undefined);msg(error)},[])
   const concepts=lesson.concepts.filter(c=>visible(c.scope,full))
   const all=tasks(lesson).filter(t=>eligible(t,full))
   const worked=all.filter(t=>t.activity.role==='worked')
-  const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):t.part.scope==='unmarked'?3:4
+  const tier=(t:Task)=>eligible(t)?tiers.indexOf(t.part.difficulty):3
   const practice=all.filter(t=>t.activity.role==='practice').sort((a,b)=>tier(a)-tier(b))
   const learnt=concepts.filter(c=>progress.keywords[lesson.id+'/'+c.id]).length
   const correct=practice.filter(t=>progress.parts[key(t)]?.correct).length
@@ -79,7 +104,7 @@ export default function App(){
       sessionStorage.removeItem(sessionKey)
       setSession(undefined);newPaper(exam(lessons))
     }
-    tick(Date.now());change(m);jump(i);setQueue([]);retryMode(false);showMenu(false)
+    tick(Date.now());change(m);jump(i);setQueue([]);retryMode(false)
     if(m==='review')setQueue(available.filter(t=>dueAt(t)<=Date.now()))
   }
   function next(){
@@ -112,7 +137,7 @@ export default function App(){
   const outline=[...(learn?concepts.map(c=>({title:c.title,minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id]})):[]),
     ...cards.map(t=>({title:[t.part.id,t.activity.givens].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:progress.parts[key(t)]?.correct}))]
   return <>
-    <div className={'studio'+(dark?' dark':'')} onClick={()=>menu&&showMenu(false)}>
+    <div className={'studio'+(dark?' dark':'')}>
       <header className="topbar"><div className="shell">
         <div className="brand"><img src="/favicon.svg" alt=""/>Revision Studio</div>
         <nav>{modes.map(([m,title,Icon])=><button key={m} disabled={!!running&&m!=='exam'} aria-current={mode===m?'page':undefined} onClick={()=>switchMode(m)}><Icon/>{title}</button>)}</nav>
@@ -130,11 +155,7 @@ export default function App(){
           <div className="actions">
             {!mock&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
               <button key={v} aria-pressed={full===!!i} onClick={()=>{scope(!!i);jump(0);setQueue([]);retryMode(false)}}>{v}</button>)}</div></>}
-            {!review&&!mock&&<div className="relative"><button className="printbtn" aria-expanded={menu} onClick={()=>showMenu(!menu)}><Printer/> Print <ChevronDown/></button>
-              {menu&&<div className="menu card"><button onClick={()=>print('notes')}>Print Guided Notes</button>
-                <button onClick={()=>print('workbook')}>Print Question Bank</button>
-                <button onClick={()=>print('mock')}>Print Mock Exam</button></div>}</div>}
-            {session?.complete&&<button onClick={()=>print('mock')}><Printer/> Print Mock Exam</button>}
+            {!running&&<Downloads week={lesson.week}/>}
           </div>
         </div>
         {message&&<div className="row callout" role="status">{message}<button onClick={()=>msg('')}><X/></button></div>}
@@ -158,7 +179,7 @@ export default function App(){
             <button onClick={()=>{switchMode('learn');checklist(true)}}><ListChecks/> Keywords {learnt}/{concepts.length}</button>
           </div>
         </div>}
-        {mock&&<Exam list={paper} session={session} setSession={setSession} print={()=>print('mock')} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
+        {mock&&<Exam list={paper} session={session} setSession={setSession} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
         {review&&<ReviewBar counts={counts}/>}
         {review&&!queue.length&&<section className="card intro content stack mt-4">
           <h2>{due.length?due.length+' due now':'You’re up to date'}</h2>
@@ -199,6 +220,5 @@ export default function App(){
         <label className="choice"><Upload/> Import Backup JSON<input className="sr-only" type="file" accept=".json" onChange={e=>{const f=e.target.files?.[0];if(f)void restore(f);e.target.value=''}}/></label>
       </div></dialog>
     </div>
-    {edition&&<Print lesson={lesson} edition={edition} paper={paper} ready={printReady} fail={printFail}/>}
   </>
 }

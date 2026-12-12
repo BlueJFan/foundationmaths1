@@ -16,7 +16,7 @@ The printed lecture numbers agree with PDF pages 1–20. The visuals on slides 1
 
 ## Scope and corrections
 
-The January exam guide in Week 11 was checked on pages 1–5. Page 4 excludes only slide 8 for this week. Russell’s paradox and X08 are labelled accordingly. Seven written tasks use Full Week rubrics and retain unmarked topic scope. T1.8 preserves options (a)–(f) as one selection. T1.8-explain covers the accompanying reasoning separately. No unresolved items remain.
+The January exam guide in Week 11 was checked on pages 1–5. Page 4 excludes only slide 8 for this week. Russell’s paradox and X08 are labelled accordingly. Every former written task now presents candidate answers or reasons as an MCQ. T1.8 preserves options (a)–(f) as one selection. T1.8-explain covers the accompanying reasoning separately and stays out of timed mocks. No unresolved items remain.
 
 - Slide 20 loses overbars in the text extraction. The PDF confirms double complementation and the full left-hand bars in both De Morgan laws. Practice 1.2 puts bars on B on the left and A on the right.
 - Tutorial solutions 1.8 page 2 attributes the bound w < 7 to U. It follows from V.
@@ -24,14 +24,18 @@ The January exam guide in Week 11 was checked on pages 1–5. Page 4 excludes on
 
 ## Coverage and checks
 
-The bank has 18 tutorial responses (1.1a–d, 1.2a–c, 1.3a–b, 1.4a–b, 1.5, 1.6a–c, 1.7, 1.8 selection and explanation), four practice responses (1.1a–c, 1.2), 12 new exam questions (N01–N12, four per tier) and one excluded extension. Two worked examples sit outside the bank. The 49 reading minutes include both examples. The 111 practice minutes include all 35 bank responses.
+The bank has 18 tutorial responses (1.1a–d, 1.2a–c, 1.3a–b, 1.4a–b, 1.5, 1.6a–c, 1.7, 1.8 selection and explanation), four practice responses (1.1a–c, 1.2), 20 new exam questions (N01–N20 across three tiers) and one excluded extension. Two worked examples sit outside the bank. The 49 reading minutes include both examples. The 137 practice minutes include all 43 bank responses.
 
-The verifier pins the audited source text and question inputs separately from the computed keys. It checks the supplied model responses and mathematical criteria for alternatives. Written work is self-assessed. The browser check uses a fresh profile, an offline build and simulated clock advances for review and timeout.
+The verifier pins the audited source text and question inputs separately from the computed keys. It checks the supplied model responses and mathematical criteria for alternatives. All 45 questions have five or six choices and every option has its own explanation. The verifier checks all 242 options. The bank contains 18 multi-select questions, including nine of the 20 generated questions. The browser check uses a fresh profile, an offline build and simulated clock advances for review and timeout.
 
 | Export under `exports/week_01/` | Pages | Final rendered samples checked |
 | --- | --- | --- |
-| week_01_Guided_Notes.pdf | 7 | 1, 5, 6, 7 including plan, diagrams, worked steps, exclusion and cheat sheet |
-| week_01_Practice_Workbook.pdf | 26 | 8, 12, 26 including options, complement bars, extension and key |
-| week_01_Mock_Exam.pdf | 8 | 1, 3, 5 including instructions, options and scheme |
+| week_01_Guided_Notes.pdf | 7 | 1, 6, 7 including plan, diagrams, worked steps, exclusion and cheat sheet |
+| week_01_Practice_Workbook.pdf | 39 | 12, 16, 33 including single and multiple selections, the exclusion and option reasoning |
+| week_01_Mock_Exam.pdf | 9 | 1, 3, 5 including instructions, options and scheme |
 
-All question pages have two or three cards. Extracted PDF text matched all 35 workbook IDs and 10 mock numbers in order to a single key entry each. Workbook solutions start on page 13 and the mock scheme starts on page 5. Regenerating the mock shuffles the sample and can change pagination.
+All question pages have two or three cards. Extracted PDF text matched all 43 workbook IDs and 10 mock numbers in order to a single key entry each. Workbook solutions start on page 17 and the mock scheme starts on page 5. Regenerating the mock shuffles the sample and can change pagination.
+
+Both exporters publish the same files and week_01_Offline_Pack.zip to exports/week_01/ and app/public/downloads/week_01/. Browser checks against Vite and the production build downloaded all four files from the week and mock views, compared the bytes with both folders and checked all three ZIP entries. Downloads remain hidden during timed attempts.
+
+The MCQ version keeps earlier progress under its original browser storage key. It carries over keyword progress, attempt counts and review schedules. Old answer selections and correctness flags do not apply to the new choices. A timed session started on the old version cannot resume under the new marking scheme.

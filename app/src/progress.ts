@@ -1,8 +1,9 @@
 import type {Answer,Review} from './core'
 export type RecordState={answer?:Answer; submitted?:boolean; correct?:boolean; review?:Review; rated?:boolean; attempts?:number}
-export type Progress={version:1;parts:Record<string,RecordState>;keywords:Record<string,boolean>}
-export const storageKey='revision-studio:local:1'
-export const empty:Progress={version:1,parts:{},keywords:{}}
+export type Progress={version:1;mcq:true;parts:Record<string,RecordState>;keywords:Record<string,boolean>}
+const legacyKey='revision-studio:local:1'
+export const storageKey=legacyKey+':mcq'
+export const empty:Progress={version:1,mcq:true,parts:{},keywords:{}}
 const strings=(items:unknown)=>Array.isArray(items)&&items.every(x=>typeof x==='string')
 export function parseProgress(text:string):Progress {
   const data:Progress=JSON.parse(text)
@@ -16,22 +17,21 @@ export function parseProgress(text:string):Progress {
     for(const flag of [state.submitted,state.correct,state.rated])check(flag===undefined||typeof flag==='boolean')
     if(a!==undefined){
       check(record(a))
-      if(a.text!==undefined)check(typeof a.text==='string')
-      for(const items of [a.ids,a.cells])if(items!==undefined)check(strings(items))
-      if(a.edges!==undefined)check(Array.isArray(a.edges)&&a.edges.every(e=>strings([e.from,e.to,e.label??''])))
-      if(a.pairs!==undefined)check(Array.isArray(a.pairs)&&a.pairs.every(p=>strings(p)&&p.length===2))
+      if(a.ids!==undefined)check(strings(a.ids))
     }
     if(r!==undefined)check([r.ease,r.repetitions,r.days,r.due,r.grade].every(Number.isFinite)&&r.grade>=0&&r.grade<=5&&r.ease>=1.3)
   }
   // Only retain supported fields when loading earlier browser data.
+  const legacy=!Object.hasOwn(data,"mcq")
   data.parts=Object.fromEntries(Object.entries(data.parts).map(([id,state])=>{
     const {answer,submitted,correct,review,rated,attempts}=state
+    if(legacy)return [id,{review,attempts}]
     return [id,{answer,submitted,correct,review,rated,attempts}]
   }))
-  return data
+  return {...data,mcq:true}
 }
 export function loadProgress(){
-  const text=localStorage.getItem(storageKey)
+  const text=localStorage.getItem(storageKey)??localStorage.getItem(legacyKey)
   return text?parseProgress(text):empty
 }
 export function backup(data:Progress){

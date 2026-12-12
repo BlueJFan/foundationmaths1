@@ -25,14 +25,20 @@
 
 ## Section 2: Learning and review
 
-The dashboard gives direct access to Quick Learn, Practice Questions, Spaced Review Due and Mock Exam. Exam Only is the default. Full Week includes extensions and displays their warnings. The six reusable interactions are SVG diagrams, grids, dependency-aware worked steps, matching, animated walkthroughs and active recall. Give keyboard alternatives for pointer actions and text descriptions for diagrams.
+The dashboard gives direct access to Quick Learn, Practice Questions, Spaced Review Due and Mock Exam. Exam Only is the default. Full Week includes extensions and displays their warnings. Use SVG diagrams, animated walkthroughs and read-only tables to support choice-based problem solving. Give keyboard alternatives for pointer actions and text descriptions for diagrams.
 
 1. Open each concept with a ten-second idea in everyday English, followed by the exact FC1 course rule and notation, then an animated walkthrough and a specific exam trap. Support play, pause, back, forward and reset. Use active node IDs and zero-based edge positions in the drawing's stable edge array. A frame may light several states at once. Use revealThrough for the number of edges visible so far. Keep a caption explaining why each move follows. Use the same source order for graphs, matrices and solutions.
-2. Keep guided examples separate from practice. Reveal reasoning through prediction prompts, three progressive hints and ordered dependencies. A question can have several parts with shared givens. Use a single primary response format for each part. Lock given cells. Check labelled edges with multiplicity, paths in order, sets independently of order, and function constraints independently of the sample mapping. Allow every valid dependency order. Require a rubric for work that needs self-assessment.
-3. Present practice in Warmup, Exam-Level and Tricky tiers. Every solution states a final answer, two or more explicit reasoning steps, the specific wrong turn and a source to revisit. Explain failed distractors. Include all official practice and tutorial subparts and 12–15 independently verified new exam questions per compiled week. Avoid any extra writing surfaces or designated working areas.
+2. Keep guided examples separate from practice. Reveal the worked animation and explanations after the learner commits to a choice. Preserve shared givens and separate IDs and references for every subpart.
+3. The real exam formats in Section 1 describe the source material. Revision Studio uses the following MCQ-only format throughout.
+
+- Every compiled week from week_01 through week_11 must include ALL official Practice Work, Tutorial and Small Group Tutorial questions and subparts, plus all other assigned exercises and at least 20 newly generated, independently Python-verified exam-style MCQs. Count only new in-scope practice items toward the minimum. Mix Warmup, Exam-Level and Tricky across the full keyword list and common traps.
+- Every response in Quick Learn, worked examples, practice, review, mocks and PDFs is a multiple-choice question. Convert short answers, tables, mappings, traces, constructions, arguments and proofs into selections among candidate answers or reasons. Preserve the original task, givens, diagrams, numbering, scope, correct answers and solution references. Include all original choices. Keep diagrams and tables read-only. Do not require typing, drawing, matching or self-assessment.
+- Supply at least five distinct plausible choices per question, typically five or six and up to eight or more where useful. Label each option by unique ID. Use “Single Answer” with radio buttons and printed circles for one accepted ID. Use “Select ALL that apply” with checkboxes and printed squares for two or more accepted IDs. Target 40–50% multi-select in both the bank and the new questions, and four or five per ten-question mock when possible. Include some with three or more correct choices.
+- Include every accepted ID and a signed weight and specific explanation on every option, correct or incorrect. Preserve official weights when supplied. Otherwise assign +1 for a correct selection and −1 for a wrong selection. Sum selected weights only and floor each question at zero. Full credit requires exactly the accepted set. After checking, show the score, missed correct options, wrong selections, highlighted final answer, at least two reasoning steps, specific trap feedback, every option explanation and verified slide references. Keep answers, weights, hints and explanations off question pages and out of live mocks.
+
 4. Store attempts, keyword progress and review history per learner, lesson and part outside the content. Provide JSON export and import. The review bar counts due now, later today, tomorrow and the following five days in local time. These buckets do not overlap. New cards are separate. Keep optional immediate retries independent of scheduled grades.
 5. Use an adapted four-button SM-2 schedule. Start with ease 2.5 and zero repetitions. Again, Hard, Good and Easy use grades 1, 3, 4 and 5. Again resets successful repetitions and schedules ten minutes. The first successful rating schedules 1, 3 or 7 calendar days respectively. For later successes multiply the previous days by 1.2, previous ease or 1.3 times previous ease respectively, round and increase by at least one day. Update ease after scheduling by adding 0.1 − (5−q) × (0.08 + (5−q) × 0.02), floored at 1.3. Always compute button labels with the same scheduler.
-6. Use the Section 1 exam rules. Draw up to ten distinct eligible practice parts across the loaded or selected lessons, rotating across shuffled weeks. Allow short structured responses and single or multiple selections. Exclude worked examples, written or rubric-only tasks, proofs, unresolved scope and excluded topics. Ten compulsory questions get 120 minutes. Short banks get 12 minutes per question. The timer runs through navigation and reload. Offer a navigator, require all answers for early submission and submit unfinished work on timeout. Withhold hints, references and answers during the test. After submission show scoring, explanations and weak topics with references.
+6. Use the Section 1 exam rules. Draw up to ten distinct eligible practice parts across the loaded or selected lessons, rotating across shuffled weeks. Use only eligible multiple-choice practice parts. Exclude worked examples, proofs, unresolved scope, mockEligible false and excluded topics. Ten compulsory questions get 120 minutes. Short banks get 12 minutes per question. The timer runs through navigation and reload. Offer a navigator, require all answers for early submission and submit unfinished work on timeout. Withhold hints, references and answers during the test. After submission show scoring, explanations and weak topics with references.
 
 ## Section 3: Unified Data Contract (Lesson TypeScript Schema)
 
@@ -57,8 +63,6 @@ export type AnimationStep = {
 }
 export type Difficulty = "Warmup" | "Exam-Level" | "Tricky"
 export type Scope = "unmarked" | "not-exam" | "unresolved"
-export type Step = { id: ID; statement: string; reason: string; requires: ID[] }
-export type Pair = [ID, ID]
 export type Item = { id: ID; label: string }
 export type Drawing = {
   nodes: (Item & { x: number; y: number })[]
@@ -68,21 +72,17 @@ export type Drawing = {
   regions?: (Item & { svgPath: string })[]
   alt: string
 }
-export type ResponseSpec =
-  | { kind: "diagram"; given: Drawing; inputWord?: string; action: "edit" | "trace" | "select";
-      target: Drawing | ID[]; check: "edges" | "order" | "sequence" | "selection" | "rubric" }
-  | { kind: "grid"; rows: string[]; columns: string[];
-      given: (string | null)[][]; completed: string[][]; allowed?: string[] }
-  | { kind: "steps"; mode: "order" | "complete" | "write";
-      steps: Step[]; blanks: ID[] }
-  | { kind: "map"; left: Item[]; right: Item[]; given: Pair[];
-      rule: "exact" | "function" | "injection" | "surjection" | "bijection"; example: Pair[] }
-  | { kind: "recall"; choices?: (Item & { figure?: Drawing; marks?: number })[]
-      accepted: string[] }
+export type ResponseSpec = {
+  kind: "recall"
+  choices: (Item & { figure?: Drawing; marks: number; explanation: string })[]
+  accepted: ID[]
+}
 
 export type Part = StudyInfo & {
   id: ID
   prompt: string
+  origin: "official" | "generated" | "worked" | "extension"
+  mockEligible?: boolean
   scope: Scope
   difficulty: Difficulty
   response: ResponseSpec
@@ -91,7 +91,7 @@ export type Part = StudyInfo & {
     finalAnswer: string
     why: string[]
     trapFeedback: string
-    rubric?: string[]
+
   }
 }
 export type Lesson = StudyInfo & {
@@ -115,15 +115,17 @@ export type Lesson = StudyInfo & {
 
 ### Content and validation
 
-- Use stable IDs, resolvable concept and state references, rectangular grids, consistent givens, acyclic step dependencies, exactly three hints, and verified source lists on the lesson, concepts, activities and parts. Each source list includes a lecture reference. Use the exact KEATS PDF filename, printed course-wide slide numbers, verbatim slide title and a short description of what the student will find. Use a separate record for each heading. Add tutorial or practice references using question and an empty slideNumbers array. Distinguish a generated exercise from its supporting lecture.
+- Use stable IDs, resolvable concept and state references, consistent givens, five or more options with unique IDs and explanations, exactly three hints, and verified source lists on the lesson, concepts, activities and parts. Each source list includes a lecture reference. Use the exact KEATS PDF filename, printed course-wide slide numbers, verbatim slide title and a short description of what the student will find. Use a separate record for each heading. Add tutorial or practice references using question and an empty slideNumbers array. Distinguish a generated exercise from its supporting lecture.
 - Estimate active student minutes at each level. Count concepts and worked activities once in readingMinutes and practice activities once in practiceMinutes. Their sum is estimatedMinutes for the full lesson. These estimates are independent of mock time limits.
-- Strings support inline LaTeX. Each automaton transition has its own edge and an explicit label. Label empty moves ε. An empty inputWord means ε. Choice answers list the full set of accepted IDs. Use explicit variants for short answers. Signed option marks sum only selected choices, floored at zero for each question separately. Defaults are +1 per correct choice and −1 per incorrect choice. Keep marks separate from recall ratings.
+- Strings support inline LaTeX. Each automaton transition has its own edge and an explicit label. Label empty moves ε. Show the empty input word as ε. Use inline LaTeX arrays for read-only tables and matrices, preserving axis labels and source order. Choice answers list the full set of accepted IDs. Use origin official, generated, worked or extension. Flag proof extensions with mockEligible false. Keep marks separate from recall ratings.
 
 ### Print outputs
 
 All editions use full-width A4 portrait pages with 15 mm margins, selectable text, embedded KaTeX fonts and inline SVG. Use compact time and slide badges, greyscale-safe contrast and measured page breaks.
 
 - Guided Notes open with total reading and practice estimates and a four-stage plan with date and tick slots. Use Day 1 learn and warmups (~25m), Day 3 rapid recall (~10m), Day 7 mixed exam questions (~15m) and pre-exam cheat sheet and weak spots (~10m). Finish with one two-column exam cheat page. Keep only unmarked ranked cues in ascending rank order with formulae, mini-diagrams and slide numbers. Keep at least 10 pt type and flag overflow.
-- The Practice Workbook is a Question Bank & Detailed Solutions guide. Group by Warmup Checks, Exam-Style Problems, Tricky / Edge Cases and separate excluded extensions last. Aim for two or three complete cards per question page. Show IDs, difficulty, time and exact references. Leave only editable responses empty. Separate options and repeat grid headers. Do not insert blank work boxes or note margins.
+- The Practice Workbook is a Question Bank & Detailed Solutions guide. Group by Warmup Checks, Exam-Style Problems, Tricky / Edge Cases and separate excluded extensions last. Aim for two or three complete cards per question page. Show IDs, difficulty, time and exact references. Show empty circles for single answers and empty checkboxes for multiple answers. Do not insert blank work boxes or note margins.
 - Mock Exam papers include the time limit, compulsory question count, instructions and numbered tasks. Keep supporting slide references in the mark scheme to preserve closed-book conditions.
-- Use an allowlist of visible question fields. Hide targets, completed grids, sample mappings, accepted answers, explanations and implicit hints. Shuffle ordering tasks and omit dependency IDs. Begin the answer key or mark scheme on a fresh page. Match every ID exactly once and include the highlighted answer, step-by-step why, trap feedback, rubric where relevant and the exact slide reference. Check rendered pages, including alignment, breaks, mathematical labels and SVG arrowheads.
+- Use an allowlist of visible question fields. Show only prompts, givens, badges, permitted references, figures and unmarked options. Begin the answer key or mark scheme on a fresh page. Match every ID exactly once and include the highlighted answer, step-by-step why, trap feedback, reasoning and signed marks for each option and the exact slide reference. Check rendered pages, including alignment, breaks, mathematical labels and SVG arrowheads.
+
+Publish all three A4 PDFs and <week>_Offline_Pack.zip to both exports/<week>/ and app/public/downloads/<week>/ before building. Each ZIP must contain exactly that week's three named PDFs at its root. Verify the top-of-week and mock “Offline Version Download” panel by downloading all four files in development and production, comparing bytes and checking ZIP contents. Keep downloads unavailable during an active closed-book attempt. Never use window.print() for offline access.
