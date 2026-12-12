@@ -107,3 +107,25 @@ test('mock exclusions accept both local and lesson-qualified IDs',()=>{
   assert.equal(paper.length,10)
   assert.ok(paper.every(t=>!['T1.1a','T1.1b'].includes(t.part.id)))
 })
+
+test('all registered responses agree with the grading rule for every selection',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  const base=new URL('./src/modules/4ccs1fc1/',import.meta.url)
+  const config=JSON.parse(await readFile(new URL('module.json',base),'utf8'))
+  for(const file of config.lessons){
+    const lesson=JSON.parse(await readFile(new URL(file,base),'utf8'))
+    for(const {part:{response:r}} of tasks(lesson)){
+      for(let m=0;m<2**r.choices.length;m++){
+        const ids=r.choices.filter((_,i)=>m&(1<<i)).map(c=>c.id)
+        const selected=ids.length>1&&!multiple(r)?[]:ids
+        const result=grade(r,{ids})
+        const missed=r.accepted.filter(id=>!selected.includes(id))
+        const wrong=selected.filter(id=>!r.accepted.includes(id))
+        assert.deepEqual(result.missed,missed)
+        assert.deepEqual(result.wrong,wrong)
+        assert.equal(result.correct,!missed.length&&!wrong.length)
+        assert.equal(result.score,Math.max(0,selected.reduce((s,id)=>s+r.choices.find(c=>c.id===id).marks,0)))
+      }
+    }
+  }
+})

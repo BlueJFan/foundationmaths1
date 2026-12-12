@@ -24,4 +24,4 @@ for name in sorted(files):
         if 'Workbook' in name and len(sys.argv)>2:
             indices.extend(i for i in range(k) if any(v in t[i] for v in sys.argv[2:] if v!='--dist'))
     for i in dict.fromkeys(indices):items.append((name+' p'+str(i+1),d,i))
-sheets('output',items,455,655,3,2)
+sheets('output',items,370,536,3,3)

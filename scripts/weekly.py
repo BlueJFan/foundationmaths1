@@ -56,7 +56,7 @@ def concept(id,nums,title,plain,rule,notation,trap,cue,labels,caps,figure=None,m
 def sheet(id,question):
     label={'T':'Tutorial Exercise','P':'Practice Work','S':'Small Group Tutorial'}[id[0]]
     stem={'T':'tutorial_exercises','P':'practice_work','S':'small_group'}[id[0]]
-    matches=[f for f in files if stem in f.lower()]
+    matches=[f for f in files if stem in f.lower() and not (id[0]=='T' and 'small_group' in f.lower())]
     def ref(f,sol):
         return dict(sourceFile=f,slideNumbers=[],slideTitle=('Solutions · ' if sol else '')+label,question=question,
                     summaryNote=('Check the reasoning for ' if sol else 'Original task and givens for ')+question+'.')
@@ -147,3 +147,23 @@ def finish(expected,oracle):
         multi=sum(len(p['response']['accepted'])>1 for p in group)
         print(multi,'multi /',len(group),masks,'masks')
         assert len(group)>=22 and .4<=multi/len(group)<=.5 and len(set(p['difficulty'] for p in group))==3
+# An authored key is compared with a separate mathematical predicate in each verifier.
+def offer(id,c,prompt,labels,key,reasons,why,level=1,**kw):
+    if isinstance(labels,str):labels=labels.split('|')
+    if isinstance(reasons,str):reasons=reasons.split('|')
+    assert len(labels)==len(reasons),(id,labels,reasons)
+    q(id,c,prompt,[(v,str(i) in key,r) for i,(v,r) in enumerate(zip(labels,reasons))],why,level=level,shuffle=False,**kw)
+def lesson_card(id,nums,title,rule,notation,trap,cue,nodes,captions,**kw):
+    concept(id,nums,title,captions.split('|')[0],rule,notation,trap,cue,nodes,captions,**kw)
+def compare(x,y):
+    if x==y:return f'The rule gives {y}.'
+    return f'This is {abs(x-y)} too '+('large.' if x>y else 'small.')
+def integer(id,c,prompt,values,why,level=1,**kw):
+    v,*rest=values
+    numeric(id,c,prompt,v,[(x,compare(x,v)) for x in rest],why,level=level,**kw)
+def option_index(ch):return ord(ch['id'])-97
+def readmatrix(label):return [''.join(s.split('&')[1:]) for s in label.split(r'\hline ')[1].split(r'\end')[0].split('\\\\')]
+def previous(id,n,key,nums,cue):
+    obj=next(c for c in read(f'app/src/lessons/week_{n:02}.json')['concepts'] if c['id']==key)
+    obj.update(id=id,sourceRefs=refs(nums,cue),cheat=dict(text=cue,rank=len(cs)+1))
+    cs[id]=obj
