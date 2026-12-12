@@ -38,6 +38,7 @@ def render(sources, slug, editions, module="4ccs1fc1", seed=101, exclude=(), nam
         raise ValueError("Invalid module or paper name")
     base = ROOT / "app/src/modules" / module
     config = json.loads((base / "module.json").read_text(encoding="utf8"))
+    full_selection = not sources
     sources = sources or [base / path for path in config["lessons"]]
     manifests = base / "papers"
     manifests.mkdir(exist_ok=True)
@@ -54,6 +55,16 @@ def render(sources, slug, editions, module="4ccs1fc1", seed=101, exclude=(), nam
     destination = ROOT / "exports" / module / ("mocks" if named else slug)
     destination.mkdir(exist_ok=True, parents=True)
     weekly = not named and len(lessons) == 1 and slug == lessons[0]["week"]
+    reserved = []
+    if module=="4ccs1fc1" and any(name=="mock" for name,_ in editions):
+        from synthesis import PAPERS
+        if weekly:
+            # Keep the long-form papers fresh for a first sitting.
+            blocked.extend(pid for group in PAPERS.values() for pid in group)
+        if full_selection and (slug,seed) in (("mock_exam_1",101),("mock_exam_2",202)) and not exclude:
+            reserved=PAPERS[seed]
+            if set(blocked).intersection(reserved):
+                raise ValueError("Reissue weekly packs before publishing the reserved papers")
     if weekly:
         # Either entry point can bootstrap the entire pack from a clean checkout.
         requested = dict(editions)
@@ -72,8 +83,10 @@ def render(sources, slug, editions, module="4ccs1fc1", seed=101, exclude=(), nam
                 page.set_content('<!doctype html><html lang="en"><meta charset="utf-8"><div id="root"></div></html>')
                 page.add_style_tag(path=bundle / "print.css")
                 page.add_script_tag(path=bundle / "print.js")
-                page.evaluate("args => window.renderLesson(...args)", [lessons, edition, config["code"], title, seed, blocked])
+                page.evaluate("args => window.renderLesson(...args)", [lessons, edition, config["code"], title, seed, blocked, reserved])
                 ids = page.evaluate("window.paperIds")
+                if reserved and ids != reserved:
+                    raise ValueError("Named paper order differs from the calibrated selection")
                 if named and len(ids) != 10:
                     raise ValueError("Need ten unused eligible questions for a named paper")
                 page.emulate_media(media="print")

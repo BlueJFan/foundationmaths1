@@ -24,12 +24,15 @@ lesson = load(ROOT / 'app/src/lessons/week_01.json')
 import sys
 from early_edits import revise
 from copy import deepcopy
-updated=deepcopy(lesson)
+from synthesis import extend, manuscript
+updated=manuscript(lesson)
 revise(updated,1)
+extend(updated)
 if "--write" in sys.argv:
     (ROOT / 'app/src/lessons/week_01.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     lesson=load(ROOT / 'app/src/lessons/week_01.json')
 assert lesson==updated
+lesson=manuscript(lesson)
 assert lesson['id'] == lesson['week'] == 'week_01'
 manifest = load(source.parent / 'course_manifest.json')['weeks']['week_01']
 files = {x['file']: (ROOT / x['text_path']).read_text(encoding='utf8') for x in manifest}

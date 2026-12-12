@@ -9782,6 +9782,423 @@
           }
         }
       ]
+    },
+    {
+      "id": "challenge-WordCount",
+      "conceptIds": [
+        "run",
+        "find"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            171
+          ],
+          "slideTitle": "Finite automaton: how it starts",
+          "summaryNote": "Start at the left edge with the initial state active."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "Read one character per move and decide at the first blank."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            173
+          ],
+          "slideTitle": "Finite automata: what they are used for",
+          "summaryNote": "Each input receives one yes or no decision."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            181
+          ],
+          "slideTitle": "Languages and DFAs",
+          "summaryNote": "Collect all accepted inputs to obtain L(A)."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            182
+          ],
+          "slideTitle": "DFA A1 revisited",
+          "summaryNote": "A1 allows initial a symbols and requires a nonempty b block."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            183
+          ],
+          "slideTitle": "How to find the language of a finite automaton",
+          "summaryNote": "Test a language proposal on accepted and rejected inputs."
+        }
+      ],
+      "givens": "Start at s. The favourable states are r and t. \\(\\begin{array}{c|cc}&0&1\\\\s&p&q\\\\p&q&r\\\\q&t&p\\\\r&r&s\\\\t&q&t\\end{array}\\)",
+      "parts": [
+        {
+          "id": "WordCount",
+          "prompt": "Give the final states on 001101, 1010110 and 0101001, in order. Then count all accepted binary words of length five. Which row matches?",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                171
+              ],
+              "slideTitle": "Finite automaton: how it starts",
+              "summaryNote": "Start at the left edge with the initial state active."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                172
+              ],
+              "slideTitle": "Finite automaton: how it works",
+              "summaryNote": "Read one character per move and decide at the first blank."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                173
+              ],
+              "slideTitle": "Finite automata: what they are used for",
+              "summaryNote": "Each input receives one yes or no decision."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                181
+              ],
+              "slideTitle": "Languages and DFAs",
+              "summaryNote": "Collect all accepted inputs to obtain L(A)."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                182
+              ],
+              "slideTitle": "DFA A1 revisited",
+              "summaryNote": "A1 allows initial a symbols and requires a nonempty b block."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                183
+              ],
+              "slideTitle": "How to find the language of a finite automaton",
+              "summaryNote": "Test a language proposal on accepted and rejected inputs."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "s, r, p · 7 words",
+                "marks": -1,
+                "explanation": "The length-five counts at r and t are 6 and 8. Their sum is 14."
+              },
+              {
+                "id": "b",
+                "label": "r, r, p · 14 words",
+                "marks": -1,
+                "explanation": "On 001101 the path is s → p → q → p → r → r → s."
+              },
+              {
+                "id": "c",
+                "label": "s, r, t · 14 words",
+                "marks": -1,
+                "explanation": "On 0101001 the path is s → p → r → r → s → p → q → p."
+              },
+              {
+                "id": "d",
+                "label": "s, r, p · 14 words",
+                "marks": 1,
+                "explanation": "The length-five counts at r and t are 6 and 8. Their sum is 14."
+              },
+              {
+                "id": "e",
+                "label": "s, r, p · 16 words",
+                "marks": -1,
+                "explanation": "The length-five counts at r and t are 6 and 8. Their sum is 14."
+              },
+              {
+                "id": "f",
+                "label": "s, q, p · 14 words",
+                "marks": -1,
+                "explanation": "On 1010110 the path is s → q → t → t → q → p → r → r."
+              },
+              {
+                "id": "g",
+                "label": "s, r, p · 18 words",
+                "marks": -1,
+                "explanation": "The length-five counts at r and t are 6 and 8. Their sum is 14."
+              },
+              {
+                "id": "h",
+                "label": "p, r, p · 14 words",
+                "marks": -1,
+                "explanation": "On 001101 the path is s → p → q → p → r → r → s."
+              }
+            ],
+            "accepted": [
+              "d"
+            ]
+          },
+          "hints": [
+            "Trace each of the three inputs separately.",
+            "Count paths of each length by destination.",
+            "The five final counts should add to 32."
+          ],
+          "solution": {
+            "why": [
+              "Restart at s for each word. The paths are spqprrs, sqttqprr, sprrspqp.",
+              "Keep one count per state in table order. Begin with (1,0,0,0,0). Send each count down both outgoing arrows.",
+              "After five rounds the counts are (3, 6, 9, 6, 8). Add only the entries at r and t."
+            ],
+            "trapFeedback": "A run may leave a favourable state. Count words only after the last symbol.",
+            "finalAnswer": "d · s, r, p · 14 words"
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-MachineRepair",
+      "conceptIds": [
+        "parts",
+        "pattern",
+        "run"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 10,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            166
+          ],
+          "slideTitle": "Finite automata: where they are used",
+          "summaryNote": "Finite control supports pattern matching and spell checking."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            170
+          ],
+          "slideTitle": "Finite automaton",
+          "summaryNote": "A finite control uses a fixed amount of memory."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            174
+          ],
+          "slideTitle": "‘Visual’ representation of finite automata: state transition diagrams",
+          "summaryNote": "Read the incoming start marker, double circles and labelled arrows."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            184
+          ],
+          "slideTitle": "Example: DFA A3",
+          "summaryNote": "A3 detects consecutive a symbols."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            185
+          ],
+          "slideTitle": "Example: DFA A4",
+          "summaryNote": "A4 complements A3 by changing the favourable states."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            171
+          ],
+          "slideTitle": "Finite automaton: how it starts",
+          "summaryNote": "Start at the left edge with the initial state active."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            172
+          ],
+          "slideTitle": "Finite automaton: how it works",
+          "summaryNote": "Read one character per move and decide at the first blank."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_8.pdf",
+          "slideNumbers": [
+            173
+          ],
+          "slideTitle": "Finite automata: what they are used for",
+          "summaryNote": "Each input receives one yes or no decision."
+        }
+      ],
+      "givens": "A binary DFA starts in s. Only p is favourable. Read each option as four rows for s, p, q, r in that order. The pair qp means 0 goes to q and 1 goes to p.",
+      "parts": [
+        {
+          "id": "MachineRepair",
+          "prompt": "Which complete table accepts exactly the words with an even number of zeros and final symbol 1?",
+          "estimatedMinutes": 10,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                166
+              ],
+              "slideTitle": "Finite automata: where they are used",
+              "summaryNote": "Finite control supports pattern matching and spell checking."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                170
+              ],
+              "slideTitle": "Finite automaton",
+              "summaryNote": "A finite control uses a fixed amount of memory."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                174
+              ],
+              "slideTitle": "‘Visual’ representation of finite automata: state transition diagrams",
+              "summaryNote": "Read the incoming start marker, double circles and labelled arrows."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                184
+              ],
+              "slideTitle": "Example: DFA A3",
+              "summaryNote": "A3 detects consecutive a symbols."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                185
+              ],
+              "slideTitle": "Example: DFA A4",
+              "summaryNote": "A4 complements A3 by changing the favourable states."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                171
+              ],
+              "slideTitle": "Finite automaton: how it starts",
+              "summaryNote": "Start at the left edge with the initial state active."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                172
+              ],
+              "slideTitle": "Finite automaton: how it works",
+              "summaryNote": "Read one character per move and decide at the first blank."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_8.pdf",
+              "slideNumbers": [
+                173
+              ],
+              "slideTitle": "Finite automata: what they are used for",
+              "summaryNote": "Each input receives one yes or no decision."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "qp · qp · sr · sp",
+                "marks": -1,
+                "explanation": "Try 011. The target rejects this word but this table disagrees."
+              },
+              {
+                "id": "b",
+                "label": "qp · qp · sr · sr",
+                "marks": 1,
+                "explanation": "The pair s,p stores even parity and q,r stores odd parity. Reading 1 keeps parity and records the suffix."
+              },
+              {
+                "id": "c",
+                "label": "qp · qp · sr · qr",
+                "marks": -1,
+                "explanation": "Try 0101. The target accepts this word but this table disagrees."
+              },
+              {
+                "id": "d",
+                "label": "qp · pp · sr · sr",
+                "marks": -1,
+                "explanation": "Try 10. The target rejects this word but this table disagrees."
+              },
+              {
+                "id": "e",
+                "label": "qp · sp · sr · sr",
+                "marks": -1,
+                "explanation": "Try 101. The target rejects this word but this table disagrees."
+              },
+              {
+                "id": "f",
+                "label": "qp · qp · sp · sr",
+                "marks": -1,
+                "explanation": "Try 01. The target rejects this word but this table disagrees."
+              },
+              {
+                "id": "g",
+                "label": "qp · qp · sr · ss",
+                "marks": -1,
+                "explanation": "Try 0111. The target rejects this word but this table disagrees."
+              },
+              {
+                "id": "h",
+                "label": "pq · pq · rs · rs",
+                "marks": -1,
+                "explanation": "Try 0. The target rejects this word but this table disagrees."
+              }
+            ],
+            "accepted": [
+              "b"
+            ]
+          },
+          "hints": [
+            "Track two facts, zero parity and the last symbol.",
+            "Compare what a zero does from both even states.",
+            "Trace one more 1 after reaching an odd state."
+          ],
+          "solution": {
+            "why": [
+              "Start with even parity and no final 1. Reading 1 must go to p from either even state.",
+              "A zero flips parity and clears the suffix flag. From s or p it enters q.",
+              "From q or r a zero returns to s and a one goes to r. Thus both odd rows are sr."
+            ],
+            "trapFeedback": "Check after reading 01 and 011 as well as the single-symbol cases.",
+            "finalAnswer": "b · qp · qp · sr · sr"
+          }
+        }
+      ]
     }
   ],
   "concepts": [
@@ -11142,6 +11559,6 @@
     }
   ],
   "readingMinutes": 99,
-  "practiceMinutes": 280,
-  "estimatedMinutes": 379
+  "practiceMinutes": 301,
+  "estimatedMinutes": 400
 }

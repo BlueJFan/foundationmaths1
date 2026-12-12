@@ -7683,6 +7683,426 @@
           }
         }
       ]
+    },
+    {
+      "id": "challenge-FilterRates",
+      "conceptIds": [
+        "spam",
+        "bayes",
+        "cond"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 10,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            103
+          ],
+          "slideTitle": "Bayesian spam filters",
+          "summaryNote": "Distinguish false positives and false negatives."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            104
+          ],
+          "slideTitle": "Bayesian spam filters: an example",
+          "summaryNote": "Weight word frequencies by class priors."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            98
+          ],
+          "slideTitle": "Bayes’ Theorem",
+          "summaryNote": "Divide the relevant branch mass by total evidence."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            99
+          ],
+          "slideTitle": "Applying Bayes’ Theorem: An example",
+          "summaryNote": "Combine wet and dry branches for a fall."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            100
+          ],
+          "slideTitle": "Applying Bayes’ Theorem: Example 2",
+          "summaryNote": "Choose a box before a ball."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            94
+          ],
+          "slideTitle": "Conditional probability",
+          "summaryNote": "Rescale the event intersection by the given event."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            95
+          ],
+          "slideTitle": "Conditional probability: another example",
+          "summaryNote": "Filter ordered dice pairs by their sum."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            96
+          ],
+          "slideTitle": "Conditional probability: yet another example",
+          "summaryNote": "Restrict coin strings by a known first flip."
+        }
+      ],
+      "givens": "A word occurs in 240 of 1200 spam messages and 20 of 400 genuine messages. Use these rates for new mail. Only a quarter of incoming messages are spam.",
+      "parts": [
+        {
+          "id": "FilterRates",
+          "prompt": "Let S mean spam and W mean the word occurs. Which probability statements are true?",
+          "estimatedMinutes": 10,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                103
+              ],
+              "slideTitle": "Bayesian spam filters",
+              "summaryNote": "Distinguish false positives and false negatives."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                104
+              ],
+              "slideTitle": "Bayesian spam filters: an example",
+              "summaryNote": "Weight word frequencies by class priors."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                98
+              ],
+              "slideTitle": "Bayes’ Theorem",
+              "summaryNote": "Divide the relevant branch mass by total evidence."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                99
+              ],
+              "slideTitle": "Applying Bayes’ Theorem: An example",
+              "summaryNote": "Combine wet and dry branches for a fall."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                100
+              ],
+              "slideTitle": "Applying Bayes’ Theorem: Example 2",
+              "summaryNote": "Choose a box before a ball."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                94
+              ],
+              "slideTitle": "Conditional probability",
+              "summaryNote": "Rescale the event intersection by the given event."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                95
+              ],
+              "slideTitle": "Conditional probability: another example",
+              "summaryNote": "Filter ordered dice pairs by their sum."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                96
+              ],
+              "slideTitle": "Conditional probability: yet another example",
+              "summaryNote": "Restrict coin strings by a known first flip."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "P(W) = 13/80",
+                "marks": -1,
+                "explanation": "260/1600 is the training frequency. Incoming mail has a different spam proportion."
+              },
+              {
+                "id": "b",
+                "label": "P(S ∩ W) = 1/20",
+                "marks": 1,
+                "explanation": "Multiply the prior 1/4 by the spam hit rate 1/5."
+              },
+              {
+                "id": "c",
+                "label": "P(S | W) = 12/13",
+                "marks": -1,
+                "explanation": "240/260 uses the training mix. Use the incoming prior before conditioning."
+              },
+              {
+                "id": "d",
+                "label": "P(W) = 7/80",
+                "marks": 1,
+                "explanation": "The spam and genuine contributions are 4/80 and 3/80."
+              },
+              {
+                "id": "e",
+                "label": "P(S | W) = 4/7",
+                "marks": 1,
+                "explanation": "Of seven expected hits per 80 messages, four are spam."
+              },
+              {
+                "id": "f",
+                "label": "P(S | W absent) = 16/73",
+                "marks": 1,
+                "explanation": "Of the 73 messages without the word, sixteen are spam."
+              },
+              {
+                "id": "g",
+                "label": "P(W | S) = 1/4",
+                "marks": -1,
+                "explanation": "The spam hit rate is 240/1200 = 1/5. One quarter is the prior."
+              },
+              {
+                "id": "h",
+                "label": "P(genuine | W) = 1/5",
+                "marks": -1,
+                "explanation": "Three of seven hits are genuine. One fifth would result from equal priors."
+              }
+            ],
+            "accepted": [
+              "b",
+              "d",
+              "e",
+              "f"
+            ]
+          },
+          "hints": [
+            "Separate the two training groups.",
+            "Imagine 80 incoming messages.",
+            "Keep a second column for messages without the word."
+          ],
+          "solution": {
+            "why": [
+              "In 80 new messages expect 20 spam and 60 genuine.",
+              "The word occurs in one fifth of spam and one twentieth of genuine messages. Expect 4 and 3 hits.",
+              "For mail with the word use 7 as denominator. For mail without it use 73, with 20 − 4 spam messages."
+            ],
+            "trapFeedback": "Use the training data for rates within each class. Use the new prior for the mix.",
+            "finalAnswer": "b, d, e, f · P(S ∩ W) = 1/20 · P(W) = 7/80 · P(S | W) = 4/7 · P(S | W absent) = 16/73"
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-TestRates",
+      "conceptIds": [
+        "cond",
+        "bayes"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            94
+          ],
+          "slideTitle": "Conditional probability",
+          "summaryNote": "Rescale the event intersection by the given event."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            95
+          ],
+          "slideTitle": "Conditional probability: another example",
+          "summaryNote": "Filter ordered dice pairs by their sum."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            96
+          ],
+          "slideTitle": "Conditional probability: yet another example",
+          "summaryNote": "Restrict coin strings by a known first flip."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            98
+          ],
+          "slideTitle": "Bayes’ Theorem",
+          "summaryNote": "Divide the relevant branch mass by total evidence."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            99
+          ],
+          "slideTitle": "Applying Bayes’ Theorem: An example",
+          "summaryNote": "Combine wet and dry branches for a fall."
+        },
+        {
+          "sourceFile": "Lecture_slides_5.pdf",
+          "slideNumbers": [
+            100
+          ],
+          "slideTitle": "Applying Bayes’ Theorem: Example 2",
+          "summaryNote": "Choose a box before a ball."
+        }
+      ],
+      "givens": "One part in ten is faulty. Test A flags 90% of faulty parts and 10% of sound parts. Only flagged parts reach test B. Among those tested by B, it flags 80% of faulty parts and 20% of sound ones.",
+      "parts": [
+        {
+          "id": "TestRates",
+          "prompt": "For a random incoming part, which triple gives P(faulty | A flags), P(both flag) and P(faulty | both flag), in order?",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                94
+              ],
+              "slideTitle": "Conditional probability",
+              "summaryNote": "Rescale the event intersection by the given event."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                95
+              ],
+              "slideTitle": "Conditional probability: another example",
+              "summaryNote": "Filter ordered dice pairs by their sum."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                96
+              ],
+              "slideTitle": "Conditional probability: yet another example",
+              "summaryNote": "Restrict coin strings by a known first flip."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                98
+              ],
+              "slideTitle": "Bayes’ Theorem",
+              "summaryNote": "Divide the relevant branch mass by total evidence."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                99
+              ],
+              "slideTitle": "Applying Bayes’ Theorem: An example",
+              "summaryNote": "Combine wet and dry branches for a fall."
+            },
+            {
+              "sourceFile": "Lecture_slides_5.pdf",
+              "slideNumbers": [
+                100
+              ],
+              "slideTitle": "Applying Bayes’ Theorem: Example 2",
+              "summaryNote": "Choose a box before a ball."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "(1/2, 9/50, 4/5)",
+                "marks": -1,
+                "explanation": "9/50 reaches B. Only half of that group is flagged again."
+              },
+              {
+                "id": "b",
+                "label": "(9/10, 9/100, 4/5)",
+                "marks": -1,
+                "explanation": "90% is the chance of an A flag given a fault. Reversing the condition changes the denominator."
+              },
+              {
+                "id": "c",
+                "label": "(1/2, 9/100, 1/2)",
+                "marks": -1,
+                "explanation": "The second flag favours faulty parts four to one, so the original tie changes."
+              },
+              {
+                "id": "d",
+                "label": "(1/2, 9/100, 1/5)",
+                "marks": -1,
+                "explanation": "One fifth of double flags are sound. The requested fraction counts faulty ones."
+              },
+              {
+                "id": "e",
+                "label": "(1/2, 1/2, 4/5)",
+                "marks": -1,
+                "explanation": "One half is conditional on reaching B. Multiply by the chance of getting there."
+              },
+              {
+                "id": "f",
+                "label": "(1/2, 9/100, 4/5)",
+                "marks": 1,
+                "explanation": "Per 1000 incoming parts, 90 faulty and 90 sound reach B. Then 72 faulty and 18 sound are flagged twice."
+              },
+              {
+                "id": "g",
+                "label": "(1/2, 9/125, 4/5)",
+                "marks": -1,
+                "explanation": "9/125 counts only faulty double flags. Include sound double flags too."
+              },
+              {
+                "id": "h",
+                "label": "(9/10, 9/50, 9/10)",
+                "marks": -1,
+                "explanation": "The 90% sensitivity of A is neither posterior. Both flag groups include sound parts."
+              }
+            ],
+            "accepted": [
+              "f"
+            ]
+          },
+          "hints": [
+            "Start with 1000 parts.",
+            "Keep the faulty and sound branches apart through both tests.",
+            "Use the full population only for the middle probability."
+          ],
+          "solution": {
+            "why": [
+              "Use 1000 parts. A flags 90 of 100 faulty and 90 of 900 sound parts, so half of A’s flags are faulty.",
+              "B flags 72 of the first group and 18 of the second. Thus 90 of 1000 parts get two flags.",
+              "Restrict to those 90. The fraction faulty is 72/90 = 4/5."
+            ],
+            "trapFeedback": "The second test rates already refer to the selected group.",
+            "finalAnswer": "f · (1/2, 9/100, 4/5)"
+          }
+        }
+      ]
     }
   ],
   "concepts": [
@@ -9257,6 +9677,6 @@
     }
   ],
   "readingMinutes": 110,
-  "practiceMinutes": 302,
-  "estimatedMinutes": 412
+  "practiceMinutes": 323,
+  "estimatedMinutes": 433
 }

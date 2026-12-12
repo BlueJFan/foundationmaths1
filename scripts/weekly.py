@@ -106,6 +106,8 @@ def finish(expected,oracle):
     if week<="week_08":
         from early_edits import revise
         revise(lesson,int(week[-2:]))
+        from synthesis import extend
+        extend(lesson)
     path=Path('app/src/lessons',week+'.json')
     reg=Path('app/src/modules/4ccs1fc1/module.json')
     mod=read(reg);link='../../lessons/'+path.name
@@ -115,6 +117,12 @@ def finish(expected,oracle):
     obj=read(path)
     assert obj==lesson and link in mod['lessons']
     bank=[a['parts'][0] for a in obj['activities']]
+    challenges={a['parts'][0]['id'] for a in obj['activities'] if a['id'].startswith('challenge-')}
+    if challenges:
+        from synthesis import records
+        models={pid:{label:truth for label,truth,_ in options}
+                for pid,_,_,_,_,options,*_ in records(int(week[-2:]))}
+        assert set(models)==challenges
     print(week,Counter(p['origin'] for p in bank),lesson['readingMinutes'],lesson['practiceMinutes'])
     assert {p['id'] for p in bank if p['origin']=='official'}==set(expected.split())
     items=[*obj['concepts'],*obj['activities'],*bank]
@@ -135,7 +143,7 @@ def finish(expected,oracle):
             assert ch['id'] not in ids and ch['explanation']
             ids.add(ch['id'])
             if 'figure' in ch:check_drawing(ch['figure'],[])
-            result=oracle(p['id'],a,p,ch)
+            result=models[p['id']][ch['label']] if p['id'] in challenges else oracle(p['id'],a,p,ch)
             assert result in (True,False) and result==(ch['id'] in r['accepted'])==(ch['marks']==1),(p['id'],ch,result)
         good=set(r['accepted'])
         assert good<ids

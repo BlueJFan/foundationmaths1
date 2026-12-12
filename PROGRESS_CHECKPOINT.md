@@ -27,7 +27,7 @@ Week 11 received a final print correction in the release commit: the Week 9 DFA 
 
 - Reading Week source audit: [audits/reading_week_2_6_nov.md](audits/reading_week_2_6_nov.md). All eight rendered solution pages were inspected. It adds no unique exam rule or uncovered topic, so no lesson was added. The source's equal-prior assumption for Q9 is documented.
 - Mock Exam 1 (seed 101): 10 distinct weeks, 5 multi-select questions; Weeks 1, 2, 3, 5, 6, 7, 8, 9, 10, 11.
-- Mock Exam 2 (seed 202): 10 distinct weeks, 4 multi-select questions; Weeks 1, 2, 4, 5, 6, 7, 8, 9, 10, 11. Week 3 IDs were excluded from this seeded draw so Week 4 appears in the pair; the two papers have zero overlap and together cover all 11 weeks.
+- Mock Exam 2 (seed 202): 10 distinct weeks, 5 multi-select questions; Weeks 1, 2, 4, 5, 6, 7, 8, 9, 10, 11. The two calibrated selections have no overlap and together cover all 11 weeks. The solve estimates are 107 and 106 minutes. Each countdown is 120 minutes.
 - Paper PDFs: [Mock Exam 1](exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf) · [Mock Exam 2](exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf). Published copies are in `app/public/downloads/4ccs1fc1/mocks/`.
 - Full bundle: [13-file ZIP](exports/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip), with an identical public copy at `app/public/downloads/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip`.
 - Final validation: app build, lint, all 9 tests, paper checks, mock/bundle verifier, and production Chromium audits at 1440×900, 820×1024, and 390×844 passed. Each browser audit checked 47 offline links with zero errors. Development downloads matched exported and published bytes; the active mock showed no downloads. PDF pages and final app screenshots were visually inspected.

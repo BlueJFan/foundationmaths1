@@ -10,8 +10,14 @@ import './print.css'
 export type Edition='notes'|'workbook'|'mock'
 
 function PrintRefs({info,detail=false}:{info:StudyInfo;detail?:boolean}){
+  if(detail){
+    const files=info.sourceRefs.reduce<Record<string,StudyInfo["sourceRefs"]>>((groups,ref)=>{(groups[ref.sourceFile]??=[]).push(ref);return groups},{})
+    return <div className="references">{Object.entries(files).map(([file,refs])=>
+      <p key={file}><span>{file}</span> · {refs.map(r=><span key={refName(r)}><b>{refName(r)}</b> {r.slideNumbers.length?r.slideTitle:''} </span>)}</p>)}</div>
+  }
   return <div className="references">{info.sourceRefs.map((r,i)=>
-    <p key={`${r.sourceFile}:${refName(r)}:${i}`}><b>{refName(r)}</b>{!!r.slideNumbers.length&&<> · {r.slideTitle}</>} <span>{r.sourceFile}</span>{detail&&<> — {r.summaryNote}</>}</p>)}</div>
+    <p key={`${r.sourceFile}:${refName(r)}:${i}`}><b>{refName(r)}</b>{!!r.slideNumbers.length&&<> · {r.slideTitle}</>} <span>{r.sourceFile}</span></p>)}
+    </div>
 }
 
 export function Solution({part,printing=false,answer}:{part:Part;printing?:boolean;answer?:Answer}){
@@ -124,7 +130,7 @@ function Bank({list,mock,l,title}:{title:string;list:Task[];mock:boolean;l:Lesso
       {list.map(({part:p},i)=><div data-key={key(list[i])} key={key(list[i])}>
         {!i&&<h1>{mock?'Full Mark Scheme & Step-by-Step Why':'Answer Key · Detailed Solutions'}</h1>}
         <article>
-          <header><b>{label(i)}</b> <M text={list[i].activity.givens}/> <Badge scope={p.scope}/> <Origin part={p}/><small>~{p.estimatedMinutes} min</small>{mock&&<b>{marks[i]} mk</b>}</header>
+          <header><b>{label(i)}</b>  <Badge scope={p.scope}/> <Origin part={p}/><small>~{p.estimatedMinutes} min</small>{mock&&<b>{marks[i]} mk</b>}</header>
           <Solution part={p} printing/>
           {mock&&<p className="marks">Add the signed marks of selected options only. Minimum 0.</p>}
         </article>
@@ -160,6 +166,9 @@ function paginate(source:HTMLElement,output:HTMLElement,title:string,code:string
     if(chapter.scrollWidth>chapter.clientWidth+1)throw Error('Horizontal overflow in '+chapter.dataset.chapter)
     const capacity=242*96/25.4
     if(chapter.dataset.cheat&&heights[0]>capacity)throw Error('Cheat sheet overflow. Shorten ranked summaries.')
+    heights.forEach((h,j)=>{
+      if(h>capacity)throw Error(chapter.dataset.chapter+' '+(j+1)+' too tall at '+Math.round(h)+'px')
+    })
     const end=breaks(heights,capacity,!!chapter.dataset.bank,blocks.map(b=>!!b.querySelector('h3')))
     for(let i=0;i<blocks.length;i=end[i]){
       const sheet=document.createElement('div')

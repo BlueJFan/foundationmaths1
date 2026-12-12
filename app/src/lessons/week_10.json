@@ -18,9 +18,9 @@
     "Recognize the equivalence between regular-expression and finite-automaton languages.",
     "Keep Kleene’s reverse algorithm and formal nonregularity proofs outside exam scope."
   ],
-  "estimatedMinutes": 387,
+  "estimatedMinutes": 409,
   "readingMinutes": 66,
-  "practiceMinutes": 321,
+  "practiceMinutes": 343,
   "sourceRefs": [
     {
       "sourceFile": "Lecture_slides_week_10.pdf",
@@ -8846,6 +8846,392 @@
             4
           ],
           "revealThrough": 5
+        }
+      ]
+    },
+    {
+      "id": "challenge-BlockLanguage",
+      "conceptIds": [
+        "meaning",
+        "design"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            220
+          ],
+          "slideTitle": "How regular expressions represent languages",
+          "summaryNote": "Give the recursive semantics of empty language, empty word, symbols, choice, concatenation and star."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            221
+          ],
+          "slideTitle": "From regular expression to language",
+          "summaryNote": "Interpret a regex inside out and compare grouped patterns."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            225
+          ],
+          "slideTitle": "Summary: regular expressions represent languages",
+          "summaryNote": "Distinguish a finite expression string from the possibly infinite set it denotes."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            216
+          ],
+          "slideTitle": "Finite representation of languages – an example",
+          "summaryNote": "Build a finite pattern for an infinite language by describing its word blocks."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            219
+          ],
+          "slideTitle": "From language to regular expression",
+          "summaryNote": "Translate a parity constraint into a repeated pair followed by a fixed symbol."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            222
+          ],
+          "slideTitle": "From regular expression to language: Example 7",
+          "summaryNote": "Interpret a repeated choice as finite concatenations of its allowed blocks."
+        }
+      ],
+      "givens": "Target language given by \\((a\\cup bb)*ab(a\\cup b)*\\).",
+      "parts": [
+        {
+          "id": "BlockLanguage",
+          "prompt": "Which expressions describe exactly the target language?",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                220
+              ],
+              "slideTitle": "How regular expressions represent languages",
+              "summaryNote": "Give the recursive semantics of empty language, empty word, symbols, choice, concatenation and star."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                221
+              ],
+              "slideTitle": "From regular expression to language",
+              "summaryNote": "Interpret a regex inside out and compare grouped patterns."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                225
+              ],
+              "slideTitle": "Summary: regular expressions represent languages",
+              "summaryNote": "Distinguish a finite expression string from the possibly infinite set it denotes."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                216
+              ],
+              "slideTitle": "Finite representation of languages – an example",
+              "summaryNote": "Build a finite pattern for an infinite language by describing its word blocks."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                219
+              ],
+              "slideTitle": "From language to regular expression",
+              "summaryNote": "Translate a parity constraint into a repeated pair followed by a fixed symbol."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                222
+              ],
+              "slideTitle": "From regular expression to language: Example 7",
+              "summaryNote": "Interpret a repeated choice as finite concatenations of its allowed blocks."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\\((a\\cup b)*ab(a\\cup b)*\\)",
+                "marks": -1,
+                "explanation": "Try bab. The given expression rejects it and this option does the opposite."
+              },
+              {
+                "id": "b",
+                "label": "\\((a\\cup bb)*a(a\\cup b)*b\\)",
+                "marks": -1,
+                "explanation": "Try aba. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "c",
+                "label": "\\((a\\cup bb)*ab(a\\cup b)*b\\)",
+                "marks": -1,
+                "explanation": "Try ab. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "d",
+                "label": "\\((a*bb)*a*ab(a\\cup b)*\\)",
+                "marks": 1,
+                "explanation": "This gives (a*bb)*a* for the prefix. The tail after ab remains unrestricted."
+              },
+              {
+                "id": "e",
+                "label": "\\((abb)*ab(a\\cup b)*\\)",
+                "marks": -1,
+                "explanation": "Try aab. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "f",
+                "label": "\\((a\\cup bb)*ba(a\\cup b)*\\)",
+                "marks": -1,
+                "explanation": "Try ab. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "g",
+                "label": "\\((a\\cup bb)*ab(aa\\cup b)*\\)",
+                "marks": -1,
+                "explanation": "Try aba. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "h",
+                "label": "\\((a\\cup bb)*a*b(a\\cup b)*\\)",
+                "marks": -1,
+                "explanation": "Try b. The given expression rejects it and this option does the opposite."
+              }
+            ],
+            "accepted": [
+              "d"
+            ]
+          },
+          "hints": [
+            "Mark the compulsory symbols.",
+            "Group successive repetitions into runs.",
+            "Test the shortest words and a word with a longer run."
+          ],
+          "solution": {
+            "why": [
+              "Before the required ab, every b in the chosen prefix must come as part of a bb block.",
+              "Group the a symbols before each bb into a run. Allow a final run of a symbols before the required ab.",
+              "This gives (a*bb)*a* for the prefix. The tail after ab remains unrestricted."
+            ],
+            "trapFeedback": "A few matching words do not establish equality. Check both containment directions.",
+            "finalAnswer": "d · \\((a*bb)*a*ab(a\\cup b)*\\)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-BinaryBlocks",
+      "conceptIds": [
+        "meaning",
+        "design"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            220
+          ],
+          "slideTitle": "How regular expressions represent languages",
+          "summaryNote": "Give the recursive semantics of empty language, empty word, symbols, choice, concatenation and star."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            221
+          ],
+          "slideTitle": "From regular expression to language",
+          "summaryNote": "Interpret a regex inside out and compare grouped patterns."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            225
+          ],
+          "slideTitle": "Summary: regular expressions represent languages",
+          "summaryNote": "Distinguish a finite expression string from the possibly infinite set it denotes."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            216
+          ],
+          "slideTitle": "Finite representation of languages – an example",
+          "summaryNote": "Build a finite pattern for an infinite language by describing its word blocks."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            219
+          ],
+          "slideTitle": "From language to regular expression",
+          "summaryNote": "Translate a parity constraint into a repeated pair followed by a fixed symbol."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_10.pdf",
+          "slideNumbers": [
+            222
+          ],
+          "slideTitle": "From regular expression to language: Example 7",
+          "summaryNote": "Interpret a repeated choice as finite concatenations of its allowed blocks."
+        }
+      ],
+      "givens": "Target language given by \\((0\\cup 10)*1\\).",
+      "parts": [
+        {
+          "id": "BinaryBlocks",
+          "prompt": "Which expressions describe exactly the target language?",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                220
+              ],
+              "slideTitle": "How regular expressions represent languages",
+              "summaryNote": "Give the recursive semantics of empty language, empty word, symbols, choice, concatenation and star."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                221
+              ],
+              "slideTitle": "From regular expression to language",
+              "summaryNote": "Interpret a regex inside out and compare grouped patterns."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                225
+              ],
+              "slideTitle": "Summary: regular expressions represent languages",
+              "summaryNote": "Distinguish a finite expression string from the possibly infinite set it denotes."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                216
+              ],
+              "slideTitle": "Finite representation of languages – an example",
+              "summaryNote": "Build a finite pattern for an infinite language by describing its word blocks."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                219
+              ],
+              "slideTitle": "From language to regular expression",
+              "summaryNote": "Translate a parity constraint into a repeated pair followed by a fixed symbol."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_10.pdf",
+              "slideNumbers": [
+                222
+              ],
+              "slideTitle": "From regular expression to language: Example 7",
+              "summaryNote": "Interpret a repeated choice as finite concatenations of its allowed blocks."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\\((0\\cup 1)*1\\)",
+                "marks": -1,
+                "explanation": "Try 11. The given expression rejects it and this option does the opposite."
+              },
+              {
+                "id": "b",
+                "label": "\\((0*10)*0*1\\)",
+                "marks": 1,
+                "explanation": "Gather spare zeros before each 10 and allow a final zero run."
+              },
+              {
+                "id": "c",
+                "label": "\\((0\\cup 10)*11\\)",
+                "marks": -1,
+                "explanation": "Try 1. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "d",
+                "label": "\\(0*(100*)*1\\)",
+                "marks": 1,
+                "explanation": "Each nonfinal 1 is followed by at least one zero. Leading zeros remain free."
+              },
+              {
+                "id": "e",
+                "label": "\\((0\\cup 10)*01\\)",
+                "marks": -1,
+                "explanation": "Try 1. The given expression accepts it and this option does the opposite."
+              },
+              {
+                "id": "f",
+                "label": "\\((0\\cup 10)*10*\\)",
+                "marks": -1,
+                "explanation": "Try 10. The given expression rejects it and this option does the opposite."
+              },
+              {
+                "id": "g",
+                "label": "\\(1\\cup (0\\cup 10)(0\\cup 10)*1\\)",
+                "marks": 1,
+                "explanation": "Alternatively split into the empty prefix and a first block followed by any allowed prefix."
+              },
+              {
+                "id": "h",
+                "label": "\\((00\\cup 10)*1\\)",
+                "marks": -1,
+                "explanation": "Try 01. The given expression accepts it and this option does the opposite."
+              }
+            ],
+            "accepted": [
+              "b",
+              "d",
+              "g"
+            ]
+          },
+          "hints": [
+            "Mark the compulsory symbols.",
+            "Group successive repetitions into runs.",
+            "Test the shortest words and a word with a longer run."
+          ],
+          "solution": {
+            "why": [
+              "Save the final 1. The prefix consists of single zeros and blocks 10.",
+              "Group spare zeros before each 10 and at the end, or at the start and after each 10.",
+              "Alternatively split into the empty prefix and a first block followed by any allowed prefix."
+            ],
+            "trapFeedback": "A few matching words do not establish equality. Check both containment directions.",
+            "finalAnswer": "b, d, g · \\((0*10)*0*1\\) · \\(0*(100*)*1\\) · \\(1\\cup (0\\cup 10)(0\\cup 10)*1\\)"
+          }
         }
       ]
     }

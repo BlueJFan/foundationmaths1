@@ -8918,6 +8918,184 @@
           }
         }
       ]
+    },
+    {
+      "id": "challenge-ReverseMap",
+      "conceptIds": [
+        "class",
+        "comp"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            53
+          ],
+          "slideTitle": "Properties of functions",
+          "summaryNote": "Check distinct images and coverage of the codomain."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            54
+          ],
+          "slideTitle": "Examples",
+          "summaryNote": "Check collisions and missing targets separately."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            55
+          ],
+          "slideTitle": "Bijections and inverses",
+          "summaryNote": "Reverse a bijection to obtain its inverse."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            58
+          ],
+          "slideTitle": "Combining functions: composition",
+          "summaryNote": "Check the middle sets. Apply the rightmost function first."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            59
+          ],
+          "slideTitle": "Composition of functions: examples",
+          "summaryNote": "Check the middle sets. Apply the rightmost function first."
+        }
+      ],
+      "givens": "On ℤ, f(x) = x+5 for odd x and x−3 for even x. Let g(x) = 2x²−x. Put h = g ∘ f⁻¹.",
+      "parts": [
+        {
+          "id": "ReverseMap",
+          "prompt": "Which statements about the inverse and the composition hold?",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                53
+              ],
+              "slideTitle": "Properties of functions",
+              "summaryNote": "Check distinct images and coverage of the codomain."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                54
+              ],
+              "slideTitle": "Examples",
+              "summaryNote": "Check collisions and missing targets separately."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                55
+              ],
+              "slideTitle": "Bijections and inverses",
+              "summaryNote": "Reverse a bijection to obtain its inverse."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                58
+              ],
+              "slideTitle": "Combining functions: composition",
+              "summaryNote": "Check the middle sets. Apply the rightmost function first."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                59
+              ],
+              "slideTitle": "Composition of functions: examples",
+              "summaryNote": "Check the middle sets. Apply the rightmost function first."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "For odd x, h(x) = 2(x+3)²−(x+3).",
+                "marks": 1,
+                "explanation": "An odd output came from an even input three larger. Apply g to that input."
+              },
+              {
+                "id": "b",
+                "label": "For even x, h(x) = 2(x−5)²−(x−5).",
+                "marks": 1,
+                "explanation": "An even result came from an odd integer five smaller. Substitute it in g."
+              },
+              {
+                "id": "c",
+                "label": "For odd x, h(x) = 2(x+5)²−(x+5).",
+                "marks": -1,
+                "explanation": "Adding five applies the forward odd branch. Undo the even branch instead."
+              },
+              {
+                "id": "d",
+                "label": "For even x, h(x) = 2(x−3)²−(x−3).",
+                "marks": -1,
+                "explanation": "Subtracting three goes forward from an even input. Recover an odd input by subtracting five."
+              },
+              {
+                "id": "e",
+                "label": "h(−2) = 105",
+                "marks": 1,
+                "explanation": "The preimage of −2 is −7. Then 2 × 49 + 7 gives 105."
+              },
+              {
+                "id": "f",
+                "label": "h(1) = 36",
+                "marks": -1,
+                "explanation": "The preimage of 1 is 4. Its image under g is 32 − 4 = 28."
+              },
+              {
+                "id": "g",
+                "label": "f⁻¹(0) = 3",
+                "marks": -1,
+                "explanation": "An even zero came from −5. In fact f(3) = 8."
+              },
+              {
+                "id": "h",
+                "label": "h(3) = h(−2)",
+                "marks": -1,
+                "explanation": "The preimages are 6 and −7, giving 66 and 105 respectively."
+              }
+            ],
+            "accepted": [
+              "a",
+              "b",
+              "e"
+            ]
+          },
+          "hints": [
+            "Track which branch produces even outputs.",
+            "Solve each linear equation for the old input.",
+            "Substitute the whole recovered input into both terms of g."
+          ],
+          "solution": {
+            "why": [
+              "Both branches flip parity. Each reaches every integer of the opposite parity exactly once.",
+              "Recover an odd output’s preimage by adding 3. For even outputs subtract 5.",
+              "Apply g to each recovered input. In particular g(−7)=105 and g(4)=28."
+            ],
+            "trapFeedback": "Choose the inverse branch by the parity of the output of f.",
+            "finalAnswer": "a, b, e · For odd x, h(x) = 2(x+3)²−(x+3). · For even x, h(x) = 2(x−5)²−(x−5). · h(−2) = 105"
+          }
+        }
+      ]
     }
   ],
   "concepts": [
@@ -10359,6 +10537,6 @@
     }
   ],
   "readingMinutes": 114,
-  "practiceMinutes": 338,
-  "estimatedMinutes": 452
+  "practiceMinutes": 349,
+  "estimatedMinutes": 463
 }

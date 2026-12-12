@@ -1586,26 +1586,28 @@ def verify_published(lesson):
 def main() -> None:
     manifest, visual_pages = audit_sources()
     lesson = build_lesson()
+    from synthesis import extend, manuscript
+    extend(lesson)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     import sys
     if "--write" in sys.argv:
         OUT.write_text(json.dumps(lesson, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     published=json.loads(OUT.read_text(encoding="utf8"))
     assert published==lesson
-    verify_published(published)
+    verify_published(manuscript(published))
     report = {"week":"week_10","visualPagesInspected":len(visual_pages),
               "pageCoverage":[str(path) for path in visual_pages],
               "expectedSourceFiles":sorted(EXPECTED_FILES),
-              "officialQuestionParts":len(OFFICIAL_IDS),"generatedPracticeQuestions":24,
+              "officialQuestionParts":len(OFFICIAL_IDS),"generatedPracticeQuestions":26,
               "workedExamples":2,"readingMinutes":lesson["readingMinutes"],
               "practiceMinutes":lesson["practiceMinutes"],
               "totalMinutes":lesson["estimatedMinutes"],
-              "multiselect":{"official":12,"generated":11,"wholeBank":23},
+              "multiselect":{"official":12,"generated":12,"wholeBank":24},
               "sourceDiscrepancy":"The tutorial PDF visibly prints square and diamond symbols in T10.2/T10.5; OCR Markdown maps these glyphs to 2/3. The figures were used to settle the alphabet. T10.4(a) was read from its rendered original page as a*aabb*. No remaining source uncertainty.",
               "lesson":"app/src/lessons/week_10.json"}
     audit_dir = ROOT/"audits"; audit_dir.mkdir(exist_ok=True)
     (audit_dir/"week_10.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"lesson":str(OUT),"official":23,"generated":24,"worked":2,
+    print(json.dumps({"lesson":str(OUT),"official":23,"generated":26,"worked":2,
                       "readingMinutes":lesson["readingMinutes"],"practiceMinutes":lesson["practiceMinutes"],
                       "totalMinutes":lesson["estimatedMinutes"]},ensure_ascii=False))
 

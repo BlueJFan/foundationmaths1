@@ -1,16 +1,16 @@
 {
   "title": "Full-Module Mock Exam 1",
   "ids": [
-    "week_02/T2.9a",
-    "week_08/T8.7(b)-2",
-    "week_03/P3.2b",
-    "week_06/T6.2b-degrees",
-    "week_07/T7.5(a)",
-    "week_01/P1.1c",
-    "week_10/T10.8(b)",
-    "week_11/W11-AI-15",
-    "week_09/T9.2",
-    "week_05/X12"
+    "week_01/SetAudit",
+    "week_02/PivotTrace",
+    "week_03/ReverseMap",
+    "week_05/FilterRates",
+    "week_06/P6.2",
+    "week_07/InsertTrace",
+    "week_08/WordCount",
+    "week_09/T9.7",
+    "week_10/BlockLanguage",
+    "week_11/M11-2-Q10"
   ],
   "seed": 101
 }

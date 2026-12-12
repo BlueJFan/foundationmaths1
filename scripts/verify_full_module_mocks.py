@@ -7,6 +7,10 @@ import json
 import re
 
 import pymupdf
+from audit_release import check_pdf
+from synthesis import PAPERS, records
+from itertools import product
+from study_edits import verify_masks
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +43,19 @@ def main() -> None:
             for part in activity["parts"]:
                 parts[f"{lesson['id']}/{part['id']}"] = (lesson, activity, part)
 
+    fresh={}
+    for n,lesson in enumerate(lessons,1):
+        for pid,minutes,_,givens,prompt,options,*_ in records(n):
+            identifier=f"{lesson['id']}/{pid}"
+            _,a,p=parts[identifier]
+            assert (a["givens"],p["prompt"],p["estimatedMinutes"])==(givens,prompt,minutes)
+            truth={label:valid for label,valid,_ in options}
+            choices=p["response"]["choices"]
+            assert set(truth)=={c["label"] for c in choices}
+            fresh[identifier]=verify_masks(p,{c["id"] for c in choices if truth[c["label"]]})
+    assert len(fresh)==14
+    weekly=set().union(*(read(MODULE_DIR/"papers"/f"{w}.json")["ids"] for w in expected_weeks))
+    metrics={}
     chosen: dict[str, list[str]] = {}
     covered: Counter[str] = Counter()
     multi = {}
@@ -47,6 +64,11 @@ def main() -> None:
         ids = manifest["ids"]
         if manifest["seed"] != expected_seed or len(ids) != 10 or len(set(ids)) != 10:
             raise SystemExit(f"Invalid seed or question count in {name}")
+        assert ids==PAPERS[expected_seed] and not weekly.intersection(ids)
+        durations=[parts[k][2]["estimatedMinutes"] for k in ids]
+        sizes=[len(parts[k][2]["response"]["choices"]) for k in ids]
+        assert min(sizes)>=6 and min(durations)>=10 and 100<=sum(durations)<=120
+        metrics[name]=dict(minutes=sum(durations),options=sizes,masks=sum(2**n for n in sizes))
         weeks = []
         multi[name] = 0
         for identifier in ids:
@@ -61,7 +83,22 @@ def main() -> None:
             accepted = response.get("accepted", [])
             if len(choices) < 5 or len(accepted) != len(set(accepted)) or not accepted:
                 raise SystemExit(f"Question lacks an eligible MCQ response: {identifier}")
-            if any(choice["id"] not in {c["id"] for c in choices} for choice in choices):
+            assert part["origin"] in ("official","generated")
+            assert all(next(c for c in lesson["concepts"] if c["id"]==k)["scope"]=="unmarked"
+                       for k in activity["conceptIds"])
+            assert part["solution"]["finalAnswer"] and len(part["solution"]["why"])>=2
+            assert all(c["explanation"] for c in choices) and len(part["hints"])==3
+            assert len({c["id"] for c in choices})==len(choices)
+            for bits in product((0,1),repeat=len(choices)):
+                selected={c["id"] for c,b in zip(choices,bits) if b}
+                full=sum(c["marks"] for c in choices if c["id"] in accepted)
+                raw=sum(c["marks"] for c,b in zip(choices,bits) if b)
+                missed=set(accepted)-selected
+                wrong=selected-set(accepted)
+                expected=full-sum(abs(c["marks"]) for c in choices if c["id"] in missed|wrong)
+                assert max(0,raw)==max(0,expected)
+                assert (raw==full)==(not missed and not wrong)
+            if not set(accepted)<{c["id"] for c in choices}:
                 raise SystemExit(f"Invalid choice in {identifier}")
             if any(choice.get("marks", 0) > 0 for choice in choices if choice["id"] not in accepted):
                 raise SystemExit(f"Positive distractor weight in {identifier}")
@@ -82,6 +119,7 @@ def main() -> None:
         published = PUBLIC / "mocks" / pdf_name
         if digest(exported) != digest(published):
             raise SystemExit(f"Published paper differs from export: {name}")
+        check_pdf(exported,None,None,{},durations,named=True)
         document = pymupdf.open(exported)
         page_text = [page.get_text() for page in document]
         if not all(abs(page.rect.width - 595) < 1 and abs(page.rect.height - 842) < 1 for page in document):
@@ -103,6 +141,7 @@ def main() -> None:
             if not re.search(rf"(?m)^Q{question}(?:\s|$)", key):
                 raise SystemExit(f"Missing Q{question} from mark scheme {name}")
 
+    assert set(fresh)<=set().union(*chosen.values())
     if set(chosen["mock_exam_1"]) & set(chosen["mock_exam_2"]):
         raise SystemExit("Full-module mocks overlap")
     if set(covered) != expected_weeks or sorted(covered.values()) != [1, 1] + [2] * 9:
@@ -115,6 +154,9 @@ def main() -> None:
     if digest(bundle) != digest(public_bundle):
         raise SystemExit("Published full-module bundle differs from export")
     with ZipFile(bundle) as archive:
+        for member in archive.namelist():
+            folder=member[:7] if member.startswith('week_') else 'mocks'
+            assert archive.read(member)==(EXPORTS/folder/member).read_bytes()
         if archive.namelist() != expected_bundle:
             raise SystemExit(f"Unexpected bundle contents: {archive.namelist()}")
     for week, filename in zip(sorted(expected_weeks), weekly_names):
@@ -132,7 +174,7 @@ def main() -> None:
         "papers": {name: {"seed": 101 if name.endswith("1") else 202,
                           "questions": 10, "weeks": sorted({part.split('/')[0] for part in chosen[name]}),
                           "multiSelect": multi[name]} for name in chosen},
-        "overlap": 0,
+        "metrics":metrics, "newQuestions":len(fresh), "overlap": 0,
         "weekDistribution": dict(sorted(covered.items())),
         "bundleFiles": len(expected_bundle),
         "bundle": str(bundle),

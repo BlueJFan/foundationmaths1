@@ -6643,11 +6643,515 @@
           "originLabel": "AI-Generated Extra"
         }
       ]
+    },
+    {
+      "id": "challenge-SetAudit",
+      "conceptIds": [
+        "builder",
+        "power",
+        "combine",
+        "remove"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 10,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            6
+          ],
+          "slideTitle": "Describing sets by properties: the set builder notation",
+          "summaryNote": "Read the bar as “such that” and specify a domain."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            7
+          ],
+          "slideTitle": "Describing sets by properties: an example",
+          "summaryNote": "Generate odd integers from both positive and negative inputs."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            13
+          ],
+          "slideTitle": "The power set of a set",
+          "summaryNote": "A power set collects every subset, including the empty set."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            14
+          ],
+          "slideTitle": "Set operations: union",
+          "summaryNote": "Union includes either side and their overlap."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            16
+          ],
+          "slideTitle": "Set operations: intersection",
+          "summaryNote": "Intersection keeps shared elements and tests disjointness."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            15
+          ],
+          "slideTitle": "Properties of union",
+          "summaryNote": "Use union laws to recognise inclusion."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            18
+          ],
+          "slideTitle": "Set operations: difference",
+          "summaryNote": "Remove members of the right set from the left."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            19
+          ],
+          "slideTitle": "Set operations: (absolute) complement",
+          "summaryNote": "Take the complement inside a specified universe."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            20
+          ],
+          "slideTitle": "More properties of set operations",
+          "summaryNote": "Use De Morgan’s laws and reverse inclusion under complementation."
+        }
+      ],
+      "givens": "U = {0,1,…,12}. A contains the even members of U. B contains the members of U of the form 3n+1 for n ∈ ℕ. C = {0,1,2,4,5,7,8,10,11}.",
+      "parts": [
+        {
+          "id": "SetAudit",
+          "prompt": "Let D = (A ∪ B) − (A ∩ B) and E = (U − C) ∪ B. Which triple gives |D ∩ E|, |P(D) − P(E)| and |P(D) ∪ P(E)| in that order?",
+          "estimatedMinutes": 10,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                6
+              ],
+              "slideTitle": "Describing sets by properties: the set builder notation",
+              "summaryNote": "Read the bar as “such that” and specify a domain."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                7
+              ],
+              "slideTitle": "Describing sets by properties: an example",
+              "summaryNote": "Generate odd integers from both positive and negative inputs."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                13
+              ],
+              "slideTitle": "The power set of a set",
+              "summaryNote": "A power set collects every subset, including the empty set."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                14
+              ],
+              "slideTitle": "Set operations: union",
+              "summaryNote": "Union includes either side and their overlap."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                16
+              ],
+              "slideTitle": "Set operations: intersection",
+              "summaryNote": "Intersection keeps shared elements and tests disjointness."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                15
+              ],
+              "slideTitle": "Properties of union",
+              "summaryNote": "Use union laws to recognise inclusion."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                18
+              ],
+              "slideTitle": "Set operations: difference",
+              "summaryNote": "Remove members of the right set from the left."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                19
+              ],
+              "slideTitle": "Set operations: (absolute) complement",
+              "summaryNote": "Take the complement inside a specified universe."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                20
+              ],
+              "slideTitle": "More properties of set operations",
+              "summaryNote": "Use De Morgan’s laws and reverse inclusion under complementation."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "(4, 124, 380)",
+                "marks": -1,
+                "explanation": "Four common elements give sixteen common subsets. Subtracting four confuses the two counts."
+              },
+              {
+                "id": "b",
+                "label": "(4, 112, 384)",
+                "marks": -1,
+                "explanation": "384 counts each common subset twice. Deduct the sixteen extras."
+              },
+              {
+                "id": "c",
+                "label": "(6, 64, 320)",
+                "marks": -1,
+                "explanation": "The shared members 4 and 10 of A and B drop out of D before the intersection with E."
+              },
+              {
+                "id": "d",
+                "label": "(4, 112, 368)",
+                "marks": 1,
+                "explanation": "The intersection has four members. Its sixteen subsets must be deducted in both power-set calculations."
+              },
+              {
+                "id": "e",
+                "label": "(4, 8, 368)",
+                "marks": -1,
+                "explanation": "Eight counts subsets of D − E. A subset may also use shared elements and still lie outside P(E)."
+              },
+              {
+                "id": "f",
+                "label": "(4, 240, 368)",
+                "marks": -1,
+                "explanation": "240 subtracts the common subsets from the larger power set P(E), reversing the difference."
+              },
+              {
+                "id": "g",
+                "label": "(3, 120, 376)",
+                "marks": -1,
+                "explanation": "Recheck the endpoints. Both 6 and 12 lie outside C and belong to D."
+              },
+              {
+                "id": "h",
+                "label": "(4, 112, 16)",
+                "marks": -1,
+                "explanation": "Sixteen counts the intersection of the power sets. The union also contains subsets unique to either side."
+              }
+            ],
+            "accepted": [
+              "d"
+            ]
+          },
+          "hints": [
+            "List A and B, including zero where allowed.",
+            "Count D and E separately before intersecting.",
+            "A common subset uses only common members."
+          ],
+          "solution": {
+            "why": [
+              "List B = {1,4,7,10}. Remove 4 and 10 from the union with A to get D = {0,1,2,6,7,8,12}.",
+              "E = {1,3,4,6,7,9,10,12}. Its overlap with D is {1,6,7,12}.",
+              "P(D) and P(E) have 128 and 256 elements. They share 2⁴ = 16 subsets.",
+              "Subtract 16 from 128 for the difference and from 128 + 256 for the union."
+            ],
+            "trapFeedback": "A subset of D can contain both shared and unshared elements.",
+            "finalAnswer": "d · (4, 112, 368)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-NestedSets",
+      "conceptIds": [
+        "listing",
+        "power",
+        "combine",
+        "remove"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 10,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            1
+          ],
+          "slideTitle": "Sets: what is a set?",
+          "summaryNote": "Test whether an object belongs to a set."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            2
+          ],
+          "slideTitle": "Describing sets by listing",
+          "summaryNote": "List whole objects between braces, including other sets."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            3
+          ],
+          "slideTitle": "Important features of sets",
+          "summaryNote": "Order and repeated entries do not affect membership."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            13
+          ],
+          "slideTitle": "The power set of a set",
+          "summaryNote": "A power set collects every subset, including the empty set."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            14
+          ],
+          "slideTitle": "Set operations: union",
+          "summaryNote": "Union includes either side and their overlap."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            16
+          ],
+          "slideTitle": "Set operations: intersection",
+          "summaryNote": "Intersection keeps shared elements and tests disjointness."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            15
+          ],
+          "slideTitle": "Properties of union",
+          "summaryNote": "Use union laws to recognise inclusion."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            18
+          ],
+          "slideTitle": "Set operations: difference",
+          "summaryNote": "Remove members of the right set from the left."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            19
+          ],
+          "slideTitle": "Set operations: (absolute) complement",
+          "summaryNote": "Take the complement inside a specified universe."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_1.pdf",
+          "slideNumbers": [
+            20
+          ],
+          "slideTitle": "More properties of set operations",
+          "summaryNote": "Use De Morgan’s laws and reverse inclusion under complementation."
+        }
+      ],
+      "givens": "A = {∅, a, {a}, b} and B = {∅, {a}, {a,b}, b}. C = {∅, {∅}, {a}, {a,b}, {{a}}, {∅,b}, a}. The letters denote distinct non-set objects.",
+      "parts": [
+        {
+          "id": "NestedSets",
+          "prompt": "Put U = P(A) ∩ C and V = P(B) ∩ C. Which statements hold?",
+          "estimatedMinutes": 10,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                1
+              ],
+              "slideTitle": "Sets: what is a set?",
+              "summaryNote": "Test whether an object belongs to a set."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                2
+              ],
+              "slideTitle": "Describing sets by listing",
+              "summaryNote": "List whole objects between braces, including other sets."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                3
+              ],
+              "slideTitle": "Important features of sets",
+              "summaryNote": "Order and repeated entries do not affect membership."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                13
+              ],
+              "slideTitle": "The power set of a set",
+              "summaryNote": "A power set collects every subset, including the empty set."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                14
+              ],
+              "slideTitle": "Set operations: union",
+              "summaryNote": "Union includes either side and their overlap."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                16
+              ],
+              "slideTitle": "Set operations: intersection",
+              "summaryNote": "Intersection keeps shared elements and tests disjointness."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                15
+              ],
+              "slideTitle": "Properties of union",
+              "summaryNote": "Use union laws to recognise inclusion."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                18
+              ],
+              "slideTitle": "Set operations: difference",
+              "summaryNote": "Remove members of the right set from the left."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                19
+              ],
+              "slideTitle": "Set operations: (absolute) complement",
+              "summaryNote": "Take the complement inside a specified universe."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_1.pdf",
+              "slideNumbers": [
+                20
+              ],
+              "slideTitle": "More properties of set operations",
+              "summaryNote": "Use De Morgan’s laws and reverse inclusion under complementation."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "|U| = 5",
+                "marks": -1,
+                "explanation": "Six entries qualify. The empty set is a subset too."
+              },
+              {
+                "id": "b",
+                "label": "|V| = 4",
+                "marks": 1,
+                "explanation": "The entries are ∅, {∅}, {{a}} and {∅,b}."
+              },
+              {
+                "id": "c",
+                "label": "{a,b} ∈ V",
+                "marks": -1,
+                "explanation": "B contains the set {a,b} but lacks the individual a needed for this subset."
+              },
+              {
+                "id": "d",
+                "label": "{{a}} ∈ U ∩ V",
+                "marks": 1,
+                "explanation": "The sole member of {{a}} is {a}, which belongs to both A and B."
+              },
+              {
+                "id": "e",
+                "label": "U − V = {{a}, {a,b}}",
+                "marks": 1,
+                "explanation": "These two subsets need a as an individual member. Only A supplies it."
+              },
+              {
+                "id": "f",
+                "label": "∅ ∈ V − U",
+                "marks": -1,
+                "explanation": "The empty set belongs to both power sets and survives both intersections with C."
+              },
+              {
+                "id": "g",
+                "label": "|P(U) ∩ P(V)| = 16",
+                "marks": 1,
+                "explanation": "Four common members supply two choices each, giving sixteen subsets."
+              },
+              {
+                "id": "h",
+                "label": "{a} ⊆ B",
+                "marks": -1,
+                "explanation": "This would require a ∈ B. B contains {a} instead."
+              }
+            ],
+            "accepted": [
+              "b",
+              "d",
+              "e",
+              "g"
+            ]
+          },
+          "hints": [
+            "Separate the individual letters from sets.",
+            "For each candidate subset, test its members one level down.",
+            "Count the subsets of U ∩ V."
+          ],
+          "solution": {
+            "why": [
+              "Test the members of C one at a time. The letter a alone cannot be a subset.",
+              "All six set entries are subsets of A. For B, remove {a} and {a,b} because they need a.",
+              "This leaves V ⊆ U with four members. The shared subsets are exactly P(V)."
+            ],
+            "trapFeedback": "An outer pair of braces changes what must pass the membership test.",
+            "finalAnswer": "b, d, e, g · |V| = 4 · {{a}} ∈ U ∩ V · U − V = {{a}, {a,b}} · |P(U) ∩ P(V)| = 16"
+          }
+        }
+      ]
     }
   ],
   "readingMinutes": 74,
-  "practiceMinutes": 195,
-  "estimatedMinutes": 269,
+  "practiceMinutes": 215,
+  "estimatedMinutes": 289,
   "sourceRefs": [
     {
       "sourceFile": "Lecture_slides_week_1.pdf",

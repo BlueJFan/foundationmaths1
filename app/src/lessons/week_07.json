@@ -14487,6 +14487,390 @@
         "directed": false,
         "alt": "Vertices a, b, c, d, e. a and b , a and c , b and d , b and e "
       }
+    },
+    {
+      "id": "challenge-InsertTrace",
+      "conceptIds": [
+        "bst",
+        "order"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            150
+          ],
+          "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
+          "summaryNote": "A list can have a linear order without being sorted."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            151
+          ],
+          "slideTitle": "Example linear order: lexicographical order on words",
+          "summaryNote": "Compare words at the first difference or by proper prefix."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            152
+          ],
+          "slideTitle": "Binary search trees",
+          "summaryNote": "Check all left and right subtree keys against the pivot."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            162
+          ],
+          "slideTitle": "Tree traversal",
+          "summaryNote": "Apply the same visit rule recursively to every subtree."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            163
+          ],
+          "slideTitle": "Preorder traversal",
+          "summaryNote": "Visit the parent before its children."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            164
+          ],
+          "slideTitle": "Inorder traversal",
+          "summaryNote": "Visit the root immediately after the leftmost subtree."
+        }
+      ],
+      "givens": "Insert 42, 18, 65, 27, 54, 75, 11, 22, 33, 49, 58 into an empty binary search tree, in order. Then insert 25. Count one comparison per existing key visited during this last insertion.",
+      "parts": [
+        {
+          "id": "InsertTrace",
+          "prompt": "Choose the row giving the comparison count, the new parent, then the keys at visits 3, 6 and 9 in postorder of the updated tree. Start counting visits at 1.",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                150
+              ],
+              "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
+              "summaryNote": "A list can have a linear order without being sorted."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                151
+              ],
+              "slideTitle": "Example linear order: lexicographical order on words",
+              "summaryNote": "Compare words at the first difference or by proper prefix."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                152
+              ],
+              "slideTitle": "Binary search trees",
+              "summaryNote": "Check all left and right subtree keys against the pivot."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                162
+              ],
+              "slideTitle": "Tree traversal",
+              "summaryNote": "Apply the same visit rule recursively to every subtree."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                163
+              ],
+              "slideTitle": "Preorder traversal",
+              "summaryNote": "Visit the parent before its children."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                164
+              ],
+              "slideTitle": "Inorder traversal",
+              "summaryNote": "Visit the root immediately after the leftmost subtree."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "(5, 22, 22, 18, 54)",
+                "marks": -1,
+                "explanation": "Compare at 42, 18, 27, 22. The empty slot costs no comparison."
+              },
+              {
+                "id": "b",
+                "label": "(4, 27, 22, 18, 54)",
+                "marks": -1,
+                "explanation": "Continue one level farther. The first empty slot belongs to 22."
+              },
+              {
+                "id": "c",
+                "label": "(4, 22, 25, 18, 54)",
+                "marks": -1,
+                "explanation": "Visit 3 is 22. Finish each subtree in postorder."
+              },
+              {
+                "id": "d",
+                "label": "(4, 22, 22, 27, 54)",
+                "marks": -1,
+                "explanation": "Visit 6 is 18. Finish each subtree in postorder."
+              },
+              {
+                "id": "e",
+                "label": "(4, 22, 22, 18, 58)",
+                "marks": -1,
+                "explanation": "Visit 9 is 54. Finish each subtree in postorder."
+              },
+              {
+                "id": "f",
+                "label": "(4, 22, 22, 18, 54)",
+                "marks": 1,
+                "explanation": "All three visits match the updated tree. The new node is a child of 22."
+              },
+              {
+                "id": "g",
+                "label": "(3, 22, 22, 18, 54)",
+                "marks": -1,
+                "explanation": "Compare at 42, 18, 27, 22. The empty slot costs no comparison."
+              },
+              {
+                "id": "h",
+                "label": "(4, 22, 33, 49, 75)",
+                "marks": -1,
+                "explanation": "Visit 3 is 22. Finish each subtree in postorder."
+              }
+            ],
+            "accepted": [
+              "f"
+            ]
+          },
+          "hints": [
+            "Build the original tree first.",
+            "Record the keys compared on the last search.",
+            "Number every visit after inserting the extra key."
+          ],
+          "solution": {
+            "why": [
+              "Split around 42. Its left and right children are 18 and 65. Keep the insertion order inside each branch.",
+              "Follow 42, 18, 27, 22. Place 25 on the right of 22.",
+              "Visit each root after its subtrees. The sequence is 11, 25, 22, 33, 27, 18, 49, 58, 54, 75, 65, 42."
+            ],
+            "trapFeedback": "The root counts as a comparison. The new node counts only in the traversal.",
+            "finalAnswer": "f · (4, 22, 22, 18, 54)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-Traversal",
+      "conceptIds": [
+        "bst",
+        "order"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            150
+          ],
+          "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
+          "summaryNote": "A list can have a linear order without being sorted."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            151
+          ],
+          "slideTitle": "Example linear order: lexicographical order on words",
+          "summaryNote": "Compare words at the first difference or by proper prefix."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            152
+          ],
+          "slideTitle": "Binary search trees",
+          "summaryNote": "Check all left and right subtree keys against the pivot."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            162
+          ],
+          "slideTitle": "Tree traversal",
+          "summaryNote": "Apply the same visit rule recursively to every subtree."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            163
+          ],
+          "slideTitle": "Preorder traversal",
+          "summaryNote": "Visit the parent before its children."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_7.pdf",
+          "slideNumbers": [
+            164
+          ],
+          "slideTitle": "Inorder traversal",
+          "summaryNote": "Visit the root immediately after the leftmost subtree."
+        }
+      ],
+      "givens": "Insert 50, 30, 75, 20, 41, 67, 82, 38, 46, 64, 70, 39 into an empty binary search tree, in order. Then insert 68. Count one comparison per existing key visited during this last insertion.",
+      "parts": [
+        {
+          "id": "Traversal",
+          "prompt": "Choose the row giving the comparison count, the new parent, then the keys at visits 6, 9 and 11 in preorder of the updated tree. Start counting visits at 1.",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                150
+              ],
+              "slideTitle": "Binary search trees: a tool for sorting linearly ordered lists",
+              "summaryNote": "A list can have a linear order without being sorted."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                151
+              ],
+              "slideTitle": "Example linear order: lexicographical order on words",
+              "summaryNote": "Compare words at the first difference or by proper prefix."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                152
+              ],
+              "slideTitle": "Binary search trees",
+              "summaryNote": "Check all left and right subtree keys against the pivot."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                162
+              ],
+              "slideTitle": "Tree traversal",
+              "summaryNote": "Apply the same visit rule recursively to every subtree."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                163
+              ],
+              "slideTitle": "Preorder traversal",
+              "summaryNote": "Visit the parent before its children."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_7.pdf",
+              "slideNumbers": [
+                164
+              ],
+              "slideTitle": "Inorder traversal",
+              "summaryNote": "Visit the root immediately after the leftmost subtree."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "(4, 70, 39, 67, 70)",
+                "marks": 1,
+                "explanation": "All three visits match the updated tree. The new node is a child of 70."
+              },
+              {
+                "id": "b",
+                "label": "(4, 70, 38, 67, 70)",
+                "marks": -1,
+                "explanation": "Visit 6 is 39. Finish each subtree in preorder."
+              },
+              {
+                "id": "c",
+                "label": "(4, 70, 39, 64, 68)",
+                "marks": -1,
+                "explanation": "Visit 9 is 67. Finish each subtree in preorder."
+              },
+              {
+                "id": "d",
+                "label": "(4, 67, 39, 67, 70)",
+                "marks": -1,
+                "explanation": "Continue one level farther. The first empty slot belongs to 70."
+              },
+              {
+                "id": "e",
+                "label": "(5, 70, 39, 67, 70)",
+                "marks": -1,
+                "explanation": "Compare at 50, 75, 67, 70. The empty slot costs no comparison."
+              },
+              {
+                "id": "f",
+                "label": "(4, 70, 39, 67, 68)",
+                "marks": -1,
+                "explanation": "Visit 11 is 70. Finish each subtree in preorder."
+              },
+              {
+                "id": "g",
+                "label": "(3, 70, 39, 67, 70)",
+                "marks": -1,
+                "explanation": "Compare at 50, 75, 67, 70. The empty slot costs no comparison."
+              },
+              {
+                "id": "h",
+                "label": "(4, 70, 46, 67, 70)",
+                "marks": -1,
+                "explanation": "Visit 6 is 39. Finish each subtree in preorder."
+              }
+            ],
+            "accepted": [
+              "a"
+            ]
+          },
+          "hints": [
+            "Build the original tree first.",
+            "Record the keys compared on the last search.",
+            "Number every visit after inserting the extra key."
+          ],
+          "solution": {
+            "why": [
+              "Split around 50. Its left and right children are 30 and 75. Keep the insertion order inside each branch.",
+              "Follow 50, 75, 67, 70. Place 68 on the left of 70.",
+              "Visit each root before its subtrees. The sequence is 50, 30, 20, 41, 38, 39, 46, 75, 67, 64, 70, 68, 82."
+            ],
+            "trapFeedback": "The root counts as a comparison. The new node counts only in the traversal.",
+            "finalAnswer": "a · (4, 70, 39, 67, 70)"
+          }
+        }
+      ]
     }
   ],
   "concepts": [
@@ -15889,6 +16273,6 @@
     }
   ],
   "readingMinutes": 109,
-  "practiceMinutes": 363,
-  "estimatedMinutes": 472
+  "practiceMinutes": 385,
+  "estimatedMinutes": 494
 }

@@ -6622,6 +6622,250 @@
           }
         }
       ]
+    },
+    {
+      "id": "challenge-AccessCodes",
+      "conceptIds": [
+        "prod",
+        "sum",
+        "choose"
+      ],
+      "role": "practice",
+      "estimatedMinutes": 11,
+      "sourceRefs": [
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            69
+          ],
+          "slideTitle": "The product rule",
+          "summaryNote": "Multiply successive choice counts."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            70
+          ],
+          "slideTitle": "The product rule: another example",
+          "summaryNote": "Choose a target independently at each input."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            71
+          ],
+          "slideTitle": "Counting the subsets of a finite set",
+          "summaryNote": "Encode a subset with in/out choices."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            65
+          ],
+          "slideTitle": "Counting finite sets",
+          "summaryNote": "Cardinality counts distinct members."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            66
+          ],
+          "slideTitle": "The sum rule",
+          "summaryNote": "Add disjoint alternatives."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            67
+          ],
+          "slideTitle": "The inclusion-exclusion principle",
+          "summaryNote": "Subtract the intersection of two sets."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            78
+          ],
+          "slideTitle": "Order does not matter, repetition not allowed",
+          "summaryNote": "Divide out the ordering of a subset."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            79
+          ],
+          "slideTitle": "Properties of the ‘choose numbers’",
+          "summaryNote": "Choosing and omitting give complementary counts."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_4.pdf",
+          "slideNumbers": [
+            80
+          ],
+          "slideTitle": "Pascal’s identity",
+          "summaryNote": "Split subsets by inclusion of a fixed member."
+        }
+      ],
+      "givens": "A seven-letter code uses only x, y and z. It contains exactly two x’s, never adjacent. Both y and z must appear.",
+      "parts": [
+        {
+          "id": "AccessCodes",
+          "prompt": "Which counts of valid codes or intermediate choices are correct?",
+          "estimatedMinutes": 11,
+          "sourceRefs": [
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                69
+              ],
+              "slideTitle": "The product rule",
+              "summaryNote": "Multiply successive choice counts."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                70
+              ],
+              "slideTitle": "The product rule: another example",
+              "summaryNote": "Choose a target independently at each input."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                71
+              ],
+              "slideTitle": "Counting the subsets of a finite set",
+              "summaryNote": "Encode a subset with in/out choices."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                65
+              ],
+              "slideTitle": "Counting finite sets",
+              "summaryNote": "Cardinality counts distinct members."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                66
+              ],
+              "slideTitle": "The sum rule",
+              "summaryNote": "Add disjoint alternatives."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                67
+              ],
+              "slideTitle": "The inclusion-exclusion principle",
+              "summaryNote": "Subtract the intersection of two sets."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                78
+              ],
+              "slideTitle": "Order does not matter, repetition not allowed",
+              "summaryNote": "Divide out the ordering of a subset."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                79
+              ],
+              "slideTitle": "Properties of the ‘choose numbers’",
+              "summaryNote": "Choosing and omitting give complementary counts."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_4.pdf",
+              "slideNumbers": [
+                80
+              ],
+              "slideTitle": "Pascal’s identity",
+              "summaryNote": "Split subsets by inclusion of a fixed member."
+            }
+          ],
+          "origin": "generated",
+          "originLabel": "AI-Generated Extra",
+          "scope": "unmarked",
+          "mockEligible": true,
+          "difficulty": "Exam-Level",
+          "response": {
+            "kind": "recall",
+            "choices": [
+              {
+                "id": "a",
+                "label": "There are 15 possible pairs of x positions.",
+                "marks": 1,
+                "explanation": "Remove the six adjacent pairs from the 21 possible pairs."
+              },
+              {
+                "id": "b",
+                "label": "There are 480 valid codes.",
+                "marks": -1,
+                "explanation": "This keeps both constant fillings of the remaining five places."
+              },
+              {
+                "id": "c",
+                "label": "Exactly 150 valid codes start with x.",
+                "marks": 1,
+                "explanation": "With x first, the second x has five possible slots. Each allows 30 fillings."
+              },
+              {
+                "id": "d",
+                "label": "Exactly 30 valid codes start and end with x.",
+                "marks": 1,
+                "explanation": "Fixing both ends leaves five binary choices with two constant strings forbidden."
+              },
+              {
+                "id": "e",
+                "label": "There are 630 valid codes.",
+                "marks": -1,
+                "explanation": "This still counts adjacent x positions. Six such pairs must be removed."
+              },
+              {
+                "id": "f",
+                "label": "Exactly 90 valid codes have the x’s two positions apart.",
+                "marks": -1,
+                "explanation": "There are five such pairs, from (1,3) to (5,7), so 150 codes qualify."
+              },
+              {
+                "id": "g",
+                "label": "Exactly 150 valid codes use y once.",
+                "marks": -1,
+                "explanation": "One y can occupy five places per pair. That gives 75, not the combined count for either minority letter."
+              },
+              {
+                "id": "h",
+                "label": "There are 450 valid codes.",
+                "marks": 1,
+                "explanation": "Fifteen choices of positions times thirty valid fillings gives 450."
+              }
+            ],
+            "accepted": [
+              "a",
+              "c",
+              "d",
+              "h"
+            ]
+          },
+          "hints": [
+            "Count position pairs before assigning letters.",
+            "Subtract adjacent pairs once.",
+            "Count constant fillings separately."
+          ],
+          "solution": {
+            "why": [
+              "Choose two of seven places. Remove the six adjacent pairs to leave fifteen.",
+              "Of the 32 binary fillings, discard all y and all z. This leaves thirty per pair.",
+              "For a fixed initial x the second x can appear in positions 3 through 7. For a single y choose one of five free positions."
+            ],
+            "trapFeedback": "A fixed pair of x positions still needs both other letters.",
+            "finalAnswer": "a, c, d, h · There are 15 possible pairs of x positions. · Exactly 150 valid codes start with x. · Exactly 30 valid codes start and end with x. · There are 450 valid codes."
+          }
+        }
+      ]
     }
   ],
   "concepts": [
@@ -7587,6 +7831,6 @@
     }
   ],
   "readingMinutes": 66,
-  "practiceMinutes": 227,
-  "estimatedMinutes": 293
+  "practiceMinutes": 238,
+  "estimatedMinutes": 304
 }

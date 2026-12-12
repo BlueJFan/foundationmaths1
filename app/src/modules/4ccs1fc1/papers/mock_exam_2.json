@@ -1,16 +1,16 @@
 {
   "title": "Full-Module Mock Exam 2",
   "ids": [
-    "week_08/P8.2(a)",
-    "week_06/T6.2b-components",
-    "week_10/T10.4(a)",
-    "week_05/P5.1",
-    "week_11/S11-Q6a-1101",
-    "week_01/T1.2c",
-    "week_09/T9.5(a)",
-    "week_02/T2.3c",
-    "week_07/T7.2(b)",
-    "week_04/P4.1a"
+    "week_01/NestedSets",
+    "week_02/OrderAudit",
+    "week_04/AccessCodes",
+    "week_05/TestRates",
+    "week_06/T6.5",
+    "week_07/Traversal",
+    "week_08/MachineRepair",
+    "week_09/P9.2(b)",
+    "week_10/BinaryBlocks",
+    "week_11/M11-2-Q9"
   ],
   "seed": 202
 }

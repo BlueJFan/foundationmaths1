@@ -25,3 +25,7 @@ The source reviews recursive sets, power sets and Cartesian products, relation p
 - Q10: the five outcomes in B and the single outcome in A intersecting B give P(B)=5/36, P(A intersect B)=1/36, and P(A|B)=1/5. The events are dependent; the printed solution is correct.
 
 The Q8 solution has a duplicated "no not use" phrase in its prose. This is an editorial typo and does not affect the verified count.
+
+## Astra release check
+
+Reread the Markdown and inspected all eight page images. Run `scripts/verify_reading_week.py` for the independent reconstruction. Q5 has a minor slip in the prose about the even input case. The displayed rule and the calculation correctly subtract one. No additional exam topic was missing. The new PivotTrace, ReverseMap, AccessCodes and FilterRates exercises apply the methods from questions 4, 5, 8 and 9 to different data. In particular FilterRates states its own incoming prior.

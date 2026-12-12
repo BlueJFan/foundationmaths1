@@ -34,15 +34,15 @@
     "Tutorial_exercises_10.pdf"
   ],
   "officialQuestionParts": 23,
-  "generatedPracticeQuestions": 24,
+  "generatedPracticeQuestions": 26,
   "workedExamples": 2,
   "readingMinutes": 66,
-  "practiceMinutes": 321,
-  "totalMinutes": 387,
+  "practiceMinutes": 343,
+  "totalMinutes": 409,
   "multiselect": {
     "official": 12,
-    "generated": 11,
-    "wholeBank": 23
+    "generated": 12,
+    "wholeBank": 24
   },
   "sourceDiscrepancy": "The tutorial PDF visibly prints square and diamond symbols in T10.2/T10.5; OCR Markdown maps these glyphs to 2/3. The figures were used to settle the alphabet. T10.4(a) was read from its rendered original page as a*aabb*. No remaining source uncertainty.",
   "lesson": "app/src/lessons/week_10.json"
