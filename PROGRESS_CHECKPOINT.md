@@ -10,11 +10,12 @@ Week 01 was already compiled. Its workspace snapshot is listed below. Original c
 | week_04 | f2570220a51608930f4850b1d8559597fd42094d | 26 | 22 | 24 / 49 |
 | week_05 | e982319d33005cf1face44157d8a2ef96982f359 | 36 | 22 | 28 / 59 |
 | week_06 | 3f679d3c16aef8daac3e92200dcff016ac1274a2 | 23 | 22 | 24 / 48 |
+| week_07 | 7d5a965ac9aed1fe4c73bc251292bd0cbf8b2984 | 42 | 22 | 30 / 64 |
 
-Remaining in this request — none
-Later syllabus weeks outside this request — week_07 through week_11.
+Remaining in this request — week_08
+Later syllabus weeks outside this request — week_09 through week_11.
 
-NEXT_WEEK_TO_RUN: week_07
+NEXT_WEEK_TO_RUN: week_08
 
 Source coverage and discrepancies are in audits/week_NN.md for the newly compiled weeks. Week 02 corrects the sign in Tutorial 2.7 case 4. Build, lint, automated tests and Chromium checks in development and production passed at each new checkpoint. The bundle size advisory is non-fatal.
 
@@ -57,3 +58,9 @@ The public copies are tracked. The exports directories are local copies. Named m
 - [exports/4ccs1fc1/week_06/week_06_Mock_Exam.pdf](exports/4ccs1fc1/week_06/week_06_Mock_Exam.pdf) · [app/public/downloads/4ccs1fc1/week_06/week_06_Mock_Exam.pdf](app/public/downloads/4ccs1fc1/week_06/week_06_Mock_Exam.pdf) · [exports/week_06/week_06_Mock_Exam.pdf](exports/week_06/week_06_Mock_Exam.pdf)
 - [exports/4ccs1fc1/week_06/week_06_Offline_Pack.zip](exports/4ccs1fc1/week_06/week_06_Offline_Pack.zip) · [app/public/downloads/4ccs1fc1/week_06/week_06_Offline_Pack.zip](app/public/downloads/4ccs1fc1/week_06/week_06_Offline_Pack.zip) · [exports/week_06/week_06_Offline_Pack.zip](exports/week_06/week_06_Offline_Pack.zip)
 - [exports/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf](exports/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf) · [app/public/downloads/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf](app/public/downloads/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf) · [exports/week_06/week_06_Practice_Workbook.pdf](exports/week_06/week_06_Practice_Workbook.pdf)
+
+### week_07
+- [exports/4ccs1fc1/week_07/week_07_Guided_Notes.pdf](exports/4ccs1fc1/week_07/week_07_Guided_Notes.pdf) · [app/public/downloads/4ccs1fc1/week_07/week_07_Guided_Notes.pdf](app/public/downloads/4ccs1fc1/week_07/week_07_Guided_Notes.pdf) · [exports/week_07/week_07_Guided_Notes.pdf](exports/week_07/week_07_Guided_Notes.pdf)
+- [exports/4ccs1fc1/week_07/week_07_Mock_Exam.pdf](exports/4ccs1fc1/week_07/week_07_Mock_Exam.pdf) · [app/public/downloads/4ccs1fc1/week_07/week_07_Mock_Exam.pdf](app/public/downloads/4ccs1fc1/week_07/week_07_Mock_Exam.pdf) · [exports/week_07/week_07_Mock_Exam.pdf](exports/week_07/week_07_Mock_Exam.pdf)
+- [exports/4ccs1fc1/week_07/week_07_Offline_Pack.zip](exports/4ccs1fc1/week_07/week_07_Offline_Pack.zip) · [app/public/downloads/4ccs1fc1/week_07/week_07_Offline_Pack.zip](app/public/downloads/4ccs1fc1/week_07/week_07_Offline_Pack.zip) · [exports/week_07/week_07_Offline_Pack.zip](exports/week_07/week_07_Offline_Pack.zip)
+- [exports/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf](exports/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf) · [app/public/downloads/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf](app/public/downloads/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf) · [exports/week_07/week_07_Practice_Workbook.pdf](exports/week_07/week_07_Practice_Workbook.pdf)
