@@ -1,0 +1,1481 @@
+GPT-6.3 ASTRA (HIGH): 4CCS1FC1 accuracy, readability, and design remediation
+Run fully autonomously from start to finish. Do not ask clarifying questions or pause for confirmation. Begin by reading audits/ASTRA_HANDOFF_INVENTORY.md completely. It is the evidence dossier for this work and contains exact row-level source references, option-feedback quotations, readability quotes, screenshots, PDF page captures, export sizes, and test snapshots. Treat heuristic flags as candidates until checked against original course evidence and independent mathematics; fix every confirmed problem and keep a record of each disposition.
+This is the authorized remediation phase after Milestones 1-3. You may edit verified lesson content, answer keys, mock manifests, PDF generators/exports, and app design as needed. Preserve all existing valid material and the full module architecture. Do not silently drop a course part to make a check pass.
+BASELINE CHECKPOINTS
+Milestone 1: 097d05eb46966c5cc9fc6c9d096c976306c22770
+Milestone 2: 2e05b6c26caa4a382a61ea09625f31e241d410f3
+Milestone 3: da293e5e2fb57ba2523576d53ba7d8a5cdf43f45.
+Milestone 4 handoff baseline: this dossier, prompt, and audit suite are checkpointed together in the current Git HEAD.
+PRESERVATION INVARIANTS
+- Keep the multi-module 4CCS1FC1 registry and module-scoped progress, sessions, paper manifests, backups, and download URLs.
+- Retain Milestone 1: MCQ option cross-out (including selection clearing), per-question Pointer Events Scratchpad with pressure/highlighter/eraser/undo/clear/background/palm rejection, persistent flags, confidence, lucky-guess scheduling, high-priority misconception tagging, and backward-compatible backup import/export.
+- Retain Milestone 2: Ctrl+K / Cmd+K search across all 11 weeks, keyboard navigation, custom sprint pools/timers/results, Mistake Bank and drill launch, all-weeks Cheat Sheet and print view, readiness/weakness analytics, and both copyable AI prompt tools.
+- Retain Milestone 3: exact visible branding ?4CCS1FC1 Foundations of Computing 1 revision?, module switcher, static-path lazy lesson chunks, loading states, production-only offline PWA caching with downloads excluded from forced precache, offline indicator, Zen mode, guarded keyboard shortcuts and modal, full Vitest suite.
+- Keep the prominent top-of-week Offline Version Download bar; keep downloads unavailable during a closed-book live attempt.
+- Keep the prominent 32px Backup Progress icon and backup/restore modal. Legacy backup JSON must still import safely without losing progress.
+- Keep current exam rules, official source coverage, course notation, course-wide slide titles/numbers, stable question IDs, scope tags, read-only diagrams, MCQ format, scoring, explanations, hints, and mock eligibility.
+PRIORITY 1 - WEEKS 9-11: VERIFIED CONTENT AND VISUAL SOURCE AUDIT
+Week 9-11 baseline inventory: 19 extracted Markdown files and 84 rendered PNG pages. Manifest coverage is complete for all 84 pages. The complete per-file source paths are listed below; visually inspect every item, including correction/solution pages, at readable scale. Resolve diagram edges, arrows, loops, state labels, table axes, initial/final states, transitions, and all values from the page images. Do not infer diagrams or tables from OCR alone.
+week_09: 8 Markdown files; 31 PNG pages
+Markdown:
+- extracted/week_09/Keywords_week_9.md
+- extracted/week_09/Lecture_slides_week_9.md
+- extracted/week_09/Practice_work_9.md
+- extracted/week_09/Small_group_tutorial_exercises_week_9.md
+- extracted/week_09/Solutions_to_practice_work_9.md
+- extracted/week_09/Solutions_to_small_group_tutorial_exercises_week_9.md
+- extracted/week_09/Solutions_to_tutorial_exercises_9.md
+- extracted/week_09/Tutorial_exercises_9.md
+PNG pages:
+- extracted/week_09/pages/Lecture_slides_week_9/page_03.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_04.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_05.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_08.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_10.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_11.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_12.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_13.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_14.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_16.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_18.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_19.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_21.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_22.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_23.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_24.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_25.png
+- extracted/week_09/pages/Lecture_slides_week_9/page_26.png
+- extracted/week_09/pages/Practice_work_9/page_01.png
+- extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_01.png
+- extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_02.png
+- extracted/week_09/pages/Solutions_to_practice_work_9/page_01.png
+- extracted/week_09/pages/Solutions_to_small_group_tutorial_exercises_week_9/page_01.png
+- extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_01.png
+- extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_02.png
+- extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_03.png
+- extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_04.png
+- extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_05.png
+- extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_06.png
+- extracted/week_09/pages/Tutorial_exercises_9/page_01.png
+- extracted/week_09/pages/Tutorial_exercises_9/page_02.png
+week_10: 6 Markdown files; 22 PNG pages
+Markdown:
+- extracted/week_10/Keywords_week_10.md
+- extracted/week_10/Lecture_slides_week_10.md
+- extracted/week_10/Practice_work_10.md
+- extracted/week_10/Solutions_to_practice_work_10.md
+- extracted/week_10/Solutions_to_tutorial_exercises_10.md
+- extracted/week_10/Tutorial_exercises_10.md
+PNG pages:
+- extracted/week_10/pages/Lecture_slides_week_10/page_06.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_07.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_08.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_09.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_11.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_14.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_15.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_16.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_17.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_18.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_19.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_20.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_21.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_22.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_23.png
+- extracted/week_10/pages/Lecture_slides_week_10/page_24.png
+- extracted/week_10/pages/Practice_work_10/page_01.png
+- extracted/week_10/pages/Solutions_to_practice_work_10/page_01.png
+- extracted/week_10/pages/Solutions_to_tutorial_exercises_10/page_01.png
+- extracted/week_10/pages/Solutions_to_tutorial_exercises_10/page_02.png
+- extracted/week_10/pages/Tutorial_exercises_10/page_01.png
+- extracted/week_10/pages/Tutorial_exercises_10/page_02.png
+week_11: 5 Markdown files; 31 PNG pages
+Markdown:
+- extracted/week_11/4CCS1FC1_mock_quiz_1_solutions.md
+- extracted/week_11/4CCS1FC1_mock_quiz_2_solutions.md
+- extracted/week_11/Revision_and_2027_January_exam_paper_info.md
+- extracted/week_11/Small_group_tutorial_exercies_week_11.md
+- extracted/week_11/Week_11_14-18_Dec_SGTs_-_info_and_links.md
+PNG pages:
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_01.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_02.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_03.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_04.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_05.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_06.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_07.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_08.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_09.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_10.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_11.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_12.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_01.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_02.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_03.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_04.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_05.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_06.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_07.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_08.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_09.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_10.png
+- extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_11.png
+- extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_01.png
+- extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_02.png
+- extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_03.png
+- extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_04.png
+- extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_05.png
+- extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_01.png
+- extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_02.png
+- extracted/week_11/pages/Week 11 (14-18 Dec) SGTs - info and links/page_01.png
+Compiled W9-W11 counts (official columns are Practice Work / Tutorial Exercise / Small Group Tutorial):
+week_09: concepts 5; worked 2; practice 72; official 3/18/27; AI-generated 24; Warmup/Exam-Level/Tricky 15/46/11; options 5-20; multi-select 33 (45.8%).
+week_10: concepts 6; worked 2; practice 47; official 3/20/0; AI-generated 24; Warmup/Exam-Level/Tricky 12/28/7; options 5-5; multi-select 23 (48.9%).
+week_11: concepts 10; worked 2; practice 59; official 0/0/15; AI-generated 24; Warmup/Exam-Level/Tricky 8/43/8; options 5-7; multi-select 28 (47.5%).
+Verifier review - literal ID absence is a lead, not proof of missing verification. Read each script and prove its assertions independently cover every canonical part, including dynamically generated cases. Rewrite weak checks as reproducible enumerations/simulations where needed; never replace an independent verifier with an answer-copy comparison.
+week_09: scripts/verify_week_09.py; 1909 lines; 72/72 practice IDs occur literally; 0 literal-ID omissions.
+  Hard-coded answer-map cues: expected={v:(bst_parent[v],bst_side[v]) for v in bst_order[1:]}
+week_10: scripts/verify_week_10.py; 1500 lines; 20/47 practice IDs occur literally; 27 literal-ID omissions.
+  Inspect these exact IDs and demonstrate dynamic coverage or add explicit assertions: T10.7(a), T10.7(b), T10.7(c), G10-01, G10-02, G10-03, G10-04, G10-05, G10-06, G10-07, G10-08, G10-09, G10-10, G10-11, G10-12, G10-13, G10-14, G10-15, G10-16, G10-17, G10-18, G10-19, G10-20, G10-21, G10-22, G10-23, G10-24
+  Hard-coded answer-map cues: EXPECTED_FILES = {; expected_pngs = {Path(p) for entry in entries for p in entry["visual_pages"]}; answers = {}
+week_11: scripts/verify_week_11.py; 2293 lines; 35/59 practice IDs occur literally; 24 literal-ID omissions.
+  Inspect these exact IDs and demonstrate dynamic coverage or add explicit assertions: W11-AI-01, W11-AI-02, W11-AI-03, W11-AI-04, W11-AI-05, W11-AI-06, W11-AI-07, W11-AI-08, W11-AI-09, W11-AI-10, W11-AI-11, W11-AI-12, W11-AI-13, W11-AI-14, W11-AI-15, W11-AI-16, W11-AI-17, W11-AI-18, W11-AI-19, W11-AI-20, W11-AI-21, W11-AI-22, W11-AI-23, W11-AI-24
+  Hard-coded answer-map cues: expected = {; expected_pngs = {Path(name) for e in entries for name in e["visual_pages"]}; trace_answers={; multiselect_expected={2,3,4,8,10,11,14,16,18,20,22,24}
+Generated clone candidates (check givens and actual task intent; preserve genuinely distinct cases):
+W2 X07-X12: all 15 pairwise similarities are 1.000. W3 X01-X06: all 15 pairwise similarities are 1.000. W7 X02/X03: 0.909. W8 X13/X14: 0.883. W10 G10-01/G10-16: 0.906; G10-17/G10-24: 0.884. Total: 34 pairs.
+Local original-source constraint: raw_pdfs/ contains 0 PDFs. The manifest points to external source_path locations. Use the extracted Markdown and the complete page PNG inventory above for verification; do not claim original PDF verification when unavailable. The handoff inventory contains 22 temporary source contact sheets that were visually inspected and are removed after M4.
+PRIORITY 2 - FULL-MODULE ACCURACY, SCOPE, CITATIONS, CONSISTENCY, AND PARITY
+Run through every exact candidate row in Sections C1-C5 of the dossier. Nothing in the automated flags alone is a confirmed math error. Compare official questions and Solutions pages with canonical givens, answer IDs, every distractor, signs/weights, option explanations, final answers, Why steps, trap feedback, and PDFs. Independently derive every disputed result.
+Answer/feedback candidates: 592 rows total, comprising 538 short-feedback candidates across 210 parts and 54 duplicate-option-text candidates across 54 parts. The full option letters and quoted feedback / duplicate labels are in C1; verify each row and repair weak feedback or true duplicate choices without making distractors implausible.
+SHORT OPTION FEEDBACK candidate part IDs:
+week_01/N03, week_01/N04, week_01/N08, week_01/N10, week_01/N13, week_01/N14, week_01/N17, week_01/N19, week_01/P1.1a, week_01/T1.1b, week_01/T1.1d, week_01/T1.3a, week_01/T1.3b, week_01/T1.4a, week_01/T1.4b, week_01/T1.6a, week_01/T1.6c, week_01/T1.8, week_01/W2, week_02/E2.1, week_02/P2.1, week_02/P2.2-pairs, week_02/T2.1a, week_02/T2.1b, week_02/T2.1c, week_02/T2.2a, week_02/T2.2b, week_02/T2.2c, week_02/T2.3a, week_02/T2.3b, week_02/T2.3c, week_02/T2.4, week_02/T2.5, week_02/T2.7, week_02/T2.9a, week_02/W2, week_02/X01, week_02/X02, week_02/X03, week_02/X04, week_02/X05, week_02/X07, week_02/X08, week_02/X09, week_02/X10, week_02/X11, week_02/X12, week_02/X13, week_02/X14, week_02/X15, week_02/X18, week_02/X19, week_02/X20, week_02/X21, week_02/X22, week_03/E3, week_03/S1a, week_03/S1b, week_03/S1c, week_03/S2a, week_03/S2b, week_03/S3c, week_03/S4a, week_03/S4b, week_03/S4c, week_03/S4d, week_03/S4e, week_03/S5-0, week_03/S5-1, week_03/S5-2, week_03/S5-3, week_03/S5-4, week_03/S6, week_03/S7, week_03/T3.1a, week_03/T3.1b, week_03/T3.1c, week_03/T3.3a, week_03/T3.3b, week_03/T3.4a, week_03/T3.4b, week_03/T3.4c, week_03/T3.4d, week_03/T3.6a, week_03/T3.6b, week_03/T3.7, week_03/T3.8, week_03/W3, week_03/X01, week_03/X02, week_03/X03, week_03/X04, week_03/X05, week_03/X06, week_03/X07, week_03/X08, week_03/X09, week_03/X10, week_03/X11, week_03/X12, week_03/X13, week_03/X14, week_03/X15, week_03/X16, week_03/X17, week_03/X18, week_03/X19, week_03/X20, week_03/X21, week_03/X22, week_04/T4.2a, week_04/T4.3, week_04/T4.4, week_04/T4.9b, week_04/X01, week_04/X06, week_04/X18, week_05/P5.2, week_05/S1a, week_05/S1b, week_05/S2a, week_05/S2b, week_05/S2c, week_05/S2d, week_05/S3, week_05/T5.1, week_05/T5.3a, week_05/T5.5, week_05/T5.6a, week_05/T5.6b, week_05/T5.6c, week_05/X01, week_05/X03, week_05/X04, week_05/X07, week_05/X11, week_05/X16, week_05/X17, week_05/X21, week_05/X22, week_06/E6.2, week_06/P6.1a, week_06/P6.1b, week_06/P6.1c, week_06/T6.10, week_06/T6.2a-components, week_06/T6.2a-cycle, week_06/T6.2b-components, week_06/T6.2b-cycle, week_06/T6.3-simple, week_06/T6.4, week_06/T6.6, week_06/T6.7, week_06/T6.8, week_06/W6, week_06/X01, week_06/X02, week_06/X03, week_06/X04, week_06/X05, week_06/X07, week_06/X08, week_06/X09, week_06/X10, week_06/X11, week_06/X12, week_06/X13, week_06/X14, week_06/X15, week_06/X17, week_06/X18, week_06/X19, week_06/X20, week_06/X21, week_06/X22, week_07/S5-H, week_07/S5-all, week_07/X19, week_07/X20, week_08/P8.1-accept, week_08/P8.1-only, week_08/T8.2, week_08/T8.4(c), week_08/T8.5, week_08/T8.7(a), week_08/T8.7(e), week_08/X04, week_08/X08, week_08/X19, week_09/S9.1(a), week_09/S9.1(e), week_09/S9.1(f), week_09/T9.3(a), week_09/T9.7, week_09/W1, week_09/W2, week_09/X01, week_09/X08, week_09/X10, week_09/X12, week_09/X13, week_09/X15, week_09/X16, week_09/X20, week_09/X21, week_09/X22, week_09/X23, week_11/M11-1-Q5, week_11/M11-2-Q3, week_11/S11-Q5
+DUPLICATE OPTION TEXT candidate part IDs:
+week_01/N02, week_01/N05, week_01/N10, week_01/N13, week_01/N17, week_01/N19, week_01/N20, week_01/P1.1c, week_01/T1.1a, week_01/T1.1b, week_01/T1.3a, week_01/T1.3b, week_01/T1.6a, week_01/T1.6b, week_01/X08, week_03/S2a, week_03/S3a, week_03/S3b, week_03/S3c, week_03/T3.5a, week_03/T3.5b, week_03/T3.5c, week_03/T3.5d, week_03/T3.6b, week_03/T3.8, week_03/X07, week_03/X08, week_03/X09, week_03/X10, week_03/X13, week_03/X16, week_03/X18, week_03/X19, week_06/T6.4, week_07/T7.6, week_07/X16, week_10/G10-01, week_10/G10-02, week_10/G10-05, week_10/G10-07, week_10/G10-11, week_10/G10-13, week_10/G10-15, week_10/G10-17, week_10/G10-21, week_10/T10.5(e), week_10/T10.8(b), week_11/M11-1-Q1, week_11/S11-Q3, week_11/S11-Q6b, week_11/S11-Q8, week_11/W11-AI-02, week_11/W11-AI-10, week_11/W11-W2
+Source-reference candidates: 2341 rows (697 incomplete reference rows; 1644 cited slide numbers beyond local extracted page counts), plus 2498 sourceRef rows whose named original PDF is unavailable locally. The exact row-level IDs, source filenames, cited slide numbers, and local page counts are in Section C3; process every row. A larger slide number can be a valid course-wide slide number, so verify the actual title/slide from the extracted lecture Markdown/page images before editing.
+Exact original PDF filenames referenced (row counts; these files are not present under raw_pdfs/):
+4CCS1FC1_mock_quiz_1_solutions.pdf (10 ref rows; 10 distinct parts): week_11/M11-1-Q1, week_11/M11-1-Q10, week_11/M11-1-Q2, week_11/M11-1-Q3, week_11/M11-1-Q4, week_11/M11-1-Q5, week_11/M11-1-Q6, week_11/M11-1-Q7, week_11/M11-1-Q8, week_11/M11-1-Q9
+4CCS1FC1_mock_quiz_2_solutions.pdf (10 ref rows; 10 distinct parts): week_11/M11-2-Q1, week_11/M11-2-Q10, week_11/M11-2-Q2, week_11/M11-2-Q3, week_11/M11-2-Q4, week_11/M11-2-Q5, week_11/M11-2-Q6, week_11/M11-2-Q7, week_11/M11-2-Q8, week_11/M11-2-Q9
+Lecture_slides_5.pdf (143 ref rows; 64 distinct parts): week_05/E5, week_05/P5.1, week_05/P5.2, week_05/T5.1, week_05/T5.2a, week_05/T5.2b, week_05/T5.2c, week_05/T5.2d, week_05/T5.2e, week_05/T5.3a, week_05/T5.3b, week_05/T5.4, week_05/T5.5, week_05/T5.6a, week_05/T5.6b, week_05/T5.6c, week_05/T5.7a, week_05/T5.7b, week_05/T5.8a, week_05/T5.8b, week_05/T5.8c, week_05/T5.8d, week_05/W5, week_05/X01, week_05/X02, week_05/X03, week_05/X04, week_05/X05, week_05/X06, week_05/X07, week_05/X08, week_05/X09, week_05/X10, week_05/X11, week_05/X12, week_05/X13, week_05/X14, week_05/X15, week_05/X16, week_05/X17, week_05/X18, week_05/X19, week_05/X20, week_05/X21, week_05/X22, week_05/concept:bayes, week_05/concept:cond, week_05/concept:dist, week_05/concept:doors, week_05/concept:event, week_05/concept:ind, week_05/concept:spam, week_05/concept:union, week_07/S1, week_07/S2(a), week_07/S2(b), week_07/S3, week_07/concept:ind, week_11/M11-1-Q5, week_11/M11-2-Q5, week_11/W11-AI-09, week_11/W11-AI-10, week_11/W11-AI-24, week_11/concept:r5
+Lecture_slides_week_1.pdf (134 ref rows; 68 distinct parts): week_01/N01, week_01/N02, week_01/N03, week_01/N04, week_01/N05, week_01/N06, week_01/N07, week_01/N08, week_01/N09, week_01/N10, week_01/N11, week_01/N12, week_01/N13, week_01/N14, week_01/N15, week_01/N16, week_01/N17, week_01/N18, week_01/N19, week_01/N20, week_01/P1.1a, week_01/P1.1b, week_01/P1.1c, week_01/P1.2, week_01/T1.1a, week_01/T1.1b, week_01/T1.1c, week_01/T1.1d, week_01/T1.2a, week_01/T1.2b, week_01/T1.2c, week_01/T1.3a, week_01/T1.3b, week_01/T1.4a, week_01/T1.4b, week_01/T1.5, week_01/T1.6a, week_01/T1.6b, week_01/T1.6c, week_01/T1.7, week_01/T1.8, week_01/T1.8-explain, week_01/W1, week_01/W2, week_01/X08, week_01/concept:builder, week_01/concept:combine, week_01/concept:listing, week_01/concept:numbers, week_01/concept:power, week_01/concept:recursion, week_01/concept:remove, week_01/concept:russell, week_01/concept:subset, week_03/S1a, week_03/S1b, week_03/S1c, week_03/S2a, week_03/S2b, week_03/S3a, week_03/S3b, week_03/S3c, week_03/concept:sets, week_11/M11-1-Q1, week_11/M11-2-Q1, week_11/W11-AI-01, week_11/W11-AI-02, week_11/concept:r1
+Lecture_slides_week_10.pdf (242 ref rows; 69 distinct parts): week_10/G10-01, week_10/G10-02, week_10/G10-03, week_10/G10-04, week_10/G10-05, week_10/G10-06, week_10/G10-07, week_10/G10-08, week_10/G10-09, week_10/G10-10, week_10/G10-11, week_10/G10-12, week_10/G10-13, week_10/G10-14, week_10/G10-15, week_10/G10-16, week_10/G10-17, week_10/G10-18, week_10/G10-19, week_10/G10-20, week_10/G10-21, week_10/G10-22, week_10/G10-23, week_10/G10-24, week_10/P10.1(a), week_10/P10.1(b), week_10/P10.2, week_10/T10.1, week_10/T10.2, week_10/T10.3(a), week_10/T10.3(b), week_10/T10.4(a), week_10/T10.4(b), week_10/T10.4(c), week_10/T10.5(a), week_10/T10.5(b), week_10/T10.5(c), week_10/T10.5(d), week_10/T10.5(e), week_10/T10.6, week_10/T10.7(a), week_10/T10.7(b), week_10/T10.7(c), week_10/T10.8(a), week_10/T10.8(b), week_10/T10.8(c), week_10/T10.9, week_10/W10-R1, week_10/W10-T1, week_10/concept:design, week_10/concept:meaning, week_10/concept:not-exam-scope, week_10/concept:regular, week_10/concept:syntax, week_10/concept:thompson, week_11/M11-1-Q8, week_11/M11-2-Q10, week_11/M11-2-Q7, week_11/M11-2-Q8, week_11/S11-Q2b, week_11/S11-Q5, week_11/S11-Q6b, week_11/S11-Q7, week_11/S11-Q8, week_11/W11-AI-20, week_11/W11-AI-21, week_11/W11-AI-22, week_11/W11-W2, week_11/concept:r10
+Lecture_slides_week_2.pdf (196 ref rows; 79 distinct parts): week_02/E2.1, week_02/P2.1, week_02/P2.2-covers, week_02/P2.2-pairs, week_02/T2.1a, week_02/T2.1b, week_02/T2.1c, week_02/T2.2a, week_02/T2.2b, week_02/T2.2c, week_02/T2.3a, week_02/T2.3b, week_02/T2.3c, week_02/T2.4, week_02/T2.5, week_02/T2.6-0, week_02/T2.6-1, week_02/T2.6-2, week_02/T2.6-3, week_02/T2.7, week_02/T2.8, week_02/T2.9a, week_02/T2.9b, week_02/W2, week_02/X01, week_02/X02, week_02/X03, week_02/X04, week_02/X05, week_02/X06, week_02/X07, week_02/X08, week_02/X09, week_02/X10, week_02/X11, week_02/X12, week_02/X13, week_02/X14, week_02/X15, week_02/X16, week_02/X17, week_02/X18, week_02/X19, week_02/X20, week_02/X21, week_02/X22, week_02/concept:eq, week_02/concept:lin, week_02/concept:mat, week_02/concept:ord, week_02/concept:pair, week_02/concept:prop, week_02/concept:rel, week_02/concept:war, week_03/S4a, week_03/S4b, week_03/S4c, week_03/S4d, week_03/S4e, week_03/S5-0, week_03/S5-1, week_03/S5-2, week_03/S5-3, week_03/S5-4, week_03/S6, week_03/S7, week_03/concept:order, week_03/concept:war, week_11/M11-1-Q1, week_11/M11-1-Q2, week_11/M11-2-Q1, week_11/M11-2-Q2, week_11/M11-2-Q4, week_11/W11-AI-01, week_11/W11-AI-02, week_11/W11-AI-03, week_11/W11-AI-04, week_11/concept:r1, week_11/concept:r2
+Lecture_slides_week_3.pdf (136 ref rows; 73 distinct parts): week_03/E3, week_03/P3.1a, week_03/P3.1b, week_03/P3.1c, week_03/P3.2a, week_03/P3.2b, week_03/P3.2c, week_03/P3.2d, week_03/T3.1a, week_03/T3.1b, week_03/T3.1c, week_03/T3.2, week_03/T3.3a, week_03/T3.3b, week_03/T3.4a, week_03/T3.4b, week_03/T3.4c, week_03/T3.4d, week_03/T3.5a, week_03/T3.5b, week_03/T3.5c, week_03/T3.5d, week_03/T3.6a, week_03/T3.6b, week_03/T3.7, week_03/T3.8, week_03/W3, week_03/X01, week_03/X02, week_03/X03, week_03/X04, week_03/X05, week_03/X06, week_03/X07, week_03/X08, week_03/X09, week_03/X10, week_03/X11, week_03/X12, week_03/X13, week_03/X14, week_03/X15, week_03/X16, week_03/X17, week_03/X18, week_03/X19, week_03/X20, week_03/X21, week_03/X22, week_03/concept:args, week_03/concept:class, week_03/concept:comp, week_03/concept:diag, week_03/concept:laws, week_03/concept:map, week_03/concept:rec, week_03/concept:round, week_03/concept:size, week_05/S1a, week_05/S1b, week_05/S2a, week_05/S2b, week_05/S2c, week_05/S2d, week_05/S3, week_05/concept:class, week_05/concept:comp, week_11/M11-1-Q3, week_11/M11-2-Q3, week_11/W11-AI-05, week_11/W11-AI-06, week_11/W11-AI-23, week_11/concept:r3
+Lecture_slides_week_4.pdf (178 ref rows; 73 distinct parts): week_04/E4, week_04/P4.1a, week_04/P4.1b, week_04/P4.1c, week_04/P4.1d, week_04/P4.1e, week_04/P4.2a, week_04/P4.2b, week_04/P4.2c, week_04/P4.2d, week_04/T4.1, week_04/T4.2a, week_04/T4.2b, week_04/T4.2c, week_04/T4.3, week_04/T4.4, week_04/T4.5, week_04/T4.6, week_04/T4.7a, week_04/T4.7b, week_04/T4.7c, week_04/T4.7d, week_04/T4.7e, week_04/T4.7f, week_04/T4.8, week_04/T4.9a, week_04/T4.9b, week_04/W4, week_04/X01, week_04/X02, week_04/X03, week_04/X04, week_04/X05, week_04/X06, week_04/X07, week_04/X08, week_04/X09, week_04/X10, week_04/X11, week_04/X12, week_04/X13, week_04/X14, week_04/X15, week_04/X16, week_04/X17, week_04/X18, week_04/X19, week_04/X20, week_04/X21, week_04/X22, week_04/concept:bag, week_04/concept:box, week_04/concept:choose, week_04/concept:perm, week_04/concept:prod, week_04/concept:sum, week_04/concept:word, week_05/S4a, week_05/S4b, week_05/S4c, week_05/S5a, week_05/S5b, week_05/S6, week_05/S7a, week_05/S7b, week_05/T5.7b, week_05/concept:box, week_05/concept:prod, week_11/M11-1-Q4, week_11/M11-2-Q4, week_11/W11-AI-07, week_11/W11-AI-08, week_11/concept:r4
+Lecture_slides_week_6.pdf (179 ref rows; 74 distinct parts): week_06/E6.1, week_06/E6.2, week_06/E6.3, week_06/P6.1a, week_06/P6.1b, week_06/P6.1c, week_06/P6.1d, week_06/P6.2, week_06/T6.10, week_06/T6.1a, week_06/T6.1b, week_06/T6.1c, week_06/T6.2a-components, week_06/T6.2a-cycle, week_06/T6.2a-degrees, week_06/T6.2b-components, week_06/T6.2b-cycle, week_06/T6.2b-degrees, week_06/T6.3-draw, week_06/T6.3-simple, week_06/T6.4, week_06/T6.5, week_06/T6.6, week_06/T6.7, week_06/T6.8, week_06/T6.9, week_06/W6, week_06/X01, week_06/X02, week_06/X03, week_06/X04, week_06/X05, week_06/X06, week_06/X07, week_06/X08, week_06/X09, week_06/X10, week_06/X11, week_06/X12, week_06/X13, week_06/X14, week_06/X15, week_06/X16, week_06/X17, week_06/X18, week_06/X19, week_06/X20, week_06/X21, week_06/X22, week_06/concept:conn, week_06/concept:cycle, week_06/concept:deg, week_06/concept:dir, week_06/concept:inv, week_06/concept:iso, week_06/concept:path, week_06/concept:proof, week_06/concept:sub, week_06/concept:types, week_07/S4(a), week_07/S4(b), week_07/S4(c), week_07/S5-H, week_07/S5-all, week_07/S6, week_07/T7.4-M1, week_07/T7.4-M2, week_07/T7.4-M3, week_07/concept:deg, week_11/M11-1-Q6, week_11/M11-2-Q9, week_11/W11-AI-11, week_11/W11-AI-12, week_11/concept:r6
+Lecture_slides_week_7.pdf (242 ref rows; 87 distinct parts): week_07/P7.1(a), week_07/P7.1(b), week_07/P7.1(c), week_07/P7.2(a), week_07/P7.2(b), week_07/P7.2(c), week_07/T7.1-G1, week_07/T7.1-G2, week_07/T7.1-G3, week_07/T7.1-G4, week_07/T7.2(a), week_07/T7.2(b), week_07/T7.2(c), week_07/T7.2(d), week_07/T7.2(e), week_07/T7.2(f), week_07/T7.2(g), week_07/T7.2(h), week_07/T7.3, week_07/T7.4-M1, week_07/T7.4-M2, week_07/T7.4-M3, week_07/T7.5(a), week_07/T7.5(b), week_07/T7.5(c), week_07/T7.6, week_07/T7.7, week_07/T7.7(a), week_07/T7.7(b), week_07/T7.8(a), week_07/T7.8(b), week_07/T7.8(c), week_07/W1, week_07/W2, week_07/W3, week_07/X01, week_07/X02, week_07/X03, week_07/X04, week_07/X05, week_07/X06, week_07/X07, week_07/X08, week_07/X09, week_07/X10, week_07/X11, week_07/X12, week_07/X13, week_07/X14, week_07/X15, week_07/X16, week_07/X17, week_07/X18, week_07/X19, week_07/X20, week_07/X21, week_07/X22, week_07/concept:bst, week_07/concept:depth, week_07/concept:full, week_07/concept:kin, week_07/concept:order, week_07/concept:syntax, week_07/concept:tree, week_09/S9.1(a), week_09/S9.1(b), week_09/S9.1(c), week_09/S9.1(d), week_09/S9.1(e), week_09/S9.1(f), week_09/S9.1(g), week_09/S9.1(h), week_09/S9.2(a), week_09/S9.2(b)-java, week_09/S9.2(b)-lose, week_09/S9.3(a), week_09/S9.3(b), week_09/S9.3(c), week_09/X19, week_09/X20, week_09/X21, week_09/concept:tree_review, week_11/M11-1-Q7, week_11/M11-2-Q6, week_11/W11-AI-13, week_11/W11-AI-14, week_11/concept:r7
+Lecture_slides_week_8.pdf (202 ref rows; 96 distinct parts): week_08/P8.1-accept, week_08/P8.1-only, week_08/P8.2(a), week_08/P8.2(b)-1, week_08/P8.2(b)-2, week_08/P8.2(b)-3, week_08/P8.2(c), week_08/P8.3, week_08/T8.1(a), week_08/T8.1(b), week_08/T8.2, week_08/T8.3(a), week_08/T8.3(b), week_08/T8.3(c), week_08/T8.4(a), week_08/T8.4(b), week_08/T8.4(c), week_08/T8.5, week_08/T8.6(a), week_08/T8.6(b)-1, week_08/T8.6(b)-2, week_08/T8.6(b)-3, week_08/T8.6(c), week_08/T8.7(a), week_08/T8.7(b)-1, week_08/T8.7(b)-2, week_08/T8.7(b)-claim, week_08/T8.7(c)-1, week_08/T8.7(c)-2, week_08/T8.7(d), week_08/T8.7(e), week_08/W1, week_08/W2, week_08/W3, week_08/X01, week_08/X02, week_08/X03, week_08/X04, week_08/X05, week_08/X06, week_08/X07, week_08/X08, week_08/X09, week_08/X10, week_08/X11, week_08/X12, week_08/X13, week_08/X14, week_08/X15, week_08/X16, week_08/X17, week_08/X18, week_08/X19, week_08/X20, week_08/X21, week_08/X22, week_08/concept:counts, week_08/concept:find, week_08/concept:parts, week_08/concept:pattern, week_08/concept:proof, week_08/concept:run, week_08/concept:sets, week_08/concept:words, week_09/S9.4(a)-aaa, week_09/S9.4(a)-aaaa, week_09/S9.4(a)-aabb, week_09/S9.4(a)-ababa, week_09/S9.4(b), week_09/S9.5(a)-010100, week_09/S9.5(a)-1, week_09/S9.5(a)-1101, week_09/S9.5(b), week_09/S9.6(a)-2323233, week_09/S9.6(a)-3223223, week_09/S9.6(a)-322332, week_09/T9.1(a), week_09/T9.2, week_09/T9.3(a), week_09/T9.4, week_09/X08, week_09/X15, week_11/M11-1-Q10, week_11/M11-1-Q8, week_11/M11-2-Q10, week_11/S11-Q1, week_11/S11-Q4, week_11/S11-Q5, week_11/S11-Q6a-010100, week_11/S11-Q6a-1, week_11/S11-Q6a-1101, week_11/S11-Q6b, week_11/W11-AI-15, week_11/W11-AI-16, week_11/W11-AI-19, week_11/concept:r8
+Lecture_slides_week_9.pdf (149 ref rows; 62 distinct parts): week_09/P9.1, week_09/P9.2(a), week_09/P9.2(b), week_09/S9.6(b), week_09/T9.1(b)-aa, week_09/T9.1(b)-ababa, week_09/T9.1(b)-ababab, week_09/T9.1(b)-ababb, week_09/T9.1(b)-ba, week_09/T9.1(c), week_09/T9.3(b), week_09/T9.5(a), week_09/T9.5(b), week_09/T9.5(c)-aabb, week_09/T9.5(c)-abb, week_09/T9.5(c)-abbbb, week_09/T9.6, week_09/T9.7, week_09/W1, week_09/W2, week_09/X01, week_09/X02, week_09/X03, week_09/X04, week_09/X05, week_09/X06, week_09/X07, week_09/X09, week_09/X10, week_09/X11, week_09/X12, week_09/X13, week_09/X14, week_09/X16, week_09/X17, week_09/X18, week_09/X22, week_09/X23, week_09/X24, week_09/concept:memory, week_09/concept:nfa, week_09/concept:subset, week_09/concept:substring, week_11/M11-1-Q10, week_11/M11-1-Q9, week_11/M11-2-Q7, week_11/M11-2-Q8, week_11/S11-Q1, week_11/S11-Q2a-ab, week_11/S11-Q2a-aba, week_11/S11-Q2a-bb, week_11/S11-Q2a-ε, week_11/S11-Q2b, week_11/S11-Q3, week_11/S11-Q4, week_11/S11-Q7, week_11/S11-Q8, week_11/W11-AI-17, week_11/W11-AI-18, week_11/W11-W1, week_11/W11-W2, week_11/concept:r9
+Practice_work_1.pdf (4 ref rows; 4 distinct parts): week_01/P1.1a, week_01/P1.1b, week_01/P1.1c, week_01/P1.2
+Practice_work_10.pdf (3 ref rows; 3 distinct parts): week_10/P10.1(a), week_10/P10.1(b), week_10/P10.2
+Practice_work_2.pdf (3 ref rows; 3 distinct parts): week_02/P2.1, week_02/P2.2-covers, week_02/P2.2-pairs
+Practice_work_3.pdf (7 ref rows; 7 distinct parts): week_03/P3.1a, week_03/P3.1b, week_03/P3.1c, week_03/P3.2a, week_03/P3.2b, week_03/P3.2c, week_03/P3.2d
+Practice_work_4.pdf (9 ref rows; 9 distinct parts): week_04/P4.1a, week_04/P4.1b, week_04/P4.1c, week_04/P4.1d, week_04/P4.1e, week_04/P4.2a, week_04/P4.2b, week_04/P4.2c, week_04/P4.2d
+Practice_work_5.pdf (2 ref rows; 2 distinct parts): week_05/P5.1, week_05/P5.2
+Practice_work_6.pdf (5 ref rows; 5 distinct parts): week_06/P6.1a, week_06/P6.1b, week_06/P6.1c, week_06/P6.1d, week_06/P6.2
+Practice_work_7.pdf (6 ref rows; 6 distinct parts): week_07/P7.1(a), week_07/P7.1(b), week_07/P7.1(c), week_07/P7.2(a), week_07/P7.2(b), week_07/P7.2(c)
+Practice_work_8.pdf (8 ref rows; 8 distinct parts): week_08/P8.1-accept, week_08/P8.1-only, week_08/P8.2(a), week_08/P8.2(b)-1, week_08/P8.2(b)-2, week_08/P8.2(b)-3, week_08/P8.2(c), week_08/P8.3
+Practice_work_9.pdf (3 ref rows; 3 distinct parts): week_09/P9.1, week_09/P9.2(a), week_09/P9.2(b)
+Small_group_tutorial_exercies_week_11.pdf (15 ref rows; 15 distinct parts): week_11/S11-Q1, week_11/S11-Q2a-ab, week_11/S11-Q2a-aba, week_11/S11-Q2a-bb, week_11/S11-Q2a-ε, week_11/S11-Q2b, week_11/S11-Q3, week_11/S11-Q4, week_11/S11-Q5, week_11/S11-Q6a-010100, week_11/S11-Q6a-1, week_11/S11-Q6a-1101, week_11/S11-Q6b, week_11/S11-Q7, week_11/S11-Q8
+Small_group_tutorial_exercises_week_3.pdf (20 ref rows; 20 distinct parts): week_03/S1a, week_03/S1b, week_03/S1c, week_03/S2a, week_03/S2b, week_03/S3a, week_03/S3b, week_03/S3c, week_03/S4a, week_03/S4b, week_03/S4c, week_03/S4d, week_03/S4e, week_03/S5-0, week_03/S5-1, week_03/S5-2, week_03/S5-3, week_03/S5-4, week_03/S6, week_03/S7
+Small_group_tutorial_exercises_week_5.pdf (15 ref rows; 15 distinct parts): week_05/S1a, week_05/S1b, week_05/S2a, week_05/S2b, week_05/S2c, week_05/S2d, week_05/S3, week_05/S4a, week_05/S4b, week_05/S4c, week_05/S5a, week_05/S5b, week_05/S6, week_05/S7a, week_05/S7b
+Small_group_tutorial_exercises_week_7.pdf (10 ref rows; 10 distinct parts): week_07/S1, week_07/S2(a), week_07/S2(b), week_07/S3, week_07/S4(a), week_07/S4(b), week_07/S4(c), week_07/S5-H, week_07/S5-all, week_07/S6
+Small_group_tutorial_exercises_week_9.pdf (32 ref rows; 32 distinct parts): week_09/S9.1(a), week_09/S9.1(b), week_09/S9.1(c), week_09/S9.1(d), week_09/S9.1(e), week_09/S9.1(f), week_09/S9.1(g), week_09/S9.1(h), week_09/S9.2(a), week_09/S9.2(b)-java, week_09/S9.2(b)-lose, week_09/S9.3(a), week_09/S9.3(b), week_09/S9.3(c), week_09/S9.4(a)-aaa, week_09/S9.4(a)-aaaa, week_09/S9.4(a)-aabb, week_09/S9.4(a)-ababa, week_09/S9.4(b), week_09/S9.5(a)-010100, week_09/S9.5(a)-1, week_09/S9.5(a)-1101, week_09/S9.5(b), week_09/S9.6(a)-2323233, week_09/S9.6(a)-3223223, week_09/S9.6(a)-322332, week_09/S9.6(b), week_11/S11-Q6a-010100, week_11/S11-Q6a-1, week_11/S11-Q6a-1101, week_11/S11-Q6b, week_11/S11-Q7
+Solutions_to_practice_work_1.pdf (4 ref rows; 4 distinct parts): week_01/P1.1a, week_01/P1.1b, week_01/P1.1c, week_01/P1.2
+Solutions_to_practice_work_10.pdf (3 ref rows; 3 distinct parts): week_10/P10.1(a), week_10/P10.1(b), week_10/P10.2
+Solutions_to_practice_work_2.pdf (3 ref rows; 3 distinct parts): week_02/P2.1, week_02/P2.2-covers, week_02/P2.2-pairs
+Solutions_to_practice_work_3.pdf (7 ref rows; 7 distinct parts): week_03/P3.1a, week_03/P3.1b, week_03/P3.1c, week_03/P3.2a, week_03/P3.2b, week_03/P3.2c, week_03/P3.2d
+Solutions_to_practice_work_4.pdf (9 ref rows; 9 distinct parts): week_04/P4.1a, week_04/P4.1b, week_04/P4.1c, week_04/P4.1d, week_04/P4.1e, week_04/P4.2a, week_04/P4.2b, week_04/P4.2c, week_04/P4.2d
+Solutions_to_practice_work_5.pdf (2 ref rows; 2 distinct parts): week_05/P5.1, week_05/P5.2
+Solutions_to_practice_work_6.pdf (5 ref rows; 5 distinct parts): week_06/P6.1a, week_06/P6.1b, week_06/P6.1c, week_06/P6.1d, week_06/P6.2
+Solutions_to_practice_work_7.pdf (6 ref rows; 6 distinct parts): week_07/P7.1(a), week_07/P7.1(b), week_07/P7.1(c), week_07/P7.2(a), week_07/P7.2(b), week_07/P7.2(c)
+Solutions_to_practice_work_8.pdf (8 ref rows; 8 distinct parts): week_08/P8.1-accept, week_08/P8.1-only, week_08/P8.2(a), week_08/P8.2(b)-1, week_08/P8.2(b)-2, week_08/P8.2(b)-3, week_08/P8.2(c), week_08/P8.3
+Solutions_to_practice_work_9.pdf (3 ref rows; 3 distinct parts): week_09/P9.1, week_09/P9.2(a), week_09/P9.2(b)
+Solutions_to_small_group_tutorial_exercises_week_3.pdf (20 ref rows; 20 distinct parts): week_03/S1a, week_03/S1b, week_03/S1c, week_03/S2a, week_03/S2b, week_03/S3a, week_03/S3b, week_03/S3c, week_03/S4a, week_03/S4b, week_03/S4c, week_03/S4d, week_03/S4e, week_03/S5-0, week_03/S5-1, week_03/S5-2, week_03/S5-3, week_03/S5-4, week_03/S6, week_03/S7
+Solutions_to_small_group_tutorial_exercises_week_5.pdf (15 ref rows; 15 distinct parts): week_05/S1a, week_05/S1b, week_05/S2a, week_05/S2b, week_05/S2c, week_05/S2d, week_05/S3, week_05/S4a, week_05/S4b, week_05/S4c, week_05/S5a, week_05/S5b, week_05/S6, week_05/S7a, week_05/S7b
+Solutions_to_small_group_tutorial_exercises_week_7.pdf (10 ref rows; 10 distinct parts): week_07/S1, week_07/S2(a), week_07/S2(b), week_07/S3, week_07/S4(a), week_07/S4(b), week_07/S4(c), week_07/S5-H, week_07/S5-all, week_07/S6
+Solutions_to_small_group_tutorial_exercises_week_9.pdf (32 ref rows; 32 distinct parts): week_09/S9.1(a), week_09/S9.1(b), week_09/S9.1(c), week_09/S9.1(d), week_09/S9.1(e), week_09/S9.1(f), week_09/S9.1(g), week_09/S9.1(h), week_09/S9.2(a), week_09/S9.2(b)-java, week_09/S9.2(b)-lose, week_09/S9.3(a), week_09/S9.3(b), week_09/S9.3(c), week_09/S9.4(a)-aaa, week_09/S9.4(a)-aaaa, week_09/S9.4(a)-aabb, week_09/S9.4(a)-ababa, week_09/S9.4(b), week_09/S9.5(a)-010100, week_09/S9.5(a)-1, week_09/S9.5(a)-1101, week_09/S9.5(b), week_09/S9.6(a)-2323233, week_09/S9.6(a)-3223223, week_09/S9.6(a)-322332, week_09/S9.6(b), week_11/S11-Q6a-010100, week_11/S11-Q6a-1, week_11/S11-Q6a-1101, week_11/S11-Q6b, week_11/S11-Q7
+Solutions_to_tutorial_exercises_1.pdf (18 ref rows; 18 distinct parts): week_01/T1.1a, week_01/T1.1b, week_01/T1.1c, week_01/T1.1d, week_01/T1.2a, week_01/T1.2b, week_01/T1.2c, week_01/T1.3a, week_01/T1.3b, week_01/T1.4a, week_01/T1.4b, week_01/T1.5, week_01/T1.6a, week_01/T1.6b, week_01/T1.6c, week_01/T1.7, week_01/T1.8, week_01/T1.8-explain
+Solutions_to_tutorial_exercises_10.pdf (20 ref rows; 20 distinct parts): week_10/T10.1, week_10/T10.2, week_10/T10.3(a), week_10/T10.3(b), week_10/T10.4(a), week_10/T10.4(b), week_10/T10.4(c), week_10/T10.5(a), week_10/T10.5(b), week_10/T10.5(c), week_10/T10.5(d), week_10/T10.5(e), week_10/T10.6, week_10/T10.7(a), week_10/T10.7(b), week_10/T10.7(c), week_10/T10.8(a), week_10/T10.8(b), week_10/T10.8(c), week_10/T10.9
+Solutions_to_tutorial_exercises_2.pdf (19 ref rows; 19 distinct parts): week_02/T2.1a, week_02/T2.1b, week_02/T2.1c, week_02/T2.2a, week_02/T2.2b, week_02/T2.2c, week_02/T2.3a, week_02/T2.3b, week_02/T2.3c, week_02/T2.4, week_02/T2.5, week_02/T2.6-0, week_02/T2.6-1, week_02/T2.6-2, week_02/T2.6-3, week_02/T2.7, week_02/T2.8, week_02/T2.9a, week_02/T2.9b
+Solutions_to_tutorial_exercises_3.pdf (18 ref rows; 18 distinct parts): week_03/T3.1a, week_03/T3.1b, week_03/T3.1c, week_03/T3.2, week_03/T3.3a, week_03/T3.3b, week_03/T3.4a, week_03/T3.4b, week_03/T3.4c, week_03/T3.4d, week_03/T3.5a, week_03/T3.5b, week_03/T3.5c, week_03/T3.5d, week_03/T3.6a, week_03/T3.6b, week_03/T3.7, week_03/T3.8
+Solutions_to_tutorial_exercises_4.pdf (17 ref rows; 17 distinct parts): week_04/T4.1, week_04/T4.2a, week_04/T4.2b, week_04/T4.2c, week_04/T4.3, week_04/T4.4, week_04/T4.5, week_04/T4.6, week_04/T4.7a, week_04/T4.7b, week_04/T4.7c, week_04/T4.7d, week_04/T4.7e, week_04/T4.7f, week_04/T4.8, week_04/T4.9a, week_04/T4.9b
+Solutions_to_tutorial_exercises_5.pdf (19 ref rows; 19 distinct parts): week_05/T5.1, week_05/T5.2a, week_05/T5.2b, week_05/T5.2c, week_05/T5.2d, week_05/T5.2e, week_05/T5.3a, week_05/T5.3b, week_05/T5.4, week_05/T5.5, week_05/T5.6a, week_05/T5.6b, week_05/T5.6c, week_05/T5.7a, week_05/T5.7b, week_05/T5.8a, week_05/T5.8b, week_05/T5.8c, week_05/T5.8d
+Solutions_to_tutorial_exercises_6.pdf (18 ref rows; 18 distinct parts): week_06/T6.10, week_06/T6.1a, week_06/T6.1b, week_06/T6.1c, week_06/T6.2a-components, week_06/T6.2a-cycle, week_06/T6.2a-degrees, week_06/T6.2b-components, week_06/T6.2b-cycle, week_06/T6.2b-degrees, week_06/T6.3-draw, week_06/T6.3-simple, week_06/T6.4, week_06/T6.5, week_06/T6.6, week_06/T6.7, week_06/T6.8, week_06/T6.9
+Solutions_to_tutorial_exercises_7.pdf (26 ref rows; 26 distinct parts): week_07/T7.1-G1, week_07/T7.1-G2, week_07/T7.1-G3, week_07/T7.1-G4, week_07/T7.2(a), week_07/T7.2(b), week_07/T7.2(c), week_07/T7.2(d), week_07/T7.2(e), week_07/T7.2(f), week_07/T7.2(g), week_07/T7.2(h), week_07/T7.3, week_07/T7.4-M1, week_07/T7.4-M2, week_07/T7.4-M3, week_07/T7.5(a), week_07/T7.5(b), week_07/T7.5(c), week_07/T7.6, week_07/T7.7, week_07/T7.7(a), week_07/T7.7(b), week_07/T7.8(a), week_07/T7.8(b), week_07/T7.8(c)
+Solutions_to_tutorial_exercises_8.pdf (23 ref rows; 23 distinct parts): week_08/T8.1(a), week_08/T8.1(b), week_08/T8.2, week_08/T8.3(a), week_08/T8.3(b), week_08/T8.3(c), week_08/T8.4(a), week_08/T8.4(b), week_08/T8.4(c), week_08/T8.5, week_08/T8.6(a), week_08/T8.6(b)-1, week_08/T8.6(b)-2, week_08/T8.6(b)-3, week_08/T8.6(c), week_08/T8.7(a), week_08/T8.7(b)-1, week_08/T8.7(b)-2, week_08/T8.7(b)-claim, week_08/T8.7(c)-1, week_08/T8.7(c)-2, week_08/T8.7(d), week_08/T8.7(e)
+Solutions_to_tutorial_exercises_9.pdf (18 ref rows; 18 distinct parts): week_09/T9.1(a), week_09/T9.1(b)-aa, week_09/T9.1(b)-ababa, week_09/T9.1(b)-ababab, week_09/T9.1(b)-ababb, week_09/T9.1(b)-ba, week_09/T9.1(c), week_09/T9.2, week_09/T9.3(a), week_09/T9.3(b), week_09/T9.4, week_09/T9.5(a), week_09/T9.5(b), week_09/T9.5(c)-aabb, week_09/T9.5(c)-abb, week_09/T9.5(c)-abbbb, week_09/T9.6, week_09/T9.7
+Tutorial_exercises_1.pdf (18 ref rows; 18 distinct parts): week_01/T1.1a, week_01/T1.1b, week_01/T1.1c, week_01/T1.1d, week_01/T1.2a, week_01/T1.2b, week_01/T1.2c, week_01/T1.3a, week_01/T1.3b, week_01/T1.4a, week_01/T1.4b, week_01/T1.5, week_01/T1.6a, week_01/T1.6b, week_01/T1.6c, week_01/T1.7, week_01/T1.8, week_01/T1.8-explain
+Tutorial_exercises_10.pdf (20 ref rows; 20 distinct parts): week_10/T10.1, week_10/T10.2, week_10/T10.3(a), week_10/T10.3(b), week_10/T10.4(a), week_10/T10.4(b), week_10/T10.4(c), week_10/T10.5(a), week_10/T10.5(b), week_10/T10.5(c), week_10/T10.5(d), week_10/T10.5(e), week_10/T10.6, week_10/T10.7(a), week_10/T10.7(b), week_10/T10.7(c), week_10/T10.8(a), week_10/T10.8(b), week_10/T10.8(c), week_10/T10.9
+Tutorial_exercises_2.pdf (19 ref rows; 19 distinct parts): week_02/T2.1a, week_02/T2.1b, week_02/T2.1c, week_02/T2.2a, week_02/T2.2b, week_02/T2.2c, week_02/T2.3a, week_02/T2.3b, week_02/T2.3c, week_02/T2.4, week_02/T2.5, week_02/T2.6-0, week_02/T2.6-1, week_02/T2.6-2, week_02/T2.6-3, week_02/T2.7, week_02/T2.8, week_02/T2.9a, week_02/T2.9b
+Tutorial_exercises_3.pdf (18 ref rows; 18 distinct parts): week_03/T3.1a, week_03/T3.1b, week_03/T3.1c, week_03/T3.2, week_03/T3.3a, week_03/T3.3b, week_03/T3.4a, week_03/T3.4b, week_03/T3.4c, week_03/T3.4d, week_03/T3.5a, week_03/T3.5b, week_03/T3.5c, week_03/T3.5d, week_03/T3.6a, week_03/T3.6b, week_03/T3.7, week_03/T3.8
+Tutorial_exercises_4.pdf (17 ref rows; 17 distinct parts): week_04/T4.1, week_04/T4.2a, week_04/T4.2b, week_04/T4.2c, week_04/T4.3, week_04/T4.4, week_04/T4.5, week_04/T4.6, week_04/T4.7a, week_04/T4.7b, week_04/T4.7c, week_04/T4.7d, week_04/T4.7e, week_04/T4.7f, week_04/T4.8, week_04/T4.9a, week_04/T4.9b
+Tutorial_exercises_5.pdf (19 ref rows; 19 distinct parts): week_05/T5.1, week_05/T5.2a, week_05/T5.2b, week_05/T5.2c, week_05/T5.2d, week_05/T5.2e, week_05/T5.3a, week_05/T5.3b, week_05/T5.4, week_05/T5.5, week_05/T5.6a, week_05/T5.6b, week_05/T5.6c, week_05/T5.7a, week_05/T5.7b, week_05/T5.8a, week_05/T5.8b, week_05/T5.8c, week_05/T5.8d
+Tutorial_exercises_6.pdf (18 ref rows; 18 distinct parts): week_06/T6.10, week_06/T6.1a, week_06/T6.1b, week_06/T6.1c, week_06/T6.2a-components, week_06/T6.2a-cycle, week_06/T6.2a-degrees, week_06/T6.2b-components, week_06/T6.2b-cycle, week_06/T6.2b-degrees, week_06/T6.3-draw, week_06/T6.3-simple, week_06/T6.4, week_06/T6.5, week_06/T6.6, week_06/T6.7, week_06/T6.8, week_06/T6.9
+Tutorial_exercises_7.pdf (26 ref rows; 26 distinct parts): week_07/T7.1-G1, week_07/T7.1-G2, week_07/T7.1-G3, week_07/T7.1-G4, week_07/T7.2(a), week_07/T7.2(b), week_07/T7.2(c), week_07/T7.2(d), week_07/T7.2(e), week_07/T7.2(f), week_07/T7.2(g), week_07/T7.2(h), week_07/T7.3, week_07/T7.4-M1, week_07/T7.4-M2, week_07/T7.4-M3, week_07/T7.5(a), week_07/T7.5(b), week_07/T7.5(c), week_07/T7.6, week_07/T7.7, week_07/T7.7(a), week_07/T7.7(b), week_07/T7.8(a), week_07/T7.8(b), week_07/T7.8(c)
+Tutorial_exercises_8.pdf (25 ref rows; 25 distinct parts): week_08/T8.1(a), week_08/T8.1(b), week_08/T8.2, week_08/T8.3(a), week_08/T8.3(b), week_08/T8.3(c), week_08/T8.4(a), week_08/T8.4(b), week_08/T8.4(c), week_08/T8.5, week_08/T8.6(a), week_08/T8.6(b)-1, week_08/T8.6(b)-2, week_08/T8.6(b)-3, week_08/T8.6(c), week_08/T8.7(a), week_08/T8.7(b)-1, week_08/T8.7(b)-2, week_08/T8.7(b)-claim, week_08/T8.7(c)-1, week_08/T8.7(c)-2, week_08/T8.7(d), week_08/T8.7(e), week_10/T10.8(a), week_10/T10.8(b)
+Tutorial_exercises_9.pdf (20 ref rows; 20 distinct parts): week_09/T9.1(a), week_09/T9.1(b)-aa, week_09/T9.1(b)-ababa, week_09/T9.1(b)-ababab, week_09/T9.1(b)-ababb, week_09/T9.1(b)-ba, week_09/T9.1(c), week_09/T9.2, week_09/T9.3(a), week_09/T9.3(b), week_09/T9.4, week_09/T9.5(a), week_09/T9.5(b), week_09/T9.5(c)-aabb, week_09/T9.5(c)-abb, week_09/T9.5(c)-abbbb, week_09/T9.6, week_09/T9.7, week_10/T10.8(c), week_10/T10.9
+Warshall's_algorithm_pseudocode.pdf (12 ref rows; 12 distinct parts): week_02/T2.6-0, week_02/T2.6-1, week_02/T2.6-2, week_02/T2.6-3, week_02/W2, week_02/X13, week_02/X14, week_02/X15, week_02/X16, week_02/X17, week_02/X22, week_02/concept:war
+Exact citation candidates grouped without dropping slide numbers:
+Incomplete references: 2341 total source-citation candidates include 697 exact ID/source-file pairs. Each listed pair lacks one or more required citation fields (see its exact sourceRef and C3 row):
+week_01/P1.1a -> Practice_work_1.pdf, Solutions_to_practice_work_1.pdf
+week_01/P1.1b -> Practice_work_1.pdf, Solutions_to_practice_work_1.pdf
+week_01/P1.1c -> Practice_work_1.pdf, Solutions_to_practice_work_1.pdf
+week_01/P1.2 -> Practice_work_1.pdf, Solutions_to_practice_work_1.pdf
+week_01/T1.1a -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.1b -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.1c -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.1d -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.2a -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.2b -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.2c -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.3a -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.3b -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.4a -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.4b -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.5 -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.6a -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.6b -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.6c -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.7 -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.8 -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_01/T1.8-explain -> Solutions_to_tutorial_exercises_1.pdf, Tutorial_exercises_1.pdf
+week_02/P2.1 -> Practice_work_2.pdf, Solutions_to_practice_work_2.pdf
+week_02/P2.2-covers -> Practice_work_2.pdf, Solutions_to_practice_work_2.pdf
+week_02/P2.2-pairs -> Practice_work_2.pdf, Solutions_to_practice_work_2.pdf
+week_02/T2.1a -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.1b -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.1c -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.2a -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.2b -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.2c -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.3a -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.3b -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.3c -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.4 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.5 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.6-0 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf, Warshall's_algorithm_pseudocode.pdf
+week_02/T2.6-1 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf, Warshall's_algorithm_pseudocode.pdf
+week_02/T2.6-2 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf, Warshall's_algorithm_pseudocode.pdf
+week_02/T2.6-3 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf, Warshall's_algorithm_pseudocode.pdf
+week_02/T2.7 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.8 -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.9a -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/T2.9b -> Solutions_to_tutorial_exercises_2.pdf, Tutorial_exercises_2.pdf
+week_02/W2 -> Warshall's_algorithm_pseudocode.pdf
+week_02/X13 -> Warshall's_algorithm_pseudocode.pdf
+week_02/X14 -> Warshall's_algorithm_pseudocode.pdf
+week_02/X15 -> Warshall's_algorithm_pseudocode.pdf
+week_02/X16 -> Warshall's_algorithm_pseudocode.pdf
+week_02/X17 -> Warshall's_algorithm_pseudocode.pdf
+week_02/X22 -> Warshall's_algorithm_pseudocode.pdf
+week_02/concept:war -> Warshall's_algorithm_pseudocode.pdf
+week_03/P3.1a -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/P3.1b -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/P3.1c -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/P3.2a -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/P3.2b -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/P3.2c -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/P3.2d -> Practice_work_3.pdf, Solutions_to_practice_work_3.pdf
+week_03/S1a -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S1b -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S1c -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S2a -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S2b -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S3a -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S3b -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S3c -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S4a -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S4b -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S4c -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S4d -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S4e -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S5-0 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S5-1 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S5-2 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S5-3 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S5-4 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S6 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/S7 -> Small_group_tutorial_exercises_week_3.pdf, Solutions_to_small_group_tutorial_exercises_week_3.pdf
+week_03/T3.1a -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.1b -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.1c -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.2 -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.3a -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.3b -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.4a -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.4b -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.4c -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.4d -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.5a -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.5b -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.5c -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.5d -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.6a -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.6b -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.7 -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_03/T3.8 -> Solutions_to_tutorial_exercises_3.pdf, Tutorial_exercises_3.pdf
+week_04/P4.1a -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.1b -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.1c -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.1d -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.1e -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.2a -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.2b -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.2c -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/P4.2d -> Practice_work_4.pdf, Solutions_to_practice_work_4.pdf
+week_04/T4.1 -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.2a -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.2b -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.2c -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.3 -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.4 -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.5 -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.6 -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.7a -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.7b -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.7c -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.7d -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.7e -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.7f -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.8 -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.9a -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_04/T4.9b -> Solutions_to_tutorial_exercises_4.pdf, Tutorial_exercises_4.pdf
+week_05/P5.1 -> Practice_work_5.pdf, Solutions_to_practice_work_5.pdf
+week_05/P5.2 -> Practice_work_5.pdf, Solutions_to_practice_work_5.pdf
+week_05/S1a -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S1b -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S2a -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S2b -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S2c -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S2d -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S3 -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S4a -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S4b -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S4c -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S5a -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S5b -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S6 -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S7a -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/S7b -> Small_group_tutorial_exercises_week_5.pdf, Solutions_to_small_group_tutorial_exercises_week_5.pdf
+week_05/T5.1 -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.2a -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.2b -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.2c -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.2d -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.2e -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.3a -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.3b -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.4 -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.5 -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.6a -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.6b -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.6c -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.7a -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.7b -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.8a -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.8b -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.8c -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_05/T5.8d -> Solutions_to_tutorial_exercises_5.pdf, Tutorial_exercises_5.pdf
+week_06/P6.1a -> Practice_work_6.pdf, Solutions_to_practice_work_6.pdf
+week_06/P6.1b -> Practice_work_6.pdf, Solutions_to_practice_work_6.pdf
+week_06/P6.1c -> Practice_work_6.pdf, Solutions_to_practice_work_6.pdf
+week_06/P6.1d -> Practice_work_6.pdf, Solutions_to_practice_work_6.pdf
+week_06/P6.2 -> Practice_work_6.pdf, Solutions_to_practice_work_6.pdf
+week_06/T6.10 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.1a -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.1b -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.1c -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.2a-components -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.2a-cycle -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.2a-degrees -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.2b-components -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.2b-cycle -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.2b-degrees -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.3-draw -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.3-simple -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.4 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.5 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.6 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.7 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.8 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_06/T6.9 -> Solutions_to_tutorial_exercises_6.pdf, Tutorial_exercises_6.pdf
+week_07/P7.1(a) -> Practice_work_7.pdf, Solutions_to_practice_work_7.pdf
+week_07/P7.1(b) -> Practice_work_7.pdf, Solutions_to_practice_work_7.pdf
+week_07/P7.1(c) -> Practice_work_7.pdf, Solutions_to_practice_work_7.pdf
+week_07/P7.2(a) -> Practice_work_7.pdf, Solutions_to_practice_work_7.pdf
+week_07/P7.2(b) -> Practice_work_7.pdf, Solutions_to_practice_work_7.pdf
+week_07/P7.2(c) -> Practice_work_7.pdf, Solutions_to_practice_work_7.pdf
+week_07/S1 -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S2(a) -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S2(b) -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S3 -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S4(a) -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S4(b) -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S4(c) -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S5-H -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S5-all -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/S6 -> Small_group_tutorial_exercises_week_7.pdf, Solutions_to_small_group_tutorial_exercises_week_7.pdf
+week_07/T7.1-G1 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.1-G2 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.1-G3 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.1-G4 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(a) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(b) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(c) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(d) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(e) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(f) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(g) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.2(h) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.3 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.4-M1 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.4-M2 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.4-M3 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.5(a) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.5(b) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.5(c) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.6 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.7 -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.7(a) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.7(b) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.8(a) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.8(b) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_07/T7.8(c) -> Solutions_to_tutorial_exercises_7.pdf, Tutorial_exercises_7.pdf
+week_08/P8.1-accept -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.1-only -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.2(a) -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.2(b)-1 -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.2(b)-2 -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.2(b)-3 -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.2(c) -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/P8.3 -> Practice_work_8.pdf, Solutions_to_practice_work_8.pdf
+week_08/T8.1(a) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.1(b) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.2 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.3(a) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.3(b) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.3(c) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.4(a) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.4(b) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.4(c) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.5 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.6(a) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.6(b)-1 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.6(b)-2 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.6(b)-3 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.6(c) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(a) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(b)-1 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(b)-2 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(b)-claim -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(c)-1 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(c)-2 -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(d) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_08/T8.7(e) -> Solutions_to_tutorial_exercises_8.pdf, Tutorial_exercises_8.pdf
+week_09/P9.1 -> Practice_work_9.pdf, Solutions_to_practice_work_9.pdf
+week_09/P9.2(a) -> Practice_work_9.pdf, Solutions_to_practice_work_9.pdf
+week_09/P9.2(b) -> Practice_work_9.pdf, Solutions_to_practice_work_9.pdf
+week_09/S9.1(a) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(b) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(c) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(d) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(e) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(f) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(g) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.1(h) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.2(a) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.2(b)-java -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.2(b)-lose -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.3(a) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.3(b) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.3(c) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.4(a)-aaa -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.4(a)-aaaa -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.4(a)-aabb -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.4(a)-ababa -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.4(b) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.5(a)-010100 -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.5(a)-1 -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.5(a)-1101 -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.5(b) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.6(a)-2323233 -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.6(a)-3223223 -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.6(a)-322332 -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/S9.6(b) -> Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_09/T9.1(a) -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.1(b)-aa -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.1(b)-ababa -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.1(b)-ababab -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.1(b)-ababb -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.1(b)-ba -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.1(c) -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.2 -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.3(a) -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.3(b) -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.4 -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.5(a) -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.5(b) -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.5(c)-aabb -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.5(c)-abb -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.5(c)-abbbb -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.6 -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_09/T9.7 -> Solutions_to_tutorial_exercises_9.pdf, Tutorial_exercises_9.pdf
+week_10/P10.1(a) -> Practice_work_10.pdf, Solutions_to_practice_work_10.pdf
+week_10/P10.1(b) -> Practice_work_10.pdf, Solutions_to_practice_work_10.pdf
+week_10/P10.2 -> Practice_work_10.pdf, Solutions_to_practice_work_10.pdf
+week_10/T10.1 -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.2 -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.3(a) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.3(b) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.4(a) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.4(b) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.4(c) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.5(a) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.5(b) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.5(c) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.5(d) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.5(e) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.6 -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.7(a) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.7(b) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.7(c) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf
+week_10/T10.8(a) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf, Tutorial_exercises_8.pdf
+week_10/T10.8(b) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf, Tutorial_exercises_8.pdf
+week_10/T10.8(c) -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf, Tutorial_exercises_9.pdf
+week_10/T10.9 -> Solutions_to_tutorial_exercises_10.pdf, Tutorial_exercises_10.pdf, Tutorial_exercises_9.pdf
+week_11/M11-1-Q1 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q10 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q2 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q3 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q4 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q5 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q6 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q7 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q8 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-1-Q9 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+week_11/M11-2-Q1 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q10 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q2 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q3 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q4 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q5 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q6 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q7 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q8 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/M11-2-Q9 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+week_11/S11-Q1 -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q2a-ab -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q2a-aba -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q2a-bb -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q2a-ε -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q2b -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q3 -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q4 -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q5 -> Small_group_tutorial_exercies_week_11.pdf
+week_11/S11-Q6a-010100 -> Small_group_tutorial_exercies_week_11.pdf, Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_11/S11-Q6a-1 -> Small_group_tutorial_exercies_week_11.pdf, Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_11/S11-Q6a-1101 -> Small_group_tutorial_exercies_week_11.pdf, Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_11/S11-Q6b -> Small_group_tutorial_exercies_week_11.pdf, Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_11/S11-Q7 -> Small_group_tutorial_exercies_week_11.pdf, Small_group_tutorial_exercises_week_9.pdf, Solutions_to_small_group_tutorial_exercises_week_9.pdf
+week_11/S11-Q8 -> Small_group_tutorial_exercies_week_11.pdf
+Slide-number/local-page candidates: 1644 cited slide numbers compressed into 666 exact ID/source groups. ?local pages? is the extracted PDF page count, not a verdict against course-wide slide numbering:
+week_02/E2.1 | Lecture_slides_week_2.pdf | cited slide(s) 43-44 | extracted local pages [24]
+week_02/P2.1 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/P2.2-covers | Lecture_slides_week_2.pdf | cited slide(s) 38-42 | extracted local pages [24]
+week_02/P2.2-pairs | Lecture_slides_week_2.pdf | cited slide(s) 27 | extracted local pages [24]
+week_02/T2.2a | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/T2.2b | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/T2.2c | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/T2.3a | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/T2.3b | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/T2.3c | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/T2.4 | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/T2.5 | Lecture_slides_week_2.pdf | cited slide(s) 28-30 | extracted local pages [24]
+week_02/T2.6-0 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/T2.6-1 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/T2.6-2 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/T2.6-3 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/T2.7 | Lecture_slides_week_2.pdf | cited slide(s) 37 | extracted local pages [24]
+week_02/T2.8 | Lecture_slides_week_2.pdf | cited slide(s) 27,38 | extracted local pages [24]
+week_02/T2.9a | Lecture_slides_week_2.pdf | cited slide(s) 27 | extracted local pages [24]
+week_02/T2.9b | Lecture_slides_week_2.pdf | cited slide(s) 38-42 | extracted local pages [24]
+week_02/W2 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/X03 | Lecture_slides_week_2.pdf | cited slide(s) 25-27 | extracted local pages [24]
+week_02/X04 | Lecture_slides_week_2.pdf | cited slide(s) 25-27 | extracted local pages [24]
+week_02/X05 | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/X06 | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/X07 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/X08 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/X09 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/X10 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/X11 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/X12 | Lecture_slides_week_2.pdf | cited slide(s) 29-31 | extracted local pages [24]
+week_02/X13 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/X14 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/X15 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/X16 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/X17 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/X18 | Lecture_slides_week_2.pdf | cited slide(s) 37 | extracted local pages [24]
+week_02/X19 | Lecture_slides_week_2.pdf | cited slide(s) 38-42 | extracted local pages [24]
+week_02/X20 | Lecture_slides_week_2.pdf | cited slide(s) 43-44 | extracted local pages [24]
+week_02/X21 | Lecture_slides_week_2.pdf | cited slide(s) 37 | extracted local pages [24]
+week_02/X22 | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_02/concept:eq | Lecture_slides_week_2.pdf | cited slide(s) 37 | extracted local pages [24]
+week_02/concept:lin | Lecture_slides_week_2.pdf | cited slide(s) 43-44 | extracted local pages [24]
+week_02/concept:mat | Lecture_slides_week_2.pdf | cited slide(s) 28 | extracted local pages [24]
+week_02/concept:ord | Lecture_slides_week_2.pdf | cited slide(s) 38-42 | extracted local pages [24]
+week_02/concept:prop | Lecture_slides_week_2.pdf | cited slide(s) 29-32 | extracted local pages [24]
+week_02/concept:rel | Lecture_slides_week_2.pdf | cited slide(s) 25-27 | extracted local pages [24]
+week_02/concept:war | Lecture_slides_week_2.pdf | cited slide(s) 33-36 | extracted local pages [24]
+week_03/E3 | Lecture_slides_week_3.pdf | cited slide(s) 63-64 | extracted local pages [20]
+week_03/P3.1a | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/P3.1b | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/P3.1c | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/P3.2a | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/P3.2b | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/P3.2c | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/P3.2d | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/S4a | Lecture_slides_week_2.pdf | cited slide(s) 37-38,43 | extracted local pages [24]
+week_03/S4b | Lecture_slides_week_2.pdf | cited slide(s) 37-38,43 | extracted local pages [24]
+week_03/S4c | Lecture_slides_week_2.pdf | cited slide(s) 37-38,43 | extracted local pages [24]
+week_03/S4d | Lecture_slides_week_2.pdf | cited slide(s) 37-38,43 | extracted local pages [24]
+week_03/S4e | Lecture_slides_week_2.pdf | cited slide(s) 37-38,43 | extracted local pages [24]
+week_03/S5-0 | Lecture_slides_week_2.pdf | cited slide(s) 34 | extracted local pages [24]
+week_03/S5-1 | Lecture_slides_week_2.pdf | cited slide(s) 34 | extracted local pages [24]
+week_03/S5-2 | Lecture_slides_week_2.pdf | cited slide(s) 34 | extracted local pages [24]
+week_03/S5-3 | Lecture_slides_week_2.pdf | cited slide(s) 34 | extracted local pages [24]
+week_03/S5-4 | Lecture_slides_week_2.pdf | cited slide(s) 34 | extracted local pages [24]
+week_03/S6 | Lecture_slides_week_2.pdf | cited slide(s) 40-41 | extracted local pages [24]
+week_03/S7 | Lecture_slides_week_2.pdf | cited slide(s) 37 | extracted local pages [24]
+week_03/T3.1a | Lecture_slides_week_3.pdf | cited slide(s) 52 | extracted local pages [20]
+week_03/T3.1b | Lecture_slides_week_3.pdf | cited slide(s) 52 | extracted local pages [20]
+week_03/T3.1c | Lecture_slides_week_3.pdf | cited slide(s) 52 | extracted local pages [20]
+week_03/T3.2 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/T3.3a | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/T3.3b | Lecture_slides_week_3.pdf | cited slide(s) 50,53 | extracted local pages [20]
+week_03/T3.4a | Lecture_slides_week_3.pdf | cited slide(s) 53,55 | extracted local pages [20]
+week_03/T3.4b | Lecture_slides_week_3.pdf | cited slide(s) 53,55 | extracted local pages [20]
+week_03/T3.4c | Lecture_slides_week_3.pdf | cited slide(s) 53,55 | extracted local pages [20]
+week_03/T3.4d | Lecture_slides_week_3.pdf | cited slide(s) 53,55 | extracted local pages [20]
+week_03/T3.5a | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/T3.5b | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/T3.5c | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/T3.5d | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/T3.6a | Lecture_slides_week_3.pdf | cited slide(s) 48,58 | extracted local pages [20]
+week_03/T3.6b | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/T3.7 | Lecture_slides_week_3.pdf | cited slide(s) 53-55 | extracted local pages [20]
+week_03/T3.8 | Lecture_slides_week_3.pdf | cited slide(s) 61-62 | extracted local pages [20]
+week_03/W3 | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/X01 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/X02 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/X03 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/X04 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/X05 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/X06 | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_03/X07 | Lecture_slides_week_3.pdf | cited slide(s) 49 | extracted local pages [20]
+week_03/X08 | Lecture_slides_week_3.pdf | cited slide(s) 49 | extracted local pages [20]
+week_03/X09 | Lecture_slides_week_3.pdf | cited slide(s) 49 | extracted local pages [20]
+week_03/X10 | Lecture_slides_week_3.pdf | cited slide(s) 49 | extracted local pages [20]
+week_03/X11 | Lecture_slides_week_3.pdf | cited slide(s) 57 | extracted local pages [20]
+week_03/X12 | Lecture_slides_week_3.pdf | cited slide(s) 57 | extracted local pages [20]
+week_03/X13 | Lecture_slides_week_3.pdf | cited slide(s) 50-51,56 | extracted local pages [20]
+week_03/X14 | Lecture_slides_week_3.pdf | cited slide(s) 50-51,56 | extracted local pages [20]
+week_03/X15 | Lecture_slides_week_3.pdf | cited slide(s) 50-51,56 | extracted local pages [20]
+week_03/X16 | Lecture_slides_week_3.pdf | cited slide(s) 45-48,52 | extracted local pages [20]
+week_03/X17 | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/X18 | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/X19 | Lecture_slides_week_3.pdf | cited slide(s) 55 | extracted local pages [20]
+week_03/X20 | Lecture_slides_week_3.pdf | cited slide(s) 61-62 | extracted local pages [20]
+week_03/X21 | Lecture_slides_week_3.pdf | cited slide(s) 45-48,52 | extracted local pages [20]
+week_03/X22 | Lecture_slides_week_3.pdf | cited slide(s) 50-51,56 | extracted local pages [20]
+week_03/concept:args | Lecture_slides_week_3.pdf | cited slide(s) 50-51,56 | extracted local pages [20]
+week_03/concept:class | Lecture_slides_week_3.pdf | cited slide(s) 53-55 | extracted local pages [20]
+week_03/concept:comp | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_03/concept:diag | Lecture_slides_week_3.pdf | cited slide(s) 63-64 | extracted local pages [20]
+week_03/concept:laws | Lecture_slides_week_3.pdf | cited slide(s) 60 | extracted local pages [20]
+week_03/concept:map | Lecture_slides_week_3.pdf | cited slide(s) 45-48,52 | extracted local pages [20]
+week_03/concept:order | Lecture_slides_week_2.pdf | cited slide(s) 38,41 | extracted local pages [24]
+week_03/concept:rec | Lecture_slides_week_3.pdf | cited slide(s) 57 | extracted local pages [20]
+week_03/concept:round | Lecture_slides_week_3.pdf | cited slide(s) 49 | extracted local pages [20]
+week_03/concept:size | Lecture_slides_week_3.pdf | cited slide(s) 61-62 | extracted local pages [20]
+week_03/concept:war | Lecture_slides_week_2.pdf | cited slide(s) 34 | extracted local pages [24]
+week_04/E4 | Lecture_slides_week_4.pdf | cited slide(s) 78,85 | extracted local pages [21]
+week_04/P4.1a | Lecture_slides_week_4.pdf | cited slide(s) 78-79 | extracted local pages [21]
+week_04/P4.1b | Lecture_slides_week_4.pdf | cited slide(s) 78-79 | extracted local pages [21]
+week_04/P4.1c | Lecture_slides_week_4.pdf | cited slide(s) 78-79 | extracted local pages [21]
+week_04/P4.1d | Lecture_slides_week_4.pdf | cited slide(s) 78-79 | extracted local pages [21]
+week_04/P4.1e | Lecture_slides_week_4.pdf | cited slide(s) 78-79 | extracted local pages [21]
+week_04/P4.2a | Lecture_slides_week_4.pdf | cited slide(s) 69 | extracted local pages [21]
+week_04/P4.2b | Lecture_slides_week_4.pdf | cited slide(s) 78 | extracted local pages [21]
+week_04/P4.2c | Lecture_slides_week_4.pdf | cited slide(s) 78 | extracted local pages [21]
+week_04/P4.2d | Lecture_slides_week_4.pdf | cited slide(s) 78 | extracted local pages [21]
+week_04/T4.1 | Lecture_slides_week_4.pdf | cited slide(s) 68 | extracted local pages [21]
+week_04/T4.2a | Lecture_slides_week_4.pdf | cited slide(s) 73 | extracted local pages [21]
+week_04/T4.2b | Lecture_slides_week_4.pdf | cited slide(s) 73 | extracted local pages [21]
+week_04/T4.2c | Lecture_slides_week_4.pdf | cited slide(s) 73 | extracted local pages [21]
+week_04/T4.3 | Lecture_slides_week_4.pdf | cited slide(s) 75 | extracted local pages [21]
+week_04/T4.4 | Lecture_slides_week_4.pdf | cited slide(s) 73,77 | extracted local pages [21]
+week_04/T4.5 | Lecture_slides_week_4.pdf | cited slide(s) 68,70 | extracted local pages [21]
+week_04/T4.6 | Lecture_slides_week_4.pdf | cited slide(s) 66,69,77 | extracted local pages [21]
+week_04/T4.7a | Lecture_slides_week_4.pdf | cited slide(s) 78 | extracted local pages [21]
+week_04/T4.7b | Lecture_slides_week_4.pdf | cited slide(s) 83-84 | extracted local pages [21]
+week_04/T4.7c | Lecture_slides_week_4.pdf | cited slide(s) 83-84 | extracted local pages [21]
+week_04/T4.7d | Lecture_slides_week_4.pdf | cited slide(s) 83-84 | extracted local pages [21]
+week_04/T4.7e | Lecture_slides_week_4.pdf | cited slide(s) 83-84 | extracted local pages [21]
+week_04/T4.7f | Lecture_slides_week_4.pdf | cited slide(s) 83-84 | extracted local pages [21]
+week_04/T4.8 | Lecture_slides_week_4.pdf | cited slide(s) 78,85 | extracted local pages [21]
+week_04/T4.9a | Lecture_slides_week_4.pdf | cited slide(s) 73-75 | extracted local pages [21]
+week_04/T4.9b | Lecture_slides_week_4.pdf | cited slide(s) 75 | extracted local pages [21]
+week_04/W4 | Lecture_slides_week_4.pdf | cited slide(s) 82-84 | extracted local pages [21]
+week_04/X01 | Lecture_slides_week_4.pdf | cited slide(s) 65-68 | extracted local pages [21]
+week_04/X02 | Lecture_slides_week_4.pdf | cited slide(s) 65-68 | extracted local pages [21]
+week_04/X03 | Lecture_slides_week_4.pdf | cited slide(s) 69-72 | extracted local pages [21]
+week_04/X04 | Lecture_slides_week_4.pdf | cited slide(s) 69-72 | extracted local pages [21]
+week_04/X05 | Lecture_slides_week_4.pdf | cited slide(s) 69-72 | extracted local pages [21]
+week_04/X06 | Lecture_slides_week_4.pdf | cited slide(s) 73-75 | extracted local pages [21]
+week_04/X07 | Lecture_slides_week_4.pdf | cited slide(s) 73-75 | extracted local pages [21]
+week_04/X08 | Lecture_slides_week_4.pdf | cited slide(s) 76-77,81,84 | extracted local pages [21]
+week_04/X09 | Lecture_slides_week_4.pdf | cited slide(s) 76-77,81,84 | extracted local pages [21]
+week_04/X10 | Lecture_slides_week_4.pdf | cited slide(s) 78-80 | extracted local pages [21]
+week_04/X11 | Lecture_slides_week_4.pdf | cited slide(s) 78-80 | extracted local pages [21]
+week_04/X12 | Lecture_slides_week_4.pdf | cited slide(s) 82-84 | extracted local pages [21]
+week_04/X13 | Lecture_slides_week_4.pdf | cited slide(s) 78,85 | extracted local pages [21]
+week_04/X14 | Lecture_slides_week_4.pdf | cited slide(s) 65-68 | extracted local pages [21]
+week_04/X15 | Lecture_slides_week_4.pdf | cited slide(s) 69-72 | extracted local pages [21]
+week_04/X16 | Lecture_slides_week_4.pdf | cited slide(s) 73-75 | extracted local pages [21]
+week_04/X17 | Lecture_slides_week_4.pdf | cited slide(s) 76-77,81,84 | extracted local pages [21]
+week_04/X18 | Lecture_slides_week_4.pdf | cited slide(s) 78-80 | extracted local pages [21]
+week_04/X19 | Lecture_slides_week_4.pdf | cited slide(s) 82-84 | extracted local pages [21]
+week_04/X20 | Lecture_slides_week_4.pdf | cited slide(s) 69-72 | extracted local pages [21]
+week_04/X21 | Lecture_slides_week_4.pdf | cited slide(s) 78-80 | extracted local pages [21]
+week_04/X22 | Lecture_slides_week_4.pdf | cited slide(s) 78,85 | extracted local pages [21]
+week_04/concept:bag | Lecture_slides_week_4.pdf | cited slide(s) 82-84 | extracted local pages [21]
+week_04/concept:box | Lecture_slides_week_4.pdf | cited slide(s) 73-75 | extracted local pages [21]
+week_04/concept:choose | Lecture_slides_week_4.pdf | cited slide(s) 78-80 | extracted local pages [21]
+week_04/concept:perm | Lecture_slides_week_4.pdf | cited slide(s) 76-77,81,84 | extracted local pages [21]
+week_04/concept:prod | Lecture_slides_week_4.pdf | cited slide(s) 69-72 | extracted local pages [21]
+week_04/concept:sum | Lecture_slides_week_4.pdf | cited slide(s) 65-68 | extracted local pages [21]
+week_04/concept:word | Lecture_slides_week_4.pdf | cited slide(s) 78,85 | extracted local pages [21]
+week_05/E5 | Lecture_slides_5.pdf | cited slide(s) 86,105 | extracted local pages [24]
+week_05/P5.1 | Lecture_slides_5.pdf | cited slide(s) 98,102 | extracted local pages [24]
+week_05/P5.2 | Lecture_slides_5.pdf | cited slide(s) 90,94,97 | extracted local pages [24]
+week_05/S1a | Lecture_slides_week_3.pdf | cited slide(s) 53,55 | extracted local pages [20]
+week_05/S1b | Lecture_slides_week_3.pdf | cited slide(s) 53 | extracted local pages [20]
+week_05/S2a | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_05/S2b | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_05/S2c | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_05/S2d | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_05/S3 | Lecture_slides_week_3.pdf | cited slide(s) 62 | extracted local pages [20]
+week_05/S4a | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_05/S4b | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_05/S4c | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_05/S5a | Lecture_slides_week_4.pdf | cited slide(s) 69-70 | extracted local pages [21]
+week_05/S5b | Lecture_slides_week_4.pdf | cited slide(s) 73,77-78 | extracted local pages [21]
+week_05/S6 | Lecture_slides_week_4.pdf | cited slide(s) 85 | extracted local pages [21]
+week_05/S7a | Lecture_slides_week_4.pdf | cited slide(s) 73-74 | extracted local pages [21]
+week_05/S7b | Lecture_slides_week_4.pdf | cited slide(s) 73-74 | extracted local pages [21]
+week_05/T5.1 | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/T5.2a | Lecture_slides_5.pdf | cited slide(s) 89 | extracted local pages [24]
+week_05/T5.2b | Lecture_slides_5.pdf | cited slide(s) 89,97 | extracted local pages [24]
+week_05/T5.2c | Lecture_slides_5.pdf | cited slide(s) 89 | extracted local pages [24]
+week_05/T5.2d | Lecture_slides_5.pdf | cited slide(s) 89,97 | extracted local pages [24]
+week_05/T5.2e | Lecture_slides_5.pdf | cited slide(s) 89,97 | extracted local pages [24]
+week_05/T5.3a | Lecture_slides_5.pdf | cited slide(s) 90 | extracted local pages [24]
+week_05/T5.3b | Lecture_slides_5.pdf | cited slide(s) 90 | extracted local pages [24]
+week_05/T5.4 | Lecture_slides_5.pdf | cited slide(s) 94 | extracted local pages [24]
+week_05/T5.5 | Lecture_slides_5.pdf | cited slide(s) 93-94 | extracted local pages [24]
+week_05/T5.6a | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/T5.6b | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/T5.6c | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/T5.7a | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/T5.7b | Lecture_slides_5.pdf | cited slide(s) 92 | extracted local pages [24]
+week_05/T5.7b | Lecture_slides_week_4.pdf | cited slide(s) 77,81 | extracted local pages [21]
+week_05/T5.8a | Lecture_slides_5.pdf | cited slide(s) 98,102 | extracted local pages [24]
+week_05/T5.8b | Lecture_slides_5.pdf | cited slide(s) 98,102 | extracted local pages [24]
+week_05/T5.8c | Lecture_slides_5.pdf | cited slide(s) 98,102 | extracted local pages [24]
+week_05/T5.8d | Lecture_slides_5.pdf | cited slide(s) 98,102 | extracted local pages [24]
+week_05/W5 | Lecture_slides_5.pdf | cited slide(s) 98-99 | extracted local pages [24]
+week_05/X01 | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/X02 | Lecture_slides_5.pdf | cited slide(s) 87-88,90 | extracted local pages [24]
+week_05/X03 | Lecture_slides_5.pdf | cited slide(s) 92-93 | extracted local pages [24]
+week_05/X04 | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/X05 | Lecture_slides_5.pdf | cited slide(s) 87-88,90 | extracted local pages [24]
+week_05/X06 | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/X07 | Lecture_slides_5.pdf | cited slide(s) 92-93 | extracted local pages [24]
+week_05/X08 | Lecture_slides_5.pdf | cited slide(s) 94-96 | extracted local pages [24]
+week_05/X09 | Lecture_slides_5.pdf | cited slide(s) 94-96 | extracted local pages [24]
+week_05/X10 | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/X11 | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/X12 | Lecture_slides_5.pdf | cited slide(s) 87-88,90 | extracted local pages [24]
+week_05/X13 | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/X14 | Lecture_slides_5.pdf | cited slide(s) 98-102 | extracted local pages [24]
+week_05/X15 | Lecture_slides_5.pdf | cited slide(s) 103-104 | extracted local pages [24]
+week_05/X16 | Lecture_slides_5.pdf | cited slide(s) 94-96 | extracted local pages [24]
+week_05/X17 | Lecture_slides_5.pdf | cited slide(s) 92-93 | extracted local pages [24]
+week_05/X18 | Lecture_slides_5.pdf | cited slide(s) 98-102 | extracted local pages [24]
+week_05/X19 | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/X20 | Lecture_slides_5.pdf | cited slide(s) 103-104 | extracted local pages [24]
+week_05/X21 | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/X22 | Lecture_slides_5.pdf | cited slide(s) 87-88,90 | extracted local pages [24]
+week_05/concept:bayes | Lecture_slides_5.pdf | cited slide(s) 98-102 | extracted local pages [24]
+week_05/concept:box | Lecture_slides_week_4.pdf | cited slide(s) 73-74 | extracted local pages [21]
+week_05/concept:class | Lecture_slides_week_3.pdf | cited slide(s) 53,55,62 | extracted local pages [20]
+week_05/concept:comp | Lecture_slides_week_3.pdf | cited slide(s) 58-59 | extracted local pages [20]
+week_05/concept:cond | Lecture_slides_5.pdf | cited slide(s) 94-96 | extracted local pages [24]
+week_05/concept:dist | Lecture_slides_5.pdf | cited slide(s) 87-88,90 | extracted local pages [24]
+week_05/concept:doors | Lecture_slides_5.pdf | cited slide(s) 86,105-109 | extracted local pages [24]
+week_05/concept:event | Lecture_slides_5.pdf | cited slide(s) 89,91 | extracted local pages [24]
+week_05/concept:ind | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_05/concept:prod | Lecture_slides_week_4.pdf | cited slide(s) 69-70 | extracted local pages [21]
+week_05/concept:spam | Lecture_slides_5.pdf | cited slide(s) 103-104 | extracted local pages [24]
+week_05/concept:union | Lecture_slides_5.pdf | cited slide(s) 92-93 | extracted local pages [24]
+week_06/E6.1 | Lecture_slides_week_6.pdf | cited slide(s) 131 | extracted local pages [27]
+week_06/E6.2 | Lecture_slides_week_6.pdf | cited slide(s) 133 | extracted local pages [27]
+week_06/E6.3 | Lecture_slides_week_6.pdf | cited slide(s) 134 | extracted local pages [27]
+week_06/P6.1a | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/P6.1b | Lecture_slides_week_6.pdf | cited slide(s) 121 | extracted local pages [27]
+week_06/P6.1c | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_06/P6.1d | Lecture_slides_week_6.pdf | cited slide(s) 119-120 | extracted local pages [27]
+week_06/P6.2 | Lecture_slides_week_6.pdf | cited slide(s) 128,134 | extracted local pages [27]
+week_06/T6.10 | Lecture_slides_week_6.pdf | cited slide(s) 128,130,132 | extracted local pages [27]
+week_06/T6.1a | Lecture_slides_week_6.pdf | cited slide(s) 111,113 | extracted local pages [27]
+week_06/T6.1b | Lecture_slides_week_6.pdf | cited slide(s) 111,113 | extracted local pages [27]
+week_06/T6.1c | Lecture_slides_week_6.pdf | cited slide(s) 111,113 | extracted local pages [27]
+week_06/T6.2a-components | Lecture_slides_week_6.pdf | cited slide(s) 115,126 | extracted local pages [27]
+week_06/T6.2a-cycle | Lecture_slides_week_6.pdf | cited slide(s) 122,125 | extracted local pages [27]
+week_06/T6.2a-degrees | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/T6.2b-components | Lecture_slides_week_6.pdf | cited slide(s) 115,126 | extracted local pages [27]
+week_06/T6.2b-cycle | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_06/T6.2b-degrees | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/T6.3-draw | Lecture_slides_week_6.pdf | cited slide(s) 119-120 | extracted local pages [27]
+week_06/T6.3-simple | Lecture_slides_week_6.pdf | cited slide(s) 111,119 | extracted local pages [27]
+week_06/T6.4 | Lecture_slides_week_6.pdf | cited slide(s) 115,123 | extracted local pages [27]
+week_06/T6.5 | Lecture_slides_week_6.pdf | cited slide(s) 128,134 | extracted local pages [27]
+week_06/T6.6 | Lecture_slides_week_6.pdf | cited slide(s) 130,132,136 | extracted local pages [27]
+week_06/T6.7 | Lecture_slides_week_6.pdf | cited slide(s) 111,128,130 | extracted local pages [27]
+week_06/T6.8 | Lecture_slides_week_6.pdf | cited slide(s) 130,132,136 | extracted local pages [27]
+week_06/T6.9 | Lecture_slides_week_6.pdf | cited slide(s) 128,130,132 | extracted local pages [27]
+week_06/W6 | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_06/X01 | Lecture_slides_week_6.pdf | cited slide(s) 110-114 | extracted local pages [27]
+week_06/X02 | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/X03 | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/X04 | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/X05 | Lecture_slides_week_6.pdf | cited slide(s) 117-120 | extracted local pages [27]
+week_06/X06 | Lecture_slides_week_6.pdf | cited slide(s) 119-120 | extracted local pages [27]
+week_06/X07 | Lecture_slides_week_6.pdf | cited slide(s) 117-120 | extracted local pages [27]
+week_06/X08 | Lecture_slides_week_6.pdf | cited slide(s) 121 | extracted local pages [27]
+week_06/X09 | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_06/X10 | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_06/X11 | Lecture_slides_week_6.pdf | cited slide(s) 115,123 | extracted local pages [27]
+week_06/X12 | Lecture_slides_week_6.pdf | cited slide(s) 123-124 | extracted local pages [27]
+week_06/X13 | Lecture_slides_week_6.pdf | cited slide(s) 125-126 | extracted local pages [27]
+week_06/X14 | Lecture_slides_week_6.pdf | cited slide(s) 125-126 | extracted local pages [27]
+week_06/X15 | Lecture_slides_week_6.pdf | cited slide(s) 123,126 | extracted local pages [27]
+week_06/X16 | Lecture_slides_week_6.pdf | cited slide(s) 128,134 | extracted local pages [27]
+week_06/X17 | Lecture_slides_week_6.pdf | cited slide(s) 122,125,132 | extracted local pages [27]
+week_06/X18 | Lecture_slides_week_6.pdf | cited slide(s) 127-129,134 | extracted local pages [27]
+week_06/X19 | Lecture_slides_week_6.pdf | cited slide(s) 117-120 | extracted local pages [27]
+week_06/X20 | Lecture_slides_week_6.pdf | cited slide(s) 115,123 | extracted local pages [27]
+week_06/X21 | Lecture_slides_week_6.pdf | cited slide(s) 130-133,136 | extracted local pages [27]
+week_06/X22 | Lecture_slides_week_6.pdf | cited slide(s) 121 | extracted local pages [27]
+week_06/concept:conn | Lecture_slides_week_6.pdf | cited slide(s) 125-126 | extracted local pages [27]
+week_06/concept:cycle | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_06/concept:deg | Lecture_slides_week_6.pdf | cited slide(s) 115-116 | extracted local pages [27]
+week_06/concept:dir | Lecture_slides_week_6.pdf | cited slide(s) 117-120 | extracted local pages [27]
+week_06/concept:inv | Lecture_slides_week_6.pdf | cited slide(s) 130-133,136 | extracted local pages [27]
+week_06/concept:iso | Lecture_slides_week_6.pdf | cited slide(s) 127-129,134 | extracted local pages [27]
+week_06/concept:path | Lecture_slides_week_6.pdf | cited slide(s) 121 | extracted local pages [27]
+week_06/concept:proof | Lecture_slides_week_6.pdf | cited slide(s) 128,130,132 | extracted local pages [27]
+week_06/concept:sub | Lecture_slides_week_6.pdf | cited slide(s) 123-124 | extracted local pages [27]
+week_06/concept:types | Lecture_slides_week_6.pdf | cited slide(s) 110-114 | extracted local pages [27]
+week_07/P7.1(a) | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/P7.1(b) | Lecture_slides_week_7.pdf | cited slide(s) 144-146 | extracted local pages [29]
+week_07/P7.1(c) | Lecture_slides_week_7.pdf | cited slide(s) 146,148-149 | extracted local pages [29]
+week_07/P7.2(a) | Lecture_slides_week_7.pdf | cited slide(s) 162-163 | extracted local pages [29]
+week_07/P7.2(b) | Lecture_slides_week_7.pdf | cited slide(s) 162,164 | extracted local pages [29]
+week_07/P7.2(c) | Lecture_slides_week_7.pdf | cited slide(s) 162,165 | extracted local pages [29]
+week_07/S1 | Lecture_slides_5.pdf | cited slide(s) 89,97-98 | extracted local pages [24]
+week_07/S2(a) | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_07/S2(b) | Lecture_slides_5.pdf | cited slide(s) 97 | extracted local pages [24]
+week_07/S3 | Lecture_slides_5.pdf | cited slide(s) 98 | extracted local pages [24]
+week_07/S4(a) | Lecture_slides_week_6.pdf | cited slide(s) 115,122,128,130 | extracted local pages [27]
+week_07/S4(b) | Lecture_slides_week_6.pdf | cited slide(s) 115,122,128,130 | extracted local pages [27]
+week_07/S4(c) | Lecture_slides_week_6.pdf | cited slide(s) 115,122,128,130 | extracted local pages [27]
+week_07/S5-H | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_07/S5-all | Lecture_slides_week_6.pdf | cited slide(s) 122 | extracted local pages [27]
+week_07/S6 | Lecture_slides_week_6.pdf | cited slide(s) 128,130 | extracted local pages [27]
+week_07/T7.1-G1 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/T7.1-G2 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/T7.1-G3 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/T7.1-G4 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/T7.2(a) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(b) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(c) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(d) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(e) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(f) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(g) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.2(h) | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/T7.3 | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/T7.4-M1 | Lecture_slides_week_6.pdf | cited slide(s) 119 | extracted local pages [27]
+week_07/T7.4-M1 | Lecture_slides_week_7.pdf | cited slide(s) 137 | extracted local pages [29]
+week_07/T7.4-M2 | Lecture_slides_week_6.pdf | cited slide(s) 119 | extracted local pages [27]
+week_07/T7.4-M2 | Lecture_slides_week_7.pdf | cited slide(s) 137 | extracted local pages [29]
+week_07/T7.4-M3 | Lecture_slides_week_6.pdf | cited slide(s) 119 | extracted local pages [27]
+week_07/T7.4-M3 | Lecture_slides_week_7.pdf | cited slide(s) 137 | extracted local pages [29]
+week_07/T7.5(a) | Lecture_slides_week_7.pdf | cited slide(s) 146,148-149 | extracted local pages [29]
+week_07/T7.5(b) | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/T7.5(c) | Lecture_slides_week_7.pdf | cited slide(s) 146,148-149 | extracted local pages [29]
+week_07/T7.6 | Lecture_slides_week_7.pdf | cited slide(s) 142-143 | extracted local pages [29]
+week_07/T7.7 | Lecture_slides_week_7.pdf | cited slide(s) 152-153 | extracted local pages [29]
+week_07/T7.7(a) | Lecture_slides_week_7.pdf | cited slide(s) 153,160 | extracted local pages [29]
+week_07/T7.7(b) | Lecture_slides_week_7.pdf | cited slide(s) 153,161 | extracted local pages [29]
+week_07/T7.8(a) | Lecture_slides_week_7.pdf | cited slide(s) 162-163 | extracted local pages [29]
+week_07/T7.8(b) | Lecture_slides_week_7.pdf | cited slide(s) 162,164 | extracted local pages [29]
+week_07/T7.8(c) | Lecture_slides_week_7.pdf | cited slide(s) 162,165 | extracted local pages [29]
+week_07/W1 | Lecture_slides_week_7.pdf | cited slide(s) 151,154,159 | extracted local pages [29]
+week_07/W2 | Lecture_slides_week_7.pdf | cited slide(s) 160 | extracted local pages [29]
+week_07/W3 | Lecture_slides_week_7.pdf | cited slide(s) 161 | extracted local pages [29]
+week_07/X01 | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/X02 | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/X03 | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/X04 | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/X05 | Lecture_slides_week_7.pdf | cited slide(s) 144-146 | extracted local pages [29]
+week_07/X06 | Lecture_slides_week_7.pdf | cited slide(s) 162-163 | extracted local pages [29]
+week_07/X07 | Lecture_slides_week_7.pdf | cited slide(s) 162,164 | extracted local pages [29]
+week_07/X08 | Lecture_slides_week_7.pdf | cited slide(s) 162,165 | extracted local pages [29]
+week_07/X09 | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/X10 | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/X11 | Lecture_slides_week_7.pdf | cited slide(s) 144-146 | extracted local pages [29]
+week_07/X12 | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/X13 | Lecture_slides_week_7.pdf | cited slide(s) 160 | extracted local pages [29]
+week_07/X14 | Lecture_slides_week_7.pdf | cited slide(s) 151,161 | extracted local pages [29]
+week_07/X15 | Lecture_slides_week_7.pdf | cited slide(s) 151,153 | extracted local pages [29]
+week_07/X16 | Lecture_slides_week_7.pdf | cited slide(s) 142-143 | extracted local pages [29]
+week_07/X17 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/X18 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/X19 | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_07/X20 | Lecture_slides_week_7.pdf | cited slide(s) 144-146 | extracted local pages [29]
+week_07/X21 | Lecture_slides_week_7.pdf | cited slide(s) 162-165 | extracted local pages [29]
+week_07/X22 | Lecture_slides_week_7.pdf | cited slide(s) 139 | extracted local pages [29]
+week_07/concept:bst | Lecture_slides_week_7.pdf | cited slide(s) 150-153,160-161 | extracted local pages [29]
+week_07/concept:deg | Lecture_slides_week_6.pdf | cited slide(s) 115,122,128,130 | extracted local pages [27]
+week_07/concept:depth | Lecture_slides_week_7.pdf | cited slide(s) 144-146 | extracted local pages [29]
+week_07/concept:full | Lecture_slides_week_7.pdf | cited slide(s) 148-149 | extracted local pages [29]
+week_07/concept:ind | Lecture_slides_5.pdf | cited slide(s) 89,97-98 | extracted local pages [24]
+week_07/concept:kin | Lecture_slides_week_7.pdf | cited slide(s) 139-141,147 | extracted local pages [29]
+week_07/concept:order | Lecture_slides_week_7.pdf | cited slide(s) 162-165 | extracted local pages [29]
+week_07/concept:syntax | Lecture_slides_week_7.pdf | cited slide(s) 142-143 | extracted local pages [29]
+week_07/concept:tree | Lecture_slides_week_7.pdf | cited slide(s) 137-138 | extracted local pages [29]
+week_08/P8.1-accept | Lecture_slides_week_8.pdf | cited slide(s) 177,179,181 | extracted local pages [22]
+week_08/P8.1-only | Lecture_slides_week_8.pdf | cited slide(s) 177,179,181 | extracted local pages [22]
+week_08/P8.2(a) | Lecture_slides_week_8.pdf | cited slide(s) 174,179 | extracted local pages [22]
+week_08/P8.2(b)-1 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/P8.2(b)-2 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/P8.2(b)-3 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/P8.2(c) | Lecture_slides_week_8.pdf | cited slide(s) 181-183 | extracted local pages [22]
+week_08/P8.3 | Lecture_slides_week_8.pdf | cited slide(s) 181-183 | extracted local pages [22]
+week_08/T8.1(a) | Lecture_slides_week_8.pdf | cited slide(s) 168 | extracted local pages [22]
+week_08/T8.1(b) | Lecture_slides_week_8.pdf | cited slide(s) 168 | extracted local pages [22]
+week_08/T8.2 | Lecture_slides_week_8.pdf | cited slide(s) 167-168 | extracted local pages [22]
+week_08/T8.3(a) | Lecture_slides_week_8.pdf | cited slide(s) 168-169 | extracted local pages [22]
+week_08/T8.3(b) | Lecture_slides_week_8.pdf | cited slide(s) 168-169 | extracted local pages [22]
+week_08/T8.3(c) | Lecture_slides_week_8.pdf | cited slide(s) 168-169 | extracted local pages [22]
+week_08/T8.4(a) | Lecture_slides_week_8.pdf | cited slide(s) 167-168 | extracted local pages [22]
+week_08/T8.4(b) | Lecture_slides_week_8.pdf | cited slide(s) 168-169 | extracted local pages [22]
+week_08/T8.4(c) | Lecture_slides_week_8.pdf | cited slide(s) 168-169 | extracted local pages [22]
+week_08/T8.5 | Lecture_slides_week_8.pdf | cited slide(s) 167,169 | extracted local pages [22]
+week_08/T8.6(a) | Lecture_slides_week_8.pdf | cited slide(s) 174,179 | extracted local pages [22]
+week_08/T8.6(b)-1 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/T8.6(b)-2 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/T8.6(b)-3 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/T8.6(c) | Lecture_slides_week_8.pdf | cited slide(s) 181-183 | extracted local pages [22]
+week_08/T8.7(a) | Lecture_slides_week_8.pdf | cited slide(s) 174,179 | extracted local pages [22]
+week_08/T8.7(b)-1 | Lecture_slides_week_8.pdf | cited slide(s) 175,179 | extracted local pages [22]
+week_08/T8.7(b)-2 | Lecture_slides_week_8.pdf | cited slide(s) 175,179 | extracted local pages [22]
+week_08/T8.7(b)-claim | Lecture_slides_week_8.pdf | cited slide(s) 179,183 | extracted local pages [22]
+week_08/T8.7(c)-1 | Lecture_slides_week_8.pdf | cited slide(s) 175,179 | extracted local pages [22]
+week_08/T8.7(c)-2 | Lecture_slides_week_8.pdf | cited slide(s) 175,179 | extracted local pages [22]
+week_08/T8.7(d) | Lecture_slides_week_8.pdf | cited slide(s) 181,183 | extracted local pages [22]
+week_08/T8.7(e) | Lecture_slides_week_8.pdf | cited slide(s) 181,183 | extracted local pages [22]
+week_08/W1 | Lecture_slides_week_8.pdf | cited slide(s) 175-176,182 | extracted local pages [22]
+week_08/W2 | Lecture_slides_week_8.pdf | cited slide(s) 181,183,187 | extracted local pages [22]
+week_08/W3 | Lecture_slides_week_8.pdf | cited slide(s) 186 | extracted local pages [22]
+week_08/X01 | Lecture_slides_week_8.pdf | cited slide(s) 167-168 | extracted local pages [22]
+week_08/X02 | Lecture_slides_week_8.pdf | cited slide(s) 168 | extracted local pages [22]
+week_08/X03 | Lecture_slides_week_8.pdf | cited slide(s) 168 | extracted local pages [22]
+week_08/X04 | Lecture_slides_week_8.pdf | cited slide(s) 167-168 | extracted local pages [22]
+week_08/X05 | Lecture_slides_week_8.pdf | cited slide(s) 168-169 | extracted local pages [22]
+week_08/X06 | Lecture_slides_week_8.pdf | cited slide(s) 167,169 | extracted local pages [22]
+week_08/X07 | Lecture_slides_week_8.pdf | cited slide(s) 177,179 | extracted local pages [22]
+week_08/X08 | Lecture_slides_week_8.pdf | cited slide(s) 178 | extracted local pages [22]
+week_08/X09 | Lecture_slides_week_8.pdf | cited slide(s) 177 | extracted local pages [22]
+week_08/X10 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/X11 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/X12 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_08/X13 | Lecture_slides_week_8.pdf | cited slide(s) 182 | extracted local pages [22]
+week_08/X14 | Lecture_slides_week_8.pdf | cited slide(s) 186 | extracted local pages [22]
+week_08/X15 | Lecture_slides_week_8.pdf | cited slide(s) 180 | extracted local pages [22]
+week_08/X16 | Lecture_slides_week_8.pdf | cited slide(s) 180 | extracted local pages [22]
+week_08/X17 | Lecture_slides_week_8.pdf | cited slide(s) 187 | extracted local pages [22]
+week_08/X18 | Lecture_slides_week_8.pdf | cited slide(s) 187 | extracted local pages [22]
+week_08/X19 | Lecture_slides_week_8.pdf | cited slide(s) 187 | extracted local pages [22]
+week_08/X20 | Lecture_slides_week_8.pdf | cited slide(s) 184-185 | extracted local pages [22]
+week_08/X21 | Lecture_slides_week_8.pdf | cited slide(s) 184-185 | extracted local pages [22]
+week_08/X22 | Lecture_slides_week_8.pdf | cited slide(s) 182 | extracted local pages [22]
+week_08/concept:counts | Lecture_slides_week_8.pdf | cited slide(s) 180,186-187 | extracted local pages [22]
+week_08/concept:find | Lecture_slides_week_8.pdf | cited slide(s) 181-183 | extracted local pages [22]
+week_08/concept:parts | Lecture_slides_week_8.pdf | cited slide(s) 166,170,174,177-179 | extracted local pages [22]
+week_08/concept:pattern | Lecture_slides_week_8.pdf | cited slide(s) 184-185 | extracted local pages [22]
+week_08/concept:proof | Lecture_slides_week_8.pdf | cited slide(s) 181,183 | extracted local pages [22]
+week_08/concept:run | Lecture_slides_week_8.pdf | cited slide(s) 171-173,175-176 | extracted local pages [22]
+week_08/concept:sets | Lecture_slides_week_8.pdf | cited slide(s) 169,181 | extracted local pages [22]
+week_08/concept:words | Lecture_slides_week_8.pdf | cited slide(s) 167-168 | extracted local pages [22]
+week_09/P9.1 | Lecture_slides_week_9.pdf | cited slide(s) 205-207,213 | extracted local pages [27]
+week_09/P9.2(a) | Lecture_slides_week_9.pdf | cited slide(s) 192,203 | extracted local pages [27]
+week_09/P9.2(b) | Lecture_slides_week_9.pdf | cited slide(s) 189,192 | extracted local pages [27]
+week_09/S9.1(a) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(b) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(c) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(d) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(e) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(f) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(g) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.1(h) | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/S9.2(a) | Lecture_slides_week_7.pdf | cited slide(s) 151-159 | extracted local pages [29]
+week_09/S9.2(b)-java | Lecture_slides_week_7.pdf | cited slide(s) 150-151,160-161 | extracted local pages [29]
+week_09/S9.2(b)-lose | Lecture_slides_week_7.pdf | cited slide(s) 150-151,160-161 | extracted local pages [29]
+week_09/S9.3(a) | Lecture_slides_week_7.pdf | cited slide(s) 162-165 | extracted local pages [29]
+week_09/S9.3(b) | Lecture_slides_week_7.pdf | cited slide(s) 162-165 | extracted local pages [29]
+week_09/S9.3(c) | Lecture_slides_week_7.pdf | cited slide(s) 162-165 | extracted local pages [29]
+week_09/S9.4(a)-aaa | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.4(a)-aaaa | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.4(a)-aabb | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.4(a)-ababa | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.4(b) | Lecture_slides_week_8.pdf | cited slide(s) 173,186 | extracted local pages [22]
+week_09/S9.5(a)-010100 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.5(a)-1 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.5(a)-1101 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.5(b) | Lecture_slides_week_8.pdf | cited slide(s) 173,175 | extracted local pages [22]
+week_09/S9.6(a)-2323233 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.6(a)-3223223 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.6(a)-322332 | Lecture_slides_week_8.pdf | cited slide(s) 172,175 | extracted local pages [22]
+week_09/S9.6(b) | Lecture_slides_week_9.pdf | cited slide(s) 190-191 | extracted local pages [27]
+week_09/T9.1(a) | Lecture_slides_week_8.pdf | cited slide(s) 178 | extracted local pages [22]
+week_09/T9.1(b)-aa | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/T9.1(b)-ababa | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/T9.1(b)-ababab | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/T9.1(b)-ababb | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/T9.1(b)-ba | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/T9.1(c) | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/T9.2 | Lecture_slides_week_8.pdf | cited slide(s) 186 | extracted local pages [22]
+week_09/T9.3(a) | Lecture_slides_week_8.pdf | cited slide(s) 177,179 | extracted local pages [22]
+week_09/T9.3(b) | Lecture_slides_week_9.pdf | cited slide(s) 189 | extracted local pages [27]
+week_09/T9.4 | Lecture_slides_week_8.pdf | cited slide(s) 177,179 | extracted local pages [22]
+week_09/T9.5(a) | Lecture_slides_week_9.pdf | cited slide(s) 196-198 | extracted local pages [27]
+week_09/T9.5(b) | Lecture_slides_week_9.pdf | cited slide(s) 198 | extracted local pages [27]
+week_09/T9.5(c)-aabb | Lecture_slides_week_9.pdf | cited slide(s) 199-200 | extracted local pages [27]
+week_09/T9.5(c)-abb | Lecture_slides_week_9.pdf | cited slide(s) 199-200 | extracted local pages [27]
+week_09/T9.5(c)-abbbb | Lecture_slides_week_9.pdf | cited slide(s) 199-200 | extracted local pages [27]
+week_09/T9.6 | Lecture_slides_week_9.pdf | cited slide(s) 192,203 | extracted local pages [27]
+week_09/T9.7 | Lecture_slides_week_9.pdf | cited slide(s) 205-207,213 | extracted local pages [27]
+week_09/W1 | Lecture_slides_week_9.pdf | cited slide(s) 189-190 | extracted local pages [27]
+week_09/W2 | Lecture_slides_week_9.pdf | cited slide(s) 192 | extracted local pages [27]
+week_09/X01 | Lecture_slides_week_9.pdf | cited slide(s) 190 | extracted local pages [27]
+week_09/X02 | Lecture_slides_week_9.pdf | cited slide(s) 191 | extracted local pages [27]
+week_09/X03 | Lecture_slides_week_9.pdf | cited slide(s) 197,199 | extracted local pages [27]
+week_09/X04 | Lecture_slides_week_9.pdf | cited slide(s) 198,206 | extracted local pages [27]
+week_09/X05 | Lecture_slides_week_9.pdf | cited slide(s) 192 | extracted local pages [27]
+week_09/X06 | Lecture_slides_week_9.pdf | cited slide(s) 206-207,213 | extracted local pages [27]
+week_09/X07 | Lecture_slides_week_9.pdf | cited slide(s) 189,192,203 | extracted local pages [27]
+week_09/X08 | Lecture_slides_week_8.pdf | cited slide(s) 178-179 | extracted local pages [22]
+week_09/X09 | Lecture_slides_week_9.pdf | cited slide(s) 197-198 | extracted local pages [27]
+week_09/X10 | Lecture_slides_week_9.pdf | cited slide(s) 205,207,213 | extracted local pages [27]
+week_09/X11 | Lecture_slides_week_9.pdf | cited slide(s) 199 | extracted local pages [27]
+week_09/X12 | Lecture_slides_week_9.pdf | cited slide(s) 206 | extracted local pages [27]
+week_09/X13 | Lecture_slides_week_9.pdf | cited slide(s) 190 | extracted local pages [27]
+week_09/X14 | Lecture_slides_week_9.pdf | cited slide(s) 192 | extracted local pages [27]
+week_09/X15 | Lecture_slides_week_8.pdf | cited slide(s) 186 | extracted local pages [22]
+week_09/X16 | Lecture_slides_week_9.pdf | cited slide(s) 206,214 | extracted local pages [27]
+week_09/X17 | Lecture_slides_week_9.pdf | cited slide(s) 205,207,211 | extracted local pages [27]
+week_09/X18 | Lecture_slides_week_9.pdf | cited slide(s) 199,206-207 | extracted local pages [27]
+week_09/X19 | Lecture_slides_week_7.pdf | cited slide(s) 140,144-145 | extracted local pages [29]
+week_09/X20 | Lecture_slides_week_7.pdf | cited slide(s) 140-141 | extracted local pages [29]
+week_09/X21 | Lecture_slides_week_7.pdf | cited slide(s) 150-151,160-161 | extracted local pages [29]
+week_09/X22 | Lecture_slides_week_9.pdf | cited slide(s) 196-197,199 | extracted local pages [27]
+week_09/X23 | Lecture_slides_week_9.pdf | cited slide(s) 192,203 | extracted local pages [27]
+week_09/X24 | Lecture_slides_week_9.pdf | cited slide(s) 204,206-207,214 | extracted local pages [27]
+week_09/concept:memory | Lecture_slides_week_9.pdf | cited slide(s) 189-191 | extracted local pages [27]
+week_09/concept:nfa | Lecture_slides_week_9.pdf | cited slide(s) 196-200 | extracted local pages [27]
+week_09/concept:subset | Lecture_slides_week_9.pdf | cited slide(s) 205-213 | extracted local pages [27]
+week_09/concept:substring | Lecture_slides_week_9.pdf | cited slide(s) 189,192 | extracted local pages [27]
+week_09/concept:tree_review | Lecture_slides_week_7.pdf | cited slide(s) 140-141,150-152,160-165 | extracted local pages [29]
+week_10/G10-01 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-02 | Lecture_slides_week_10.pdf | cited slide(s) 217-218,220-221 | extracted local pages [26]
+week_10/G10-03 | Lecture_slides_week_10.pdf | cited slide(s) 220-221 | extracted local pages [26]
+week_10/G10-04 | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/G10-05 | Lecture_slides_week_10.pdf | cited slide(s) 217,220-221 | extracted local pages [26]
+week_10/G10-06 | Lecture_slides_week_10.pdf | cited slide(s) 220-222 | extracted local pages [26]
+week_10/G10-07 | Lecture_slides_week_10.pdf | cited slide(s) 219-221,226 | extracted local pages [26]
+week_10/G10-08 | Lecture_slides_week_10.pdf | cited slide(s) 220-221,224 | extracted local pages [26]
+week_10/G10-09 | Lecture_slides_week_10.pdf | cited slide(s) 220-221,224 | extracted local pages [26]
+week_10/G10-10 | Lecture_slides_week_10.pdf | cited slide(s) 220-221,224 | extracted local pages [26]
+week_10/G10-11 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-12 | Lecture_slides_week_10.pdf | cited slide(s) 228-230 | extracted local pages [26]
+week_10/G10-13 | Lecture_slides_week_10.pdf | cited slide(s) 217-218,220-221 | extracted local pages [26]
+week_10/G10-14 | Lecture_slides_week_10.pdf | cited slide(s) 228-231 | extracted local pages [26]
+week_10/G10-15 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-16 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-17 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-18 | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/G10-19 | Lecture_slides_week_10.pdf | cited slide(s) 220-222 | extracted local pages [26]
+week_10/G10-20 | Lecture_slides_week_10.pdf | cited slide(s) 220-221,224 | extracted local pages [26]
+week_10/G10-21 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-22 | Lecture_slides_week_10.pdf | cited slide(s) 220-221,224 | extracted local pages [26]
+week_10/G10-23 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/G10-24 | Lecture_slides_week_10.pdf | cited slide(s) 216,219-221 | extracted local pages [26]
+week_10/P10.1(a) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/P10.1(b) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/P10.2 | Lecture_slides_week_10.pdf | cited slide(s) 228-231 | extracted local pages [26]
+week_10/T10.1 | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.2 | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.3(a) | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.3(b) | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.4(a) | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.4(b) | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.4(c) | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221 | extracted local pages [26]
+week_10/T10.5(a) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/T10.5(b) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/T10.5(c) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/T10.5(d) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/T10.5(e) | Lecture_slides_week_10.pdf | cited slide(s) 216,218-219 | extracted local pages [26]
+week_10/T10.6 | Lecture_slides_week_10.pdf | cited slide(s) 226-228 | extracted local pages [26]
+week_10/T10.7(a) | Lecture_slides_week_10.pdf | cited slide(s) 228-231 | extracted local pages [26]
+week_10/T10.7(b) | Lecture_slides_week_10.pdf | cited slide(s) 228-231 | extracted local pages [26]
+week_10/T10.7(c) | Lecture_slides_week_10.pdf | cited slide(s) 228-231 | extracted local pages [26]
+week_10/T10.8(a) | Lecture_slides_week_10.pdf | cited slide(s) 226-227,238 | extracted local pages [26]
+week_10/T10.8(b) | Lecture_slides_week_10.pdf | cited slide(s) 226-227,238 | extracted local pages [26]
+week_10/T10.8(c) | Lecture_slides_week_10.pdf | cited slide(s) 226-227,238 | extracted local pages [26]
+week_10/T10.9 | Lecture_slides_week_10.pdf | cited slide(s) 226-227,238 | extracted local pages [26]
+week_10/W10-R1 | Lecture_slides_week_10.pdf | cited slide(s) 218,220-221,224 | extracted local pages [26]
+week_10/W10-T1 | Lecture_slides_week_10.pdf | cited slide(s) 228-229,232-233 | extracted local pages [26]
+week_10/concept:design | Lecture_slides_week_10.pdf | cited slide(s) 216,219,222-224 | extracted local pages [26]
+week_10/concept:meaning | Lecture_slides_week_10.pdf | cited slide(s) 220-221,225 | extracted local pages [26]
+week_10/concept:not-exam-scope | Lecture_slides_week_10.pdf | cited slide(s) 227,238,240 | extracted local pages [26]
+week_10/concept:regular | Lecture_slides_week_10.pdf | cited slide(s) 226-227,239 | extracted local pages [26]
+week_10/concept:syntax | Lecture_slides_week_10.pdf | cited slide(s) 217-218 | extracted local pages [26]
+week_10/concept:thompson | Lecture_slides_week_10.pdf | cited slide(s) 227-232 | extracted local pages [26]
+week_11/M11-1-Q10 | Lecture_slides_week_8.pdf | cited slide(s) 184 | extracted local pages [22]
+week_11/M11-1-Q10 | Lecture_slides_week_9.pdf | cited slide(s) 189 | extracted local pages [27]
+week_11/M11-1-Q2 | Lecture_slides_week_2.pdf | cited slide(s) 29,38 | extracted local pages [24]
+week_11/M11-1-Q3 | Lecture_slides_week_3.pdf | cited slide(s) 53,58 | extracted local pages [20]
+week_11/M11-1-Q4 | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_11/M11-1-Q5 | Lecture_slides_5.pdf | cited slide(s) 94,97-98 | extracted local pages [24]
+week_11/M11-1-Q6 | Lecture_slides_week_6.pdf | cited slide(s) 121-122,127,130 | extracted local pages [27]
+week_11/M11-1-Q7 | Lecture_slides_week_7.pdf | cited slide(s) 144,148,162 | extracted local pages [29]
+week_11/M11-1-Q8 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/M11-1-Q8 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/M11-1-Q9 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/M11-2-Q10 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/M11-2-Q10 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/M11-2-Q2 | Lecture_slides_week_2.pdf | cited slide(s) 29,38 | extracted local pages [24]
+week_11/M11-2-Q3 | Lecture_slides_week_3.pdf | cited slide(s) 53,58 | extracted local pages [20]
+week_11/M11-2-Q4 | Lecture_slides_week_2.pdf | cited slide(s) 29,38 | extracted local pages [24]
+week_11/M11-2-Q4 | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_11/M11-2-Q5 | Lecture_slides_5.pdf | cited slide(s) 94,97-98 | extracted local pages [24]
+week_11/M11-2-Q6 | Lecture_slides_week_7.pdf | cited slide(s) 144,148,162 | extracted local pages [29]
+week_11/M11-2-Q7 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/M11-2-Q7 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/M11-2-Q8 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/M11-2-Q8 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/M11-2-Q9 | Lecture_slides_week_6.pdf | cited slide(s) 121-122,127,130 | extracted local pages [27]
+week_11/S11-Q1 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q1 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q2a-ab | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q2a-aba | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q2a-bb | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q2a-ε | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q2b | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/S11-Q2b | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q3 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q4 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q4 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q5 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/S11-Q5 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q6a-010100 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q6a-1 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q6a-1101 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q6b | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/S11-Q6b | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/S11-Q7 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/S11-Q7 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/S11-Q8 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/S11-Q8 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/W11-AI-03 | Lecture_slides_week_2.pdf | cited slide(s) 29,38 | extracted local pages [24]
+week_11/W11-AI-04 | Lecture_slides_week_2.pdf | cited slide(s) 29,38 | extracted local pages [24]
+week_11/W11-AI-05 | Lecture_slides_week_3.pdf | cited slide(s) 53,58 | extracted local pages [20]
+week_11/W11-AI-06 | Lecture_slides_week_3.pdf | cited slide(s) 53,58 | extracted local pages [20]
+week_11/W11-AI-07 | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_11/W11-AI-08 | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_11/W11-AI-09 | Lecture_slides_5.pdf | cited slide(s) 94,97-98 | extracted local pages [24]
+week_11/W11-AI-10 | Lecture_slides_5.pdf | cited slide(s) 94,97-98 | extracted local pages [24]
+week_11/W11-AI-11 | Lecture_slides_week_6.pdf | cited slide(s) 121-122,127,130 | extracted local pages [27]
+week_11/W11-AI-12 | Lecture_slides_week_6.pdf | cited slide(s) 121-122,127,130 | extracted local pages [27]
+week_11/W11-AI-13 | Lecture_slides_week_7.pdf | cited slide(s) 144,148,162 | extracted local pages [29]
+week_11/W11-AI-14 | Lecture_slides_week_7.pdf | cited slide(s) 144,148,162 | extracted local pages [29]
+week_11/W11-AI-15 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/W11-AI-16 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/W11-AI-17 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/W11-AI-18 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/W11-AI-19 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/W11-AI-20 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/W11-AI-21 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/W11-AI-22 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/W11-AI-23 | Lecture_slides_week_3.pdf | cited slide(s) 53,58 | extracted local pages [20]
+week_11/W11-AI-24 | Lecture_slides_5.pdf | cited slide(s) 94,97-98 | extracted local pages [24]
+week_11/W11-W1 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/W11-W2 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/W11-W2 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+week_11/concept:r10 | Lecture_slides_week_10.pdf | cited slide(s) 217,220,226-227 | extracted local pages [26]
+week_11/concept:r2 | Lecture_slides_week_2.pdf | cited slide(s) 29,38 | extracted local pages [24]
+week_11/concept:r3 | Lecture_slides_week_3.pdf | cited slide(s) 53,58 | extracted local pages [20]
+week_11/concept:r4 | Lecture_slides_week_4.pdf | cited slide(s) 69,78 | extracted local pages [21]
+week_11/concept:r5 | Lecture_slides_5.pdf | cited slide(s) 94,97-98 | extracted local pages [24]
+week_11/concept:r6 | Lecture_slides_week_6.pdf | cited slide(s) 121-122,127,130 | extracted local pages [27]
+week_11/concept:r7 | Lecture_slides_week_7.pdf | cited slide(s) 144,148,162 | extracted local pages [29]
+week_11/concept:r8 | Lecture_slides_week_8.pdf | cited slide(s) 166,171,181 | extracted local pages [22]
+week_11/concept:r9 | Lecture_slides_week_9.pdf | cited slide(s) 189,196,205 | extracted local pages [27]
+Seven [Not Exam Material]/scope phrases the source-text scanner could not match; verify the exact page images and preserve every legitimate exclusion at the subpart level:
+week_01/russell | Russell’s paradox
+week_03/laws | Composition laws
+week_03/diag | Diagonal arguments
+week_05/doors | Monty Hall
+week_06/proof | Why properties survive relabelling
+week_08/proof | Tutorial 8 7 language and proof
+week_10/not-exam-scope | Scope note two topics not covered
+Notation groups to verify against KCL slide images: natural_numbers_include_zero; strict_subset_symbol_or_definition; tree_height_convention
+natural_numbers_include_zero: week_01/numbers: important sets and size ℤ contains all integers ℕ 0 1 2 and ℕ 1 2 a rational …
+strict_subset_symbol_or_definition: week_01/numbers: important sets and size ℤ contains all integers ℕ 0 1 2 and ℕ 1 2 a rational …; week_01/subset: subsets and equality b a means every element of b is in a one missing element gives b …
+tree_height_convention: week_07/depth: levels and balance the level of a vertex is its root path length height is the maximum level …
+Mock/PDF parity and staleness: both named mocks currently contain 10 distinct, eligible, non-overlapping questions across the full module; Mock 1 has 5 multi-select items, Mock 2 has 4; both are 120 minutes and combined coverage is Weeks 1-11. Text extraction matches question order, every canonical prompt, and all 10 accepted-answer sets in each PDF. There are 0 scope/proof leaks and 0 invalid IDs in the current manifests. Preserve these properties while correcting content.
+Current timestamp-based regeneration candidates (timestamps do not prove semantic mismatch; regenerate after content verification):
+exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:28+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:30+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+app/public/downloads/4ccs1fc1/week_09/week_09_Guided_Notes.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+app/public/downloads/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+app/public/downloads/4ccs1fc1/week_09/week_09_Mock_Exam.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:36+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:38+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+app/public/downloads/4ccs1fc1/week_10/week_10_Guided_Notes.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+app/public/downloads/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+app/public/downloads/4ccs1fc1/week_10/week_10_Mock_Exam.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:04+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:06+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+app/public/downloads/4ccs1fc1/week_11/week_11_Guided_Notes.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+app/public/downloads/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+app/public/downloads/4ccs1fc1/week_11/week_11_Mock_Exam.pdf | PDF older than source lesson JSON | source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf | named mock PDF older than source paper manifest | source=app/src/modules/4ccs1fc1/papers/mock_exam_2.json; PDF mtime=2026-12-12T17:46:15+00:00; manifest mtime=2026-12-12T17:46:15+00:00
+All 70 PDFs and 24 ZIPs exist; ZIP CRC and exact 3-PDF weekly root checks pass; export/public copies are byte-identical; no missing output files. The named mock_exam_2 export PDF is older than its manifest. PyMuPDF found 0 mechanical page-level readability/layout targets across the complete current PDF inventory. Rendered and manually inspected 33 representative pages from the nine W9-11 weekly PDFs and both named mocks; exact PDF page numbers and temporary capture names are in D5. Recheck visual PDF quality after regeneration.
+PRIORITY 3 - COMPLETE READABILITY HIT LIST
+The scanner reports 142 field-level candidates. The exact field names, threshold/type, and first-words quotation are below; the same row-level excerpts are in B1. Some long ?options? are matrix/table TeX token counts rather than prose; inspect the visual rendering before rewriting mathematics.
+week_02/ord | plainEnglish | thin or formal intuition | Draw only immediate steps upwards
+week_02/lin | plainEnglish | thin or formal intuition | Every two elements must be comparable
+week_03/map | plainEnglish | thin or formal intuition | Check each input once
+week_03/class | plainEnglish | thin or formal intuition | Count arrows arriving at each target
+week_03/round | plainEnglish | thin or formal intuition | Bracket x between neighbouring integers
+week_03/args | plainEnglish | thin or formal intuition | Two arguments can feed one result
+week_03/rec | plainEnglish | thin or formal intuition | Start factorial at 1 1
+week_03/laws | plainEnglish | thin or formal intuition | Undo an operation by reversing it
+week_03/diag | plainEnglish | thin or formal intuition | Group pairs by their sum
+week_03/order | plainEnglish | thin or formal intuition | Draw only immediate steps upwards
+week_04/sum | plainEnglish | thin or formal intuition | Count each member once
+week_04/prod | plainEnglish | thin or formal intuition | Track how many partial outcomes exist
+week_04/bag | plainEnglish | thin or formal intuition | Allocate four fruits among three types
+week_04/word | plainEnglish | thin or formal intuition | Try AAB
+week_05/union | plainEnglish | thin or formal intuition | Try three independent fair flips
+week_05/cond | plainEnglish | thin or formal intuition | Start with three fair flips
+week_05/ind | plainEnglish | thin or formal intuition | Consider two independent fair flips
+week_05/doors | plainEnglish | thin or formal intuition | Three locations are equally likely
+week_05/class | plainEnglish | thin or formal intuition | Count arrows arriving at each target
+week_05/prod | plainEnglish | thin or formal intuition | Track how many partial outcomes exist
+week_06/deg | plainEnglish | thin or formal intuition | Count the ends of incident edges
+week_06/dir | plainEnglish | thin or formal intuition | Rows send edges Columns receive them
+week_06/cycle | plainEnglish | thin or formal intuition | Return to the starting vertex
+week_06/iso | plainEnglish | thin or formal intuition | Try relabelling the vertices
+week_06/proof | plainEnglish | thin or formal intuition | Transport a witness through the bijection
+week_07/full | plainEnglish | thin or formal intuition | Count children at each branching point
+week_07/syntax | plainEnglish | thin or formal intuition | Work from the last operation inwards
+week_07/ind | plainEnglish | thin or formal intuition | Consider two independent fair flips
+week_07/deg | plainEnglish | thin or formal intuition | Count the ends of incident edges
+week_07/deg | courseRule | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_10/meaning | courseRule | sentence 34 words | L L ε ε L a a L R Z L R L Z L RZ L R L Z …
+week_02/T2.3b | option a | option 31 words | begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 1 3 …
+week_02/T2.3b | option b | option 31 words | begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 0 1 1 3 …
+week_02/T2.3b | option c | option 31 words | begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 0 3 …
+week_02/T2.3b | option d | option 31 words | begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 1 3 …
+week_02/T2.3b | option e | option 31 words | begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 1 3 …
+week_02/T2.3c | option a | option 31 words | begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 1 0 3 …
+week_02/T2.3c | option b | option 31 words | begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 1 3 …
+week_02/T2.3c | option c | option 31 words | begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 0 3 …
+week_02/T2.3c | option d | option 31 words | begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 0 3 …
+week_02/T2.3c | option e | option 31 words | begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 0 3 …
+week_02/T2.4 | prompt | long or negative-heavy stem | Which relation and common axis orders give begin array c cccc i j k l hline i 1 0 0 …
+week_02/T2.4 | prompt | sentence 38 words | Which relation and common axis orders give begin array c cccc i j k l hline i 1 0 0 …
+week_02/T2.4 | givens | sentence 36 words | On 1 2 3 4 a 2 2 2 3 2 4 3 2 3 3 3 4 b 1 …
+week_02/P2.2-pairs | finalAnswer | sentence 33 words | a b c e f g i 1 1 2 3 7 11 22 66 11 11 22 66 3 …
+week_02/T2.9a | finalAnswer | sentence 49 words | a b c d e f h k 1 1 2 3 6 12 24 36 48 2 2 6 …
+week_03/T3.4d | prompt | long or negative-heavy stem | Which ℕ ℕ rules are neither injective nor onto
+week_03/S5-0 | option a | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+week_03/S5-0 | option b | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+week_03/S5-0 | option c | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+week_03/S5-0 | option d | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+week_03/S5-0 | option e | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 0 0 1 1 0 1 0 3 …
+week_03/S5-1 | option a | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 0 0 1 1 1 1 0 3 …
+week_03/S5-1 | option b | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+week_03/S5-1 | option c | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+week_03/S5-1 | option d | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+week_03/S5-1 | option e | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+week_03/S5-2 | option a | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 1 0 1 1 1 1 0 3 …
+week_03/S5-2 | option b | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 1 1 0 3 …
+week_03/S5-2 | option c | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 1 1 0 3 …
+week_03/S5-2 | option d | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 0 1 0 3 …
+week_03/S5-2 | option e | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 1 1 0 3 …
+week_03/S5-3 | option a | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+week_03/S5-3 | option b | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+week_03/S5-3 | option c | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 0 1 1 3 …
+week_03/S5-3 | option d | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+week_03/S5-3 | option e | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 1 1 1 1 1 1 1 3 …
+week_03/S5-4 | option a | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+week_03/S5-4 | option b | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 0 1 1 3 …
+week_03/S5-4 | option c | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+week_03/S5-4 | option d | option 31 words | begin array c cccc 4 1 3 2 hline 4 0 1 1 1 1 1 1 1 1 3 …
+week_03/S5-4 | option e | option 31 words | begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+week_04/P4.1c | prompt | long or negative-heavy stem | How many committees with neither Mary nor Peter
+week_05/T5.2d | prompt | long or negative-heavy stem | Find the probability of neither 0 nor 00 in five spins
+week_06/P6.1d | finalAnswer | sentence 71 words | d begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 …
+week_06/P6.1d | option a | option 70 words | begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+week_06/P6.1d | option b | option 70 words | begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+week_06/P6.1d | option c | option 70 words | begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+week_06/P6.1d | option d | option 70 words | begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+week_06/P6.1d | option e | option 70 words | begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+week_06/T6.9 | finalAnswer | sentence 35 words | a b d Take arbitrary distinct x y in H Lift x y to distinct u v by bijectivity Map …
+week_06/X06 | option a | option 31 words | begin array c cccc p q r s hline p 0 1 0 0 q 1 0 1 0 r …
+week_06/X06 | option b | option 31 words | begin array c cccc p q r s hline p 0 1 0 0 q 0 0 1 0 r …
+week_06/X06 | option c | option 31 words | begin array c cccc p q r s hline p 0 1 0 0 q 1 0 0 0 r …
+week_06/X06 | option d | option 31 words | begin array c cccc p q r s hline p 0 1 0 0 q 1 0 1 0 r …
+week_06/X06 | option e | option 31 words | begin array c cccc p q r s hline p 0 1 0 0 q 1 0 1 0 r …
+week_07/T7.4-M1 | givens | sentence 42 words | begin array c ccccc a b c d e hline a 0 0 1 0 1 b 0 0 0 …
+week_07/T7.4-M2 | givens | sentence 42 words | begin array c ccccc a b c d e hline a 0 1 0 0 0 b 1 0 1 …
+week_07/T7.4-M3 | givens | sentence 42 words | begin array c ccccc a b c d e hline a 0 1 0 0 0 b 1 0 1 …
+week_07/S4(a) | hints[2] | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_07/S4(b) | hints[2] | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_07/S4(c) | hints[2] | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_07/S5-H | hints[2] | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_07/S5-all | hints[2] | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_07/S6 | givens | sentence 38 words | Edges in each graph are ab bc cd ag gh hd ge ef fh be cf 12 28 87 71 …
+week_07/S6 | hints[2] | paragraph 84 words | Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+week_08/W2 | givens | sentence 55 words | begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+week_08/X17 | givens | sentence 50 words | begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+week_08/X18 | givens | sentence 50 words | begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+week_08/X19 | givens | sentence 50 words | begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+week_08/T8.7(e) | finalAnswer | sentence 37 words | b d e f aa forces r from every state After the last aa each nonempty successful continuation must start …
+week_09/T9.2 | finalAnswer | paragraph 105 words | a b c d e f g h i j k l m State EE means even a-count and even …
+week_09/T9.5(b) | finalAnswer | paragraph 106 words | a b c d e f g h i j k l m n o s on a goes to …
+week_09/T9.5(c)-abb | finalAnswer | sentence 37 words | a b c s abb h bb stuck with bb unread s abb p abb q bb p b r …
+week_09/T9.5(c)-abbbb | finalAnswer | sentence 41 words | a b c s abbbb h bbbb stuck with bbbb unread s abbbb p abbbb q bbbb p bbb r …
+week_09/T9.5(c)-aabb | finalAnswer | sentence 66 words | a b c d e s aabb h abb h bb stuck with bb unread s aabb h abb t …
+week_09/P9.1 | finalAnswer | paragraph 91 words | b c d e f g h i j k l The initial subset is s p s p on …
+week_09/P9.2(a) | option b | option 28 words | NFA start search state s loops on 0 and 1 on 1 it may also begin either 111 or 101 …
+week_09/S9.2(a) | finalAnswer | sentence 35 words | a old root programmers right of old never left of old die left of never they right of programmers just …
+week_09/S9.2(a) | option a | option 34 words | old root programmers right of old never left of old die left of never they right of programmers just right …
+week_09/S9.2(a) | option b | option 34 words | old root programmers left of old never right of old die left of never they right of programmers just right …
+week_09/S9.2(a) | option c | option 34 words | old root programmers right of old never left of old die right of die they right of programmers just left …
+week_09/S9.2(a) | option d | option 34 words | old root programmers right of old never left of old die left of never they right of programmers just right …
+week_09/S9.2(a) | option e | option 34 words | old root programmers right of old never left of old die left of never they left of they just right …
+week_10/T10.5(d) | finalAnswer | sentence 34 words | A B square cup diamond square square square cup diamond diamond diamond square cup diamond square cup diamond square square …
+week_10/T10.7(b) | option B | option 28 words | begin array c cc 0 1 hline to 0 0 1 1 0 2 2 3 4 3 3 5 …
+week_10/T10.7(b) | option C | option 31 words | begin array c cc 0 1 hline to 0 1 2 1 1 2 2 0 3 3 4 5 …
+week_10/T10.7(b) | option D | option 31 words | begin array c cc 0 1 hline to 0 1 2 1 1 3 2 1 4 3 1 4 …
+week_10/T10.7(c) | finalAnswer | sentence 41 words | A begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 …
+week_10/T10.7(c) | option A | option 40 words | begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 6 …
+week_10/T10.7(c) | option B | option 43 words | begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 6 …
+week_10/T10.7(c) | option C | option 37 words | begin array c cc 0 1 hline to 0 1 2 1 3 4 2 2 2 3 3 5 …
+week_10/T10.7(c) | option D | option 40 words | begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 6 …
+week_10/T10.7(c) | option E | option 34 words | begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 6 4 …
+week_10/T10.8(c) | finalAnswer | sentence 36 words | A B b a cup b cup a cup b aa cup bb a cup b b a cup b …
+week_10/P10.2 | finalAnswer | sentence 35 words | A begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 …
+week_10/P10.2 | option A | option 34 words | begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+week_10/P10.2 | option B | option 31 words | begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+week_10/P10.2 | option D | option 34 words | begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+week_10/P10.2 | option E | option 37 words | begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+week_11/M11-1-Q7 | finalAnswer | sentence 40 words | Postorder q r s j k e f l m g b c n h o p i d a …
+week_11/M11-1-Q8 | prompt | long or negative-heavy stem | For the DFA with state order s p q r t initial state s favourable states s p r t …
+week_11/M11-1-Q8 | prompt | sentence 53 words | For the DFA with state order s p q r t initial state s favourable states s p r t …
+week_11/M11-2-Q10 | prompt | long or negative-heavy stem | For the DFA with rows s p q r initial s favourable states s p r and table begin array …
+week_11/M11-2-Q10 | prompt | sentence 45 words | For the DFA with rows s p q r initial s favourable states s p r and table begin array …
+week_11/S11-Q1 | option A | option 48 words | Track x parity y parity last symbol x non-x initial EEN accept EEX Table begin array c cc x y …
+week_11/S11-Q3 | option A | option 29 words | s p p r s p r p r s p r r s p r s p r s …
+week_11/S11-Q3 | option B | option 28 words | s p r s p r p r s p r r s p r s p r s p …
+week_11/S11-Q3 | option C | option 30 words | s p p r s p r p r s p r p r s p r s p r …
+week_11/S11-Q3 | option D | option 29 words | s p p r s p r p r s p r r s p r s p r s …
+week_11/S11-Q3 | option E | option 34 words | s p p r s p r p r s p r r s p r s p r s …
+week_11/S11-Q4 | option A | option 41 words | Use states i one-x after-xx one-y two-y dead only two-y is favourable Table begin array c cc x y hline …
+Highest-leverage plain-English intuition candidates:
+week_02/ord | Draw only immediate steps upwards
+week_02/lin | Every two elements must be comparable
+week_03/map | Check each input once
+week_03/class | Count arrows arriving at each target
+week_03/round | Bracket x between neighbouring integers
+week_03/args | Two arguments can feed one result
+week_03/rec | Start factorial at 1 1
+week_03/laws | Undo an operation by reversing it
+week_03/diag | Group pairs by their sum
+week_03/order | Draw only immediate steps upwards
+week_04/sum | Count each member once
+week_04/prod | Track how many partial outcomes exist
+week_04/bag | Allocate four fruits among three types
+week_04/word | Try AAB
+week_05/union | Try three independent fair flips
+week_05/cond | Start with three fair flips
+week_05/ind | Consider two independent fair flips
+week_05/doors | Three locations are equally likely
+week_05/class | Count arrows arriving at each target
+week_05/prod | Track how many partial outcomes exist
+week_06/deg | Count the ends of incident edges
+week_06/dir | Rows send edges Columns receive them
+week_06/cycle | Return to the starting vertex
+week_06/iso | Try relabelling the vertices
+week_06/proof | Transport a witness through the bijection
+week_07/full | Count children at each branching point
+week_07/syntax | Work from the last operation inwards
+week_07/ind | Consider two independent fair flips
+week_07/deg | Count the ends of incident edges
+For every confirmed weakness, lead with a short plain-English mental model, then exact course definition/notation, tiny worked example, and brief progressive steps. Clarify every flagged stem without changing givens. Keep solutions mathematically rigorous and use official solutions as evidence.
+PDF template locations: app/src/Print.tsx, app/src/print.css, scripts/export_pdfs.py, scripts/export_mock_exam.py. After changes, review A4 notes, workbooks, weekly mocks, both named mocks, answer/mark-scheme separation, page breaks, source badges, matrix and SVG rendering, whitespace, option spacing, and raw LaTeX. Preserve the current good PDF fundamentals while making real readability improvements.
+PRIORITY 4 - FULL WEBSITE AND PRINT-DESIGN FIX LIST
+Manual inspection covered 66 production screenshots at 1440x900, 1280x720, and 820x1024, including Dashboard, readiness, sprint builder, Mistake Bank, Cheat Sheet, Quick Learn concept/worked example, unchecked/checked Practice, Scratchpad, Zen, search, shortcuts, Review, both mock live/results, backup modal, and offline-download bar. Browser console/page/request errors: 0. No P0 was found.
+P1 - At 820x1024 the long title/control header leaves mode navigation wrapping onto a second line and splitting ?Quick Learn? and ?Mock Exams?. Fix app/src/App.tsx .topbar nav button and app/src/studio.css .topbar nav/.studio nav button rules in @media(max-width:960px). Evidence dashboard-tablet-820x1024.png.
+P1 - Sampled small muted text on lavender tint is 4.35:1: foreground rgb(102,111,136) on rgb(239,237,255), below 4.5:1 for normal-size text. Inspect app/src/studio.css --muted, --tint, .studio small/.muted/.meta, .pill and .badge across light/dark surfaces; raise every normal-size pairing to WCAG AA. The laptop sample used dark mode; confirm it independently.
+P2 - Dashboard study actions precede the readiness analytics strip, which falls below the first viewport. Inspect app/src/App.tsx .week-grid then .readiness and app/src/studio.css .week-grid/.readiness/.dashboard. Evidence dashboard-desktop-1440x900.png and dashboard-tablet-820x1024.png.
+P2 - The custom Sprint, Mistake Bank, Readiness, and prompt tools create a long dashboard stack. Inspect app/src/DashboardTools.tsx .readiness/.sprint-builder/.mistake-bank and app/src/Prompts.tsx .generator; shorten the initial dashboard path without hiding key study controls.
+These are all current P0/P1/P2 findings: 0 / 2 / 2. D1-D4 contains exact computed shell/contrast evidence and screenshots. Check nav, dashboard fold, consistent old/new component surfaces, dark-mode contrast, Scratchpad sizing and toolbar, z-index among Scratchpad/search/backup/tablet sidebar, Zen exit visibility, cross-out target size, confidence controls, question/diagram line length and SVG labels, Cheat Sheet screen/print, and PDF typography. Re-test every view at all three viewports and inspect newly rendered screenshots; do not assume an automated pass proves visual polish.
+PRIORITY 5 - READING WEEK AND FULL-MODULE MOCKS
+Reading Week extraction: extracted/reading_week_2_6_nov/Solutions_to_midterm_practice_quiz.md and extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_01.png through page_08.png. The manifest says the original Solutions_to_midterm_practice_quiz.pdf has 8 pages; no direct lesson sourceRef was found. Inspect before deciding what to integrate.
+Mock Exam 1: 10 questions, 10 distinct weeks (Weeks 1,2,3,5-11), 5 multi-select; 120 minutes. Mock Exam 2: 10 questions, 10 distinct weeks (Weeks 1,2,4-11), 4 multi-select; 120 minutes. No overlap; combined coverage Weeks 1-11. C5 and E2 give exact Q-to-canonical-ID/accepted-ID/order maps. Both currently have no [Not Exam Material], proof, extension, invalid-ID, or worked-example leak. Preserve 10 unique compulsory MCQs, 120 minutes, zero scope leaks, and zero overlap.
+ORDERED REMEDIATION AND CHECKPOINTS
+1. W9, then W10, then W11, one week at a time. For each: inspect every extracted Markdown and PNG; use source solutions; independently rebuild/run a complete Python mathematical verifier over every official and generated part; resolve verifier literal-ID omissions; correct confirmed answers/distractors/scope/citations; replace confirmed clone/filler items with distinct in-scope MCQs; rewrite flagged language; maintain exact official coverage, MCQ interaction/marking and module types; export that week PDFs and ZIP to exports/4ccs1fc1/<week>/, compatibility exports/<week>/, and app/public/downloads/4ccs1fc1/<week>/; render/inspect the PDFs; commit a clean checkpoint before the next week.
+2. Targeted W1-W8 work only where the dossier flags an item. Verify it against official extracted source/solutions and independent math first. Fix every confirmed issue and every confirmed dense/hard concept/stem. Update/run that week verifier; include tests for option alternatives, selection masks, signed weights, zero floor, explanations, scopes, and citation integrity. Preserve official source text and valid answers.
+3. Cohesive app/PDF overhaul. Fix every P1/P2 listed above. Maintain all Milestone 1-3 features and responsive navigation. Improve surface consistency, dark-mode contrast, typography, hierarchy, line length, buttons/badges, dashboard alignment, card headers, modal/drawer stacking, Scratchpad/Zen ergonomics, SVG/Math rendering, and A4 page layout. Capture and visually inspect new production screenshots at 1440x900, 1280x720, and 820x1024 for Dashboard, Quick Learn, Practice checked/unchecked plus Scratchpad, Cheat Sheet, Sprint, Mistake Bank, Review, mocks, backup, search, shortcuts, and offline downloads.
+4. Reading Week and full-module mocks. Verify any source integration from the 8-page solution. Recheck every canonical mock question, accepted answer, explanation, difficulty, scope, balance, 120-minute timer, no overlap. Refresh both named mock PDFs and the all-weeks ZIP; regenerate every changed weekly PDF/ZIP in both export roots, then sync the app public download copies. Confirm exact byte parity and ZIP contents.
+5. Final gate after the last content/design/export change: refresh prebuilt search/metadata if lesson JSON changes; run npm.cmd --prefix app run build and confirm no Vite >500 kB chunk warning; run npm.cmd --prefix app run lint; run npm.cmd --prefix app test (all Vitest and automated tests); run the production browser audit at all required sizes:
+  .\.venv\Scripts\python.exe scripts\audit_site.py --width 1440 --height 900
+  .\.venv\Scripts\python.exe scripts\audit_site.py --width 1280 --height 720
+  .\.venv\Scripts\python.exe scripts\audit_site.py --width 820 --height 1024
+Require all three audit runs to finish with zero errors/console errors. Also verify module switching, question filters, Review feedback persistence, all M1-M3 tools, search, backup/legacy restore, closed-book 10-question mocks, timeout, scoring/why, production PDF/ZIP downloads and offline PWA. Fix and rerun failures.
+6. Visually render and inspect at least 2-3 pages from every regenerated PDF type (notes, workbook, weekly mock and both named mocks), including covers, dense question pages, and separate keys. Confirm no split question/options, overlaps, clipping, raw LaTeX, bad page breaks, or hidden solutions on question pages.
+7. Delete all temporary files under tmp/ after visual inspection; stop every server started by the audits. Update PROGRESS_CHECKPOINT.md to STATUS: ALL_COMPLETE only after every check passes. Commit each completed weekly checkpoint and the design/final changes with clear messages. End with a concise Astra QA, Accuracy, Readability & Design report listing every confirmed correction, readability improvement, visual fix, export refresh, and exact gate results. Never call a candidate a confirmed error if the evidence did not establish it.
+FINAL SOURCE-OF-TRUTH ROUTING
+For W9-W11 original-page coverage and file inventory use Section A1; compiled counts and verifiers A2-A3; full readability rows B1 and PDF page targets/layout notes B2-D5; every feedback/duplicate and source/slide/scope candidate C1-C3; notation groups C4; exact mock parity and Q maps C5/E2; Reading Week E1; every export path/byte size/parity/stale timestamp and prior audit result F. The direct priority lists above are exhaustive for the flagged part IDs and source-citation candidates. Read and disposition every corresponding detailed row before editing.

@@ -1,0 +1,6339 @@
+# Astra handoff inventory — 4CCS1FC1
+
+Generated: 2026-12-12T20:41:01+00:00
+Scope: inspect, quote, measure, and map. This pass did not edit lessons, answers, mock papers, exported PDFs, or ZIPs.
+Limit: regex and PDF extraction findings are candidates for Astra to verify against source PDFs/PNGs and independent mathematics; they are not asserted errors.
+
+## Executive red-flag counts
+
+| Area | Count | Evidence |
+| --- | --- | --- |
+| Week 9–11 extracted Markdown files | 19 | Section A1 |
+| Week 9–11 rendered PNG pages enumerated | 84 | Section A1 |
+| Answer, option, and structure candidates | 592 | Section C1 |
+| Source reference completion / slide-number candidates | 2341 | Section C3; slide numbers are course-wide candidates |
+| Source-reference rows with original PDF absent locally | 2498 | Section C3; raw_pdfs count is zero |
+| Not-exam/source phrase candidates | 7 | Section C3 |
+| Readability flags / PDF page targets | 142 / 0 | Sections B1/B2 |
+| Stale PDF/ZIP artifacts | 19 | Section F; compares each file against its source mtime |
+| AI clone pairs at similarity ≥0.88 | 34 | Section C |
+| UI browser errors | 0 | Section D |
+| Visual severity targets (P0 / P1 / P2) | 0 / 2 / 2 | Section D4; manual screenshot review and computed text contrast |
+| Missing required output files | 0 | Section F |
+
+Repeated reference rows are counted separately. Original PDF presence is a local availability check; absent files, course-wide slide numbers, and regex hits are audit constraints or candidates, not confirmed mathematics errors.
+
+## A. Deep inventory for Weeks 9–11
+
+### A1. Extracted Markdown coverage
+
+#### week_09 — 8 Markdown files; 31 rendered PNG pages
+
+Markdown files:
+- `extracted/week_09/Keywords_week_9.md`
+- `extracted/week_09/Lecture_slides_week_9.md`
+- `extracted/week_09/Practice_work_9.md`
+- `extracted/week_09/Small_group_tutorial_exercises_week_9.md`
+- `extracted/week_09/Solutions_to_practice_work_9.md`
+- `extracted/week_09/Solutions_to_small_group_tutorial_exercises_week_9.md`
+- `extracted/week_09/Solutions_to_tutorial_exercises_9.md`
+- `extracted/week_09/Tutorial_exercises_9.md`
+
+PNG pages (all recursively enumerated; solution/correction pages included):
+- `extracted/week_09/pages/Lecture_slides_week_9/page_03.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_04.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_05.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_08.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_10.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_11.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_12.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_13.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_14.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_16.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_18.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_19.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_21.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_22.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_23.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_24.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_25.png`
+- `extracted/week_09/pages/Lecture_slides_week_9/page_26.png`
+- `extracted/week_09/pages/Practice_work_9/page_01.png`
+- `extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_01.png`
+- `extracted/week_09/pages/Small_group_tutorial_exercises_week_9/page_02.png`
+- `extracted/week_09/pages/Solutions_to_practice_work_9/page_01.png`
+- `extracted/week_09/pages/Solutions_to_small_group_tutorial_exercises_week_9/page_01.png`
+- `extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_01.png`
+- `extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_02.png`
+- `extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_03.png`
+- `extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_04.png`
+- `extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_05.png`
+- `extracted/week_09/pages/Solutions_to_tutorial_exercises_9/page_06.png`
+- `extracted/week_09/pages/Tutorial_exercises_9/page_01.png`
+- `extracted/week_09/pages/Tutorial_exercises_9/page_02.png`
+
+Manifest Markdown coverage: every listed extracted text file exists.
+
+Manifest visual-page coverage: 31/31 PNGs listed; 0 manifest pages missing.
+
+#### week_10 — 6 Markdown files; 22 rendered PNG pages
+
+Markdown files:
+- `extracted/week_10/Keywords_week_10.md`
+- `extracted/week_10/Lecture_slides_week_10.md`
+- `extracted/week_10/Practice_work_10.md`
+- `extracted/week_10/Solutions_to_practice_work_10.md`
+- `extracted/week_10/Solutions_to_tutorial_exercises_10.md`
+- `extracted/week_10/Tutorial_exercises_10.md`
+
+PNG pages (all recursively enumerated; solution/correction pages included):
+- `extracted/week_10/pages/Lecture_slides_week_10/page_06.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_07.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_08.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_09.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_11.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_14.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_15.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_16.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_17.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_18.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_19.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_20.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_21.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_22.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_23.png`
+- `extracted/week_10/pages/Lecture_slides_week_10/page_24.png`
+- `extracted/week_10/pages/Practice_work_10/page_01.png`
+- `extracted/week_10/pages/Solutions_to_practice_work_10/page_01.png`
+- `extracted/week_10/pages/Solutions_to_tutorial_exercises_10/page_01.png`
+- `extracted/week_10/pages/Solutions_to_tutorial_exercises_10/page_02.png`
+- `extracted/week_10/pages/Tutorial_exercises_10/page_01.png`
+- `extracted/week_10/pages/Tutorial_exercises_10/page_02.png`
+
+Manifest Markdown coverage: every listed extracted text file exists.
+
+Manifest visual-page coverage: 22/22 PNGs listed; 0 manifest pages missing.
+
+#### week_11 — 5 Markdown files; 31 rendered PNG pages
+
+Markdown files:
+- `extracted/week_11/4CCS1FC1_mock_quiz_1_solutions.md`
+- `extracted/week_11/4CCS1FC1_mock_quiz_2_solutions.md`
+- `extracted/week_11/Revision_and_2027_January_exam_paper_info.md`
+- `extracted/week_11/Small_group_tutorial_exercies_week_11.md`
+- `extracted/week_11/Week_11_14-18_Dec_SGTs_-_info_and_links.md`
+
+PNG pages (all recursively enumerated; solution/correction pages included):
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_01.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_02.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_03.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_04.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_05.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_06.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_07.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_08.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_09.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_10.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_11.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_12.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_01.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_02.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_03.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_04.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_05.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_06.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_07.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_08.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_09.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_10.png`
+- `extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_11.png`
+- `extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_01.png`
+- `extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_02.png`
+- `extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_03.png`
+- `extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_04.png`
+- `extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_05.png`
+- `extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_01.png`
+- `extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_02.png`
+- `extracted/week_11/pages/Week 11 (14-18 Dec) SGTs - info and links/page_01.png`
+
+Manifest Markdown coverage: every listed extracted text file exists.
+
+Manifest visual-page coverage: 31/31 PNGs listed; 0 manifest pages missing.
+
+### A2. Compiled content counts
+
+| Week | Concepts | Worked | Practice parts | Practice Work | Tutorial | Small group | AI practice | Warmup / Exam / Tricky | Option range | Multi-select |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| week_01 | 9 | 2 | 43 | 4 | 18 | 0 | 20 | 13 / 15 / 15 | 5–6 | 18 (41.9%) |
+| week_02 | 8 | 1 | 45 | 3 | 19 | 0 | 22 | 10 / 26 / 9 | 5–11 | 19 (42.2%) |
+| week_03 | 12 | 1 | 68 | 7 | 18 | 20 | 22 | 13 / 40 / 15 | 5–9 | 32 (47.1%) |
+| week_04 | 7 | 1 | 49 | 9 | 17 | 0 | 22 | 14 / 19 / 16 | 5–6 | 24 (49.0%) |
+| week_05 | 12 | 1 | 59 | 2 | 19 | 15 | 22 | 9 / 31 / 19 | 5–6 | 28 (47.5%) |
+| week_06 | 10 | 1 | 48 | 5 | 18 | 0 | 22 | 6 / 23 / 19 | 5–6 | 24 (50.0%) |
+| week_07 | 9 | 3 | 64 | 6 | 26 | 10 | 22 | 12 / 37 / 15 | 5–6 | 30 (46.9%) |
+| week_08 | 8 | 3 | 53 | 8 | 23 | 0 | 22 | 11 / 30 / 12 | 5–7 | 22 (41.5%) |
+| week_09 | 5 | 2 | 72 | 3 | 18 | 27 | 24 | 15 / 46 / 11 | 5–20 | 33 (45.8%) |
+| week_10 | 6 | 2 | 47 | 3 | 20 | 0 | 24 | 12 / 28 / 7 | 5–5 | 23 (48.9%) |
+| week_11 | 10 | 2 | 59 | 0 | 0 | 15 | 24 | 8 / 43 / 8 | 5–7 | 28 (47.5%) |
+
+### A3. Existing Python verifiers
+
+| Week | Verifier path | Lines | Practice IDs | Literal IDs present | Unreferenced IDs | Algorithm cues | Hard-coded answer-map cues |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| week_09 | scripts/verify_week_09.py | 1909 | 72 | 72 | none | Closure; Enumerate; For a language ending in 11, remember whether the processed prefix ends in; For example, 10 is accepted, so the language is not limited to words ending in; For the DFA whose language consists of binary words ending in; For the lecture DFA for binary strings ending in; +98 more cues | expected={v:(bst_parent[v],bst_side[v]) for v in bst_order[1:]} |
+| week_10 | scripts/verify_week_10.py | 1500 | 47 | 20 | T10.7(a), T10.7(b), T10.7(c), G10-01, G10-02, G10-03, G10-04, G10-05, G10-06, G10-07, G10-08, G10-09, G10-10, G10-11, G10-12, G10-13, G10-14, G10-15, G10-16, G10-17, G10-18, G10-19, G10-20, G10-21, G10-22, G10-23, G10-24 | Enumerate; For each printed expression, select three shortest words in; For star, include zero copies: ε is always present in; accepts; all(; any(; +75 more cues | EXPECTED_FILES = {; expected_pngs = {Path(p) for entry in entries for p in entry["visual_pages"]}; answers = {} |
+| week_11 | scripts/verify_week_11.py | 2293 | 59 | 35 | W11-AI-01, W11-AI-02, W11-AI-03, W11-AI-04, W11-AI-05, W11-AI-06, W11-AI-07, W11-AI-08, W11-AI-09, W11-AI-10, W11-AI-11, W11-AI-12, W11-AI-13, W11-AI-14, W11-AI-15, W11-AI-16, W11-AI-17, W11-AI-18, W11-AI-19, W11-AI-20, W11-AI-21, W11-AI-22, W11-AI-23, W11-AI-24 | For a Hasse diagram, an upward path from a to b means (a,b) is in; For f:{1,2,3,4,5}→{a,b,c,d} with values a,a,b,c,d in; For the FC1 regular expression a(b∪ε), select every word in; For the source NFA in; For transitivity, inspect every two-step chain in R.","For linearity, compare each pair of distinct elements in; accepts; +143 more cues | expected = {; expected_pngs = {Path(name) for e in entries for name in e["visual_pages"]}; trace_answers={; multiselect_expected={2,3,4,8,10,11,14,16,18,20,22,24} |
+
+Literal-ID absence does not prove a task is unverified when a script reconstructs all tasks dynamically. Astra should inspect each listed verifier and compare its assertions with every canonical part.
+
+Exact unreferenced part IDs:
+
+- `week_09`: none by literal search
+- `week_10`: T10.7(a), T10.7(b), T10.7(c), G10-01, G10-02, G10-03, G10-04, G10-05, G10-06, G10-07, G10-08, G10-09, G10-10, G10-11, G10-12, G10-13, G10-14, G10-15, G10-16, G10-17, G10-18, G10-19, G10-20, G10-21, G10-22, G10-23, G10-24
+- `week_11`: W11-AI-01, W11-AI-02, W11-AI-03, W11-AI-04, W11-AI-05, W11-AI-06, W11-AI-07, W11-AI-08, W11-AI-09, W11-AI-10, W11-AI-11, W11-AI-12, W11-AI-13, W11-AI-14, W11-AI-15, W11-AI-16, W11-AI-17, W11-AI-18, W11-AI-19, W11-AI-20, W11-AI-21, W11-AI-22, W11-AI-23, W11-AI-24
+
+### A4. Generated visual contact sheets
+
+The audit generated temporary contact sheets for source-page review. Original PNG paths above are the authoritative file-by-file list.
+- `tmp/design_audit/source_pages/week_09-pages-001-004.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-005-008.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-009-012.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-013-016.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-017-020.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-021-024.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-025-028.jpg`
+- `tmp/design_audit/source_pages/week_09-pages-029-031.jpg`
+- `tmp/design_audit/source_pages/week_10-pages-001-004.jpg`
+- `tmp/design_audit/source_pages/week_10-pages-005-008.jpg`
+- `tmp/design_audit/source_pages/week_10-pages-009-012.jpg`
+- `tmp/design_audit/source_pages/week_10-pages-013-016.jpg`
+- `tmp/design_audit/source_pages/week_10-pages-017-020.jpg`
+- `tmp/design_audit/source_pages/week_10-pages-021-022.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-001-004.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-005-008.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-009-012.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-013-016.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-017-020.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-021-024.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-025-028.jpg`
+- `tmp/design_audit/source_pages/week_11-pages-029-031.jpg`
+
+## B. Full-module readability and difficult-wording scanner
+
+Mechanical reading flags: **142**. Thresholds: paragraph >75 words; sentence or solution step >32 words; question stem >40 words or two-plus negation cues; option >25 words; concept intuition missing/thin/formal by a simple heuristic.
+The excerpt is the first 20 words to support lookup. These are candidates; mathematical prose may legitimately need symbols.
+
+### B1. Every flagged lesson field
+
+- id=week_02/ord · field=plainEnglish · kind=thin or formal intuition · text=Draw only immediate steps upwards
+- id=week_02/lin · field=plainEnglish · kind=thin or formal intuition · text=Every two elements must be comparable
+- id=week_03/map · field=plainEnglish · kind=thin or formal intuition · text=Check each input once
+- id=week_03/class · field=plainEnglish · kind=thin or formal intuition · text=Count arrows arriving at each target
+- id=week_03/round · field=plainEnglish · kind=thin or formal intuition · text=Bracket x between neighbouring integers
+- id=week_03/args · field=plainEnglish · kind=thin or formal intuition · text=Two arguments can feed one result
+- id=week_03/rec · field=plainEnglish · kind=thin or formal intuition · text=Start factorial at 1 1
+- id=week_03/laws · field=plainEnglish · kind=thin or formal intuition · text=Undo an operation by reversing it
+- id=week_03/diag · field=plainEnglish · kind=thin or formal intuition · text=Group pairs by their sum
+- id=week_03/order · field=plainEnglish · kind=thin or formal intuition · text=Draw only immediate steps upwards
+- id=week_04/sum · field=plainEnglish · kind=thin or formal intuition · text=Count each member once
+- id=week_04/prod · field=plainEnglish · kind=thin or formal intuition · text=Track how many partial outcomes exist
+- id=week_04/bag · field=plainEnglish · kind=thin or formal intuition · text=Allocate four fruits among three types
+- id=week_04/word · field=plainEnglish · kind=thin or formal intuition · text=Try AAB
+- id=week_05/union · field=plainEnglish · kind=thin or formal intuition · text=Try three independent fair flips
+- id=week_05/cond · field=plainEnglish · kind=thin or formal intuition · text=Start with three fair flips
+- id=week_05/ind · field=plainEnglish · kind=thin or formal intuition · text=Consider two independent fair flips
+- id=week_05/doors · field=plainEnglish · kind=thin or formal intuition · text=Three locations are equally likely
+- id=week_05/class · field=plainEnglish · kind=thin or formal intuition · text=Count arrows arriving at each target
+- id=week_05/prod · field=plainEnglish · kind=thin or formal intuition · text=Track how many partial outcomes exist
+- id=week_06/deg · field=plainEnglish · kind=thin or formal intuition · text=Count the ends of incident edges
+- id=week_06/dir · field=plainEnglish · kind=thin or formal intuition · text=Rows send edges Columns receive them
+- id=week_06/cycle · field=plainEnglish · kind=thin or formal intuition · text=Return to the starting vertex
+- id=week_06/iso · field=plainEnglish · kind=thin or formal intuition · text=Try relabelling the vertices
+- id=week_06/proof · field=plainEnglish · kind=thin or formal intuition · text=Transport a witness through the bijection
+- id=week_07/full · field=plainEnglish · kind=thin or formal intuition · text=Count children at each branching point
+- id=week_07/syntax · field=plainEnglish · kind=thin or formal intuition · text=Work from the last operation inwards
+- id=week_07/ind · field=plainEnglish · kind=thin or formal intuition · text=Consider two independent fair flips
+- id=week_07/deg · field=plainEnglish · kind=thin or formal intuition · text=Count the ends of incident edges
+- id=week_07/deg · field=courseRule · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_10/meaning · field=courseRule · kind=sentence 34 words · text=L L ε ε L a a L R Z L R L Z L RZ L R L Z …
+- id=week_02/T2.3b · field=option a · kind=option 31 words · text=begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 1 3 …
+- id=week_02/T2.3b · field=option b · kind=option 31 words · text=begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 0 1 1 3 …
+- id=week_02/T2.3b · field=option c · kind=option 31 words · text=begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 0 3 …
+- id=week_02/T2.3b · field=option d · kind=option 31 words · text=begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 1 3 …
+- id=week_02/T2.3b · field=option e · kind=option 31 words · text=begin array c cccc 1 2 3 4 hline 1 0 0 0 0 2 0 1 1 1 3 …
+- id=week_02/T2.3c · field=option a · kind=option 31 words · text=begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 1 0 3 …
+- id=week_02/T2.3c · field=option b · kind=option 31 words · text=begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 1 3 …
+- id=week_02/T2.3c · field=option c · kind=option 31 words · text=begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 0 3 …
+- id=week_02/T2.3c · field=option d · kind=option 31 words · text=begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 0 3 …
+- id=week_02/T2.3c · field=option e · kind=option 31 words · text=begin array c cccc 1 4 3 2 hline 1 0 0 0 0 4 0 0 0 0 3 …
+- id=week_02/T2.4 · field=prompt · kind=long or negative-heavy stem · text=Which relation and common axis orders give begin array c cccc i j k l hline i 1 0 0 …
+- id=week_02/T2.4 · field=prompt · kind=sentence 38 words · text=Which relation and common axis orders give begin array c cccc i j k l hline i 1 0 0 …
+- id=week_02/T2.4 · field=givens · kind=sentence 36 words · text=On 1 2 3 4 a 2 2 2 3 2 4 3 2 3 3 3 4 b 1 …
+- id=week_02/P2.2-pairs · field=finalAnswer · kind=sentence 33 words · text=a b c e f g i 1 1 2 3 7 11 22 66 11 11 22 66 3 …
+- id=week_02/T2.9a · field=finalAnswer · kind=sentence 49 words · text=a b c d e f h k 1 1 2 3 6 12 24 36 48 2 2 6 …
+- id=week_03/T3.4d · field=prompt · kind=long or negative-heavy stem · text=Which ℕ ℕ rules are neither injective nor onto
+- id=week_03/S5-0 · field=option a · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+- id=week_03/S5-0 · field=option b · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+- id=week_03/S5-0 · field=option c · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+- id=week_03/S5-0 · field=option d · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+- id=week_03/S5-0 · field=option e · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 0 0 1 1 0 1 0 3 …
+- id=week_03/S5-1 · field=option a · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 0 0 1 1 1 1 0 3 …
+- id=week_03/S5-1 · field=option b · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+- id=week_03/S5-1 · field=option c · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 0 1 0 3 …
+- id=week_03/S5-1 · field=option d · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+- id=week_03/S5-1 · field=option e · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 0 0 1 1 1 1 0 3 …
+- id=week_03/S5-2 · field=option a · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 1 0 1 1 1 1 0 3 …
+- id=week_03/S5-2 · field=option b · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 1 1 0 3 …
+- id=week_03/S5-2 · field=option c · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 1 1 0 3 …
+- id=week_03/S5-2 · field=option d · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 0 1 0 3 …
+- id=week_03/S5-2 · field=option e · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 0 1 1 1 1 0 3 …
+- id=week_03/S5-3 · field=option a · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-3 · field=option b · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-3 · field=option c · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 0 1 1 3 …
+- id=week_03/S5-3 · field=option d · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-3 · field=option e · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-4 · field=option a · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-4 · field=option b · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 0 1 1 3 …
+- id=week_03/S5-4 · field=option c · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-4 · field=option d · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 0 1 1 1 1 1 1 1 1 3 …
+- id=week_03/S5-4 · field=option e · kind=option 31 words · text=begin array c cccc 4 1 3 2 hline 4 1 1 1 1 1 1 1 1 1 3 …
+- id=week_04/P4.1c · field=prompt · kind=long or negative-heavy stem · text=How many committees with neither Mary nor Peter
+- id=week_05/T5.2d · field=prompt · kind=long or negative-heavy stem · text=Find the probability of neither 0 nor 00 in five spins
+- id=week_06/P6.1d · field=finalAnswer · kind=sentence 71 words · text=d begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 …
+- id=week_06/P6.1d · field=option a · kind=option 70 words · text=begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+- id=week_06/P6.1d · field=option b · kind=option 70 words · text=begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+- id=week_06/P6.1d · field=option c · kind=option 70 words · text=begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+- id=week_06/P6.1d · field=option d · kind=option 70 words · text=begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+- id=week_06/P6.1d · field=option e · kind=option 70 words · text=begin array c ccccccc 1 2 3 4 5 6 7 hline 1 0 1 0 0 0 1 0 …
+- id=week_06/T6.9 · field=finalAnswer · kind=sentence 35 words · text=a b d Take arbitrary distinct x y in H Lift x y to distinct u v by bijectivity Map …
+- id=week_06/X06 · field=option a · kind=option 31 words · text=begin array c cccc p q r s hline p 0 1 0 0 q 1 0 1 0 r …
+- id=week_06/X06 · field=option b · kind=option 31 words · text=begin array c cccc p q r s hline p 0 1 0 0 q 0 0 1 0 r …
+- id=week_06/X06 · field=option c · kind=option 31 words · text=begin array c cccc p q r s hline p 0 1 0 0 q 1 0 0 0 r …
+- id=week_06/X06 · field=option d · kind=option 31 words · text=begin array c cccc p q r s hline p 0 1 0 0 q 1 0 1 0 r …
+- id=week_06/X06 · field=option e · kind=option 31 words · text=begin array c cccc p q r s hline p 0 1 0 0 q 1 0 1 0 r …
+- id=week_07/T7.4-M1 · field=givens · kind=sentence 42 words · text=begin array c ccccc a b c d e hline a 0 0 1 0 1 b 0 0 0 …
+- id=week_07/T7.4-M2 · field=givens · kind=sentence 42 words · text=begin array c ccccc a b c d e hline a 0 1 0 0 0 b 1 0 1 …
+- id=week_07/T7.4-M3 · field=givens · kind=sentence 42 words · text=begin array c ccccc a b c d e hline a 0 1 0 0 0 b 1 0 1 …
+- id=week_07/S4(a) · field=hints[2] · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_07/S4(b) · field=hints[2] · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_07/S4(c) · field=hints[2] · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_07/S5-H · field=hints[2] · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_07/S5-all · field=hints[2] · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_07/S6 · field=givens · kind=sentence 38 words · text=Edges in each graph are ab bc cd ag gh hd ge ef fh be cf 12 28 87 71 …
+- id=week_07/S6 · field=hints[2] · kind=paragraph 84 words · text=Vertices joined by an edge are adjacent The edge is incident with both A loop contributes twice to degree Degree …
+- id=week_08/W2 · field=givens · kind=sentence 55 words · text=begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+- id=week_08/X17 · field=givens · kind=sentence 50 words · text=begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+- id=week_08/X18 · field=givens · kind=sentence 50 words · text=begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+- id=week_08/X19 · field=givens · kind=sentence 50 words · text=begin array c cccccccccc 0 1 2 3 4 5 6 7 8 9 hline s s p q s …
+- id=week_08/T8.7(e) · field=finalAnswer · kind=sentence 37 words · text=b d e f aa forces r from every state After the last aa each nonempty successful continuation must start …
+- id=week_09/T9.2 · field=finalAnswer · kind=paragraph 105 words · text=a b c d e f g h i j k l m State EE means even a-count and even …
+- id=week_09/T9.5(b) · field=finalAnswer · kind=paragraph 106 words · text=a b c d e f g h i j k l m n o s on a goes to …
+- id=week_09/T9.5(c)-abb · field=finalAnswer · kind=sentence 37 words · text=a b c s abb h bb stuck with bb unread s abb p abb q bb p b r …
+- id=week_09/T9.5(c)-abbbb · field=finalAnswer · kind=sentence 41 words · text=a b c s abbbb h bbbb stuck with bbbb unread s abbbb p abbbb q bbbb p bbb r …
+- id=week_09/T9.5(c)-aabb · field=finalAnswer · kind=sentence 66 words · text=a b c d e s aabb h abb h bb stuck with bb unread s aabb h abb t …
+- id=week_09/P9.1 · field=finalAnswer · kind=paragraph 91 words · text=b c d e f g h i j k l The initial subset is s p s p on …
+- id=week_09/P9.2(a) · field=option b · kind=option 28 words · text=NFA start search state s loops on 0 and 1 on 1 it may also begin either 111 or 101 …
+- id=week_09/S9.2(a) · field=finalAnswer · kind=sentence 35 words · text=a old root programmers right of old never left of old die left of never they right of programmers just …
+- id=week_09/S9.2(a) · field=option a · kind=option 34 words · text=old root programmers right of old never left of old die left of never they right of programmers just right …
+- id=week_09/S9.2(a) · field=option b · kind=option 34 words · text=old root programmers left of old never right of old die left of never they right of programmers just right …
+- id=week_09/S9.2(a) · field=option c · kind=option 34 words · text=old root programmers right of old never left of old die right of die they right of programmers just left …
+- id=week_09/S9.2(a) · field=option d · kind=option 34 words · text=old root programmers right of old never left of old die left of never they right of programmers just right …
+- id=week_09/S9.2(a) · field=option e · kind=option 34 words · text=old root programmers right of old never left of old die left of never they left of they just right …
+- id=week_10/T10.5(d) · field=finalAnswer · kind=sentence 34 words · text=A B square cup diamond square square square cup diamond diamond diamond square cup diamond square cup diamond square square …
+- id=week_10/T10.7(b) · field=option B · kind=option 28 words · text=begin array c cc 0 1 hline to 0 0 1 1 0 2 2 3 4 3 3 5 …
+- id=week_10/T10.7(b) · field=option C · kind=option 31 words · text=begin array c cc 0 1 hline to 0 1 2 1 1 2 2 0 3 3 4 5 …
+- id=week_10/T10.7(b) · field=option D · kind=option 31 words · text=begin array c cc 0 1 hline to 0 1 2 1 1 3 2 1 4 3 1 4 …
+- id=week_10/T10.7(c) · field=finalAnswer · kind=sentence 41 words · text=A begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 …
+- id=week_10/T10.7(c) · field=option A · kind=option 40 words · text=begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 6 …
+- id=week_10/T10.7(c) · field=option B · kind=option 43 words · text=begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 6 …
+- id=week_10/T10.7(c) · field=option C · kind=option 37 words · text=begin array c cc 0 1 hline to 0 1 2 1 3 4 2 2 2 3 3 5 …
+- id=week_10/T10.7(c) · field=option D · kind=option 40 words · text=begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 3 6 …
+- id=week_10/T10.7(c) · field=option E · kind=option 34 words · text=begin array c cc 0 1 hline to 0 1 2 1 3 4 2 5 5 3 6 4 …
+- id=week_10/T10.8(c) · field=finalAnswer · kind=sentence 36 words · text=A B b a cup b cup a cup b aa cup bb a cup b b a cup b …
+- id=week_10/P10.2 · field=finalAnswer · kind=sentence 35 words · text=A begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 …
+- id=week_10/P10.2 · field=option A · kind=option 34 words · text=begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+- id=week_10/P10.2 · field=option B · kind=option 31 words · text=begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+- id=week_10/P10.2 · field=option D · kind=option 34 words · text=begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+- id=week_10/P10.2 · field=option E · kind=option 37 words · text=begin array c cc a b hline to 0 1 2 1 1 1 2 3 4 3 5 2 …
+- id=week_11/M11-1-Q7 · field=finalAnswer · kind=sentence 40 words · text=Postorder q r s j k e f l m g b c n h o p i d a …
+- id=week_11/M11-1-Q8 · field=prompt · kind=long or negative-heavy stem · text=For the DFA with state order s p q r t initial state s favourable states s p r t …
+- id=week_11/M11-1-Q8 · field=prompt · kind=sentence 53 words · text=For the DFA with state order s p q r t initial state s favourable states s p r t …
+- id=week_11/M11-2-Q10 · field=prompt · kind=long or negative-heavy stem · text=For the DFA with rows s p q r initial s favourable states s p r and table begin array …
+- id=week_11/M11-2-Q10 · field=prompt · kind=sentence 45 words · text=For the DFA with rows s p q r initial s favourable states s p r and table begin array …
+- id=week_11/S11-Q1 · field=option A · kind=option 48 words · text=Track x parity y parity last symbol x non-x initial EEN accept EEX Table begin array c cc x y …
+- id=week_11/S11-Q3 · field=option A · kind=option 29 words · text=s p p r s p r p r s p r r s p r s p r s …
+- id=week_11/S11-Q3 · field=option B · kind=option 28 words · text=s p r s p r p r s p r r s p r s p r s p …
+- id=week_11/S11-Q3 · field=option C · kind=option 30 words · text=s p p r s p r p r s p r p r s p r s p r …
+- id=week_11/S11-Q3 · field=option D · kind=option 29 words · text=s p p r s p r p r s p r r s p r s p r s …
+- id=week_11/S11-Q3 · field=option E · kind=option 34 words · text=s p p r s p r p r s p r r s p r s p r s …
+- id=week_11/S11-Q4 · field=option A · kind=option 41 words · text=Use states i one-x after-xx one-y two-y dead only two-y is favourable Table begin array c cc x y hline …
+
+### B2. PDF readability and pagination page targets
+
+Page-level PDF findings: **0** across the complete export/public PDF inventory. PDF character counts, word counts, raw-TeX hits, page-bound checks, and likely question/options splits are shown below.
+
+- None found by this mechanical pass.
+
+### B3. Print generator/template locations
+
+- `app/src/Print.tsx` — Notes/workbook/mock component tree, question cards, response options, solutions and print ordering.
+- `app/src/print.css` — A4 typography, columns, cards, answer-option blocks, page-break rules, key/mark-scheme layout.
+- `scripts/export_pdfs.py` — weekly PDF HTML/build/export entry point.
+- `scripts/export_mock_exam.py` — weekly and named mock selection/export entry point.
+
+## C. Full-module inaccuracy, consistency, citation and parity candidates
+
+Mechanical answer/structure candidates: **592**. High-similarity generated pairs: **34**.
+No mathematical result is declared wrong solely from these checks.
+
+### C1. Answer-key, option and feedback candidates
+
+- id=week_01/W2 · kind=short option feedback · detail=(c) 'Starting at 7 misses 2.'
+- id=week_01/T1.1a · kind=duplicate option text · detail=true since s
+- id=week_01/T1.1b · kind=duplicate option text · detail=true since s s
+- id=week_01/T1.1b · kind=short option feedback · detail=(b) 'The first entry is s.'
+- id=week_01/T1.1d · kind=short option feedback · detail=(e) 'For example, ∅ ∉ ∅.'
+- id=week_01/T1.3a · kind=duplicate option text · detail=x ℕ x 31
+- id=week_01/T1.3a · kind=short option feedback · detail=(b) 'This includes day zero.'
+- id=week_01/T1.3a · kind=short option feedback · detail=(c) 'The last day is missing.'
+- id=week_01/T1.3b · kind=duplicate option text · detail=n² n ℕ and n 7
+- id=week_01/T1.3b · kind=short option feedback · detail=(d) 'Excluding 7 removes 49.'
+- id=week_01/T1.4a · kind=short option feedback · detail=(b) 'The input 0 produces 0.'
+- id=week_01/T1.4b · kind=short option feedback · detail=(a) 'The basis includes zero.'
+- id=week_01/T1.6a · kind=duplicate option text · detail=3 5
+- id=week_01/T1.6a · kind=short option feedback · detail=(d) '1 is absent from C.'
+- id=week_01/T1.6b · kind=duplicate option text · detail=3 5
+- id=week_01/T1.6c · kind=short option feedback · detail=(e) '1 survives in B − C.'
+- id=week_01/T1.8 · kind=short option feedback · detail=(d) '2 belongs to both sets.'
+- id=week_01/P1.1a · kind=short option feedback · detail=(d) 'd fails membership in B.'
+- id=week_01/P1.1c · kind=duplicate option text · detail=a b | a b a b
+- id=week_01/N02 · kind=duplicate option text · detail=0 ℕ
+- id=week_01/N03 · kind=short option feedback · detail=(a) 'Input zero is missing.'
+- id=week_01/N04 · kind=short option feedback · detail=(a) '2 occurs in D.'
+- id=week_01/N04 · kind=short option feedback · detail=(d) '4 belongs to both sets.'
+- id=week_01/N04 · kind=short option feedback · detail=(f) '2 is a common member.'
+- id=week_01/N05 · kind=duplicate option text · detail=a l | l
+- id=week_01/N08 · kind=short option feedback · detail=(e) 'The gap of 8 skips 7.'
+- id=week_01/N10 · kind=duplicate option text · detail=x | x x
+- id=week_01/N10 · kind=short option feedback · detail=(a) 'This repeats S itself.'
+- id=week_01/X08 · kind=duplicate option text · detail=only t t is consistent
+- id=week_01/N13 · kind=duplicate option text · detail=p q
+- id=week_01/N13 · kind=short option feedback · detail=(a) 'q is missing.'
+- id=week_01/N13 · kind=short option feedback · detail=(b) 'Order has no effect.'
+- id=week_01/N14 · kind=short option feedback · detail=(a) '1 and 2 are positive.'
+- id=week_01/N14 · kind=short option feedback · detail=(d) 'This includes zero.'
+- id=week_01/N17 · kind=duplicate option text · detail=seed 1 add or subtract 6
+- id=week_01/N17 · kind=short option feedback · detail=(b) 'This cannot reach −1.'
+- id=week_01/N19 · kind=duplicate option text · detail=a b b
+- id=week_01/N19 · kind=short option feedback · detail=(e) 'A and B could be equal.'
+- id=week_01/N20 · kind=duplicate option text · detail=x | x x y
+- id=week_02/T2.1a · kind=short option feedback · detail=(c) 'Missing {(2,2)}.'
+- id=week_02/T2.1b · kind=short option feedback · detail=(a) 'Missing {(3,3)}.'
+- id=week_02/T2.1c · kind=short option feedback · detail=(c) 'Missing {(4,3)}.'
+- id=week_02/T2.1c · kind=short option feedback · detail=(e) 'Missing {(3,2)}.'
+- id=week_02/T2.2a · kind=short option feedback · detail=(a) '1 has no loop.'
+- id=week_02/T2.2a · kind=short option feedback · detail=(b) '2 has a loop.'
+- id=week_02/T2.2a · kind=short option feedback · detail=(c) '4 never returns to 2.'
+- id=week_02/T2.2a · kind=short option feedback · detail=(d) '2 and 3 link both ways.'
+- id=week_02/T2.2b · kind=short option feedback · detail=(a) 'All four loops occur.'
+- id=week_02/T2.2c · kind=short option feedback · detail=(a) 'Even 2 lacks a loop.'
+- id=week_02/T2.2c · kind=short option feedback · detail=(b) 'There are no loops.'
+- id=week_02/T2.2c · kind=short option feedback · detail=(d) '2 and 4 link both ways.'
+- id=week_02/P2.1 · kind=short option feedback · detail=(a) 'The loop at 1 is absent.'
+- id=week_02/P2.1 · kind=short option feedback · detail=(e) '1 and 2 link both ways.'
+- id=week_02/T2.3a · kind=short option feedback · detail=(b) 'Missing {(2,2)}.'
+- id=week_02/T2.3a · kind=short option feedback · detail=(d) 'Missing {(3,2)}.'
+- id=week_02/T2.3b · kind=short option feedback · detail=(b) 'Missing {(2,2)}.'
+- id=week_02/T2.3b · kind=short option feedback · detail=(e) 'Missing {(3,2)}.'
+- id=week_02/T2.3c · kind=short option feedback · detail=(c) 'Missing {(2,2)}.'
+- id=week_02/T2.3c · kind=short option feedback · detail=(d) 'Missing {(3,2)}.'
+- id=week_02/T2.4 · kind=short option feedback · detail=(a) 'This has no loops.'
+- id=week_02/T2.5 · kind=short option feedback · detail=(c) 'A swap has no loops.'
+- id=week_02/T2.7 · kind=short option feedback · detail=(a) 'Equality always applies.'
+- id=week_02/T2.7 · kind=short option feedback · detail=(d) 'Use 1 and −1.'
+- id=week_02/T2.7 · kind=short option feedback · detail=(e) 'Take n=k=1 and m=−1.'
+- id=week_02/P2.2-pairs · kind=short option feedback · detail=(d) '2 does not divide 1.'
+- id=week_02/P2.2-pairs · kind=short option feedback · detail=(h) '3 does not divide 1.'
+- id=week_02/P2.2-pairs · kind=short option feedback · detail=(j) '7 does not divide 1.'
+- id=week_02/T2.9a · kind=short option feedback · detail=(g) '6 does not divide 1.'
+- id=week_02/T2.9a · kind=short option feedback · detail=(i) '3 does not divide 1.'
+- id=week_02/T2.9a · kind=short option feedback · detail=(j) '2 does not divide 1.'
+- id=week_02/E2.1 · kind=short option feedback · detail=(c) 'x belongs to S.'
+- id=week_02/E2.1 · kind=short option feedback · detail=(e) 'The second contains x.'
+- id=week_02/W2 · kind=short option feedback · detail=(a) 'Original arrow.'
+- id=week_02/W2 · kind=short option feedback · detail=(b) 'Original arrow.'
+- id=week_02/W2 · kind=short option feedback · detail=(c) 'Use b as pivot.'
+- id=week_02/W2 · kind=short option feedback · detail=(d) 'c has no exit.'
+- id=week_02/W2 · kind=short option feedback · detail=(e) 'No return path.'
+- id=week_02/X01 · kind=short option feedback · detail=(a) 'Position two differs.'
+- id=week_02/X01 · kind=short option feedback · detail=(b) 'Length two.'
+- id=week_02/X01 · kind=short option feedback · detail=(d) 'The first entry differs.'
+- id=week_02/X02 · kind=short option feedback · detail=(c) 'Missing {(1,2)}.'
+- id=week_02/X03 · kind=short option feedback · detail=(a) '0 = 3 × 0.'
+- id=week_02/X03 · kind=short option feedback · detail=(d) '6 = 2 × 3.'
+- id=week_02/X03 · kind=short option feedback · detail=(e) 'The source is outside ℕ.'
+- id=week_02/X04 · kind=short option feedback · detail=(c) '2 is on both sides.'
+- id=week_02/X05 · kind=short option feedback · detail=(a) 'Missing {(3,3)}.'
+- id=week_02/X05 · kind=short option feedback · detail=(e) 'Missing {(2,1)}.'
+- id=week_02/X07 · kind=short option feedback · detail=(a) 'Every vertex loops.'
+- id=week_02/X07 · kind=short option feedback · detail=(b) '1 loops.'
+- id=week_02/X08 · kind=short option feedback · detail=(a) '1 has no loop.'
+- id=week_02/X08 · kind=short option feedback · detail=(b) 'No loops occur.'
+- id=week_02/X08 · kind=short option feedback · detail=(c) '2 never returns to 1.'
+- id=week_02/X08 · kind=short option feedback · detail=(d) 'No pair reverses.'
+- id=week_02/X08 · kind=short option feedback · detail=(e) '1 → 2 → 3 needs (1,3).'
+- id=week_02/X09 · kind=short option feedback · detail=(a) '2 lacks a loop.'
+- id=week_02/X09 · kind=short option feedback · detail=(b) '1 loops.'
+- id=week_02/X09 · kind=short option feedback · detail=(c) 'Both directions occur.'
+- id=week_02/X09 · kind=short option feedback · detail=(d) '1 and 2 link both ways.'
+- id=week_02/X09 · kind=short option feedback · detail=(e) '2 → 1 → 2 needs (2,2).'
+- id=week_02/X10 · kind=short option feedback · detail=(a) '3 lacks a loop.'
+- id=week_02/X10 · kind=short option feedback · detail=(b) 'The diagonal is absent.'
+- id=week_02/X10 · kind=short option feedback · detail=(d) 'Every arrow increases.'
+- id=week_02/X11 · kind=short option feedback · detail=(a) '3 lacks a loop.'
+- id=week_02/X11 · kind=short option feedback · detail=(b) '1 loops.'
+- id=week_02/X11 · kind=short option feedback · detail=(c) '2 cannot return to 1.'
+- id=week_02/X11 · kind=short option feedback · detail=(d) 'Only a loop reverses.'
+- id=week_02/X11 · kind=short option feedback · detail=(e) '(1,3) is missing.'
+- id=week_02/X12 · kind=short option feedback · detail=(a) '2 lacks a loop.'
+- id=week_02/X12 · kind=short option feedback · detail=(c) '3 cannot return to 2.'
+- id=week_02/X12 · kind=short option feedback · detail=(d) '1 and 2 link both ways.'
+- id=week_02/X12 · kind=short option feedback · detail=(e) '(1,1) is missing.'
+- id=week_02/X13 · kind=short option feedback · detail=(c) 'Missing {(a,c)}.'
+- id=week_02/X14 · kind=short option feedback · detail=(b) 'Already in R.'
+- id=week_02/X14 · kind=short option feedback · detail=(e) 'Already in R.'
+- id=week_02/X15 · kind=short option feedback · detail=(a) 'Already in R.'
+- id=week_02/X15 · kind=short option feedback · detail=(f) 'Already in R.'
+- id=week_02/X15 · kind=short option feedback · detail=(g) 'Already in R.'
+- id=week_02/X18 · kind=short option feedback · detail=(a) 'Difference 8.'
+- id=week_02/X18 · kind=short option feedback · detail=(b) 'Difference 4.'
+- id=week_02/X18 · kind=short option feedback · detail=(c) 'Difference 2.'
+- id=week_02/X18 · kind=short option feedback · detail=(d) 'Difference 6.'
+- id=week_02/X18 · kind=short option feedback · detail=(e) 'Difference 3.'
+- id=week_02/X19 · kind=short option feedback · detail=(a) '2 intervenes.'
+- id=week_02/X19 · kind=short option feedback · detail=(c) '6 is the next multiple.'
+- id=week_02/X19 · kind=short option feedback · detail=(d) '12 is the next multiple.'
+- id=week_02/X19 · kind=short option feedback · detail=(e) '6 intervenes.'
+- id=week_02/X20 · kind=short option feedback · detail=(c) '4 does not divide 6.'
+- id=week_02/X20 · kind=short option feedback · detail=(d) '2 and 5 do not compare.'
+- id=week_02/X20 · kind=short option feedback · detail=(e) '6 does not divide 9.'
+- id=week_02/X21 · kind=short option feedback · detail=(c) '1 ≤ 2 fails to reverse.'
+- id=week_02/X21 · kind=short option feedback · detail=(d) 'Loops are missing.'
+- id=week_02/X22 · kind=short option feedback · detail=(a) 'b → a → c.'
+- id=week_02/X22 · kind=short option feedback · detail=(b) 'Needs pivot c.'
+- id=week_02/X22 · kind=short option feedback · detail=(c) 'Needs pivot b.'
+- id=week_03/T3.1a · kind=short option feedback · detail=(c) 'd has 0 distinct images.'
+- id=week_03/T3.1a · kind=short option feedback · detail=(d) 'c maps to 3.'
+- id=week_03/T3.1a · kind=short option feedback · detail=(e) 'Only (a,1) starts at a.'
+- id=week_03/T3.1b · kind=short option feedback · detail=(c) 'd has 2 distinct images.'
+- id=week_03/T3.1b · kind=short option feedback · detail=(d) 'c maps to 3.'
+- id=week_03/T3.1b · kind=short option feedback · detail=(e) 'Only (a,1) starts at a.'
+- id=week_03/T3.1c · kind=short option feedback · detail=(c) 'd has 1 distinct images.'
+- id=week_03/T3.1c · kind=short option feedback · detail=(d) 'c maps to 2.'
+- id=week_03/T3.1c · kind=short option feedback · detail=(e) 'Only (a,1) starts at a.'
+- id=week_03/T3.3a · kind=short option feedback · detail=(a) 'Zero is missed.'
+- id=week_03/T3.3a · kind=short option feedback · detail=(b) 'Cancel 1 to recover n.'
+- id=week_03/T3.3a · kind=short option feedback · detail=(e) 'Surjectivity fails.'
+- id=week_03/T3.3b · kind=short option feedback · detail=(a) '(2,8) and (3,7) collide.'
+- id=week_03/T3.3b · kind=short option feedback · detail=(b) 'Use (n,0).'
+- id=week_03/T3.3b · kind=short option feedback · detail=(c) 'Zero is also attained.'
+- id=week_03/T3.3b · kind=short option feedback · detail=(d) '2+8 = 3+7.'
+- id=week_03/T3.3b · kind=short option feedback · detail=(e) 'Use (0,0).'
+- id=week_03/T3.4a · kind=short option feedback · detail=(a) 'Distinct outputs miss 0.'
+- id=week_03/T3.4a · kind=short option feedback · detail=(d) '2k and 2k+1 both hit k.'
+- id=week_03/T3.4b · kind=short option feedback · detail=(a) 'Distinct outputs miss 0.'
+- id=week_03/T3.4b · kind=short option feedback · detail=(d) '2k and 2k+1 both hit k.'
+- id=week_03/T3.4c · kind=short option feedback · detail=(a) 'Distinct outputs miss 0.'
+- id=week_03/T3.4c · kind=short option feedback · detail=(d) '2k and 2k+1 both hit k.'
+- id=week_03/T3.4d · kind=short option feedback · detail=(a) 'Distinct outputs miss 0.'
+- id=week_03/T3.4d · kind=short option feedback · detail=(d) '2k and 2k+1 both hit k.'
+- id=week_03/T3.5a · kind=duplicate option text · detail=6n 1
+- id=week_03/T3.5b · kind=duplicate option text · detail=6n 1
+- id=week_03/T3.5c · kind=duplicate option text · detail=6n 1
+- id=week_03/T3.5d · kind=duplicate option text · detail=6n 1
+- id=week_03/T3.6a · kind=short option feedback · detail=(d) 'Even squares stay fixed.'
+- id=week_03/T3.6a · kind=short option feedback · detail=(e) '11 gives 8, not 9.'
+- id=week_03/T3.6a · kind=short option feedback · detail=(f) '1 gives 2.'
+- id=week_03/T3.6b · kind=duplicate option text · detail=64 8
+- id=week_03/T3.6b · kind=short option feedback · detail=(a) '64 is even.'
+- id=week_03/T3.6b · kind=short option feedback · detail=(b) '8 is even.'
+- id=week_03/T3.6b · kind=short option feedback · detail=(d) 'A square is nonnegative.'
+- id=week_03/T3.6b · kind=short option feedback · detail=(e) 'Subtract 3 first.'
+- id=week_03/T3.7 · kind=short option feedback · detail=(d) '0 goes to 1.'
+- id=week_03/T3.7 · kind=short option feedback · detail=(e) 'Only 0 maps to 1.'
+- id=week_03/T3.8 · kind=duplicate option text · detail=2x 2x 1
+- id=week_03/T3.8 · kind=short option feedback · detail=(c) '1 and −1 collide.'
+- id=week_03/T3.8 · kind=short option feedback · detail=(d) 'Misses 1.'
+- id=week_03/S1a · kind=short option feedback · detail=(b) 'Roots 1,3,5,6,7.'
+- id=week_03/S1a · kind=short option feedback · detail=(c) '2 is between 1 and 4.'
+- id=week_03/S1a · kind=short option feedback · detail=(d) '15 is one below 16.'
+- id=week_03/S1b · kind=short option feedback · detail=(a) '2 is positive but fails.'
+- id=week_03/S1b · kind=short option feedback · detail=(c) '5² = 25.'
+- id=week_03/S1b · kind=short option feedback · detail=(e) '5 exceeds 4 and fails.'
+- id=week_03/S1c · kind=short option feedback · detail=(a) 'Indices advance from 0.'
+- id=week_03/S1c · kind=short option feedback · detail=(b) 'Zero is lost.'
+- id=week_03/S1c · kind=short option feedback · detail=(c) 'Produces 2.'
+- id=week_03/S1c · kind=short option feedback · detail=(d) 'Expand the next square.'
+- id=week_03/S1c · kind=short option feedback · detail=(e) 'Misses 1.'
+- id=week_03/S2a · kind=duplicate option text · detail=2n 2 n 10
+- id=week_03/S2a · kind=short option feedback · detail=(a) 'Double 2 through 10.'
+- id=week_03/S2a · kind=short option feedback · detail=(b) 'Begins at 8.'
+- id=week_03/S2a · kind=short option feedback · detail=(c) 'Includes 5.'
+- id=week_03/S2a · kind=short option feedback · detail=(d) 'Starts at 4 with step 2.'
+- id=week_03/S2a · kind=short option feedback · detail=(e) 'Misses 4.'
+- id=week_03/S2b · kind=short option feedback · detail=(c) 'Includes zero.'
+- id=week_03/S2b · kind=short option feedback · detail=(d) 'Allows −1.'
+- id=week_03/S2b · kind=short option feedback · detail=(e) 'Misses 1/2.'
+- id=week_03/S3a · kind=duplicate option text · detail=joe b
+- id=week_03/S3b · kind=duplicate option text · detail=joe b
+- id=week_03/S3c · kind=duplicate option text · detail=joe b
+- id=week_03/S3c · kind=short option feedback · detail=(c) 'Union with Y gives Y.'
+- id=week_03/S4a · kind=short option feedback · detail=(d) 'Missing (1,1).'
+- id=week_03/S4b · kind=short option feedback · detail=(d) 'All four loops occur.'
+- id=week_03/S4c · kind=short option feedback · detail=(d) 'All four loops occur.'
+- id=week_03/S4c · kind=short option feedback · detail=(e) 'Missing shortcut (1,3).'
+- id=week_03/S4d · kind=short option feedback · detail=(d) 'All four loops occur.'
+- id=week_03/S4e · kind=short option feedback · detail=(d) 'All four loops occur.'
+- id=week_03/S5-0 · kind=short option feedback · detail=(b) 'Entry (1,1) must be 0.'
+- id=week_03/S5-0 · kind=short option feedback · detail=(c) 'Entry (3,1) must be 0.'
+- id=week_03/S5-0 · kind=short option feedback · detail=(d) 'Entry (2,2) must be 0.'
+- id=week_03/S5-0 · kind=short option feedback · detail=(e) 'Entry (4,4) must be 0.'
+- id=week_03/S5-1 · kind=short option feedback · detail=(a) 'Entry (4,4) must be 0.'
+- id=week_03/S5-1 · kind=short option feedback · detail=(b) 'Entry (3,1) must be 0.'
+- id=week_03/S5-1 · kind=short option feedback · detail=(c) 'Entry (1,1) must be 1.'
+- id=week_03/S5-1 · kind=short option feedback · detail=(e) 'Entry (2,2) must be 0.'
+- id=week_03/S5-2 · kind=short option feedback · detail=(a) 'Entry (4,4) must be 1.'
+- id=week_03/S5-2 · kind=short option feedback · detail=(c) 'Entry (2,2) must be 0.'
+- id=week_03/S5-2 · kind=short option feedback · detail=(d) 'Entry (1,1) must be 1.'
+- id=week_03/S5-2 · kind=short option feedback · detail=(e) 'Entry (3,1) must be 0.'
+- id=week_03/S5-3 · kind=short option feedback · detail=(b) 'Entry (2,2) must be 1.'
+- id=week_03/S5-3 · kind=short option feedback · detail=(c) 'Entry (1,1) must be 1.'
+- id=week_03/S5-3 · kind=short option feedback · detail=(d) 'Entry (3,1) must be 0.'
+- id=week_03/S5-3 · kind=short option feedback · detail=(e) 'Entry (4,4) must be 1.'
+- id=week_03/S5-4 · kind=short option feedback · detail=(a) 'Entry (2,2) must be 1.'
+- id=week_03/S5-4 · kind=short option feedback · detail=(b) 'Entry (1,1) must be 1.'
+- id=week_03/S5-4 · kind=short option feedback · detail=(d) 'Entry (4,4) must be 1.'
+- id=week_03/S5-4 · kind=short option feedback · detail=(e) 'Entry (3,1) must be 1.'
+- id=week_03/S6 · kind=short option feedback · detail=(e) 'd is maximal.'
+- id=week_03/S6 · kind=short option feedback · detail=(f) 'e is maximal.'
+- id=week_03/S6 · kind=short option feedback · detail=(g) 'f is maximal.'
+- id=week_03/S6 · kind=short option feedback · detail=(h) 'Omits three shortcuts.'
+- id=week_03/S7 · kind=short option feedback · detail=(d) 'One complete block.'
+- id=week_03/W3 · kind=short option feedback · detail=(a) 'This reverses the order.'
+- id=week_03/W3 · kind=short option feedback · detail=(c) '5 squared gives 25.'
+- id=week_03/W3 · kind=short option feedback · detail=(d) 'This squares twice.'
+- id=week_03/W3 · kind=short option feedback · detail=(e) 'This stops after g.'
+- id=week_03/X01 · kind=short option feedback · detail=(b) '0 targets go unused.'
+- id=week_03/X02 · kind=short option feedback · detail=(b) '1 targets go unused.'
+- id=week_03/X03 · kind=short option feedback · detail=(b) '1 targets go unused.'
+- id=week_03/X04 · kind=short option feedback · detail=(b) '0 targets go unused.'
+- id=week_03/X05 · kind=short option feedback · detail=(b) '2 targets go unused.'
+- id=week_03/X06 · kind=short option feedback · detail=(b) '0 targets go unused.'
+- id=week_03/X07 · kind=duplicate option text · detail=3
+- id=week_03/X07 · kind=short option feedback · detail=(a) 'This is 1 too small.'
+- id=week_03/X07 · kind=short option feedback · detail=(b) 'This is 6 too large.'
+- id=week_03/X07 · kind=short option feedback · detail=(c) 'This is 3 too large.'
+- id=week_03/X07 · kind=short option feedback · detail=(e) 'This is 1 too large.'
+- id=week_03/X08 · kind=duplicate option text · detail=3
+- id=week_03/X08 · kind=short option feedback · detail=(b) 'This is 1 too large.'
+- id=week_03/X08 · kind=short option feedback · detail=(c) 'This is 3 too large.'
+- id=week_03/X08 · kind=short option feedback · detail=(d) 'This is 6 too large.'
+- id=week_03/X08 · kind=short option feedback · detail=(e) 'This is 1 too small.'
+- id=week_03/X09 · kind=duplicate option text · detail=4
+- id=week_03/X09 · kind=short option feedback · detail=(a) 'Take the lower bound, 4.'
+- id=week_03/X09 · kind=short option feedback · detail=(b) 'This is 1 too large.'
+- id=week_03/X09 · kind=short option feedback · detail=(c) 'This is 1 too small.'
+- id=week_03/X09 · kind=short option feedback · detail=(d) 'This is 4 too small.'
+- id=week_03/X09 · kind=short option feedback · detail=(e) 'This is 8 too small.'
+- id=week_03/X10 · kind=duplicate option text · detail=7
+- id=week_03/X10 · kind=short option feedback · detail=(a) 'This is 7 too small.'
+- id=week_03/X10 · kind=short option feedback · detail=(b) 'This is 14 too small.'
+- id=week_03/X10 · kind=short option feedback · detail=(c) 'Take the upper bound, 7.'
+- id=week_03/X10 · kind=short option feedback · detail=(d) 'This is 1 too small.'
+- id=week_03/X10 · kind=short option feedback · detail=(e) 'This is 1 too large.'
+- id=week_03/X11 · kind=short option feedback · detail=(a) 'This is 13 too large.'
+- id=week_03/X11 · kind=short option feedback · detail=(b) 'This is 34 too large.'
+- id=week_03/X11 · kind=short option feedback · detail=(c) 'Add 8 and 13 to get 21.'
+- id=week_03/X11 · kind=short option feedback · detail=(d) 'This is 13 too small.'
+- id=week_03/X11 · kind=short option feedback · detail=(e) 'This is 8 too small.'
+- id=week_03/X12 · kind=short option feedback · detail=(a) 'Cancel 3! to obtain 20.'
+- id=week_03/X12 · kind=short option feedback · detail=(b) 'This is 10 too small.'
+- id=week_03/X12 · kind=short option feedback · detail=(c) 'This is 18 too small.'
+- id=week_03/X12 · kind=short option feedback · detail=(d) 'This is 40 too large.'
+- id=week_03/X12 · kind=short option feedback · detail=(e) 'This is 100 too large.'
+- id=week_03/X13 · kind=duplicate option text · detail=9
+- id=week_03/X13 · kind=short option feedback · detail=(a) 'Subtract 5 to get −9.'
+- id=week_03/X13 · kind=short option feedback · detail=(b) 'This is 10 too large.'
+- id=week_03/X13 · kind=short option feedback · detail=(c) 'This is 21 too large.'
+- id=week_03/X13 · kind=short option feedback · detail=(d) 'This is 18 too large.'
+- id=week_03/X13 · kind=short option feedback · detail=(e) 'This is 2 too large.'
+- id=week_03/X14 · kind=short option feedback · detail=(a) 'This is 2 too small.'
+- id=week_03/X14 · kind=short option feedback · detail=(c) 'This is 4 too large.'
+- id=week_03/X14 · kind=short option feedback · detail=(d) 'This is 3 too large.'
+- id=week_03/X14 · kind=short option feedback · detail=(e) 'This is 5 too large.'
+- id=week_03/X15 · kind=short option feedback · detail=(a) '0 is absent.'
+- id=week_03/X15 · kind=short option feedback · detail=(b) '1 belongs.'
+- id=week_03/X15 · kind=short option feedback · detail=(c) '2 is absent.'
+- id=week_03/X15 · kind=short option feedback · detail=(d) '3 is absent.'
+- id=week_03/X15 · kind=short option feedback · detail=(e) '4 belongs.'
+- id=week_03/X16 · kind=duplicate option text · detail=n 2
+- id=week_03/X16 · kind=short option feedback · detail=(c) '1 gives a fraction.'
+- id=week_03/X17 · kind=short option feedback · detail=(a) 'B matches B.'
+- id=week_03/X17 · kind=short option feedback · detail=(b) 'C differs from A.'
+- id=week_03/X17 · kind=short option feedback · detail=(c) 'C matches C.'
+- id=week_03/X17 · kind=short option feedback · detail=(d) 'A matches A.'
+- id=week_03/X17 · kind=short option feedback · detail=(e) 'B differs from C.'
+- id=week_03/X18 · kind=duplicate option text · detail=27
+- id=week_03/X18 · kind=short option feedback · detail=(b) 'This is 18 too small.'
+- id=week_03/X18 · kind=short option feedback · detail=(c) 'This is 120 too large.'
+- id=week_03/X18 · kind=short option feedback · detail=(d) 'This is 100 too small.'
+- id=week_03/X18 · kind=short option feedback · detail=(e) 'This is 54 too small.'
+- id=week_03/X19 · kind=duplicate option text · detail=12 | 2
+- id=week_03/X19 · kind=short option feedback · detail=(a) 'This is 24 too small.'
+- id=week_03/X19 · kind=short option feedback · detail=(b) 'This is 14 too small.'
+- id=week_03/X19 · kind=short option feedback · detail=(c) 'This is 10 too small.'
+- id=week_03/X19 · kind=short option feedback · detail=(d) 'Rearranging gives n=12.'
+- id=week_03/X19 · kind=short option feedback · detail=(e) 'This is 7 too small.'
+- id=week_03/X20 · kind=short option feedback · detail=(b) 'Zero is missed.'
+- id=week_03/X20 · kind=short option feedback · detail=(c) '1 is odd.'
+- id=week_03/X20 · kind=short option feedback · detail=(d) '2 is missed.'
+- id=week_03/X20 · kind=short option feedback · detail=(e) '0 and 1 collide.'
+- id=week_03/X21 · kind=short option feedback · detail=(a) 'Input 1 missing.'
+- id=week_03/X21 · kind=short option feedback · detail=(b) 'Both hit 1.'
+- id=week_03/X21 · kind=short option feedback · detail=(c) 'Input 0 splits.'
+- id=week_03/X21 · kind=short option feedback · detail=(d) 'Neither input occurs.'
+- id=week_03/X21 · kind=short option feedback · detail=(e) 'Each has a unique image.'
+- id=week_03/X22 · kind=short option feedback · detail=(a) 'All inputs stay fixed.'
+- id=week_03/X22 · kind=short option feedback · detail=(b) '2 goes to 6.'
+- id=week_03/X22 · kind=short option feedback · detail=(c) '4 goes to 6.'
+- id=week_03/X22 · kind=short option feedback · detail=(d) '2 goes to 4.'
+- id=week_03/X22 · kind=short option feedback · detail=(e) '2 goes to 6.'
+- id=week_03/E3 · kind=short option feedback · detail=(a) 'Sum two starts here.'
+- id=week_03/E3 · kind=short option feedback · detail=(b) 'Still sum two.'
+- id=week_03/E3 · kind=short option feedback · detail=(c) 'End of sum two.'
+- id=week_03/E3 · kind=short option feedback · detail=(d) 'First coordinate 1.'
+- id=week_04/T4.2a · kind=short option feedback · detail=(d) 'The third must match.'
+- id=week_04/T4.3 · kind=short option feedback · detail=(a) 'Zero is excluded.'
+- id=week_04/T4.3 · kind=short option feedback · detail=(b) 'Multiply by four.'
+- id=week_04/T4.3 · kind=short option feedback · detail=(d) 'This includes zero.'
+- id=week_04/T4.4 · kind=short option feedback · detail=(a) 'Too few targets.'
+- id=week_04/T4.9b · kind=short option feedback · detail=(b) 'Round 25/2 up.'
+- id=week_04/T4.9b · kind=short option feedback · detail=(d) 'That would need 26 boys.'
+- id=week_04/X01 · kind=short option feedback · detail=(d) 'Add 12 and 17 to get 29.'
+- id=week_04/X06 · kind=short option feedback · detail=(a) 'One more forces three.'
+- id=week_04/X18 · kind=short option feedback · detail=(d) 'Multiply to get 200.'
+- id=week_05/T5.1 · kind=short option feedback · detail=(a) 'Reduce 4/52 to 1/13.'
+- id=week_05/T5.3a · kind=short option feedback · detail=(c) 'Overweights 1 and 3.'
+- id=week_05/T5.3a · kind=short option feedback · detail=(e) 'Overweights 5 and 6.'
+- id=week_05/T5.5 · kind=short option feedback · detail=(e) 'Take E empty.'
+- id=week_05/T5.6a · kind=short option feedback · detail=(e) 'E₂ has four outcomes.'
+- id=week_05/T5.6b · kind=short option feedback · detail=(e) 'E₂ has two outcomes.'
+- id=week_05/T5.6c · kind=short option feedback · detail=(e) 'E₂ has two outcomes.'
+- id=week_05/P5.2 · kind=short option feedback · detail=(b) 'Y has weight 9 of 12.'
+- id=week_05/S1a · kind=short option feedback · detail=(b) 'k comes from k+1.'
+- id=week_05/S1a · kind=short option feedback · detail=(d) '1 maps to 0.'
+- id=week_05/S1a · kind=short option feedback · detail=(e) '0 maps to −1.'
+- id=week_05/S1b · kind=short option feedback · detail=(a) 'Opposite inputs collide.'
+- id=week_05/S1b · kind=short option feedback · detail=(b) '0 is missed.'
+- id=week_05/S1b · kind=short option feedback · detail=(d) 'Both equal 5.'
+- id=week_05/S2a · kind=short option feedback · detail=(a) 'At zero this gives 0.'
+- id=week_05/S2a · kind=short option feedback · detail=(b) 'At zero this gives 1.'
+- id=week_05/S2a · kind=short option feedback · detail=(e) 'At zero this gives 3.'
+- id=week_05/S2b · kind=short option feedback · detail=(a) 'Apply f to both outputs.'
+- id=week_05/S2b · kind=short option feedback · detail=(b) 'Cases reversed.'
+- id=week_05/S2b · kind=short option feedback · detail=(d) 'f is exponential.'
+- id=week_05/S2b · kind=short option feedback · detail=(e) 'The base must remain 2.'
+- id=week_05/S2c · kind=short option feedback · detail=(a) 'Up to 8 the factor is 6.'
+- id=week_05/S2c · kind=short option feedback · detail=(b) 'From 16 the factor is 5.'
+- id=week_05/S2d · kind=short option feedback · detail=(a) '5n still exceeds 10.'
+- id=week_05/S2d · kind=short option feedback · detail=(b) '6n now exceeds 10.'
+- id=week_05/S2d · kind=short option feedback · detail=(c) '6n stays at most 10.'
+- id=week_05/S3 · kind=short option feedback · detail=(a) '1 maps outside the set.'
+- id=week_05/S3 · kind=short option feedback · detail=(c) 'Zero is missed.'
+- id=week_05/S3 · kind=short option feedback · detail=(d) '27 is missed.'
+- id=week_05/S3 · kind=short option feedback · detail=(e) '1 is outside the target.'
+- id=week_05/X01 · kind=short option feedback · detail=(b) 'Four out of 36 give 1/9.'
+- id=week_05/X03 · kind=short option feedback · detail=(c) 'Subtract 1/16 from one.'
+- id=week_05/X04 · kind=short option feedback · detail=(d) 'Divide 6 by 20.'
+- id=week_05/X07 · kind=short option feedback · detail=(e) '15+10−5 gives 20 of 30.'
+- id=week_05/X11 · kind=short option feedback · detail=(a) '2/3−1/9 gives 5/9.'
+- id=week_05/X16 · kind=short option feedback · detail=(a) '4,8,12 account for half.'
+- id=week_05/X17 · kind=short option feedback · detail=(c) 'Subtract 25/36 from one.'
+- id=week_05/X21 · kind=short option feedback · detail=(a) 'Three faces are even.'
+- id=week_05/X21 · kind=short option feedback · detail=(b) 'Four faces qualify.'
+- id=week_05/X21 · kind=short option feedback · detail=(c) 'The product equals 2/6.'
+- id=week_05/X21 · kind=short option feedback · detail=(d) '2 and 4 are shared.'
+- id=week_05/X22 · kind=short option feedback · detail=(b) 'Uniform mass totals one.'
+- id=week_05/X22 · kind=short option feedback · detail=(c) 'Total exceeds one.'
+- id=week_05/X22 · kind=short option feedback · detail=(d) 'Negative probability.'
+- id=week_05/X22 · kind=short option feedback · detail=(e) 'No mass assigned.'
+- id=week_06/W6 · kind=short option feedback · detail=(a) 'The endpoints coincide.'
+- id=week_06/P6.1a · kind=short option feedback · detail=(b) 'v₇ meets v₂,v₅,v₆.'
+- id=week_06/P6.1a · kind=short option feedback · detail=(e) 'Three edges meet v₇.'
+- id=week_06/P6.1a · kind=short option feedback · detail=(f) 'v₁ meets v₂ and v₆.'
+- id=week_06/P6.1b · kind=short option feedback · detail=(a) 'Step three fails.'
+- id=week_06/P6.1b · kind=short option feedback · detail=(b) 'Left side exists.'
+- id=week_06/P6.1b · kind=short option feedback · detail=(c) 'The diagonal exists.'
+- id=week_06/P6.1b · kind=short option feedback · detail=(d) 'v₇ intervenes.'
+- id=week_06/P6.1b · kind=short option feedback · detail=(e) 'The bottom edge exists.'
+- id=week_06/P6.1c · kind=short option feedback · detail=(a) 'All six edges differ.'
+- id=week_06/P6.1c · kind=short option feedback · detail=(c) 'Misses v₃ and v₄.'
+- id=week_06/T6.2a-components · kind=short option feedback · detail=(b) 'Only b has one edge.'
+- id=week_06/T6.2a-components · kind=short option feedback · detail=(d) 'ab links b to a.'
+- id=week_06/T6.2a-components · kind=short option feedback · detail=(e) 'c meets f and h.'
+- id=week_06/T6.2a-components · kind=short option feedback · detail=(f) 'h has two neighbours.'
+- id=week_06/T6.2a-cycle · kind=short option feedback · detail=(d) 'a has degree 4.'
+- id=week_06/T6.2b-components · kind=short option feedback · detail=(a) '1 has degree 2.'
+- id=week_06/T6.2b-components · kind=short option feedback · detail=(b) 'All degrees exceed 1.'
+- id=week_06/T6.2b-cycle · kind=short option feedback · detail=(c) '12 is absent.'
+- id=week_06/T6.2b-cycle · kind=short option feedback · detail=(e) '3 is missing.'
+- id=week_06/T6.3-simple · kind=short option feedback · detail=(a) 'Diagonal one at 1.'
+- id=week_06/T6.3-simple · kind=short option feedback · detail=(b) 'Diagonal one at 3.'
+- id=week_06/T6.3-simple · kind=short option feedback · detail=(c) 'Entry 23 is three.'
+- id=week_06/T6.3-simple · kind=short option feedback · detail=(f) 'Entry 12 is two.'
+- id=week_06/T6.4 · kind=duplicate option text · detail=n n 1 2
+- id=week_06/T6.4 · kind=short option feedback · detail=(e) 'This adds n loops.'
+- id=week_06/T6.6 · kind=short option feedback · detail=(a) 'Both have eight edges.'
+- id=week_06/T6.6 · kind=short option feedback · detail=(e) 'Each is connected.'
+- id=week_06/T6.7 · kind=short option feedback · detail=(a) 'Degree list 0,1,1.'
+- id=week_06/T6.7 · kind=short option feedback · detail=(c) 'All degrees zero.'
+- id=week_06/T6.7 · kind=short option feedback · detail=(e) 'The two edges must meet.'
+- id=week_06/T6.8 · kind=short option feedback · detail=(b) '13 exists, ty does not.'
+- id=week_06/T6.8 · kind=short option feedback · detail=(c) 'Both have seven.'
+- id=week_06/T6.10 · kind=short option feedback · detail=(a) 'No two vertices merge.'
+- id=week_06/E6.2 · kind=short option feedback · detail=(b) 'Each has ten edges.'
+- id=week_06/X01 · kind=short option feedback · detail=(c) 'aa starts and ends at a.'
+- id=week_06/X01 · kind=short option feedback · detail=(d) 'ab occurs twice.'
+- id=week_06/X01 · kind=short option feedback · detail=(e) 'There are no arrows.'
+- id=week_06/X02 · kind=short option feedback · detail=(a) 'This is 3 too small.'
+- id=week_06/X02 · kind=short option feedback · detail=(c) 'This is 1 too small.'
+- id=week_06/X02 · kind=short option feedback · detail=(d) 'This is 1 too large.'
+- id=week_06/X02 · kind=short option feedback · detail=(e) 'This is 2 too small.'
+- id=week_06/X03 · kind=short option feedback · detail=(a) 'No edge reaches d.'
+- id=week_06/X03 · kind=short option feedback · detail=(b) 'Only bc reaches c.'
+- id=week_06/X04 · kind=short option feedback · detail=(a) 'This is 2 too small.'
+- id=week_06/X04 · kind=short option feedback · detail=(b) 'This is 2 too large.'
+- id=week_06/X04 · kind=short option feedback · detail=(c) 'This is 14 too large.'
+- id=week_06/X04 · kind=short option feedback · detail=(d) 'This is 4 too small.'
+- id=week_06/X05 · kind=short option feedback · detail=(a) 'qr, rr and sr enter r.'
+- id=week_06/X05 · kind=short option feedback · detail=(b) 'rr also leaves r.'
+- id=week_06/X05 · kind=short option feedback · detail=(c) 'Only qp enters p.'
+- id=week_06/X05 · kind=short option feedback · detail=(d) 'qp and qr leave q.'
+- id=week_06/X07 · kind=short option feedback · detail=(a) 'This is 1 too large.'
+- id=week_06/X07 · kind=short option feedback · detail=(c) 'This is 1 too small.'
+- id=week_06/X07 · kind=short option feedback · detail=(d) 'This is 2 too large.'
+- id=week_06/X07 · kind=short option feedback · detail=(e) 'This is 2 too small.'
+- id=week_06/X08 · kind=short option feedback · detail=(a) 'Four distinct edges.'
+- id=week_06/X08 · kind=short option feedback · detail=(c) 'ad is missing.'
+- id=week_06/X08 · kind=short option feedback · detail=(d) 'dc repeats cd backwards.'
+- id=week_06/X09 · kind=short option feedback · detail=(b) 'Misses d and e.'
+- id=week_06/X09 · kind=short option feedback · detail=(c) 'Misses b.'
+- id=week_06/X09 · kind=short option feedback · detail=(d) 'bc is reused backwards.'
+- id=week_06/X09 · kind=short option feedback · detail=(e) 'ce is absent.'
+- id=week_06/X10 · kind=short option feedback · detail=(b) 'The six edges differ.'
+- id=week_06/X10 · kind=short option feedback · detail=(c) 'a and c differ.'
+- id=week_06/X10 · kind=short option feedback · detail=(f) 'ac is used only once.'
+- id=week_06/X11 · kind=short option feedback · detail=(a) 'This is 12 too small.'
+- id=week_06/X11 · kind=short option feedback · detail=(b) 'This is 4 too small.'
+- id=week_06/X11 · kind=short option feedback · detail=(c) 'This is 4 too large.'
+- id=week_06/X11 · kind=short option feedback · detail=(e) 'This is 8 too large.'
+- id=week_06/X12 · kind=short option feedback · detail=(a) 'The triangle exists.'
+- id=week_06/X12 · kind=short option feedback · detail=(c) 'ad is missing.'
+- id=week_06/X12 · kind=short option feedback · detail=(f) 'eb is missing.'
+- id=week_06/X13 · kind=short option feedback · detail=(a) 'This is 2 too large.'
+- id=week_06/X13 · kind=short option feedback · detail=(b) 'This is 2 too small.'
+- id=week_06/X13 · kind=short option feedback · detail=(c) 'This is 1 too large.'
+- id=week_06/X13 · kind=short option feedback · detail=(d) 'This is 1 too small.'
+- id=week_06/X14 · kind=short option feedback · detail=(a) 'Use acb instead.'
+- id=week_06/X14 · kind=short option feedback · detail=(b) 'Use bac instead.'
+- id=week_06/X14 · kind=short option feedback · detail=(d) 'This cuts off e and f.'
+- id=week_06/X14 · kind=short option feedback · detail=(e) 'This isolates f.'
+- id=week_06/X14 · kind=short option feedback · detail=(f) 'Use cba instead.'
+- id=week_06/X15 · kind=short option feedback · detail=(b) 'This is 4 too small.'
+- id=week_06/X15 · kind=short option feedback · detail=(c) 'This is 26 too large.'
+- id=week_06/X15 · kind=short option feedback · detail=(d) 'This is 2 too large.'
+- id=week_06/X15 · kind=short option feedback · detail=(e) 'This is 1 too small.'
+- id=week_06/X17 · kind=short option feedback · detail=(c) 'Each has six.'
+- id=week_06/X17 · kind=short option feedback · detail=(d) 'Every degree is two.'
+- id=week_06/X18 · kind=short option feedback · detail=(a) 'This is 2 too large.'
+- id=week_06/X18 · kind=short option feedback · detail=(b) 'This is 1 too small.'
+- id=week_06/X18 · kind=short option feedback · detail=(d) 'This is 6 too large.'
+- id=week_06/X18 · kind=short option feedback · detail=(e) 'This is 4 too large.'
+- id=week_06/X19 · kind=short option feedback · detail=(a) 'pq exists.'
+- id=week_06/X19 · kind=short option feedback · detail=(c) 'qr exists.'
+- id=week_06/X19 · kind=short option feedback · detail=(d) 'sr goes the other way.'
+- id=week_06/X19 · kind=short option feedback · detail=(f) 's sends only to r.'
+- id=week_06/X20 · kind=short option feedback · detail=(a) 'This is 5 too large.'
+- id=week_06/X20 · kind=short option feedback · detail=(b) 'This is 36 too large.'
+- id=week_06/X20 · kind=short option feedback · detail=(c) 'This is 1 too large.'
+- id=week_06/X20 · kind=short option feedback · detail=(e) 'This is 1 too small.'
+- id=week_06/X21 · kind=short option feedback · detail=(b) 'Edge count drops.'
+- id=week_06/X21 · kind=short option feedback · detail=(d) 'Edge count rises.'
+- id=week_06/X22 · kind=short option feedback · detail=(a) 'This is 1 too large.'
+- id=week_06/X22 · kind=short option feedback · detail=(b) 'This is 1 too small.'
+- id=week_06/X22 · kind=short option feedback · detail=(d) 'This is 4 too large.'
+- id=week_06/X22 · kind=short option feedback · detail=(e) 'This is 2 too large.'
+- id=week_07/T7.6 · kind=duplicate option text · detail=x y x y
+- id=week_07/S5-H · kind=short option feedback · detail=(a) 'e is missed.'
+- id=week_07/S5-H · kind=short option feedback · detail=(b) 'd and e are missed.'
+- id=week_07/S5-H · kind=short option feedback · detail=(e) 'b is missed.'
+- id=week_07/S5-all · kind=short option feedback · detail=(b) 'ae is traversed twice.'
+- id=week_07/X16 · kind=duplicate option text · detail=p q r
+- id=week_07/X19 · kind=short option feedback · detail=(a) 'b reaches c via a.'
+- id=week_07/X19 · kind=short option feedback · detail=(b) 'e becomes isolated.'
+- id=week_07/X19 · kind=short option feedback · detail=(d) 'a reaches c via b.'
+- id=week_07/X19 · kind=short option feedback · detail=(e) 'a reaches b via c.'
+- id=week_07/X20 · kind=short option feedback · detail=(a) 'Root at position three.'
+- id=week_07/X20 · kind=short option feedback · detail=(b) 'Choose an end.'
+- id=week_07/X20 · kind=short option feedback · detail=(e) 'Root at position six.'
+- id=week_08/T8.2 · kind=short option feedback · detail=(a) 'Both use only a and b.'
+- id=week_08/T8.2 · kind=short option feedback · detail=(c) 'c lies outside S.'
+- id=week_08/T8.2 · kind=short option feedback · detail=(e) '0 lies outside S.'
+- id=week_08/T8.4(c) · kind=short option feedback · detail=(a) 'Both sides become w.'
+- id=week_08/T8.4(c) · kind=short option feedback · detail=(b) 'a is also a member.'
+- id=week_08/T8.4(c) · kind=short option feedback · detail=(c) 'ε also qualifies.'
+- id=week_08/T8.4(c) · kind=short option feedback · detail=(d) 'Both sides become www.'
+- id=week_08/T8.5 · kind=short option feedback · detail=(e) 'It has one member.'
+- id=week_08/T8.7(a) · kind=short option feedback · detail=(c) 'q on a must reach r.'
+- id=week_08/T8.7(a) · kind=short option feedback · detail=(d) 's on a must enter q.'
+- id=week_08/T8.7(a) · kind=short option feedback · detail=(e) 'r on b must return to q.'
+- id=week_08/P8.1-accept · kind=short option feedback · detail=(f) 'Only q is favourable.'
+- id=week_08/P8.1-only · kind=short option feedback · detail=(b) 'Both states accept.'
+- id=week_08/P8.1-only · kind=short option feedback · detail=(c) '1 stays at s.'
+- id=week_08/P8.1-only · kind=short option feedback · detail=(d) '00 returns to s.'
+- id=week_08/P8.1-only · kind=short option feedback · detail=(e) 'ε already fails.'
+- id=week_08/P8.1-only · kind=short option feedback · detail=(f) '0 stays at s.'
+- id=week_08/X04 · kind=short option feedback · detail=(a) 'This repeats x alone.'
+- id=week_08/X04 · kind=short option feedback · detail=(b) 'Each block would be aab.'
+- id=week_08/X04 · kind=short option feedback · detail=(c) 'This adds one extra x.'
+- id=week_08/X04 · kind=short option feedback · detail=(e) 'Both blocks read baa.'
+- id=week_08/X08 · kind=short option feedback · detail=(b) 's already has a 1 exit.'
+- id=week_08/X08 · kind=short option feedback · detail=(c) 's already has a 0 exit.'
+- id=week_08/X08 · kind=short option feedback · detail=(e) 'q already has a 0 exit.'
+- id=week_08/X19 · kind=short option feedback · detail=(b) 'q on 8 goes to p.'
+- id=week_08/X19 · kind=short option feedback · detail=(c) 's on 5 goes to q.'
+- id=week_08/X19 · kind=short option feedback · detail=(d) 'q on 4 goes to s.'
+- id=week_08/T8.7(e) · kind=short option feedback · detail=(a) 'bb gives r,q,s.'
+- id=week_08/T8.7(e) · kind=short option feedback · detail=(c) 'b sends r to q.'
+- id=week_08/T8.7(e) · kind=short option feedback · detail=(f) 'The route is r,q,r.'
+- id=week_09/W1 · kind=short option feedback · detail=(b) 'The input ends at s.'
+- id=week_09/W2 · kind=short option feedback · detail=(e) 'No symbol has been read.'
+- id=week_09/T9.3(a) · kind=short option feedback · detail=(h) 'That would accept ε.'
+- id=week_09/T9.7 · kind=short option feedback · detail=(l) 'q has no b transition.'
+- id=week_09/T9.7 · kind=short option feedback · detail=(m) 'p on b reaches q.'
+- id=week_09/S9.1(a) · kind=short option feedback · detail=(b) 'b is below a.'
+- id=week_09/S9.1(a) · kind=short option feedback · detail=(c) 'c is a child of a.'
+- id=week_09/S9.1(a) · kind=short option feedback · detail=(d) 'd is a child of a.'
+- id=week_09/S9.1(a) · kind=short option feedback · detail=(e) 'e is below b.'
+- id=week_09/S9.1(e) · kind=short option feedback · detail=(b) 'b is on another branch.'
+- id=week_09/S9.1(e) · kind=short option feedback · detail=(c) 'c is a leaf child of a.'
+- id=week_09/S9.1(e) · kind=short option feedback · detail=(e) 'i is a sibling of h.'
+- id=week_09/S9.1(f) · kind=short option feedback · detail=(a) 'h has parent d.'
+- id=week_09/S9.1(f) · kind=short option feedback · detail=(b) 'n has parent h.'
+- id=week_09/S9.1(f) · kind=short option feedback · detail=(d) 'q is a child of o.'
+- id=week_09/S9.1(f) · kind=short option feedback · detail=(e) 'r is a child of o.'
+- id=week_09/X01 · kind=short option feedback · detail=(a) 'The word ends in 11.'
+- id=week_09/X01 · kind=short option feedback · detail=(b) 'The word ends in 11.'
+- id=week_09/X01 · kind=short option feedback · detail=(c) 'The word ends in 11.'
+- id=week_09/X01 · kind=short option feedback · detail=(e) 'The word ends in 10.'
+- id=week_09/X01 · kind=short option feedback · detail=(f) 'The word ends in 10.'
+- id=week_09/X08 · kind=short option feedback · detail=(a) 'This counts only states.'
+- id=week_09/X08 · kind=short option feedback · detail=(c) '7 × 3 = 21.'
+- id=week_09/X08 · kind=short option feedback · detail=(d) 'This uses four symbols.'
+- id=week_09/X10 · kind=short option feedback · detail=(c) 'No b-arrow returns to s.'
+- id=week_09/X12 · kind=short option feedback · detail=(a) 'This contains q.'
+- id=week_09/X12 · kind=short option feedback · detail=(b) 'This contains q.'
+- id=week_09/X12 · kind=short option feedback · detail=(c) 'This contains q.'
+- id=week_09/X12 · kind=short option feedback · detail=(d) 'This contains q.'
+- id=week_09/X12 · kind=short option feedback · detail=(e) 'This omits q.'
+- id=week_09/X13 · kind=short option feedback · detail=(b) 'The word ends in 00.'
+- id=week_09/X13 · kind=short option feedback · detail=(c) 'The word ends in 10.'
+- id=week_09/X13 · kind=short option feedback · detail=(d) 'The word ends in 01.'
+- id=week_09/X13 · kind=short option feedback · detail=(e) 'The word ends in 00.'
+- id=week_09/X15 · kind=short option feedback · detail=(a) 'There are two a symbols.'
+- id=week_09/X15 · kind=short option feedback · detail=(b) 'There are two b symbols.'
+- id=week_09/X16 · kind=short option feedback · detail=(b) 'This is 2^3.'
+- id=week_09/X16 · kind=short option feedback · detail=(d) '2^4 = 16.'
+- id=week_09/X20 · kind=short option feedback · detail=(e) 'The root is a, not o.'
+- id=week_09/X21 · kind=short option feedback · detail=(a) 'This stops at old.'
+- id=week_09/X21 · kind=short option feedback · detail=(c) 'This stops at they.'
+- id=week_09/X22 · kind=short option feedback · detail=(c) 'ε consumes no symbol.'
+- id=week_09/X23 · kind=short option feedback · detail=(a) 'Positions 2–5 are bbab.'
+- id=week_10/T10.5(e) · kind=duplicate option text · detail=square diamond square diamond square
+- id=week_10/T10.8(b) · kind=duplicate option text · detail=a cup b aa ba
+- id=week_10/G10-01 · kind=duplicate option text · detail=a cup b ab
+- id=week_10/G10-02 · kind=duplicate option text · detail=a cup b
+- id=week_10/G10-05 · kind=duplicate option text · detail=ab
+- id=week_10/G10-07 · kind=duplicate option text · detail=0 cup 1 0110
+- id=week_10/G10-11 · kind=duplicate option text · detail=a cup b a a cup b
+- id=week_10/G10-13 · kind=duplicate option text · detail=a b
+- id=week_10/G10-15 · kind=duplicate option text · detail=a cup ba varepsilon cup b
+- id=week_10/G10-17 · kind=duplicate option text · detail=0 1 0
+- id=week_10/G10-21 · kind=duplicate option text · detail=0 cup 1 1
+- id=week_11/M11-1-Q1 · kind=duplicate option text · detail=b c a b
+- id=week_11/M11-1-Q5 · kind=short option feedback · detail=(B) 'The ratio is about .170.'
+- id=week_11/M11-2-Q3 · kind=short option feedback · detail=(D) 'g(5)=10 and f(10)=21.'
+- id=week_11/S11-Q3 · kind=duplicate option text · detail=s p p r s p r p r s p r r s p r s p r s p r r s p varnothing varnothing varnothing varnothing
+- id=week_11/S11-Q5 · kind=short option feedback · detail=(E) 'This ends in 10, not 01.'
+- id=week_11/S11-Q6b · kind=duplicate option text · detail=0 cup 1 0 cup 1
+- id=week_11/S11-Q8 · kind=duplicate option text · detail=automaton for a ab ba aa b
+- id=week_11/W11-AI-02 · kind=duplicate option text · detail=a 1 x y
+- id=week_11/W11-AI-10 · kind=duplicate option text · detail=p a b 1 2
+- id=week_11/W11-W2 · kind=duplicate option text · detail=a | aa
+
+### C2. Similar AI-generated item pairs
+
+- week=week_02 · ids=['X07', 'X08'] · similarity=1.0
+- week=week_02 · ids=['X07', 'X09'] · similarity=1.0
+- week=week_02 · ids=['X07', 'X10'] · similarity=1.0
+- week=week_02 · ids=['X07', 'X11'] · similarity=1.0
+- week=week_02 · ids=['X07', 'X12'] · similarity=1.0
+- week=week_02 · ids=['X08', 'X09'] · similarity=1.0
+- week=week_02 · ids=['X08', 'X10'] · similarity=1.0
+- week=week_02 · ids=['X08', 'X11'] · similarity=1.0
+- week=week_02 · ids=['X08', 'X12'] · similarity=1.0
+- week=week_02 · ids=['X09', 'X10'] · similarity=1.0
+- week=week_02 · ids=['X09', 'X11'] · similarity=1.0
+- week=week_02 · ids=['X09', 'X12'] · similarity=1.0
+- week=week_02 · ids=['X10', 'X11'] · similarity=1.0
+- week=week_02 · ids=['X10', 'X12'] · similarity=1.0
+- week=week_02 · ids=['X11', 'X12'] · similarity=1.0
+- week=week_03 · ids=['X01', 'X02'] · similarity=1.0
+- week=week_03 · ids=['X01', 'X03'] · similarity=1.0
+- week=week_03 · ids=['X01', 'X04'] · similarity=1.0
+- week=week_03 · ids=['X01', 'X05'] · similarity=1.0
+- week=week_03 · ids=['X01', 'X06'] · similarity=1.0
+- week=week_03 · ids=['X02', 'X03'] · similarity=1.0
+- week=week_03 · ids=['X02', 'X04'] · similarity=1.0
+- week=week_03 · ids=['X02', 'X05'] · similarity=1.0
+- week=week_03 · ids=['X02', 'X06'] · similarity=1.0
+- week=week_03 · ids=['X03', 'X04'] · similarity=1.0
+- week=week_03 · ids=['X03', 'X05'] · similarity=1.0
+- week=week_03 · ids=['X03', 'X06'] · similarity=1.0
+- week=week_03 · ids=['X04', 'X05'] · similarity=1.0
+- week=week_03 · ids=['X04', 'X06'] · similarity=1.0
+- week=week_03 · ids=['X05', 'X06'] · similarity=1.0
+- week=week_07 · ids=['X02', 'X03'] · similarity=0.909
+- week=week_08 · ids=['X13', 'X14'] · similarity=0.883
+- week=week_10 · ids=['G10-01', 'G10-16'] · similarity=0.906
+- week=week_10 · ids=['G10-17', 'G10-24'] · similarity=0.884
+
+### C3. Source, slide and [Not Exam Material] citation candidates
+
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1a -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1a -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1b -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1b -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1c -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1c -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1d -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.1d -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.2a -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.2a -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.2b -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.2b -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.2c -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.2c -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.3a -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.3a -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.3b -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.3b -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.4a -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.4a -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.4b -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.4b -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.5 -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.5 -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.6a -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.6a -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.6b -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.6b -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.6c -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.6c -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.7 -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.7 -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.8 -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.8 -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.8-explain -> Tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/T1.8-explain -> Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.1a -> Practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.1a -> Solutions_to_practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.1b -> Practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.1b -> Solutions_to_practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.1c -> Practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.1c -> Solutions_to_practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.2 -> Practice_work_1.pdf
+- week=week_01 · kind=incomplete source reference · detail=week_01/P1.2 -> Solutions_to_practice_work_1.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:rel -> Lecture_slides_week_2.pdf slide 25, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:rel -> Lecture_slides_week_2.pdf slide 26, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:rel -> Lecture_slides_week_2.pdf slide 27, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:mat -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:prop -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:prop -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:prop -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:prop -> Lecture_slides_week_2.pdf slide 32, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:war -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:war -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:war -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:war -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/concept:war -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:eq -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:ord -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:ord -> Lecture_slides_week_2.pdf slide 39, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:ord -> Lecture_slides_week_2.pdf slide 40, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:ord -> Lecture_slides_week_2.pdf slide 41, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:ord -> Lecture_slides_week_2.pdf slide 42, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:lin -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/concept:lin -> Lecture_slides_week_2.pdf slide 44, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.1a -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.1a -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.1b -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.1b -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.1c -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.1c -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.2a -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.2a -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2a -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2a -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2a -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.2b -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.2b -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2b -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2b -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2b -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.2c -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.2c -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2c -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2c -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.2c -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/P2.1 -> Practice_work_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/P2.1 -> Solutions_to_practice_work_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.1 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.1 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.1 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.3a -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.3a -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.3a -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.3b -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.3b -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.3b -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.3c -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.3c -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.3c -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.4 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.4 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.4 -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.5 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.5 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.5 -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.5 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.5 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-0 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-0 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-0 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-0 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-0 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-0 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-0 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-1 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-1 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-1 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-1 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-1 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-1 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-1 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-2 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-2 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-2 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-2 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-2 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-2 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-2 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-3 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-3 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-3 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-3 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-3 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.6-3 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.6-3 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.7 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.7 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.7 -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.8 -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.8 -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.8 -> Lecture_slides_week_2.pdf slide 27, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.8 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/P2.2-pairs -> Practice_work_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/P2.2-pairs -> Solutions_to_practice_work_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.2-pairs -> Lecture_slides_week_2.pdf slide 27, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/P2.2-covers -> Practice_work_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/P2.2-covers -> Solutions_to_practice_work_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.2-covers -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.2-covers -> Lecture_slides_week_2.pdf slide 39, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.2-covers -> Lecture_slides_week_2.pdf slide 40, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.2-covers -> Lecture_slides_week_2.pdf slide 41, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/P2.2-covers -> Lecture_slides_week_2.pdf slide 42, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.9a -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.9a -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.9a -> Lecture_slides_week_2.pdf slide 27, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.9b -> Tutorial_exercises_2.pdf
+- week=week_02 · kind=incomplete source reference · detail=week_02/T2.9b -> Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.9b -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.9b -> Lecture_slides_week_2.pdf slide 39, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.9b -> Lecture_slides_week_2.pdf slide 40, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.9b -> Lecture_slides_week_2.pdf slide 41, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/T2.9b -> Lecture_slides_week_2.pdf slide 42, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/E2.1 -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/E2.1 -> Lecture_slides_week_2.pdf slide 44, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/W2 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/W2 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/W2 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/W2 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/W2 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X03 -> Lecture_slides_week_2.pdf slide 25, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X03 -> Lecture_slides_week_2.pdf slide 26, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X03 -> Lecture_slides_week_2.pdf slide 27, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X04 -> Lecture_slides_week_2.pdf slide 25, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X04 -> Lecture_slides_week_2.pdf slide 26, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X04 -> Lecture_slides_week_2.pdf slide 27, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X05 -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X06 -> Lecture_slides_week_2.pdf slide 28, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X07 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X07 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X07 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X08 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X08 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X08 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X09 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X09 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X09 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X10 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X10 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X10 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X11 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X11 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X11 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X12 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X12 -> Lecture_slides_week_2.pdf slide 30, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X12 -> Lecture_slides_week_2.pdf slide 31, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X13 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X13 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X13 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X13 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/X13 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X14 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X14 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X14 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X14 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/X14 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X15 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X15 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X15 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X15 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/X15 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X16 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X16 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X16 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X16 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/X16 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X17 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X17 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X17 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X17 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/X17 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X18 -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X19 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X19 -> Lecture_slides_week_2.pdf slide 39, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X19 -> Lecture_slides_week_2.pdf slide 40, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X19 -> Lecture_slides_week_2.pdf slide 41, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X19 -> Lecture_slides_week_2.pdf slide 42, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X20 -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X20 -> Lecture_slides_week_2.pdf slide 44, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X21 -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X22 -> Lecture_slides_week_2.pdf slide 33, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X22 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X22 -> Lecture_slides_week_2.pdf slide 35, local pages [24]
+- week=week_02 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_02/X22 -> Lecture_slides_week_2.pdf slide 36, local pages [24]
+- week=week_02 · kind=incomplete source reference · detail=week_02/X22 -> Warshall's_algorithm_pseudocode.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:map -> Lecture_slides_week_3.pdf slide 45, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:map -> Lecture_slides_week_3.pdf slide 46, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:map -> Lecture_slides_week_3.pdf slide 47, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:map -> Lecture_slides_week_3.pdf slide 48, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:map -> Lecture_slides_week_3.pdf slide 52, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:class -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:class -> Lecture_slides_week_3.pdf slide 54, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:class -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:round -> Lecture_slides_week_3.pdf slide 49, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:args -> Lecture_slides_week_3.pdf slide 50, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:args -> Lecture_slides_week_3.pdf slide 51, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:args -> Lecture_slides_week_3.pdf slide 56, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:rec -> Lecture_slides_week_3.pdf slide 57, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:comp -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:comp -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:size -> Lecture_slides_week_3.pdf slide 61, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:size -> Lecture_slides_week_3.pdf slide 62, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:laws -> Lecture_slides_week_3.pdf slide 60, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:diag -> Lecture_slides_week_3.pdf slide 63, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:diag -> Lecture_slides_week_3.pdf slide 64, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:order -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:order -> Lecture_slides_week_2.pdf slide 41, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/concept:war -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.1a -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.1a -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.1a -> Lecture_slides_week_3.pdf slide 52, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.1b -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.1b -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.1b -> Lecture_slides_week_3.pdf slide 52, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.1c -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.1c -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.1c -> Lecture_slides_week_3.pdf slide 52, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.2 -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.2 -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.2 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.3a -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.3a -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.3a -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.3b -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.3b -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.3b -> Lecture_slides_week_3.pdf slide 50, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.3b -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4a -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4a -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4a -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4a -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4b -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4b -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4b -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4b -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4c -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4c -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4c -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4c -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4d -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.4d -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4d -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.4d -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5a -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5a -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5a -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5a -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5b -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5b -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5b -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5b -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5c -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5c -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5c -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5c -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5d -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.5d -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5d -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.5d -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.6a -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.6a -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.6a -> Lecture_slides_week_3.pdf slide 48, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.6a -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.6b -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.6b -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.6b -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.6b -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.7 -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.7 -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.7 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.7 -> Lecture_slides_week_3.pdf slide 54, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.7 -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.8 -> Tutorial_exercises_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/T3.8 -> Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.8 -> Lecture_slides_week_3.pdf slide 61, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/T3.8 -> Lecture_slides_week_3.pdf slide 62, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.1a -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.1a -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.1a -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.1a -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.1b -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.1b -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.1b -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.1b -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.1c -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.1c -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.1c -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.1c -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2a -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2a -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.2a -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2b -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2b -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.2b -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2c -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2c -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.2c -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2d -> Practice_work_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/P3.2d -> Solutions_to_practice_work_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/P3.2d -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S1a -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S1a -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S1b -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S1b -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S1c -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S1c -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S2a -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S2a -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S2b -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S2b -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S3a -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S3a -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S3b -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S3b -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S3c -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S3c -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4a -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4a -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4a -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4a -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4a -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4b -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4b -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4b -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4b -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4b -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4c -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4c -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4c -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4c -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4c -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4d -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4d -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4d -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4d -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4d -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4e -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S4e -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4e -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4e -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S4e -> Lecture_slides_week_2.pdf slide 43, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-0 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-0 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S5-0 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-1 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-1 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S5-1 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-2 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-2 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S5-2 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-3 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-3 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S5-3 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-4 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S5-4 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S5-4 -> Lecture_slides_week_2.pdf slide 34, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S6 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S6 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S6 -> Lecture_slides_week_2.pdf slide 40, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S6 -> Lecture_slides_week_2.pdf slide 41, local pages [24]
+- week=week_03 · kind=incomplete source reference · detail=week_03/S7 -> Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=incomplete source reference · detail=week_03/S7 -> Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/S7 -> Lecture_slides_week_2.pdf slide 37, local pages [24]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/W3 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/W3 -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X01 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X02 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X03 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X04 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X05 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X06 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X07 -> Lecture_slides_week_3.pdf slide 49, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X08 -> Lecture_slides_week_3.pdf slide 49, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X09 -> Lecture_slides_week_3.pdf slide 49, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X10 -> Lecture_slides_week_3.pdf slide 49, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X11 -> Lecture_slides_week_3.pdf slide 57, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X12 -> Lecture_slides_week_3.pdf slide 57, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X13 -> Lecture_slides_week_3.pdf slide 50, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X13 -> Lecture_slides_week_3.pdf slide 51, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X13 -> Lecture_slides_week_3.pdf slide 56, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X14 -> Lecture_slides_week_3.pdf slide 50, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X14 -> Lecture_slides_week_3.pdf slide 51, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X14 -> Lecture_slides_week_3.pdf slide 56, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X15 -> Lecture_slides_week_3.pdf slide 50, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X15 -> Lecture_slides_week_3.pdf slide 51, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X15 -> Lecture_slides_week_3.pdf slide 56, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X16 -> Lecture_slides_week_3.pdf slide 45, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X16 -> Lecture_slides_week_3.pdf slide 46, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X16 -> Lecture_slides_week_3.pdf slide 47, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X16 -> Lecture_slides_week_3.pdf slide 48, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X16 -> Lecture_slides_week_3.pdf slide 52, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X17 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X17 -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X18 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X18 -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X19 -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X20 -> Lecture_slides_week_3.pdf slide 61, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X20 -> Lecture_slides_week_3.pdf slide 62, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X21 -> Lecture_slides_week_3.pdf slide 45, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X21 -> Lecture_slides_week_3.pdf slide 46, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X21 -> Lecture_slides_week_3.pdf slide 47, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X21 -> Lecture_slides_week_3.pdf slide 48, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X21 -> Lecture_slides_week_3.pdf slide 52, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X22 -> Lecture_slides_week_3.pdf slide 50, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X22 -> Lecture_slides_week_3.pdf slide 51, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/X22 -> Lecture_slides_week_3.pdf slide 56, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/E3 -> Lecture_slides_week_3.pdf slide 63, local pages [20]
+- week=week_03 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_03/E3 -> Lecture_slides_week_3.pdf slide 64, local pages [20]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:sum -> Lecture_slides_week_4.pdf slide 65, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:sum -> Lecture_slides_week_4.pdf slide 66, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:sum -> Lecture_slides_week_4.pdf slide 67, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:sum -> Lecture_slides_week_4.pdf slide 68, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:prod -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:prod -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:prod -> Lecture_slides_week_4.pdf slide 71, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:prod -> Lecture_slides_week_4.pdf slide 72, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:box -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:box -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:box -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:perm -> Lecture_slides_week_4.pdf slide 76, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:perm -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:perm -> Lecture_slides_week_4.pdf slide 81, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:perm -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:choose -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:choose -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:choose -> Lecture_slides_week_4.pdf slide 80, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:bag -> Lecture_slides_week_4.pdf slide 82, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:bag -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:bag -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:word -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/concept:word -> Lecture_slides_week_4.pdf slide 85, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.1 -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.1 -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.1 -> Lecture_slides_week_4.pdf slide 68, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.2a -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.2a -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.2a -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.2b -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.2b -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.2b -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.2c -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.2c -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.2c -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.3 -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.3 -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.3 -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.4 -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.4 -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.4 -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.4 -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.5 -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.5 -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.5 -> Lecture_slides_week_4.pdf slide 68, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.5 -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.6 -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.6 -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.6 -> Lecture_slides_week_4.pdf slide 66, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.6 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.6 -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7a -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7a -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7a -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7b -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7b -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7b -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7b -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7c -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7c -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7c -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7c -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7d -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7d -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7d -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7d -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7e -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7e -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7e -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7e -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7f -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.7f -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7f -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.7f -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.8 -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.8 -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.8 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.8 -> Lecture_slides_week_4.pdf slide 85, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.9a -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.9a -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.9a -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.9a -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.9a -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.9b -> Tutorial_exercises_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/T4.9b -> Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/T4.9b -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1a -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1a -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1a -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1a -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1b -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1b -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1b -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1b -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1c -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1c -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1c -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1c -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1d -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1d -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1d -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1d -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1e -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.1e -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1e -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.1e -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2a -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2a -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.2a -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2b -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2b -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.2b -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2c -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2c -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.2c -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2d -> Practice_work_4.pdf
+- week=week_04 · kind=incomplete source reference · detail=week_04/P4.2d -> Solutions_to_practice_work_4.pdf
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/P4.2d -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/E4 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/E4 -> Lecture_slides_week_4.pdf slide 85, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/W4 -> Lecture_slides_week_4.pdf slide 82, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/W4 -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/W4 -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X01 -> Lecture_slides_week_4.pdf slide 65, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X01 -> Lecture_slides_week_4.pdf slide 66, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X01 -> Lecture_slides_week_4.pdf slide 67, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X01 -> Lecture_slides_week_4.pdf slide 68, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X02 -> Lecture_slides_week_4.pdf slide 65, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X02 -> Lecture_slides_week_4.pdf slide 66, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X02 -> Lecture_slides_week_4.pdf slide 67, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X02 -> Lecture_slides_week_4.pdf slide 68, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X03 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X03 -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X03 -> Lecture_slides_week_4.pdf slide 71, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X03 -> Lecture_slides_week_4.pdf slide 72, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X04 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X04 -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X04 -> Lecture_slides_week_4.pdf slide 71, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X04 -> Lecture_slides_week_4.pdf slide 72, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X05 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X05 -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X05 -> Lecture_slides_week_4.pdf slide 71, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X05 -> Lecture_slides_week_4.pdf slide 72, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X06 -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X06 -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X06 -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X07 -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X07 -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X07 -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X08 -> Lecture_slides_week_4.pdf slide 76, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X08 -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X08 -> Lecture_slides_week_4.pdf slide 81, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X08 -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X09 -> Lecture_slides_week_4.pdf slide 76, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X09 -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X09 -> Lecture_slides_week_4.pdf slide 81, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X09 -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X10 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X10 -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X10 -> Lecture_slides_week_4.pdf slide 80, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X11 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X11 -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X11 -> Lecture_slides_week_4.pdf slide 80, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X12 -> Lecture_slides_week_4.pdf slide 82, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X12 -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X12 -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X13 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X13 -> Lecture_slides_week_4.pdf slide 85, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X14 -> Lecture_slides_week_4.pdf slide 65, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X14 -> Lecture_slides_week_4.pdf slide 66, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X14 -> Lecture_slides_week_4.pdf slide 67, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X14 -> Lecture_slides_week_4.pdf slide 68, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X15 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X15 -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X15 -> Lecture_slides_week_4.pdf slide 71, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X15 -> Lecture_slides_week_4.pdf slide 72, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X16 -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X16 -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X16 -> Lecture_slides_week_4.pdf slide 75, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X17 -> Lecture_slides_week_4.pdf slide 76, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X17 -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X17 -> Lecture_slides_week_4.pdf slide 81, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X17 -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X18 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X18 -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X18 -> Lecture_slides_week_4.pdf slide 80, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X19 -> Lecture_slides_week_4.pdf slide 82, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X19 -> Lecture_slides_week_4.pdf slide 83, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X19 -> Lecture_slides_week_4.pdf slide 84, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X20 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X20 -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X20 -> Lecture_slides_week_4.pdf slide 71, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X20 -> Lecture_slides_week_4.pdf slide 72, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X21 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X21 -> Lecture_slides_week_4.pdf slide 79, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X21 -> Lecture_slides_week_4.pdf slide 80, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X22 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_04 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_04/X22 -> Lecture_slides_week_4.pdf slide 85, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:dist -> Lecture_slides_5.pdf slide 87, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:dist -> Lecture_slides_5.pdf slide 88, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:dist -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:event -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:event -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:union -> Lecture_slides_5.pdf slide 92, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:union -> Lecture_slides_5.pdf slide 93, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:cond -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:cond -> Lecture_slides_5.pdf slide 95, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:cond -> Lecture_slides_5.pdf slide 96, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:ind -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:bayes -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:bayes -> Lecture_slides_5.pdf slide 99, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:bayes -> Lecture_slides_5.pdf slide 100, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:bayes -> Lecture_slides_5.pdf slide 101, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:bayes -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:spam -> Lecture_slides_5.pdf slide 103, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:spam -> Lecture_slides_5.pdf slide 104, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:doors -> Lecture_slides_5.pdf slide 86, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:doors -> Lecture_slides_5.pdf slide 105, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:doors -> Lecture_slides_5.pdf slide 106, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:doors -> Lecture_slides_5.pdf slide 107, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:doors -> Lecture_slides_5.pdf slide 108, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:doors -> Lecture_slides_5.pdf slide 109, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:class -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:class -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:class -> Lecture_slides_week_3.pdf slide 62, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:comp -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:comp -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:prod -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:prod -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:box -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/concept:box -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.1 -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.1 -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.1 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.1 -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2a -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2a -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2a -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2b -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2b -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2b -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2b -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2c -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2c -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2c -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2d -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2d -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2d -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2d -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2e -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.2e -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2e -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.2e -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.3a -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.3a -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.3a -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.3b -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.3b -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.3b -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.4 -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.4 -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.4 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.5 -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.5 -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.5 -> Lecture_slides_5.pdf slide 93, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.5 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.6a -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.6a -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.6a -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.6b -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.6b -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.6b -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.6c -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.6c -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.6c -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.7a -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.7a -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.7a -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.7a -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.7b -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.7b -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.7b -> Lecture_slides_5.pdf slide 92, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.7b -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.7b -> Lecture_slides_week_4.pdf slide 81, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8a -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8a -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8a -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8a -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8b -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8b -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8b -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8b -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8c -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8c -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8c -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8c -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8d -> Tutorial_exercises_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/T5.8d -> Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8d -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/T5.8d -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/P5.1 -> Practice_work_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/P5.1 -> Solutions_to_practice_work_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/P5.1 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/P5.1 -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/P5.2 -> Practice_work_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/P5.2 -> Solutions_to_practice_work_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/P5.2 -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/P5.2 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/P5.2 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S1a -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S1a -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S1a -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S1a -> Lecture_slides_week_3.pdf slide 55, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S1b -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S1b -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S1b -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2a -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2a -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2a -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2a -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2b -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2b -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2b -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2b -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2c -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2c -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2c -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2c -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2d -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S2d -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2d -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S2d -> Lecture_slides_week_3.pdf slide 59, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S3 -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S3 -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S3 -> Lecture_slides_week_3.pdf slide 62, local pages [20]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S4a -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S4a -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S4a -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S4a -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S4b -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S4b -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S4b -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S4b -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S4c -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S4c -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S4c -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S4c -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S5a -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S5a -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S5a -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S5a -> Lecture_slides_week_4.pdf slide 70, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S5b -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S5b -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S5b -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S5b -> Lecture_slides_week_4.pdf slide 77, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S5b -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S6 -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S6 -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S6 -> Lecture_slides_week_4.pdf slide 85, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S7a -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S7a -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S7a -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S7a -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_05 · kind=incomplete source reference · detail=week_05/S7b -> Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=incomplete source reference · detail=week_05/S7b -> Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S7b -> Lecture_slides_week_4.pdf slide 73, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/S7b -> Lecture_slides_week_4.pdf slide 74, local pages [21]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X01 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X01 -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X02 -> Lecture_slides_5.pdf slide 87, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X02 -> Lecture_slides_5.pdf slide 88, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X02 -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X03 -> Lecture_slides_5.pdf slide 92, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X03 -> Lecture_slides_5.pdf slide 93, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X04 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X04 -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X05 -> Lecture_slides_5.pdf slide 87, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X05 -> Lecture_slides_5.pdf slide 88, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X05 -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X06 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X06 -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X07 -> Lecture_slides_5.pdf slide 92, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X07 -> Lecture_slides_5.pdf slide 93, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X08 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X08 -> Lecture_slides_5.pdf slide 95, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X08 -> Lecture_slides_5.pdf slide 96, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X09 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X09 -> Lecture_slides_5.pdf slide 95, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X09 -> Lecture_slides_5.pdf slide 96, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X10 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X11 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X12 -> Lecture_slides_5.pdf slide 87, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X12 -> Lecture_slides_5.pdf slide 88, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X12 -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X13 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X13 -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X14 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X14 -> Lecture_slides_5.pdf slide 99, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X14 -> Lecture_slides_5.pdf slide 100, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X14 -> Lecture_slides_5.pdf slide 101, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X14 -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X15 -> Lecture_slides_5.pdf slide 103, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X15 -> Lecture_slides_5.pdf slide 104, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X16 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X16 -> Lecture_slides_5.pdf slide 95, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X16 -> Lecture_slides_5.pdf slide 96, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X17 -> Lecture_slides_5.pdf slide 92, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X17 -> Lecture_slides_5.pdf slide 93, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X18 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X18 -> Lecture_slides_5.pdf slide 99, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X18 -> Lecture_slides_5.pdf slide 100, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X18 -> Lecture_slides_5.pdf slide 101, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X18 -> Lecture_slides_5.pdf slide 102, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X19 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X19 -> Lecture_slides_5.pdf slide 91, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X20 -> Lecture_slides_5.pdf slide 103, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X20 -> Lecture_slides_5.pdf slide 104, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X21 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X22 -> Lecture_slides_5.pdf slide 87, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X22 -> Lecture_slides_5.pdf slide 88, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/X22 -> Lecture_slides_5.pdf slide 90, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/W5 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/W5 -> Lecture_slides_5.pdf slide 99, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/E5 -> Lecture_slides_5.pdf slide 86, local pages [24]
+- week=week_05 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_05/E5 -> Lecture_slides_5.pdf slide 105, local pages [24]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:types -> Lecture_slides_week_6.pdf slide 110, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:types -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:types -> Lecture_slides_week_6.pdf slide 112, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:types -> Lecture_slides_week_6.pdf slide 113, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:types -> Lecture_slides_week_6.pdf slide 114, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:deg -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:deg -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:dir -> Lecture_slides_week_6.pdf slide 117, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:dir -> Lecture_slides_week_6.pdf slide 118, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:dir -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:dir -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:path -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:cycle -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:sub -> Lecture_slides_week_6.pdf slide 123, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:sub -> Lecture_slides_week_6.pdf slide 124, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:conn -> Lecture_slides_week_6.pdf slide 125, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:conn -> Lecture_slides_week_6.pdf slide 126, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:iso -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:iso -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:iso -> Lecture_slides_week_6.pdf slide 129, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:iso -> Lecture_slides_week_6.pdf slide 134, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:inv -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:inv -> Lecture_slides_week_6.pdf slide 131, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:inv -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:inv -> Lecture_slides_week_6.pdf slide 133, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:inv -> Lecture_slides_week_6.pdf slide 136, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:proof -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:proof -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/concept:proof -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/W6 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1a -> Practice_work_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1a -> Solutions_to_practice_work_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.1a -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.1a -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1b -> Practice_work_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1b -> Solutions_to_practice_work_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.1b -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1c -> Practice_work_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1c -> Solutions_to_practice_work_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.1c -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1d -> Practice_work_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.1d -> Solutions_to_practice_work_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.1d -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.1d -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.2 -> Practice_work_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/P6.2 -> Solutions_to_practice_work_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.2 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/P6.2 -> Lecture_slides_week_6.pdf slide 134, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.1a -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.1a -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.1a -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.1a -> Lecture_slides_week_6.pdf slide 113, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.1b -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.1b -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.1b -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.1b -> Lecture_slides_week_6.pdf slide 113, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.1c -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.1c -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.1c -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.1c -> Lecture_slides_week_6.pdf slide 113, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2a-degrees -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2a-degrees -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2a-degrees -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2a-degrees -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2a-components -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2a-components -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2a-components -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2a-components -> Lecture_slides_week_6.pdf slide 126, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2a-cycle -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2a-cycle -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2a-cycle -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2a-cycle -> Lecture_slides_week_6.pdf slide 125, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2b-degrees -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2b-degrees -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2b-degrees -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2b-degrees -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2b-components -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2b-components -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2b-components -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2b-components -> Lecture_slides_week_6.pdf slide 126, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2b-cycle -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.2b-cycle -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.2b-cycle -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.3-draw -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.3-draw -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.3-draw -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.3-draw -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.3-simple -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.3-simple -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.3-simple -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.3-simple -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.4 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.4 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.4 -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.4 -> Lecture_slides_week_6.pdf slide 123, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.5 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.5 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.5 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.5 -> Lecture_slides_week_6.pdf slide 134, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.6 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.6 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.6 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.6 -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.6 -> Lecture_slides_week_6.pdf slide 136, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.7 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.7 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.7 -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.7 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.7 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.8 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.8 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.8 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.8 -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.8 -> Lecture_slides_week_6.pdf slide 136, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.9 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.9 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.9 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.9 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.9 -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.10 -> Tutorial_exercises_6.pdf
+- week=week_06 · kind=incomplete source reference · detail=week_06/T6.10 -> Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.10 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.10 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/T6.10 -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/E6.1 -> Lecture_slides_week_6.pdf slide 131, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/E6.2 -> Lecture_slides_week_6.pdf slide 133, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/E6.3 -> Lecture_slides_week_6.pdf slide 134, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X01 -> Lecture_slides_week_6.pdf slide 110, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X01 -> Lecture_slides_week_6.pdf slide 111, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X01 -> Lecture_slides_week_6.pdf slide 112, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X01 -> Lecture_slides_week_6.pdf slide 113, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X01 -> Lecture_slides_week_6.pdf slide 114, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X02 -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X02 -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X03 -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X03 -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X04 -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X04 -> Lecture_slides_week_6.pdf slide 116, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X05 -> Lecture_slides_week_6.pdf slide 117, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X05 -> Lecture_slides_week_6.pdf slide 118, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X05 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X05 -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X06 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X06 -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X07 -> Lecture_slides_week_6.pdf slide 117, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X07 -> Lecture_slides_week_6.pdf slide 118, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X07 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X07 -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X08 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X09 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X10 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X11 -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X11 -> Lecture_slides_week_6.pdf slide 123, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X12 -> Lecture_slides_week_6.pdf slide 123, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X12 -> Lecture_slides_week_6.pdf slide 124, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X13 -> Lecture_slides_week_6.pdf slide 125, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X13 -> Lecture_slides_week_6.pdf slide 126, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X14 -> Lecture_slides_week_6.pdf slide 125, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X14 -> Lecture_slides_week_6.pdf slide 126, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X15 -> Lecture_slides_week_6.pdf slide 123, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X15 -> Lecture_slides_week_6.pdf slide 126, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X16 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X16 -> Lecture_slides_week_6.pdf slide 134, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X17 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X17 -> Lecture_slides_week_6.pdf slide 125, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X17 -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X18 -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X18 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X18 -> Lecture_slides_week_6.pdf slide 129, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X18 -> Lecture_slides_week_6.pdf slide 134, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X19 -> Lecture_slides_week_6.pdf slide 117, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X19 -> Lecture_slides_week_6.pdf slide 118, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X19 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X19 -> Lecture_slides_week_6.pdf slide 120, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X20 -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X20 -> Lecture_slides_week_6.pdf slide 123, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X21 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X21 -> Lecture_slides_week_6.pdf slide 131, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X21 -> Lecture_slides_week_6.pdf slide 132, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X21 -> Lecture_slides_week_6.pdf slide 133, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X21 -> Lecture_slides_week_6.pdf slide 136, local pages [27]
+- week=week_06 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_06/X22 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:tree -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:tree -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:kin -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:kin -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:kin -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:kin -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:depth -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:depth -> Lecture_slides_week_7.pdf slide 145, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:depth -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:full -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:full -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:syntax -> Lecture_slides_week_7.pdf slide 142, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:syntax -> Lecture_slides_week_7.pdf slide 143, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:bst -> Lecture_slides_week_7.pdf slide 150, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:bst -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:bst -> Lecture_slides_week_7.pdf slide 152, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:bst -> Lecture_slides_week_7.pdf slide 153, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:bst -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:bst -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:order -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:order -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:order -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:order -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:ind -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:ind -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:ind -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:deg -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:deg -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:deg -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/concept:deg -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/W1 -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/W1 -> Lecture_slides_week_7.pdf slide 154, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/W1 -> Lecture_slides_week_7.pdf slide 159, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/W2 -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/W3 -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G1 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G1 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G1 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G1 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G2 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G2 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G2 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G2 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G3 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G3 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G3 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G3 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G4 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.1-G4 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G4 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.1-G4 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(a) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(a) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(a) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(a) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(a) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(a) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(b) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(b) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(b) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(b) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(b) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(b) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(c) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(c) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(c) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(c) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(c) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(c) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(d) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(d) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(d) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(d) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(d) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(d) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(e) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(e) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(e) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(e) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(e) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(e) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(f) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(f) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(f) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(f) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(f) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(f) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(g) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(g) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(g) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(g) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(g) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(g) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(h) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.2(h) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(h) -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(h) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(h) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.2(h) -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.3 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.3 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.3 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.3 -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.4-M1 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.4-M1 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.4-M1 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.4-M1 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.4-M2 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.4-M2 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.4-M2 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.4-M2 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.4-M3 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.4-M3 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.4-M3 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.4-M3 -> Lecture_slides_week_6.pdf slide 119, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.5(a) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.5(a) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(a) -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(a) -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(a) -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.5(b) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.5(b) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(b) -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(b) -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.5(c) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.5(c) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(c) -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(c) -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.5(c) -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.6 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.6 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.6 -> Lecture_slides_week_7.pdf slide 142, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.6 -> Lecture_slides_week_7.pdf slide 143, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.7 -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.7 -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.7 -> Lecture_slides_week_7.pdf slide 152, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.7 -> Lecture_slides_week_7.pdf slide 153, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.7(a) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.7(a) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.7(a) -> Lecture_slides_week_7.pdf slide 153, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.7(a) -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.7(b) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.7(b) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.7(b) -> Lecture_slides_week_7.pdf slide 153, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.7(b) -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.8(a) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.8(a) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.8(a) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.8(a) -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.8(b) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.8(b) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.8(b) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.8(b) -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.8(c) -> Tutorial_exercises_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/T7.8(c) -> Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.8(c) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/T7.8(c) -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.1(a) -> Practice_work_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.1(a) -> Solutions_to_practice_work_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(a) -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(a) -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.1(b) -> Practice_work_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.1(b) -> Solutions_to_practice_work_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(b) -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(b) -> Lecture_slides_week_7.pdf slide 145, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(b) -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.1(c) -> Practice_work_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.1(c) -> Solutions_to_practice_work_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(c) -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(c) -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.1(c) -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.2(a) -> Practice_work_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.2(a) -> Solutions_to_practice_work_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.2(a) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.2(a) -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.2(b) -> Practice_work_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.2(b) -> Solutions_to_practice_work_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.2(b) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.2(b) -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.2(c) -> Practice_work_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/P7.2(c) -> Solutions_to_practice_work_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.2(c) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/P7.2(c) -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S1 -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S1 -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S1 -> Lecture_slides_5.pdf slide 89, local pages [24]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S1 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S1 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S2(a) -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S2(a) -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S2(a) -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S2(b) -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S2(b) -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S2(b) -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S3 -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S3 -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S3 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S4(a) -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S4(a) -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(a) -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(a) -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(a) -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(a) -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S4(b) -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S4(b) -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(b) -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(b) -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(b) -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(b) -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S4(c) -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S4(c) -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(c) -> Lecture_slides_week_6.pdf slide 115, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(c) -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(c) -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S4(c) -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S5-H -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S5-H -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S5-H -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S5-all -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S5-all -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S5-all -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_07 · kind=incomplete source reference · detail=week_07/S6 -> Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=incomplete source reference · detail=week_07/S6 -> Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S6 -> Lecture_slides_week_6.pdf slide 128, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/S6 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X01 -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X01 -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X01 -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X01 -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X02 -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X02 -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X02 -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X02 -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X03 -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X03 -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X03 -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X03 -> Lecture_slides_week_7.pdf slide 147, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X04 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X04 -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X05 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X05 -> Lecture_slides_week_7.pdf slide 145, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X05 -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X06 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X06 -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X07 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X07 -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X08 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X08 -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X09 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X09 -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X10 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X10 -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X11 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X11 -> Lecture_slides_week_7.pdf slide 145, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X11 -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X12 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X12 -> Lecture_slides_week_7.pdf slide 149, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X13 -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X14 -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X14 -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X15 -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X15 -> Lecture_slides_week_7.pdf slide 153, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X16 -> Lecture_slides_week_7.pdf slide 142, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X16 -> Lecture_slides_week_7.pdf slide 143, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X17 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X17 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X18 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X18 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X19 -> Lecture_slides_week_7.pdf slide 137, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X19 -> Lecture_slides_week_7.pdf slide 138, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X20 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X20 -> Lecture_slides_week_7.pdf slide 145, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X20 -> Lecture_slides_week_7.pdf slide 146, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X21 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X21 -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X21 -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X21 -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_07 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_07/X22 -> Lecture_slides_week_7.pdf slide 139, local pages [29]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:words -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:words -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:sets -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:sets -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:parts -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:parts -> Lecture_slides_week_8.pdf slide 170, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:parts -> Lecture_slides_week_8.pdf slide 174, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:parts -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:parts -> Lecture_slides_week_8.pdf slide 178, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:parts -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:run -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:run -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:run -> Lecture_slides_week_8.pdf slide 173, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:run -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:run -> Lecture_slides_week_8.pdf slide 176, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:find -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:find -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:find -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:pattern -> Lecture_slides_week_8.pdf slide 184, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:pattern -> Lecture_slides_week_8.pdf slide 185, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:counts -> Lecture_slides_week_8.pdf slide 180, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:counts -> Lecture_slides_week_8.pdf slide 186, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:counts -> Lecture_slides_week_8.pdf slide 187, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:proof -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/concept:proof -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W1 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W1 -> Lecture_slides_week_8.pdf slide 176, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W1 -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W2 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W2 -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W2 -> Lecture_slides_week_8.pdf slide 187, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/W3 -> Lecture_slides_week_8.pdf slide 186, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.1(a) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.1(a) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.1(a) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.1(b) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.1(b) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.1(b) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.2 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.2 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.2 -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.2 -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.3(a) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.3(a) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.3(a) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.3(a) -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.3(b) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.3(b) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.3(b) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.3(b) -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.3(c) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.3(c) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.3(c) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.3(c) -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.4(a) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.4(a) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.4(a) -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.4(a) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.4(b) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.4(b) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.4(b) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.4(b) -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.4(c) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.4(c) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.4(c) -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.4(c) -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.5 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.5 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.5 -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.5 -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(a) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(a) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(a) -> Lecture_slides_week_8.pdf slide 174, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(a) -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(b)-1 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(b)-1 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(b)-1 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(b)-1 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(b)-2 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(b)-2 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(b)-2 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(b)-2 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(b)-3 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(b)-3 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(b)-3 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(b)-3 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(c) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.6(c) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(c) -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(c) -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.6(c) -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(a) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(a) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(a) -> Lecture_slides_week_8.pdf slide 174, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(a) -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(b)-1 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(b)-1 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(b)-1 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(b)-1 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(b)-2 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(b)-2 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(b)-2 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(b)-2 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(b)-claim -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(b)-claim -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(b)-claim -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(b)-claim -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(c)-1 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(c)-1 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(c)-1 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(c)-1 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(c)-2 -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(c)-2 -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(c)-2 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(c)-2 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.1-accept -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.1-accept -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.1-accept -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.1-accept -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.1-accept -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.1-only -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.1-only -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.1-only -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.1-only -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.1-only -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(a) -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(a) -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(a) -> Lecture_slides_week_8.pdf slide 174, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(a) -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(b)-1 -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(b)-1 -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(b)-1 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(b)-1 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(b)-2 -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(b)-2 -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(b)-2 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(b)-2 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(b)-3 -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(b)-3 -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(b)-3 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(b)-3 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(c) -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.2(c) -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(c) -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(c) -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.2(c) -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.3 -> Practice_work_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/P8.3 -> Solutions_to_practice_work_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.3 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.3 -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/P8.3 -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X01 -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X01 -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X02 -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X03 -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X04 -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X04 -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X05 -> Lecture_slides_week_8.pdf slide 168, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X05 -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X06 -> Lecture_slides_week_8.pdf slide 167, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X06 -> Lecture_slides_week_8.pdf slide 169, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X07 -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X07 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X08 -> Lecture_slides_week_8.pdf slide 178, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X09 -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X10 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X10 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X11 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X11 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X12 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X12 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X13 -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X14 -> Lecture_slides_week_8.pdf slide 186, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X15 -> Lecture_slides_week_8.pdf slide 180, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X16 -> Lecture_slides_week_8.pdf slide 180, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X17 -> Lecture_slides_week_8.pdf slide 187, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X18 -> Lecture_slides_week_8.pdf slide 187, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X19 -> Lecture_slides_week_8.pdf slide 187, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X20 -> Lecture_slides_week_8.pdf slide 184, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X20 -> Lecture_slides_week_8.pdf slide 185, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X21 -> Lecture_slides_week_8.pdf slide 184, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X21 -> Lecture_slides_week_8.pdf slide 185, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/X22 -> Lecture_slides_week_8.pdf slide 182, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(d) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(d) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(d) -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(d) -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(e) -> Tutorial_exercises_8.pdf
+- week=week_08 · kind=incomplete source reference · detail=week_08/T8.7(e) -> Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(e) -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_08 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_08/T8.7(e) -> Lecture_slides_week_8.pdf slide 183, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:memory -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:memory -> Lecture_slides_week_9.pdf slide 190, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:memory -> Lecture_slides_week_9.pdf slide 191, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:substring -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:substring -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:nfa -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:nfa -> Lecture_slides_week_9.pdf slide 197, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:nfa -> Lecture_slides_week_9.pdf slide 198, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:nfa -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:nfa -> Lecture_slides_week_9.pdf slide 200, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 208, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 209, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 210, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 211, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 212, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:subset -> Lecture_slides_week_9.pdf slide 213, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 150, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 152, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/concept:tree_review -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/W1 -> Lecture_slides_week_9.pdf slide 190, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/W1 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/W2 -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(a) -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(a) -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(a) -> Lecture_slides_week_8.pdf slide 178, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ba -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ba -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(b)-ba -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-aa -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-aa -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(b)-aa -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ababab -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ababab -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(b)-ababab -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ababa -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ababa -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(b)-ababa -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ababb -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(b)-ababb -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(b)-ababb -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(c) -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.1(c) -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.1(c) -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.2 -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.2 -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.2 -> Lecture_slides_week_8.pdf slide 186, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.3(a) -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.3(a) -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.3(a) -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.3(a) -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.3(b) -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.3(b) -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.3(b) -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.4 -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.4 -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.4 -> Lecture_slides_week_8.pdf slide 177, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.4 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(a) -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(a) -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(a) -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(a) -> Lecture_slides_week_9.pdf slide 197, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(a) -> Lecture_slides_week_9.pdf slide 198, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(b) -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(b) -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(b) -> Lecture_slides_week_9.pdf slide 198, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(c)-abb -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(c)-abb -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(c)-abb -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(c)-abb -> Lecture_slides_week_9.pdf slide 200, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(c)-abbbb -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(c)-abbbb -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(c)-abbbb -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(c)-abbbb -> Lecture_slides_week_9.pdf slide 200, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(c)-aabb -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.5(c)-aabb -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(c)-aabb -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.5(c)-aabb -> Lecture_slides_week_9.pdf slide 200, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.6 -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.6 -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.6 -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.6 -> Lecture_slides_week_9.pdf slide 203, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.7 -> Tutorial_exercises_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/T9.7 -> Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.7 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.7 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.7 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/T9.7 -> Lecture_slides_week_9.pdf slide 213, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/P9.1 -> Practice_work_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/P9.1 -> Solutions_to_practice_work_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.1 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.1 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.1 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.1 -> Lecture_slides_week_9.pdf slide 213, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/P9.2(a) -> Practice_work_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/P9.2(a) -> Solutions_to_practice_work_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.2(a) -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.2(a) -> Lecture_slides_week_9.pdf slide 203, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/P9.2(b) -> Practice_work_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/P9.2(b) -> Solutions_to_practice_work_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.2(b) -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/P9.2(b) -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(a) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(a) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(a) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(a) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(b) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(b) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(b) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(b) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(c) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(c) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(c) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(c) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(d) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(d) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(d) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(d) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(e) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(e) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(e) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(e) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(f) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(f) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(f) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(f) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(g) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(g) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(g) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(g) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(h) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.1(h) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(h) -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.1(h) -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.2(a) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.2(a) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 152, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 153, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 154, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 155, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 156, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 157, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 158, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(a) -> Lecture_slides_week_7.pdf slide 159, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.2(b)-lose -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.2(b)-lose -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-lose -> Lecture_slides_week_7.pdf slide 150, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-lose -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-lose -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-lose -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.2(b)-java -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.2(b)-java -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-java -> Lecture_slides_week_7.pdf slide 150, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-java -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-java -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.2(b)-java -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.3(a) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.3(a) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(a) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(a) -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(a) -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(a) -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.3(b) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.3(b) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(b) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(b) -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(b) -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(b) -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.3(c) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.3(c) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(c) -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(c) -> Lecture_slides_week_7.pdf slide 163, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(c) -> Lecture_slides_week_7.pdf slide 164, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.3(c) -> Lecture_slides_week_7.pdf slide 165, local pages [29]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-aaaa -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-aaaa -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-aaaa -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-aaaa -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-ababa -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-ababa -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-ababa -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-ababa -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-aabb -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-aabb -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-aabb -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-aabb -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-aaa -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(a)-aaa -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-aaa -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(a)-aaa -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(b) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.4(b) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(b) -> Lecture_slides_week_8.pdf slide 186, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.4(b) -> Lecture_slides_week_8.pdf slide 173, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(a)-1101 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(a)-1101 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(a)-1101 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(a)-1101 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(a)-010100 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(a)-010100 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(a)-010100 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(a)-010100 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(a)-1 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(a)-1 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(a)-1 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(a)-1 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(b) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.5(b) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(b) -> Lecture_slides_week_8.pdf slide 173, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.5(b) -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(a)-322332 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(a)-322332 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(a)-322332 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(a)-322332 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(a)-2323233 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(a)-2323233 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(a)-2323233 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(a)-2323233 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(a)-3223223 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(a)-3223223 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(a)-3223223 -> Lecture_slides_week_8.pdf slide 172, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(a)-3223223 -> Lecture_slides_week_8.pdf slide 175, local pages [22]
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(b) -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=incomplete source reference · detail=week_09/S9.6(b) -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(b) -> Lecture_slides_week_9.pdf slide 190, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/S9.6(b) -> Lecture_slides_week_9.pdf slide 191, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X01 -> Lecture_slides_week_9.pdf slide 190, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X02 -> Lecture_slides_week_9.pdf slide 191, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X03 -> Lecture_slides_week_9.pdf slide 197, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X03 -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X04 -> Lecture_slides_week_9.pdf slide 198, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X04 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X05 -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X06 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X06 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X06 -> Lecture_slides_week_9.pdf slide 213, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X07 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X07 -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X07 -> Lecture_slides_week_9.pdf slide 203, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X08 -> Lecture_slides_week_8.pdf slide 178, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X08 -> Lecture_slides_week_8.pdf slide 179, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X09 -> Lecture_slides_week_9.pdf slide 197, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X09 -> Lecture_slides_week_9.pdf slide 198, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X10 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X10 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X10 -> Lecture_slides_week_9.pdf slide 213, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X11 -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X12 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X13 -> Lecture_slides_week_9.pdf slide 190, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X14 -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X15 -> Lecture_slides_week_8.pdf slide 186, local pages [22]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X16 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X16 -> Lecture_slides_week_9.pdf slide 214, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X17 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X17 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X17 -> Lecture_slides_week_9.pdf slide 211, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X18 -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X18 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X18 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X19 -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X19 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X19 -> Lecture_slides_week_7.pdf slide 145, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X20 -> Lecture_slides_week_7.pdf slide 140, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X20 -> Lecture_slides_week_7.pdf slide 141, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X21 -> Lecture_slides_week_7.pdf slide 150, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X21 -> Lecture_slides_week_7.pdf slide 151, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X21 -> Lecture_slides_week_7.pdf slide 160, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X21 -> Lecture_slides_week_7.pdf slide 161, local pages [29]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X22 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X22 -> Lecture_slides_week_9.pdf slide 197, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X22 -> Lecture_slides_week_9.pdf slide 199, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X23 -> Lecture_slides_week_9.pdf slide 192, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X23 -> Lecture_slides_week_9.pdf slide 203, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X24 -> Lecture_slides_week_9.pdf slide 204, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X24 -> Lecture_slides_week_9.pdf slide 206, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X24 -> Lecture_slides_week_9.pdf slide 207, local pages [27]
+- week=week_09 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_09/X24 -> Lecture_slides_week_9.pdf slide 214, local pages [27]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:syntax -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:syntax -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:meaning -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:meaning -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:meaning -> Lecture_slides_week_10.pdf slide 225, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:design -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:design -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:design -> Lecture_slides_week_10.pdf slide 222, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:design -> Lecture_slides_week_10.pdf slide 223, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:design -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:thompson -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:thompson -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:thompson -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:thompson -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:thompson -> Lecture_slides_week_10.pdf slide 231, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:thompson -> Lecture_slides_week_10.pdf slide 232, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:regular -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:regular -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:regular -> Lecture_slides_week_10.pdf slide 239, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:not-exam-scope -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:not-exam-scope -> Lecture_slides_week_10.pdf slide 238, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/concept:not-exam-scope -> Lecture_slides_week_10.pdf slide 240, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.1 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.1 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.1 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.1 -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.1 -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.2 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.2 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.2 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.2 -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.2 -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.3(a) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.3(a) -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.3(a) -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.3(a) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.3(a) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.3(b) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.3(b) -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.3(b) -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.3(b) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.3(b) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(a) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(a) -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(a) -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.4(a) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.4(a) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(b) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(b) -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(b) -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.4(b) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.4(b) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(c) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(c) -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.4(c) -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.4(c) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.4(c) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(a) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(a) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(a) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(a) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(a) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(b) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(b) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(b) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(b) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(b) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(c) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(c) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(c) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(c) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(c) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(d) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(d) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(d) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(d) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(d) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(e) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(e) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.5(e) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(e) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.5(e) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.6 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.6 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.6 -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.6 -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.6 -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(a) -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(a) -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(a) -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(a) -> Lecture_slides_week_10.pdf slide 231, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.7(a) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.7(a) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(b) -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(b) -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(b) -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(b) -> Lecture_slides_week_10.pdf slide 231, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.7(b) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.7(b) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(c) -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(c) -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(c) -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.7(c) -> Lecture_slides_week_10.pdf slide 231, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.7(c) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.7(c) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(a) -> Lecture_slides_week_10.pdf slide 238, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(a) -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(a) -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(a) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(a) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(a) -> Tutorial_exercises_8.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(b) -> Lecture_slides_week_10.pdf slide 238, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(b) -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(b) -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(b) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(b) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(b) -> Tutorial_exercises_8.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(c) -> Lecture_slides_week_10.pdf slide 238, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(c) -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.8(c) -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(c) -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(c) -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.8(c) -> Tutorial_exercises_9.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.9 -> Lecture_slides_week_10.pdf slide 238, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.9 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/T10.9 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.9 -> Tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.9 -> Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/T10.9 -> Tutorial_exercises_9.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.1(a) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.1(a) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.1(a) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/P10.1(a) -> Practice_work_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/P10.1(a) -> Solutions_to_practice_work_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.1(b) -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.1(b) -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.1(b) -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/P10.1(b) -> Practice_work_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/P10.1(b) -> Solutions_to_practice_work_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.2 -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.2 -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.2 -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/P10.2 -> Lecture_slides_week_10.pdf slide 231, local pages [26]
+- week=week_10 · kind=incomplete source reference · detail=week_10/P10.2 -> Practice_work_10.pdf
+- week=week_10 · kind=incomplete source reference · detail=week_10/P10.2 -> Solutions_to_practice_work_10.pdf
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-01 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-01 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-01 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-01 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-02 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-02 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-02 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-02 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-03 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-03 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-04 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-04 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-04 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-05 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-05 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-05 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-06 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-06 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-06 -> Lecture_slides_week_10.pdf slide 222, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-07 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-07 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-07 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-07 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-08 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-08 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-08 -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-09 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-09 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-09 -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-10 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-10 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-10 -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-11 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-11 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-11 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-11 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-12 -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-12 -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-12 -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-13 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-13 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-13 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-13 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-14 -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-14 -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-14 -> Lecture_slides_week_10.pdf slide 230, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-14 -> Lecture_slides_week_10.pdf slide 231, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-15 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-15 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-15 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-15 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-16 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-16 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-16 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-16 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-17 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-17 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-17 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-17 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-18 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-18 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-18 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-19 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-19 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-19 -> Lecture_slides_week_10.pdf slide 222, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-20 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-20 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-20 -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-21 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-21 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-21 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-21 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-22 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-22 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-22 -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-23 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-23 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-23 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-23 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-24 -> Lecture_slides_week_10.pdf slide 216, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-24 -> Lecture_slides_week_10.pdf slide 219, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-24 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/G10-24 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-R1 -> Lecture_slides_week_10.pdf slide 218, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-R1 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-R1 -> Lecture_slides_week_10.pdf slide 221, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-R1 -> Lecture_slides_week_10.pdf slide 224, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-T1 -> Lecture_slides_week_10.pdf slide 228, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-T1 -> Lecture_slides_week_10.pdf slide 229, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-T1 -> Lecture_slides_week_10.pdf slide 232, local pages [26]
+- week=week_10 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_10/W10-T1 -> Lecture_slides_week_10.pdf slide 233, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r2 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r2 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r3 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r3 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r4 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r4 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r5 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r5 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r5 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r6 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r6 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r6 -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r6 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r7 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r7 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r7 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r8 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r8 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r8 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r9 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r9 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r9 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r10 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r10 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r10 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/concept:r10 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q1 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q2 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q2 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q2 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q3 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q3 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q3 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q4 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q4 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q4 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q5 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q5 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q5 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q5 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q6 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q6 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q6 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q6 -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q6 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q7 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q7 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q7 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q7 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q8 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q8 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q9 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q9 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q9 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q9 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-1-Q10 -> 4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q10 -> Lecture_slides_week_8.pdf slide 184, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-1-Q10 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q1 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q2 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q2 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q2 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q3 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q3 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q3 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q4 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q4 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q4 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q4 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q4 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q5 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q5 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q5 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q5 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q6 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q6 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q6 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q6 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q7 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q7 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q8 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q8 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q9 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q9 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q9 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q9 -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q9 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/M11-2-Q10 -> 4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/M11-2-Q10 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q1 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q1 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q1 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q1 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q1 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q1 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q1 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q2a-bb -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-bb -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-bb -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-bb -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q2a-ab -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-ab -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-ab -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-ab -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q2a-aba -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-aba -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-aba -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-aba -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q2a-ε -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-ε -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-ε -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2a-ε -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q2b -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q2b -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q3 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q3 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q3 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q3 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q4 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q4 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q4 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q4 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q4 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q4 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q4 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q5 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q5 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-1101 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-1101 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-1101 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-1101 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-1101 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-1101 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-010100 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-010100 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-010100 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-010100 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-010100 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-010100 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-1 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-1 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6a-1 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-1 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-1 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6a-1 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6b -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6b -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q6b -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q6b -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q7 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q7 -> Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q7 -> Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q7 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=incomplete source reference · detail=week_11/S11-Q8 -> Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/S11-Q8 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-03 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-03 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-04 -> Lecture_slides_week_2.pdf slide 29, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-04 -> Lecture_slides_week_2.pdf slide 38, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-05 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-05 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-06 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-06 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-07 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-07 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-08 -> Lecture_slides_week_4.pdf slide 69, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-08 -> Lecture_slides_week_4.pdf slide 78, local pages [21]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-09 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-09 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-09 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-10 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-10 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-10 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-11 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-11 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-11 -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-11 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-12 -> Lecture_slides_week_6.pdf slide 122, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-12 -> Lecture_slides_week_6.pdf slide 121, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-12 -> Lecture_slides_week_6.pdf slide 127, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-12 -> Lecture_slides_week_6.pdf slide 130, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-13 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-13 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-13 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-14 -> Lecture_slides_week_7.pdf slide 144, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-14 -> Lecture_slides_week_7.pdf slide 148, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-14 -> Lecture_slides_week_7.pdf slide 162, local pages [29]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-15 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-15 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-15 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-16 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-16 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-16 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-17 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-17 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-17 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-18 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-18 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-18 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-19 -> Lecture_slides_week_8.pdf slide 166, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-19 -> Lecture_slides_week_8.pdf slide 171, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-19 -> Lecture_slides_week_8.pdf slide 181, local pages [22]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-20 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-20 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-20 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-20 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-21 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-21 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-21 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-21 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-22 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-22 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-22 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-22 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-23 -> Lecture_slides_week_3.pdf slide 53, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-23 -> Lecture_slides_week_3.pdf slide 58, local pages [20]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-24 -> Lecture_slides_5.pdf slide 94, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-24 -> Lecture_slides_5.pdf slide 97, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-AI-24 -> Lecture_slides_5.pdf slide 98, local pages [24]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W1 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W1 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W1 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_10.pdf slide 217, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_10.pdf slide 220, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_10.pdf slide 227, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_10.pdf slide 226, local pages [26]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_9.pdf slide 189, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_9.pdf slide 196, local pages [27]
+- week=week_11 · kind=slide exceeds matching source PDF page count (verify course-wide vs local numbering) · detail=week_11/W11-W2 -> Lecture_slides_week_9.pdf slide 205, local pages [27]
+- week=week_01 · id=concept:listing · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:listing · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:listing · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:listing · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:numbers · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:builder · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:builder · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:recursion · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:recursion · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:power · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:combine · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:combine · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:combine · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:combine · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:remove · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:remove · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:remove · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=concept:russell · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.1d · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.1d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.2a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.2b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.2c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.3a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.3a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.3a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.3a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.3b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.3b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.4a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.4a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.4b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.4b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.5 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.5 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.6a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.6a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.6a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.6a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.6b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.6b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.6c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.6c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.6c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.6c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.7 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.8 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.8 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=T1.8-explain · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.8-explain · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.8-explain · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=T1.8-explain · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_1.pdf
+- week=week_01 · id=T1.8-explain · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_1.pdf
+- week=week_01 · id=P1.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.1a · kind=source PDF absent under raw_pdfs · detail=Practice_work_1.pdf
+- week=week_01 · id=P1.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_1.pdf
+- week=week_01 · id=P1.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.1b · kind=source PDF absent under raw_pdfs · detail=Practice_work_1.pdf
+- week=week_01 · id=P1.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_1.pdf
+- week=week_01 · id=P1.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.1c · kind=source PDF absent under raw_pdfs · detail=Practice_work_1.pdf
+- week=week_01 · id=P1.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_1.pdf
+- week=week_01 · id=P1.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=P1.2 · kind=source PDF absent under raw_pdfs · detail=Practice_work_1.pdf
+- week=week_01 · id=P1.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_1.pdf
+- week=week_01 · id=N01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_01 · id=N20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_02 · id=concept:pair · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:pair · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:pair · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:rel · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:rel · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:rel · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:rel · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:mat · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:prop · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:prop · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:prop · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:prop · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:war · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:war · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:war · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:war · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:war · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=concept:eq · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:ord · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:ord · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:ord · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:ord · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:ord · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:lin · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=concept:lin · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.1a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.1b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.1c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.1 · kind=source PDF absent under raw_pdfs · detail=Practice_work_2.pdf
+- week=week_02 · id=P2.1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_2.pdf
+- week=week_02 · id=P2.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.3a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.3a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.3a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.3b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.3b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.3c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.3c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.3c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.4 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.5 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.5 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-0 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-1 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-2 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.6-3 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=T2.7 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.8 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.8 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.2-pairs · kind=source PDF absent under raw_pdfs · detail=Practice_work_2.pdf
+- week=week_02 · id=P2.2-pairs · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_2.pdf
+- week=week_02 · id=P2.2-pairs · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Practice_work_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=P2.2-covers · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.9a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.9a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.9a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=T2.9b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=E2.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=E2.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_02 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_02 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Warshall's_algorithm_pseudocode.pdf
+- week=week_03 · id=concept:map · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:map · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:map · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:map · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:map · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:class · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:class · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:class · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:round · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:args · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:args · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:args · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:rec · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:comp · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:comp · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:size · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:size · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:laws · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:diag · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:diag · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=concept:sets · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=concept:order · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=concept:order · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=concept:war · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=T3.1a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.1b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.1c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.3a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.3a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.3a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.3b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.3b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4d · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.4d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.4d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5d · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.5d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.5d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.6a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.6a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.6a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.6a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.6b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.6b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.7 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.8 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_3.pdf
+- week=week_03 · id=T3.8 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_3.pdf
+- week=week_03 · id=T3.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=T3.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.1a · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.1b · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.1c · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.2a · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.2b · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.2c · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=P3.2d · kind=source PDF absent under raw_pdfs · detail=Practice_work_3.pdf
+- week=week_03 · id=P3.2d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_3.pdf
+- week=week_03 · id=P3.2d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S1b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S1c · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S3a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S3a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S3a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S3b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S3b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S3c · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S3c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S3c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S3c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_03 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4d · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4e · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4e · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S4e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S4e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S5-0 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-0 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-0 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S5-1 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S5-2 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S5-3 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S5-4 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S5-4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=S7 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_3.pdf
+- week=week_03 · id=S7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_03 · id=W3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=W3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=E3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_03 · id=E3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_04 · id=concept:sum · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:sum · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:sum · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:sum · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:prod · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:prod · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:prod · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:prod · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:box · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:box · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:box · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:perm · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:perm · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:perm · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:perm · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:choose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:choose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:choose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:bag · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:bag · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:bag · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:word · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=concept:word · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.2a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.2b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.2c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.3 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.4 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.5 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.5 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.6 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7d · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7e · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7e · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7f · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7f · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.7f · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.7f · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.8 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.8 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.9a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.9a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.9a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.9a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.9a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=T4.9b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_4.pdf
+- week=week_04 · id=T4.9b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_4.pdf
+- week=week_04 · id=T4.9b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1a · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1b · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1c · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1d · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.1d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.1d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1e · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.1e · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.1e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.1e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.2a · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.2b · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.2c · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=P4.2d · kind=source PDF absent under raw_pdfs · detail=Practice_work_4.pdf
+- week=week_04 · id=P4.2d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_4.pdf
+- week=week_04 · id=P4.2d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=E4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=E4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=W4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=W4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=W4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_04 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=concept:dist · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:dist · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:dist · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:event · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:event · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:union · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:union · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:cond · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:cond · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:cond · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:ind · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:bayes · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:bayes · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:bayes · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:bayes · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:bayes · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:spam · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:spam · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:doors · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:doors · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:doors · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:doors · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:doors · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:doors · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=concept:class · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=concept:class · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=concept:class · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=concept:comp · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=concept:comp · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=concept:prod · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=concept:prod · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=concept:box · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=concept:box · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=T5.1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2d · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2e · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2e · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.2e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.2e · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.3a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.3a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.3a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.3b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.3b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.3b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.4 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.5 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.5 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.6a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.6a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.6a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.6b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.6b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.6c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.6c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.6c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.7a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.7a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.7a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.7a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.7b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.7b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=T5.7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=T5.8a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8d · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_5.pdf
+- week=week_05 · id=T5.8d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=T5.8d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=P5.1 · kind=source PDF absent under raw_pdfs · detail=Practice_work_5.pdf
+- week=week_05 · id=P5.1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_5.pdf
+- week=week_05 · id=P5.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=P5.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=P5.2 · kind=source PDF absent under raw_pdfs · detail=Practice_work_5.pdf
+- week=week_05 · id=P5.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_5.pdf
+- week=week_05 · id=P5.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=P5.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=P5.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S1b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2c · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2d · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S2d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S2d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S3 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_05 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S4a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S4b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S4c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S5a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S5a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S5a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S5a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S5b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S5b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S5b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S5b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S5b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S7a · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S7a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S7a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S7a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S7b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S7b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_5.pdf
+- week=week_05 · id=S7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=S7b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_05 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=W5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=W5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=E5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_05 · id=E5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_06 · id=concept:types · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:types · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:types · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:types · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:types · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:deg · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:deg · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:dir · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:dir · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:dir · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:dir · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:path · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:cycle · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:sub · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:sub · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:conn · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:conn · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:iso · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:iso · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:iso · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:iso · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:inv · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:inv · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:inv · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:inv · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:inv · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:proof · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:proof · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=concept:proof · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=W6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.1a · kind=source PDF absent under raw_pdfs · detail=Practice_work_6.pdf
+- week=week_06 · id=P6.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_6.pdf
+- week=week_06 · id=P6.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.1b · kind=source PDF absent under raw_pdfs · detail=Practice_work_6.pdf
+- week=week_06 · id=P6.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_6.pdf
+- week=week_06 · id=P6.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.1c · kind=source PDF absent under raw_pdfs · detail=Practice_work_6.pdf
+- week=week_06 · id=P6.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_6.pdf
+- week=week_06 · id=P6.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.1d · kind=source PDF absent under raw_pdfs · detail=Practice_work_6.pdf
+- week=week_06 · id=P6.1d · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_6.pdf
+- week=week_06 · id=P6.1d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.1d · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.2 · kind=source PDF absent under raw_pdfs · detail=Practice_work_6.pdf
+- week=week_06 · id=P6.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_6.pdf
+- week=week_06 · id=P6.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=P6.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.1a · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.1a · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.1a · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.1b · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.1b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.1b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.1c · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.1c · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.1c · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2a-degrees · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2a-degrees · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2a-degrees · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2a-degrees · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2a-components · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2a-components · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2a-components · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2a-components · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2a-cycle · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2a-cycle · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2a-cycle · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2a-cycle · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2b-degrees · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2b-degrees · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2b-degrees · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2b-degrees · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2b-components · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2b-components · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2b-components · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2b-components · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.2b-cycle · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2b-cycle · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.2b-cycle · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.3-draw · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.3-draw · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.3-draw · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.3-draw · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.3-simple · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.3-simple · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.3-simple · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.3-simple · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.4 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.5 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.5 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.6 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.7 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.8 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.8 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.9 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.9 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.10 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_6.pdf
+- week=week_06 · id=T6.10 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_6.pdf
+- week=week_06 · id=T6.10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=T6.10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=E6.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=E6.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=E6.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_06 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=concept:tree · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:tree · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:kin · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:kin · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:kin · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:kin · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:depth · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:depth · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:depth · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:full · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:full · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:syntax · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:syntax · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:bst · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:bst · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:bst · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:bst · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:bst · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:bst · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:order · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:order · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:order · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:order · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=concept:ind · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=concept:ind · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=concept:ind · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=concept:deg · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=concept:deg · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=concept:deg · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=concept:deg · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=W3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G3 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G4 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.1-G4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.1-G4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(d) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(d) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(e) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(e) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(f) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(f) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(f) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(f) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(f) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(f) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(g) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(g) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(g) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(g) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(g) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(g) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(h) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(h) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.2(h) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(h) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(h) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.2(h) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.3 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.4-M1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.4-M1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.4-M1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.4-M1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=T7.4-M2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.4-M2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.4-M2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.4-M2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=T7.4-M3 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.4-M3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.4-M3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.4-M3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=T7.5(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.5(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.5(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.5(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.5(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.5(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.6 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.7 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.7(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.7(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.7(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.7(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.7(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.7(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.8(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.8(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.8(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.8(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.8(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.8(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.8(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.8(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.8(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_7.pdf
+- week=week_07 · id=T7.8(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_7.pdf
+- week=week_07 · id=T7.8(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=T7.8(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(a) · kind=source PDF absent under raw_pdfs · detail=Practice_work_7.pdf
+- week=week_07 · id=P7.1(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_7.pdf
+- week=week_07 · id=P7.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(b) · kind=source PDF absent under raw_pdfs · detail=Practice_work_7.pdf
+- week=week_07 · id=P7.1(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_7.pdf
+- week=week_07 · id=P7.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(c) · kind=source PDF absent under raw_pdfs · detail=Practice_work_7.pdf
+- week=week_07 · id=P7.1(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_7.pdf
+- week=week_07 · id=P7.1(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.1(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.2(a) · kind=source PDF absent under raw_pdfs · detail=Practice_work_7.pdf
+- week=week_07 · id=P7.2(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_7.pdf
+- week=week_07 · id=P7.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.2(b) · kind=source PDF absent under raw_pdfs · detail=Practice_work_7.pdf
+- week=week_07 · id=P7.2(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_7.pdf
+- week=week_07 · id=P7.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.2(c) · kind=source PDF absent under raw_pdfs · detail=Practice_work_7.pdf
+- week=week_07 · id=P7.2(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_7.pdf
+- week=week_07 · id=P7.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=P7.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=S1 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=S1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=S1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=S2(a) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S2(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=S2(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S2(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=S3 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_07 · id=S4(a) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S4(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S4(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(c) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S4(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S5-H · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S5-H · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S5-H · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S5-all · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S5-all · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S5-all · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_7.pdf
+- week=week_07 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=S6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_07 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_07 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_08 · id=concept:words · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:words · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:sets · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:sets · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:parts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:parts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:parts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:parts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:parts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:parts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:run · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:run · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:run · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:run · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:run · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:find · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:find · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:find · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:pattern · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:pattern · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:counts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:counts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:counts · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:proof · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=concept:proof · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=W3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.1(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.1(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.1(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.1(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.3(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.3(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.3(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.3(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.3(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.3(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.3(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.3(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.4(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.4(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.4(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.4(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.4(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.4(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.5 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.5 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(b)-1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(b)-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(b)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(b)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(b)-2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(b)-2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(b)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(b)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(b)-3 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(b)-3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(b)-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(b)-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.6(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.6(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(b)-1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(b)-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(b)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(b)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(b)-2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(b)-2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(b)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(b)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(b)-claim · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(b)-claim · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(b)-claim · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(b)-claim · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(c)-1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(c)-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(c)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(c)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(c)-2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(c)-2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(c)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(c)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.1-accept · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.1-accept · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.1-accept · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.1-accept · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.1-accept · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.1-only · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.1-only · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.1-only · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.1-only · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.1-only · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(a) · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.2(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(b)-1 · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.2(b)-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.2(b)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(b)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(b)-2 · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.2(b)-2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.2(b)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(b)-2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(b)-3 · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.2(b)-3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.2(b)-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(b)-3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(c) · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.2(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.2(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.3 · kind=source PDF absent under raw_pdfs · detail=Practice_work_8.pdf
+- week=week_08 · id=P8.3 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_8.pdf
+- week=week_08 · id=P8.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=P8.3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(d) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(d) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(e) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(e) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_8.pdf
+- week=week_08 · id=T8.7(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_08 · id=T8.7(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=concept:memory · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:memory · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:memory · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:substring · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:substring · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:nfa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:nfa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:nfa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:nfa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:nfa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:subset · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=concept:tree_review · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.1(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=T9.1(b)-ba · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ba · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ba · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.1(b)-aa · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-aa · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-aa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.1(b)-ababab · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ababab · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ababab · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.1(b)-ababa · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ababa · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ababa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.1(b)-ababb · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ababb · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(b)-ababb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.1(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.1(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=T9.3(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.3(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=T9.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=T9.3(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.3(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.4 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.4 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=T9.4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=T9.5(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(c)-abb · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(c)-abb · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(c)-abb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(c)-abb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(c)-abbbb · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(c)-abbbb · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(c)-abbbb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(c)-abbbb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(c)-aabb · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(c)-aabb · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.5(c)-aabb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.5(c)-aabb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.6 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.7 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_09 · id=T9.7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_9.pdf
+- week=week_09 · id=T9.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=T9.7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.1 · kind=source PDF absent under raw_pdfs · detail=Practice_work_9.pdf
+- week=week_09 · id=P9.1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_9.pdf
+- week=week_09 · id=P9.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.2(a) · kind=source PDF absent under raw_pdfs · detail=Practice_work_9.pdf
+- week=week_09 · id=P9.2(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_9.pdf
+- week=week_09 · id=P9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.2(b) · kind=source PDF absent under raw_pdfs · detail=Practice_work_9.pdf
+- week=week_09 · id=P9.2(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_9.pdf
+- week=week_09 · id=P9.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=P9.2(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=S9.1(a) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(c) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(d) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(d) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(e) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(e) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(f) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(f) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(f) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(f) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(g) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(g) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(g) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(g) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(h) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(h) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.1(h) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.1(h) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-lose · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.2(b)-lose · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.2(b)-lose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-lose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-lose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-lose · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-java · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.2(b)-java · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.2(b)-java · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-java · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-java · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.2(b)-java · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(a) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.3(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.3(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(c) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.3(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.3(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.3(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=S9.4(a)-aaaa · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-aaaa · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-aaaa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-aaaa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-ababa · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-ababa · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-ababa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-ababa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-aabb · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-aabb · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-aabb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-aabb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-aaa · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-aaa · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(a)-aaa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(a)-aaa · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(a)-1101 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(a)-1101 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(a)-1101 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(a)-1101 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(a)-010100 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(a)-010100 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(a)-010100 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(a)-010100 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(a)-1 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(a)-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(a)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(a)-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(a)-322332 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(a)-322332 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(a)-322332 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(a)-322332 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(a)-2323233 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(a)-2323233 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(a)-2323233 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(a)-2323233 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(a)-3223223 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(a)-3223223 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(a)-3223223 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(a)-3223223 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=S9.6(b) · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_09 · id=S9.6(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=S9.6(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=X08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_09 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_09 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_09 · id=X24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_10 · id=concept:syntax · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:syntax · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:meaning · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:meaning · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:meaning · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:design · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:design · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:design · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:design · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:design · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:thompson · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:thompson · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:thompson · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:thompson · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:thompson · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:thompson · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:regular · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:regular · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:regular · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:not-exam-scope · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:not-exam-scope · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=concept:not-exam-scope · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.1 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.2 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.3(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.3(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.3(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.3(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.3(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.3(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.4(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.4(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.4(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.4(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(d) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(d) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(d) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(e) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.5(e) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.5(e) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.6 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.6 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.7(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.7(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.7(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.7(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.7(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.7(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(a) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_10 · id=T10.8(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(b) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_8.pdf
+- week=week_10 · id=T10.8(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(c) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.8(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(c) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.8(c) · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_10 · id=T10.9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=T10.9 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_10.pdf
+- week=week_10 · id=T10.9 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_tutorial_exercises_10.pdf
+- week=week_10 · id=T10.9 · kind=source PDF absent under raw_pdfs · detail=Tutorial_exercises_9.pdf
+- week=week_10 · id=P10.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.1(a) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.1(a) · kind=source PDF absent under raw_pdfs · detail=Practice_work_10.pdf
+- week=week_10 · id=P10.1(a) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_10.pdf
+- week=week_10 · id=P10.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.1(b) · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.1(b) · kind=source PDF absent under raw_pdfs · detail=Practice_work_10.pdf
+- week=week_10 · id=P10.1(b) · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_10.pdf
+- week=week_10 · id=P10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=P10.2 · kind=source PDF absent under raw_pdfs · detail=Practice_work_10.pdf
+- week=week_10 · id=P10.2 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_practice_work_10.pdf
+- week=week_10 · id=G10-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=G10-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-R1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-R1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-R1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-R1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-T1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-T1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-T1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_10 · id=W10-T1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=concept:r1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=concept:r1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=concept:r1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=concept:r2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=concept:r2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=concept:r3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=concept:r3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=concept:r4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=concept:r4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=concept:r5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=concept:r5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=concept:r5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=concept:r6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=concept:r6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=concept:r6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=concept:r6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=concept:r7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=concept:r7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=concept:r7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=concept:r8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=concept:r8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=concept:r8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=concept:r9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=concept:r9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=concept:r9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=concept:r10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=concept:r10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=concept:r10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=concept:r10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-1-Q1 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=M11-1-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=M11-1-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-1-Q2 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-1-Q2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-1-Q3 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=M11-1-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=M11-1-Q4 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=M11-1-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=M11-1-Q5 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=M11-1-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=M11-1-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=M11-1-Q6 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-1-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-1-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-1-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-1-Q7 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=M11-1-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=M11-1-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-1-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-1-Q9 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-1-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-1-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-1-Q10 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_1_solutions.pdf
+- week=week_11 · id=M11-1-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-1-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q1 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=M11-2-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=M11-2-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-2-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=M11-2-Q2 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-2-Q2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-2-Q3 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=M11-2-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=M11-2-Q4 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-2-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=M11-2-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=M11-2-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=M11-2-Q5 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=M11-2-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=M11-2-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=M11-2-Q6 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=M11-2-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=M11-2-Q6 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q9 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-2-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-2-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-2-Q9 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=4CCS1FC1_mock_quiz_2_solutions.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=M11-2-Q10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-bb · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q2a-bb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-bb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-bb · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-ab · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q2a-ab · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-ab · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-ab · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-aba · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q2a-aba · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-aba · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-aba · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-ε · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q2a-ε · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-ε · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2a-ε · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q2b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q3 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q3 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q4 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q5 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-1101 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q6a-1101 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6a-1101 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6a-1101 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-1101 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-1101 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-010100 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q6a-010100 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6a-010100 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6a-010100 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-010100 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-010100 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-1 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q6a-1 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6a-1 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6a-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6a-1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q6b · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Solutions_to_small_group_tutorial_exercises_week_9.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q7 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Small_group_tutorial_exercies_week_11.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=S11-Q8 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=W11-AI-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=W11-AI-01 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=W11-AI-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=W11-AI-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_1.pdf
+- week=week_11 · id=W11-AI-02 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=W11-AI-03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=W11-AI-03 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=W11-AI-04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=W11-AI-04 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_2.pdf
+- week=week_11 · id=W11-AI-05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=W11-AI-05 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=W11-AI-06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=W11-AI-06 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=W11-AI-07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=W11-AI-07 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=W11-AI-08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=W11-AI-08 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_4.pdf
+- week=week_11 · id=W11-AI-09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-09 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-10 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-11 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-12 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_6.pdf
+- week=week_11 · id=W11-AI-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=W11-AI-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=W11-AI-13 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=W11-AI-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=W11-AI-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=W11-AI-14 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_7.pdf
+- week=week_11 · id=W11-AI-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-15 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-16 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-17 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-18 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-AI-19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-19 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_8.pdf
+- week=week_11 · id=W11-AI-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-20 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-21 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-22 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-AI-23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=W11-AI-23 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_3.pdf
+- week=week_11 · id=W11-AI-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-AI-24 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_5.pdf
+- week=week_11 · id=W11-W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-W1 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_10.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_11 · id=W11-W2 · kind=source PDF absent under raw_pdfs · detail=Lecture_slides_week_9.pdf
+- week=week_01 · id=week_01/russell · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Russell’s paradox
+- week=week_03 · id=week_03/laws · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Composition laws
+- week=week_03 · id=week_03/diag · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Diagonal arguments
+- week=week_05 · id=week_05/doors · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Monty Hall
+- week=week_06 · id=week_06/proof · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Why properties survive relabelling
+- week=week_08 · id=week_08/proof · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Tutorial 8 7 language and proof
+- week=week_10 · id=week_10/not-exam-scope · kind=not-exam scope tag has no matching phrase in cited source text; verify against pages · detail=Scope note two topics not covered
+
+### C4. Notation and definition locations to reconcile against KCL lecture pages
+
+#### `natural_numbers_include_zero`
+
+- `week_01/numbers` — important sets and size ℤ contains all integers ℕ 0 1 2 and ℕ 1 2 a rational …
+
+#### `strict_subset_symbol_or_definition`
+
+- `week_01/numbers` — important sets and size ℤ contains all integers ℕ 0 1 2 and ℕ 1 2 a rational …
+- `week_01/subset` — subsets and equality b a means every element of b is in a one missing element gives b …
+
+#### `tree_height_convention`
+
+- `week_07/depth` — levels and balance the level of a vertex is its root path length height is the maximum level …
+
+Potential groups are extracted from lesson prose only; they identify locations that may describe a convention, not proof of a conflict.
+Local original PDFs found under `raw_pdfs/`: **0**. The course manifest records external `source_path` values; 2498 sourceRef rows point to PDF filenames unavailable under this repository root. Original slide verification must use extracted page PNGs/Markdown or restore the referenced PDFs.
+
+### C5. Mock paper, response scope and canonical-ID parity
+
+| Paper | Questions | Distinct weeks | Weeks represented | Multi-select | Out-of-scope/written leaks | Invalid IDs |
+| --- | --- | --- | --- | --- | --- | --- |
+| mock_exam_1 | 10 | 10 | week_01:1, week_02:1, week_03:1, week_05:1, week_06:1, week_07:1, week_08:1, week_09:1, week_10:1, week_11:1 | 5 | none | none |
+| mock_exam_2 | 10 | 10 | week_01:1, week_02:1, week_04:1, week_05:1, week_06:1, week_07:1, week_08:1, week_09:1, week_10:1, week_11:1 | 4 | none | none |
+
+Overlap IDs: none.
+Combined week coverage: week_01, week_02, week_03, week_04, week_05, week_06, week_07, week_08, week_09, week_10, week_11.
+Every paper-manifest ID was resolved to its canonical week lesson part for content, acceptance, and scope checks.
+PDF text extraction parity is a diagnostic only; image-based or clipped IDs need visual comparison.
+| Paper PDF | Pages | Question headings/order | Canonical prompts matched | Answer-key accepted sets matched |
+| --- | --- | --- | --- | --- |
+| mock_exam_1 | 13 | 10/10; True / key True | 10/10; missing none | 10/10; mismatch none |
+| mock_exam_2 | 15 | 10/10; True / key True | 10/10; missing none | 10/10; mismatch none |
+
+
+## D. Website and PDF design audit
+
+Production bundle served from `app/dist` with Playwright Chromium. Three viewport runs: 1440×900 desktop, 1280×720 laptop, and 820×1024 tablet. Each was tested in isolated browser storage with a deliberately seeded missed/flagged card so the Mistake Bank/Review states are visible. No source lesson file was edited.
+Captured view screenshots: **66**; browser errors, request failures, or console errors: **0**.
+
+### D1. Automated shell geometry and contrast sample
+
+- viewport=1440x900 · title=4CCS1FC1 Foundations of Computing 1 revision · shell={'innerWidth': 1440, 'scrollWidth': 1440, 'topbar': {'x': 0, 'y': 0, 'width': 1440, 'height': 105, 'top': 0, 'right': 1440, 'bottom': 105, 'left': 0}, 'brand': {'x': 130, 'y': 23, 'width': 268.828125, 'height': 15, 'top': 23, 'right': 398.828125, 'bottom': 38, 'left': 130}, 'tools': {'x': 906.140625, 'y': 8.5, 'width': 403.859375, 'height': 44, 'top': 8.5, 'right': 1310, 'bottom': 52.5, 'left': 906.140625}, 'nav': {'x': 130, 'y': 59.5, 'width': 1180, 'height': 36, 'top': 59.5, 'right': 1310, 'bottom': 95.5, 'left': 130}}
+- viewport=1280x720 · title=4CCS1FC1 Foundations of Computing 1 revision · shell={'innerWidth': 1280, 'scrollWidth': 1280, 'topbar': {'x': 0, 'y': 0, 'width': 1280, 'height': 105, 'top': 0, 'right': 1280, 'bottom': 105, 'left': 0}, 'brand': {'x': 51.203125, 'y': 23, 'width': 268.828125, 'height': 15, 'top': 23, 'right': 320.03125, 'bottom': 38, 'left': 51.203125}, 'tools': {'x': 824.9375, 'y': 8.5, 'width': 403.859375, 'height': 44, 'top': 8.5, 'right': 1228.796875, 'bottom': 52.5, 'left': 824.9375}, 'nav': {'x': 51.203125, 'y': 59.5, 'width': 1177.59375, 'height': 36, 'top': 59.5, 'right': 1228.796875, 'bottom': 95.5, 'left': 51.203125}}
+- viewport=820x1024 · title=4CCS1FC1 Foundations of Computing 1 revision · shell={'innerWidth': 820, 'scrollWidth': 820, 'topbar': {'x': 0, 'y': 0, 'width': 820, 'height': 122, 'top': 0, 'right': 820, 'bottom': 122, 'left': 0}, 'brand': {'x': 32.796875, 'y': 21.5, 'width': 268.828125, 'height': 15, 'top': 21.5, 'right': 301.625, 'bottom': 36.5, 'left': 32.796875}, 'tools': {'x': 412.875, 'y': 64, 'width': 374.3125, 'height': 40, 'top': 64, 'right': 787.1875, 'bottom': 104, 'left': 412.875}, 'nav': {'x': 32.796875, 'y': 56, 'width': 370.078125, 'height': 56, 'top': 56, 'right': 402.875, 'bottom': 112, 'left': 32.796875}}
+
+Lowest sampled computed contrast ratios (sampling is limited to visible text components and inherits the nearest opaque background); samples below 4.5:1 need a WCAG AA review for normal-size text:
+
+- viewport=1440x900 · screen=dashboard · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=dashboard · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=dashboard · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=1440x900 · screen=readiness · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=readiness · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=readiness · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=1440x900 · screen=sprint-builder · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=sprint-builder · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=sprint-builder · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=1440x900 · screen=mistake-bank · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=mistake-bank · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=mistake-bank · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=1440x900 · screen=cheat-sheet · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=quick-learn-concept · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=quick-learn-concept · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+1
+- viewport=1440x900 · screen=quick-learn-worked-example · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=quick-learn-worked-example · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+2
+- viewport=1440x900 · screen=practice-unchecked · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=practice-unchecked · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=offline-download-bar · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=offline-download-bar · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=practice-scratchpad · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=practice-scratchpad · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=practice-checked-feedback · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=practice-checked-feedback · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=practice-zen · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=search-palette · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=search-palette · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=search-palette · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Week 7 · Trees · Slide 137, 119
+- viewport=1440x900 · screen=shortcuts-modal · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=shortcuts-modal · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=review · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=review · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=mock_exam_1-intro · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=mock_exam_1-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=mock_exam_1-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+2
+- viewport=1440x900 · screen=mock_exam_1-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=mock_exam_1-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+2
+- viewport=1440x900 · screen=mock_exam_1-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=mock_exam_2-intro · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=mock_exam_2-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=mock_exam_2-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=mock_exam_2-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=mock_exam_2-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+4
+- viewport=1440x900 · screen=mock_exam_2-results · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=1440x900 · screen=backup-modal · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=Not backed up
+- viewport=1440x900 · screen=backup-modal · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+1
+- viewport=1440x900 · screen=backup-modal · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+29
+- viewport=820x1024 · screen=dashboard · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=820x1024 · screen=dashboard · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=820x1024 · screen=readiness · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=820x1024 · screen=readiness · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=820x1024 · screen=sprint-builder · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=820x1024 · screen=sprint-builder · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=820x1024 · screen=mistake-bank · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=820x1024 · screen=mistake-bank · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+19
+- viewport=820x1024 · screen=quick-learn-concept · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+1
+- viewport=820x1024 · screen=quick-learn-worked-example · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+2
+- viewport=820x1024 · screen=practice-unchecked · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+- viewport=820x1024 · screen=offline-download-bar · selector=small · ratio=4.345910218760297 · foreground=rgb(102, 111, 136) · background=rgb(239, 237, 255) · text=+3
+
+### D2. Browser errors
+
+- None found by this mechanical pass.
+
+### D3. Screenshot review set
+
+- `tmp/design_audit/dashboard-desktop-1440x900.png`
+- `tmp/design_audit/readiness-desktop-1440x900.png`
+- `tmp/design_audit/sprint-builder-desktop-1440x900.png`
+- `tmp/design_audit/mistake-bank-desktop-1440x900.png`
+- `tmp/design_audit/cheat-sheet-desktop-1440x900.png`
+- `tmp/design_audit/quick-learn-concept-desktop-1440x900.png`
+- `tmp/design_audit/quick-learn-worked-example-desktop-1440x900.png`
+- `tmp/design_audit/practice-unchecked-desktop-1440x900.png`
+- `tmp/design_audit/offline-download-bar-desktop-1440x900.png`
+- `tmp/design_audit/practice-scratchpad-desktop-1440x900.png`
+- `tmp/design_audit/practice-checked-feedback-desktop-1440x900.png`
+- `tmp/design_audit/practice-zen-desktop-1440x900.png`
+- `tmp/design_audit/search-palette-desktop-1440x900.png`
+- `tmp/design_audit/shortcuts-modal-desktop-1440x900.png`
+- `tmp/design_audit/review-desktop-1440x900.png`
+- `tmp/design_audit/mock_exam_1-intro-desktop-1440x900.png`
+- `tmp/design_audit/mock_exam_1-live-desktop-1440x900.png`
+- `tmp/design_audit/mock_exam_1-results-desktop-1440x900.png`
+- `tmp/design_audit/mock_exam_2-intro-desktop-1440x900.png`
+- `tmp/design_audit/mock_exam_2-live-desktop-1440x900.png`
+- `tmp/design_audit/mock_exam_2-results-desktop-1440x900.png`
+- `tmp/design_audit/backup-modal-desktop-1440x900.png`
+- `tmp/design_audit/dashboard-laptop-1280x720.png`
+- `tmp/design_audit/readiness-laptop-1280x720.png`
+- `tmp/design_audit/sprint-builder-laptop-1280x720.png`
+- `tmp/design_audit/mistake-bank-laptop-1280x720.png`
+- `tmp/design_audit/cheat-sheet-laptop-1280x720.png`
+- `tmp/design_audit/quick-learn-concept-laptop-1280x720.png`
+- `tmp/design_audit/quick-learn-worked-example-laptop-1280x720.png`
+- `tmp/design_audit/practice-unchecked-laptop-1280x720.png`
+- `tmp/design_audit/offline-download-bar-laptop-1280x720.png`
+- `tmp/design_audit/practice-scratchpad-laptop-1280x720.png`
+- `tmp/design_audit/practice-checked-feedback-laptop-1280x720.png`
+- `tmp/design_audit/practice-zen-laptop-1280x720.png`
+- `tmp/design_audit/search-palette-laptop-1280x720.png`
+- `tmp/design_audit/shortcuts-modal-laptop-1280x720.png`
+- `tmp/design_audit/review-laptop-1280x720.png`
+- `tmp/design_audit/mock_exam_1-intro-laptop-1280x720.png`
+- `tmp/design_audit/mock_exam_1-live-laptop-1280x720.png`
+- `tmp/design_audit/mock_exam_1-results-laptop-1280x720.png`
+- `tmp/design_audit/mock_exam_2-intro-laptop-1280x720.png`
+- `tmp/design_audit/mock_exam_2-live-laptop-1280x720.png`
+- `tmp/design_audit/mock_exam_2-results-laptop-1280x720.png`
+- `tmp/design_audit/backup-modal-laptop-1280x720.png`
+- `tmp/design_audit/dashboard-tablet-820x1024.png`
+- `tmp/design_audit/readiness-tablet-820x1024.png`
+- `tmp/design_audit/sprint-builder-tablet-820x1024.png`
+- `tmp/design_audit/mistake-bank-tablet-820x1024.png`
+- `tmp/design_audit/cheat-sheet-tablet-820x1024.png`
+- `tmp/design_audit/quick-learn-concept-tablet-820x1024.png`
+- `tmp/design_audit/quick-learn-worked-example-tablet-820x1024.png`
+- `tmp/design_audit/practice-unchecked-tablet-820x1024.png`
+- `tmp/design_audit/offline-download-bar-tablet-820x1024.png`
+- `tmp/design_audit/practice-scratchpad-tablet-820x1024.png`
+- `tmp/design_audit/practice-checked-feedback-tablet-820x1024.png`
+- `tmp/design_audit/practice-zen-tablet-820x1024.png`
+- `tmp/design_audit/search-palette-tablet-820x1024.png`
+- `tmp/design_audit/shortcuts-modal-tablet-820x1024.png`
+- `tmp/design_audit/review-tablet-820x1024.png`
+- `tmp/design_audit/mock_exam_1-intro-tablet-820x1024.png`
+- `tmp/design_audit/mock_exam_1-live-tablet-820x1024.png`
+- `tmp/design_audit/mock_exam_1-results-tablet-820x1024.png`
+- `tmp/design_audit/mock_exam_2-intro-tablet-820x1024.png`
+- `tmp/design_audit/mock_exam_2-live-tablet-820x1024.png`
+- `tmp/design_audit/mock_exam_2-results-tablet-820x1024.png`
+- `tmp/design_audit/backup-modal-tablet-820x1024.png`
+
+Temporary captures live under `tmp/design_audit/` and must be removed after review.
+### D4. Visual findings to fix
+
+- **P1 — 820×1024 header mode labels wrap.** Component: `app/src/App.tsx` `.topbar nav button`; stylesheet: `app/src/studio.css` rules under `@media(max-width:960px)` for `.topbar nav` and `.studio nav button`. Screenshot evidence: `dashboard-tablet-820x1024.png`. The long brand is visible but the four mode labels consume a second line and split “Quick Learn” / “Mock Exams”; improve tablet navigation hierarchy and control density.
+- **P1 — sampled small muted text falls just below 4.5:1 contrast.** Components: shared `.studio small` / `.muted` / `.meta` text on the lavender `--tint` surface, including the backup caption and dashboard count badges. Stylesheet: `app/src/studio.css` `.studio` variables (`--muted:#666f88`, `--tint:#efedff`) and `.pill,.badge`. Sample: foreground `rgb(102,111,136)` on `rgb(239,237,255)`, ratio **4.35:1** in desktop and tablet light-theme samples; the laptop capture uses dark theme, so confirm each actual pairing, including dark mode, and raise normal-size text to WCAG AA contrast.
+- **P2 — dashboard study actions precede analytics while the analytics strip falls below the first viewport.** Component: `app/src/App.tsx` `.week-grid` then `.readiness`; stylesheet: `app/src/studio.css` `.week-grid`, `.readiness`, `.dashboard`. Evidence: `dashboard-desktop-1440x900.png` and `dashboard-tablet-820x1024.png`; prioritize a compact readiness summary without hiding weekly actions.
+- **P2 — custom Sprint, Mistake Bank, Readiness and prompt tools create a long dashboard stack.** Components: `app/src/DashboardTools.tsx` (`.readiness`, `.sprint-builder`, `.mistake-bank`) and `app/src/Prompts.tsx` (`.generator`). Evidence: the corresponding `readiness`, `sprint-builder`, and `mistake-bank` viewport captures. Consider tighter grouping and a shorter initial dashboard path.
+- PDF page-level findings are listed in B2. Representative rendered PDF pages are listed below; Astra should check typography, whitespace, question/key breaks, figures and mark-scheme scanability before export regeneration.
+
+### D5. Representative exported PDF pages rendered and visually inspected
+
+The temporary PNG captures are removed after visual review. Pages 1, the middle page, and the final page were rendered from each of the nine weekly Week 9–11 PDFs and both named full-module mock PDFs (33 captures total).
+
+| Exported PDF | PDF page | Reviewed capture |
+| --- | --- | --- |
+| exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf | 1 | tmp/design_audit/pdf_review/week_09_Guided_Notes-p01.png |
+| exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf | 4 | tmp/design_audit/pdf_review/week_09_Guided_Notes-p04.png |
+| exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf | 6 | tmp/design_audit/pdf_review/week_09_Guided_Notes-p06.png |
+| exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf | 1 | tmp/design_audit/pdf_review/week_09_Practice_Workbook-p01.png |
+| exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf | 57 | tmp/design_audit/pdf_review/week_09_Practice_Workbook-p57.png |
+| exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf | 113 | tmp/design_audit/pdf_review/week_09_Practice_Workbook-p113.png |
+| exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf | 1 | tmp/design_audit/pdf_review/week_09_Mock_Exam-p01.png |
+| exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf | 8 | tmp/design_audit/pdf_review/week_09_Mock_Exam-p08.png |
+| exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf | 15 | tmp/design_audit/pdf_review/week_09_Mock_Exam-p15.png |
+| exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf | 1 | tmp/design_audit/pdf_review/week_10_Guided_Notes-p01.png |
+| exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf | 4 | tmp/design_audit/pdf_review/week_10_Guided_Notes-p04.png |
+| exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf | 7 | tmp/design_audit/pdf_review/week_10_Guided_Notes-p07.png |
+| exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf | 1 | tmp/design_audit/pdf_review/week_10_Practice_Workbook-p01.png |
+| exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf | 37 | tmp/design_audit/pdf_review/week_10_Practice_Workbook-p37.png |
+| exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf | 73 | tmp/design_audit/pdf_review/week_10_Practice_Workbook-p73.png |
+| exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf | 1 | tmp/design_audit/pdf_review/week_10_Mock_Exam-p01.png |
+| exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf | 8 | tmp/design_audit/pdf_review/week_10_Mock_Exam-p08.png |
+| exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf | 15 | tmp/design_audit/pdf_review/week_10_Mock_Exam-p15.png |
+| exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf | 1 | tmp/design_audit/pdf_review/week_11_Guided_Notes-p01.png |
+| exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf | 6 | tmp/design_audit/pdf_review/week_11_Guided_Notes-p06.png |
+| exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf | 10 | tmp/design_audit/pdf_review/week_11_Guided_Notes-p10.png |
+| exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf | 1 | tmp/design_audit/pdf_review/week_11_Practice_Workbook-p01.png |
+| exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf | 45 | tmp/design_audit/pdf_review/week_11_Practice_Workbook-p45.png |
+| exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf | 88 | tmp/design_audit/pdf_review/week_11_Practice_Workbook-p88.png |
+| exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf | 1 | tmp/design_audit/pdf_review/week_11_Mock_Exam-p01.png |
+| exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf | 8 | tmp/design_audit/pdf_review/week_11_Mock_Exam-p08.png |
+| exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf | 15 | tmp/design_audit/pdf_review/week_11_Mock_Exam-p15.png |
+| exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf | 1 | tmp/design_audit/pdf_review/mock_exam_1_Mock_Exam-p01.png |
+| exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf | 7 | tmp/design_audit/pdf_review/mock_exam_1_Mock_Exam-p07.png |
+| exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf | 13 | tmp/design_audit/pdf_review/mock_exam_1_Mock_Exam-p13.png |
+| exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf | 1 | tmp/design_audit/pdf_review/mock_exam_2_Mock_Exam-p01.png |
+| exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf | 8 | tmp/design_audit/pdf_review/mock_exam_2_Mock_Exam-p08.png |
+| exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf | 15 | tmp/design_audit/pdf_review/mock_exam_2_Mock_Exam-p15.png |
+
+
+## E. Reading Week and full-module Mock Exams 1 & 2
+
+### E1. Reading Week
+
+9 files under `extracted/reading_week_2_6_nov/`:
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_01.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_02.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_03.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_04.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_05.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_06.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_07.png`
+- `extracted/reading_week_2_6_nov/pages/Solutions_to_midterm_practice_quiz/page_08.png`
+- `extracted/reading_week_2_6_nov/Solutions_to_midterm_practice_quiz.md`
+
+Integration candidates:
+- No direct file-level reference found in lesson sourceRefs.
+
+Source manifest identifies the Reading Week item as Solutions_to_midterm_practice_quiz.pdf (8 pages). No direct lesson-part sourceRef points to this quiz; check the source solution and prior audit note before deciding whether to integrate anything.
+
+### E2. Mock paper question-by-question maps
+
+#### mock_exam_1 — Full-Module Mock Exam 1 (10 items; exam limit 120 minutes)
+
+| Q | Canonical ID | Week | Origin | Difficulty | Accepted IDs | Scope | Mock eligible |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | week_02/T2.9a | week_02 | official | Exam-Level | a,b,c,d,e,f,h,k | unmarked | True |
+| 2 | week_08/T8.7(b)-2 | week_08 | official | Tricky | b | unmarked | True |
+| 3 | week_03/P3.2b | week_03 | official | Exam-Level | b,c,d,e,f | unmarked | True |
+| 4 | week_06/T6.2b-degrees | week_06 | official | Exam-Level | d | unmarked | True |
+| 5 | week_07/T7.5(a) | week_07 | official | Tricky | a,b,c | unmarked | True |
+| 6 | week_01/P1.1c | week_01 | official | Tricky | a | unmarked | (missing) |
+| 7 | week_10/T10.8(b) | week_10 | official | Tricky | A,B | unmarked | (missing) |
+| 8 | week_11/W11-AI-15 | week_11 | generated | Warmup | A | unmarked | True |
+| 9 | week_09/T9.2 | week_09 | official | Exam-Level | a,b,c,d,e,f,g,h,i,j,k,l,m | unmarked | True |
+| 10 | week_05/X12 | week_05 | generated | Exam-Level | e | unmarked | True |
+
+
+#### mock_exam_2 — Full-Module Mock Exam 2 (10 items; exam limit 120 minutes)
+
+| Q | Canonical ID | Week | Origin | Difficulty | Accepted IDs | Scope | Mock eligible |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | week_08/P8.2(a) | week_08 | official | Exam-Level | b | unmarked | True |
+| 2 | week_06/T6.2b-components | week_06 | official | Exam-Level | b,c,e | unmarked | True |
+| 3 | week_10/T10.4(a) | week_10 | official | Exam-Level | A | unmarked | (missing) |
+| 4 | week_05/P5.1 | week_05 | official | Tricky | c,e | unmarked | True |
+| 5 | week_11/S11-Q6a-1101 | week_11 | official | Exam-Level | A | unmarked | True |
+| 6 | week_01/T1.2c | week_01 | official | Warmup | c | unmarked | (missing) |
+| 7 | week_09/T9.5(a) | week_09 | official | Warmup | a,c,e | unmarked | True |
+| 8 | week_02/T2.3c | week_02 | official | Exam-Level | e | unmarked | True |
+| 9 | week_07/T7.2(b) | week_07 | official | Exam-Level | b,d,f | unmarked | True |
+| 10 | week_04/P4.1a | week_04 | official | Warmup | e | unmarked | True |
+
+
+### E3. Paper structure
+
+- Mocks are source manifests in `app/src/modules/4ccs1fc1/papers/mock_exam_1.json` and `mock_exam_2.json`; canonical question content remains in the registered week JSON.
+- Both paper IDs resolve, overlap is listed in C5, and week balance is enumerated above.
+- Scan found no wrong-scope, worked-example, written-proof or extension leak among selected IDs unless explicitly listed in C5.
+
+## F. Exports, byte parity, sizes and audit snapshot
+
+Required export presence: 0 missing files (0 means the expected two-root weekly editions plus named mock and all-weeks bundle exist).
+
+Staleness candidates: **19**. These timestamp comparisons use each lesson JSON, named-paper manifest, contained PDFs, and weekly ZIPs; timestamps do not prove semantic mismatch, but stale exports need regeneration and content/order parity review.
+- artifact=exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:28+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+- artifact=exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:30+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+- artifact=exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_09/week_09_Guided_Notes.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_09/week_09_Mock_Exam.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_09.json; PDF mtime=2026-12-12T14:23:31+00:00; JSON mtime=2026-12-12T14:36:01+00:00
+- artifact=exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:36+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+- artifact=exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:38+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+- artifact=exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_10/week_10_Guided_Notes.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_10/week_10_Mock_Exam.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_10.json; PDF mtime=2026-12-12T15:42:39+00:00; JSON mtime=2026-12-12T15:53:17+00:00
+- artifact=exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:04+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+- artifact=exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:06+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+- artifact=exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_11/week_11_Guided_Notes.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+- artifact=app/public/downloads/4ccs1fc1/week_11/week_11_Mock_Exam.pdf · kind=PDF older than source lesson JSON · detail=source=app/src/lessons/week_11.json; PDF mtime=2026-12-12T17:46:07+00:00; JSON mtime=2026-12-12T17:56:23+00:00
+- artifact=exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf · kind=named mock PDF older than source paper manifest · detail=source=app/src/modules/4ccs1fc1/papers/mock_exam_2.json; PDF mtime=2026-12-12T17:46:15+00:00; manifest mtime=2026-12-12T17:46:15+00:00
+
+PDF and ZIP inventory (paths and sizes; copied export/public twins are both listed):
+
+- `app/public/downloads/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf` — 567,028 bytes; 13 pages; mtime 2026-12-12T17:46:11
+- `app/public/downloads/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf` — 613,603 bytes; 15 pages; mtime 2026-12-12T17:46:15
+- `app/public/downloads/4ccs1fc1/week_01/week_01_Guided_Notes.pdf` — 591,191 bytes; 7 pages; mtime 2026-12-12T00:20:30
+- `app/public/downloads/4ccs1fc1/week_01/week_01_Mock_Exam.pdf` — 495,831 bytes; 9 pages; mtime 2026-12-12T00:20:30
+- `app/public/downloads/4ccs1fc1/week_01/week_01_Practice_Workbook.pdf` — 943,269 bytes; 39 pages; mtime 2026-12-12T00:20:30
+- `app/public/downloads/4ccs1fc1/week_02/week_02_Guided_Notes.pdf` — 474,225 bytes; 6 pages; mtime 2026-12-12T00:54:47
+- `app/public/downloads/4ccs1fc1/week_02/week_02_Mock_Exam.pdf` — 491,419 bytes; 12 pages; mtime 2026-12-12T00:54:47
+- `app/public/downloads/4ccs1fc1/week_02/week_02_Practice_Workbook.pdf` — 1,027,001 bytes; 57 pages; mtime 2026-12-12T00:54:47
+- `app/public/downloads/4ccs1fc1/week_03/week_03_Guided_Notes.pdf` — 533,408 bytes; 7 pages; mtime 2026-12-12T01:06:56
+- `app/public/downloads/4ccs1fc1/week_03/week_03_Mock_Exam.pdf` — 517,166 bytes; 12 pages; mtime 2026-12-12T01:06:56
+- `app/public/downloads/4ccs1fc1/week_03/week_03_Practice_Workbook.pdf` — 1,234,976 bytes; 69 pages; mtime 2026-12-12T01:06:56
+- `app/public/downloads/4ccs1fc1/week_04/week_04_Guided_Notes.pdf` — 451,115 bytes; 5 pages; mtime 2026-12-12T01:20:07
+- `app/public/downloads/4ccs1fc1/week_04/week_04_Mock_Exam.pdf` — 450,338 bytes; 11 pages; mtime 2026-12-12T01:20:07
+- `app/public/downloads/4ccs1fc1/week_04/week_04_Practice_Workbook.pdf` — 915,100 bytes; 46 pages; mtime 2026-12-12T01:20:07
+- `app/public/downloads/4ccs1fc1/week_05/week_05_Guided_Notes.pdf` — 521,892 bytes; 8 pages; mtime 2026-12-12T01:26:16
+- `app/public/downloads/4ccs1fc1/week_05/week_05_Mock_Exam.pdf` — 517,584 bytes; 12 pages; mtime 2026-12-12T01:26:16
+- `app/public/downloads/4ccs1fc1/week_05/week_05_Practice_Workbook.pdf` — 1,112,782 bytes; 63 pages; mtime 2026-12-12T01:26:16
+- `app/public/downloads/4ccs1fc1/week_06/week_06_Guided_Notes.pdf` — 512,454 bytes; 7 pages; mtime 2026-12-12T01:40:09
+- `app/public/downloads/4ccs1fc1/week_06/week_06_Mock_Exam.pdf` — 563,215 bytes; 13 pages; mtime 2026-12-12T01:40:09
+- `app/public/downloads/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf` — 1,352,578 bytes; 58 pages; mtime 2026-12-12T01:40:09
+- `app/public/downloads/4ccs1fc1/week_07/week_07_Guided_Notes.pdf` — 547,992 bytes; 9 pages; mtime 2026-12-12T01:50:36
+- `app/public/downloads/4ccs1fc1/week_07/week_07_Mock_Exam.pdf` — 553,355 bytes; 15 pages; mtime 2026-12-12T01:50:36
+- `app/public/downloads/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf` — 1,626,600 bytes; 80 pages; mtime 2026-12-12T01:50:36
+- `app/public/downloads/4ccs1fc1/week_08/week_08_Guided_Notes.pdf` — 580,289 bytes; 9 pages; mtime 2026-12-12T02:05:05
+- `app/public/downloads/4ccs1fc1/week_08/week_08_Mock_Exam.pdf` — 526,183 bytes; 12 pages; mtime 2026-12-12T02:05:05
+- `app/public/downloads/4ccs1fc1/week_08/week_08_Practice_Workbook.pdf` — 1,261,957 bytes; 62 pages; mtime 2026-12-12T02:05:05
+- `app/public/downloads/4ccs1fc1/week_09/week_09_Guided_Notes.pdf` — 509,711 bytes; 6 pages; mtime 2026-12-12T14:23:31
+- `app/public/downloads/4ccs1fc1/week_09/week_09_Mock_Exam.pdf` — 658,346 bytes; 15 pages; mtime 2026-12-12T14:23:31
+- `app/public/downloads/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf` — 1,894,081 bytes; 113 pages; mtime 2026-12-12T14:23:31
+- `app/public/downloads/4ccs1fc1/week_10/week_10_Guided_Notes.pdf` — 574,449 bytes; 7 pages; mtime 2026-12-12T15:42:39
+- `app/public/downloads/4ccs1fc1/week_10/week_10_Mock_Exam.pdf` — 526,721 bytes; 15 pages; mtime 2026-12-12T15:42:39
+- `app/public/downloads/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf` — 1,193,463 bytes; 73 pages; mtime 2026-12-12T15:42:39
+- `app/public/downloads/4ccs1fc1/week_11/week_11_Guided_Notes.pdf` — 645,435 bytes; 10 pages; mtime 2026-12-12T17:46:07
+- `app/public/downloads/4ccs1fc1/week_11/week_11_Mock_Exam.pdf` — 655,171 bytes; 15 pages; mtime 2026-12-12T17:46:07
+- `app/public/downloads/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf` — 1,760,032 bytes; 88 pages; mtime 2026-12-12T17:46:07
+- `exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf` — 567,028 bytes; 13 pages; mtime 2026-12-12T17:46:11
+- `exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf` — 613,603 bytes; 15 pages; mtime 2026-12-12T17:46:15
+- `exports/4ccs1fc1/week_01/week_01_Guided_Notes.pdf` — 591,191 bytes; 7 pages; mtime 2026-12-12T00:20:24
+- `exports/4ccs1fc1/week_01/week_01_Mock_Exam.pdf` — 495,831 bytes; 9 pages; mtime 2026-12-12T00:20:30
+- `exports/4ccs1fc1/week_01/week_01_Practice_Workbook.pdf` — 943,269 bytes; 39 pages; mtime 2026-12-12T00:20:25
+- `exports/4ccs1fc1/week_02/week_02_Guided_Notes.pdf` — 474,225 bytes; 6 pages; mtime 2026-12-12T00:54:40
+- `exports/4ccs1fc1/week_02/week_02_Mock_Exam.pdf` — 491,419 bytes; 12 pages; mtime 2026-12-12T00:54:47
+- `exports/4ccs1fc1/week_02/week_02_Practice_Workbook.pdf` — 1,027,001 bytes; 57 pages; mtime 2026-12-12T00:54:42
+- `exports/4ccs1fc1/week_03/week_03_Guided_Notes.pdf` — 533,408 bytes; 7 pages; mtime 2026-12-12T01:06:50
+- `exports/4ccs1fc1/week_03/week_03_Mock_Exam.pdf` — 517,166 bytes; 12 pages; mtime 2026-12-12T01:06:56
+- `exports/4ccs1fc1/week_03/week_03_Practice_Workbook.pdf` — 1,234,976 bytes; 69 pages; mtime 2026-12-12T01:06:52
+- `exports/4ccs1fc1/week_04/week_04_Guided_Notes.pdf` — 451,115 bytes; 5 pages; mtime 2026-12-12T01:20:02
+- `exports/4ccs1fc1/week_04/week_04_Mock_Exam.pdf` — 450,338 bytes; 11 pages; mtime 2026-12-12T01:20:07
+- `exports/4ccs1fc1/week_04/week_04_Practice_Workbook.pdf` — 915,100 bytes; 46 pages; mtime 2026-12-12T01:20:03
+- `exports/4ccs1fc1/week_05/week_05_Guided_Notes.pdf` — 521,892 bytes; 8 pages; mtime 2026-12-12T01:26:10
+- `exports/4ccs1fc1/week_05/week_05_Mock_Exam.pdf` — 517,584 bytes; 12 pages; mtime 2026-12-12T01:26:16
+- `exports/4ccs1fc1/week_05/week_05_Practice_Workbook.pdf` — 1,112,782 bytes; 63 pages; mtime 2026-12-12T01:26:12
+- `exports/4ccs1fc1/week_06/week_06_Guided_Notes.pdf` — 512,454 bytes; 7 pages; mtime 2026-12-12T01:40:01
+- `exports/4ccs1fc1/week_06/week_06_Mock_Exam.pdf` — 563,215 bytes; 13 pages; mtime 2026-12-12T01:40:09
+- `exports/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf` — 1,352,578 bytes; 58 pages; mtime 2026-12-12T01:40:03
+- `exports/4ccs1fc1/week_07/week_07_Guided_Notes.pdf` — 547,992 bytes; 9 pages; mtime 2026-12-12T01:50:30
+- `exports/4ccs1fc1/week_07/week_07_Mock_Exam.pdf` — 553,355 bytes; 15 pages; mtime 2026-12-12T01:50:36
+- `exports/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf` — 1,626,600 bytes; 80 pages; mtime 2026-12-12T01:50:32
+- `exports/4ccs1fc1/week_08/week_08_Guided_Notes.pdf` — 580,289 bytes; 9 pages; mtime 2026-12-12T02:04:57
+- `exports/4ccs1fc1/week_08/week_08_Mock_Exam.pdf` — 526,183 bytes; 12 pages; mtime 2026-12-12T02:05:04
+- `exports/4ccs1fc1/week_08/week_08_Practice_Workbook.pdf` — 1,261,957 bytes; 62 pages; mtime 2026-12-12T02:04:59
+- `exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf` — 509,711 bytes; 6 pages; mtime 2026-12-12T14:23:28
+- `exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf` — 658,346 bytes; 15 pages; mtime 2026-12-12T14:23:31
+- `exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf` — 1,894,081 bytes; 113 pages; mtime 2026-12-12T14:23:30
+- `exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf` — 574,449 bytes; 7 pages; mtime 2026-12-12T15:42:36
+- `exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf` — 526,721 bytes; 15 pages; mtime 2026-12-12T15:42:39
+- `exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf` — 1,193,463 bytes; 73 pages; mtime 2026-12-12T15:42:38
+- `exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf` — 645,435 bytes; 10 pages; mtime 2026-12-12T17:46:04
+- `exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf` — 655,171 bytes; 15 pages; mtime 2026-12-12T17:46:07
+- `exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf` — 1,760,032 bytes; 88 pages; mtime 2026-12-12T17:46:06
+- `app/public/downloads/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip` — 20,814,260 bytes; 13 entries; ZIP integrity `PASS`; root contents: week_01_Offline_Pack.zip, week_02_Offline_Pack.zip, week_03_Offline_Pack.zip, week_04_Offline_Pack.zip, week_05_Offline_Pack.zip, week_06_Offline_Pack.zip, week_07_Offline_Pack.zip, week_08_Offline_Pack.zip, week_09_Offline_Pack.zip, week_10_Offline_Pack.zip, week_11_Offline_Pack.zip, mock_exam_1_Mock_Exam.pdf, mock_exam_2_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_01/week_01_Offline_Pack.zip` — 1,540,338 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_01_Guided_Notes.pdf, week_01_Practice_Workbook.pdf, week_01_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_02/week_02_Offline_Pack.zip` — 1,514,062 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_02_Guided_Notes.pdf, week_02_Practice_Workbook.pdf, week_02_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_03/week_03_Offline_Pack.zip` — 1,789,466 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_03_Guided_Notes.pdf, week_03_Practice_Workbook.pdf, week_03_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_04/week_04_Offline_Pack.zip` — 1,360,991 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_04_Guided_Notes.pdf, week_04_Practice_Workbook.pdf, week_04_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_05/week_05_Offline_Pack.zip` — 1,684,322 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_05_Guided_Notes.pdf, week_05_Practice_Workbook.pdf, week_05_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_06/week_06_Offline_Pack.zip` — 1,779,697 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_06_Guided_Notes.pdf, week_06_Practice_Workbook.pdf, week_06_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_07/week_07_Offline_Pack.zip` — 2,137,583 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_07_Guided_Notes.pdf, week_07_Practice_Workbook.pdf, week_07_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_08/week_08_Offline_Pack.zip` — 1,761,863 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_08_Guided_Notes.pdf, week_08_Practice_Workbook.pdf, week_08_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_09/week_09_Offline_Pack.zip` — 2,402,449 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_09_Guided_Notes.pdf, week_09_Practice_Workbook.pdf, week_09_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_10/week_10_Offline_Pack.zip` — 1,707,056 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_10_Guided_Notes.pdf, week_10_Practice_Workbook.pdf, week_10_Mock_Exam.pdf
+- `app/public/downloads/4ccs1fc1/week_11/week_11_Offline_Pack.zip` — 2,269,973 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_11_Guided_Notes.pdf, week_11_Practice_Workbook.pdf, week_11_Mock_Exam.pdf
+- `exports/4ccs1fc1/mocks/4CCS1FC1_All_Weeks_Offline_Bundle.zip` — 20,814,260 bytes; 13 entries; ZIP integrity `PASS`; root contents: week_01_Offline_Pack.zip, week_02_Offline_Pack.zip, week_03_Offline_Pack.zip, week_04_Offline_Pack.zip, week_05_Offline_Pack.zip, week_06_Offline_Pack.zip, week_07_Offline_Pack.zip, week_08_Offline_Pack.zip, week_09_Offline_Pack.zip, week_10_Offline_Pack.zip, week_11_Offline_Pack.zip, mock_exam_1_Mock_Exam.pdf, mock_exam_2_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_01/week_01_Offline_Pack.zip` — 1,540,338 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_01_Guided_Notes.pdf, week_01_Practice_Workbook.pdf, week_01_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_02/week_02_Offline_Pack.zip` — 1,514,062 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_02_Guided_Notes.pdf, week_02_Practice_Workbook.pdf, week_02_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_03/week_03_Offline_Pack.zip` — 1,789,466 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_03_Guided_Notes.pdf, week_03_Practice_Workbook.pdf, week_03_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_04/week_04_Offline_Pack.zip` — 1,360,991 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_04_Guided_Notes.pdf, week_04_Practice_Workbook.pdf, week_04_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_05/week_05_Offline_Pack.zip` — 1,684,322 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_05_Guided_Notes.pdf, week_05_Practice_Workbook.pdf, week_05_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_06/week_06_Offline_Pack.zip` — 1,779,697 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_06_Guided_Notes.pdf, week_06_Practice_Workbook.pdf, week_06_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_07/week_07_Offline_Pack.zip` — 2,137,583 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_07_Guided_Notes.pdf, week_07_Practice_Workbook.pdf, week_07_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_08/week_08_Offline_Pack.zip` — 1,761,863 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_08_Guided_Notes.pdf, week_08_Practice_Workbook.pdf, week_08_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_09/week_09_Offline_Pack.zip` — 2,402,449 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_09_Guided_Notes.pdf, week_09_Practice_Workbook.pdf, week_09_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_10/week_10_Offline_Pack.zip` — 1,707,056 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_10_Guided_Notes.pdf, week_10_Practice_Workbook.pdf, week_10_Mock_Exam.pdf
+- `exports/4ccs1fc1/week_11/week_11_Offline_Pack.zip` — 2,269,973 bytes; 3 entries; ZIP integrity `PASS`; root contents: week_11_Guided_Notes.pdf, week_11_Practice_Workbook.pdf, week_11_Mock_Exam.pdf
+
+PDF twin byte parity:
+
+| Filename | Export/public files | Exact byte parity |
+| --- | --- | --- |
+| mock_exam_1_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf; exports/4ccs1fc1/mocks/mock_exam_1_Mock_Exam.pdf | PASS |
+| mock_exam_2_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf; exports/4ccs1fc1/mocks/mock_exam_2_Mock_Exam.pdf | PASS |
+| week_01_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_01/week_01_Guided_Notes.pdf; exports/4ccs1fc1/week_01/week_01_Guided_Notes.pdf | PASS |
+| week_01_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_01/week_01_Mock_Exam.pdf; exports/4ccs1fc1/week_01/week_01_Mock_Exam.pdf | PASS |
+| week_01_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_01/week_01_Practice_Workbook.pdf; exports/4ccs1fc1/week_01/week_01_Practice_Workbook.pdf | PASS |
+| week_02_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_02/week_02_Guided_Notes.pdf; exports/4ccs1fc1/week_02/week_02_Guided_Notes.pdf | PASS |
+| week_02_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_02/week_02_Mock_Exam.pdf; exports/4ccs1fc1/week_02/week_02_Mock_Exam.pdf | PASS |
+| week_02_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_02/week_02_Practice_Workbook.pdf; exports/4ccs1fc1/week_02/week_02_Practice_Workbook.pdf | PASS |
+| week_03_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_03/week_03_Guided_Notes.pdf; exports/4ccs1fc1/week_03/week_03_Guided_Notes.pdf | PASS |
+| week_03_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_03/week_03_Mock_Exam.pdf; exports/4ccs1fc1/week_03/week_03_Mock_Exam.pdf | PASS |
+| week_03_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_03/week_03_Practice_Workbook.pdf; exports/4ccs1fc1/week_03/week_03_Practice_Workbook.pdf | PASS |
+| week_04_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_04/week_04_Guided_Notes.pdf; exports/4ccs1fc1/week_04/week_04_Guided_Notes.pdf | PASS |
+| week_04_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_04/week_04_Mock_Exam.pdf; exports/4ccs1fc1/week_04/week_04_Mock_Exam.pdf | PASS |
+| week_04_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_04/week_04_Practice_Workbook.pdf; exports/4ccs1fc1/week_04/week_04_Practice_Workbook.pdf | PASS |
+| week_05_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_05/week_05_Guided_Notes.pdf; exports/4ccs1fc1/week_05/week_05_Guided_Notes.pdf | PASS |
+| week_05_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_05/week_05_Mock_Exam.pdf; exports/4ccs1fc1/week_05/week_05_Mock_Exam.pdf | PASS |
+| week_05_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_05/week_05_Practice_Workbook.pdf; exports/4ccs1fc1/week_05/week_05_Practice_Workbook.pdf | PASS |
+| week_06_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_06/week_06_Guided_Notes.pdf; exports/4ccs1fc1/week_06/week_06_Guided_Notes.pdf | PASS |
+| week_06_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_06/week_06_Mock_Exam.pdf; exports/4ccs1fc1/week_06/week_06_Mock_Exam.pdf | PASS |
+| week_06_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf; exports/4ccs1fc1/week_06/week_06_Practice_Workbook.pdf | PASS |
+| week_07_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_07/week_07_Guided_Notes.pdf; exports/4ccs1fc1/week_07/week_07_Guided_Notes.pdf | PASS |
+| week_07_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_07/week_07_Mock_Exam.pdf; exports/4ccs1fc1/week_07/week_07_Mock_Exam.pdf | PASS |
+| week_07_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf; exports/4ccs1fc1/week_07/week_07_Practice_Workbook.pdf | PASS |
+| week_08_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_08/week_08_Guided_Notes.pdf; exports/4ccs1fc1/week_08/week_08_Guided_Notes.pdf | PASS |
+| week_08_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_08/week_08_Mock_Exam.pdf; exports/4ccs1fc1/week_08/week_08_Mock_Exam.pdf | PASS |
+| week_08_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_08/week_08_Practice_Workbook.pdf; exports/4ccs1fc1/week_08/week_08_Practice_Workbook.pdf | PASS |
+| week_09_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_09/week_09_Guided_Notes.pdf; exports/4ccs1fc1/week_09/week_09_Guided_Notes.pdf | PASS |
+| week_09_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_09/week_09_Mock_Exam.pdf; exports/4ccs1fc1/week_09/week_09_Mock_Exam.pdf | PASS |
+| week_09_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf; exports/4ccs1fc1/week_09/week_09_Practice_Workbook.pdf | PASS |
+| week_10_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_10/week_10_Guided_Notes.pdf; exports/4ccs1fc1/week_10/week_10_Guided_Notes.pdf | PASS |
+| week_10_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_10/week_10_Mock_Exam.pdf; exports/4ccs1fc1/week_10/week_10_Mock_Exam.pdf | PASS |
+| week_10_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf; exports/4ccs1fc1/week_10/week_10_Practice_Workbook.pdf | PASS |
+| week_11_Guided_Notes.pdf | app/public/downloads/4ccs1fc1/week_11/week_11_Guided_Notes.pdf; exports/4ccs1fc1/week_11/week_11_Guided_Notes.pdf | PASS |
+| week_11_Mock_Exam.pdf | app/public/downloads/4ccs1fc1/week_11/week_11_Mock_Exam.pdf; exports/4ccs1fc1/week_11/week_11_Mock_Exam.pdf | PASS |
+| week_11_Practice_Workbook.pdf | app/public/downloads/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf; exports/4ccs1fc1/week_11/week_11_Practice_Workbook.pdf | PASS |
+
+
+ZIP structural and copy findings:
+
+- None found by this mechanical pass.
+
+
+Final `scripts/audit_site.py` snapshot from the committed M3 gate:
+
+- 1440×900: zero errors; Offline links checked: 47.
+- 820×1024: zero errors; Offline links checked: 47.
+- The M3 runner also checked all 11 registered weekly lessons, practice filters, named mock starts, keyboard controls, the production-only SW cache (11 week chunks, no forced downloads), and offline Week 2 activation at desktop.
+- M4 Playwright browser errors are separately enumerated in D2; captures were taken at all three requested viewports.
+
+## Reproduction and interpretation
+
+Run `.\.venv\Scripts\python.exe scripts\inventory_for_astra.py` from the repository root. The script reads source and exports, scans PDF text with PyMuPDF, compiles image contact sheets, serves the built production app with Playwright, and writes this file. It does not mutate course JSON, answer keys, mock manifests, PDFs, or ZIPs.
