@@ -99,6 +99,7 @@ def check_drawing(f,steps):
 def finish(expected,oracle):
     lesson['concepts']=list(cs.values())
     lesson['sourceRefs']=[r for c in cs.values() for r in c['sourceRefs']]
+    if week>='week_04':lesson['sourceRefs']=list({(r['sourceFile'],tuple(r['slideNumbers'])):r for r in lesson['sourceRefs']}.values())
     lesson['readingMinutes']=sum(x['estimatedMinutes'] for x in list(cs.values())+acts if x.get('role')!='practice')
     lesson['practiceMinutes']=sum(x['estimatedMinutes'] for x in acts if x['role']=='practice')
     lesson['estimatedMinutes']=lesson['readingMinutes']+lesson['practiceMinutes']
@@ -167,3 +168,29 @@ def previous(id,n,key,nums,cue):
     obj=next(c for c in read(f'app/src/lessons/week_{n:02}.json')['concepts'] if c['id']==key)
     obj.update(id=id,sourceRefs=refs(nums,cue),cheat=dict(text=cue,rank=len(cs)+1))
     cs[id]=obj
+def arithmetic(expr):
+    """Exact, allowlisted arithmetic for candidate expressions in printed notation."""
+    import ast
+    expr=str(expr).replace('×','*').replace('−','-').replace('^','**').replace('÷','/')
+    expr=re.sub(r'(\d+)!',r'fac(\1)',expr)
+    def calc(n):
+        if isinstance(n,ast.Constant) and type(n.value)==int:return F(n.value)
+        if isinstance(n,ast.Call) and isinstance(n.func,ast.Name):
+            args=[int(calc(x)) for x in n.args]
+            return F({'C':comb,'P':perm,'fac':factorial}[n.func.id](*args))
+        if isinstance(n,ast.UnaryOp) and isinstance(n.op,ast.USub):return -calc(n.operand)
+        if isinstance(n,ast.BinOp):
+            a,b=calc(n.left),calc(n.right)
+            return {ast.Add:lambda:a+b,ast.Sub:lambda:a-b,ast.Mult:lambda:a*b,ast.Div:lambda:a/b,ast.Pow:lambda:a**int(b)}[type(n.op)]()
+        raise ValueError(expr)
+    return calc(ast.parse(expr,mode='eval').body)
+def calcq(id,c,prompt,answer,candidates,why,level=1,**kw):
+    values=candidates.split('|')
+    opts=[]
+    for x in values:
+        val=arithmetic(x)
+        correct=val==answer
+        reason=why.split('|')[-1] if correct else (kw.get('trap') or cs[c]['watchOut'])
+        if not correct:reason+=f' Here the required value is {answer}.'
+        opts.append((x,correct,f'{x} gives {val}. '+reason if x!=str(val) else (reason if correct else compare(val,answer)+' '+reason)))
+    q(id,c,prompt,opts,why,level=level,**kw)

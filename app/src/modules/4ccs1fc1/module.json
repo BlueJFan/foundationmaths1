@@ -4,6 +4,7 @@
   "lessons": [
     "../../lessons/week_01.json",
     "../../lessons/week_02.json",
-    "../../lessons/week_03.json"
+    "../../lessons/week_03.json",
+    "../../lessons/week_04.json"
   ]
 }
