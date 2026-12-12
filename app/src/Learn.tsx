@@ -5,10 +5,12 @@ import type {Drawing,StudyInfo,AnimationStep,Lesson} from './types/lesson'
 import {MathText,Figure,Badge} from './Figure'
 import {Play,Pause,SkipBack,SkipForward,RotateCcw,Clock3,BookMarked,TriangleAlert} from 'lucide-react'
 export function Refs({info,compact=false}:{info:StudyInfo;compact?:boolean}){
+  const first=info.sourceRefs[0]
+  const sourceTitle=first?.summaryNote||first?.slideTitle||'Source reference'
   return <div className="refs">
     <span className="time"><Clock3/> ~{info.estimatedMinutes} min</span>
-    <details><summary><BookMarked/>{refName(info.sourceRefs[0])}{info.sourceRefs.length>1?' +'+(info.sourceRefs.length-1):''}</summary>
-      {info.sourceRefs.map(r=><div key={refName(r)}><strong>{refName(r)} · {r.slideTitle}</strong><small>{r.sourceFile}</small>{!compact&&<p>{r.summaryNote}</p>}</div>)}
+    <details className={compact?'compact-refs':''}><summary><BookMarked/><span className="slide-pill">{first?refName(first):'No slide reference'}</span><span className="ref-teaser">{sourceTitle}</span>{info.sourceRefs.length>1&&<small>+{info.sourceRefs.length-1}</small>}</summary>
+      {info.sourceRefs.map(r=><div key={refName(r)}><strong>{refName(r)} · {r.slideTitle}</strong><small>{r.sourceFile}</small><p>{r.summaryNote}</p></div>)}
     </details>
   </div>
 }

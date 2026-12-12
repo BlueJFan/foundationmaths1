@@ -60,7 +60,10 @@ Check dashboard navigation, Quick Learn, Exam Only vs Full Week, keywords, backu
 
 Before checkpointing any compiled week, including Weeks 9 through 11, build with `npm.cmd --prefix app run build` and run both commands from the repository root.
 
-    .\.venv\Scripts\python.exe scripts\audit_site.py
-    .\.venv\Scripts\python.exe scripts\audit_site.py --width 390
+    .\.venv\Scripts\python.exe scripts\audit_site.py --width 1440 --height 900
+    .\.venv\Scripts\python.exe scripts\audit_site.py --width 820 --height 1024
+    .\.venv\Scripts\python.exe scripts\audit_site.py --width 390 --height 844
 
-The crawler reads every registered FC1 lesson and serves app/dist locally. Require both runs to finish with zero errors. Fix failures, rebuild and repeat before checkpointing. Use --shots DIR for representative screenshots and remove temporary captures after visual inspection.
+The crawler reads every registered FC1 lesson and serves app/dist locally. Require all three runs to finish with zero errors. Fix failures, rebuild and repeat before checkpointing. Use --shots DIR for representative screenshots and remove temporary captures after visual inspection.
+
+The browser gate also checks that sidebar text contains no raw LaTeX, sidebar children stay within their right edge, each Quick Learn or Practice selection has exactly one active row, and each question card has at most one origin badge. It exercises Review-to-Practice feedback persistence, direct week switching, every Practice filter, the compact Topics / Questions drawer, walkthrough controls, the 10-question closed-book mock, paper-scoped result downloads, and every linked PDF or ZIP response. It must finish without browser console errors. For screenshot review, capture the Dashboard at 1440×900 and 820×1024, Week 7 Practice T7.4-M3 at both sizes, Week 7 Quick Learn W2 at 1440×900, and one checked feedback card at 1440×900.

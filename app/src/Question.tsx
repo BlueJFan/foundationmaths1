@@ -11,9 +11,9 @@ import type {RecordState} from './progress'
 
 import {topicTitle} from './topicTitle'
 
-type Props={task:Task;state:RecordState;save:(s:RecordState)=>void;next:()=>void;
-  mode:'learn'|'practice'|'exam'|'review';position:string;last:boolean;retry?:boolean}
-export function Question({task,state,save,next,mode,position,last,retry}:Props){
+type Props={task:Task;state:RecordState;save:(s:RecordState)=>void;next:()=>void;previous?:()=>void;nextItem?:()=>void;
+  mode:'learn'|'practice'|'exam'|'review';position:string;last:boolean;first?:boolean;retry?:boolean}
+export function Question({task,state,save,next,previous=()=>{},nextItem=()=>{},mode,position,last,first=false,retry}:Props){
   const {part,activity}=task,r=part.response
   const a=state.answer??{}
   const [hints,H]=useState(0),[error,E]=useState(''),[round,R]=useState(0)
@@ -30,12 +30,14 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
   useEffect(()=>{
     function shortcut(e:KeyboardEvent){
       if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||!(e.target instanceof HTMLElement)||
-        e.target.matches('select, [type=file], summary')||document.querySelector('dialog[open]'))return
+        e.target.matches('select, textarea, [type=file], summary')||document.querySelector('dialog[open]'))return
       const focused=e.target.closest('button, summary')
-      if(e.key==='Enter'&&(!focused||!focused.matches(':focus-visible'))){
+      if(e.key==='Enter'&&(e.target.matches('input')||!focused||!focused.matches(':focus-visible'))){
         e.preventDefault();submit()
       }
       if(e.key.toLowerCase()==='h'&&!e.target.matches('input')&&!exam&&!submitted)hint()
+      if(e.key==='ArrowLeft'&&!e.target.matches('input')){e.preventDefault();previous()}
+      if(e.key==='ArrowRight'&&!e.target.matches('input')){e.preventDefault();nextItem()}
     }
     document.addEventListener('keydown',shortcut)
     return ()=>document.removeEventListener('keydown',shortcut)
@@ -43,8 +45,8 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
 
   return <section className="card question">
     <div className="row meta flex-wrap">
-      <div className="flex flex-wrap gap-2 items-center"><span className="pill">{position}</span>{!exam&&part.id} <Badge scope={part.scope}/>{!worked&&<Origin part={part}/>}</div>
-      {exam?<span>~{part.estimatedMinutes} min · {mark.max} mk</span>:<Refs info={part}/>}
+      <div className="flex flex-wrap gap-2 items-center"><span className="pill question-number">{!exam&&part.id+' · '}{position}</span><Badge scope={part.scope}/>{!worked&&!exam&&<Origin part={part}/>}</div>
+      {exam?<span>~{part.estimatedMinutes} min · {mark.max} mk</span>:<Refs info={part} compact={mode==='review'}/>}
     </div>
     {!exam&&<h2>{topicTitle(task)}</h2>}
     {activity.givens&&<p className="givens"><M text={activity.givens}/></p>}
@@ -59,7 +61,7 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
       {submitted&&<div className="feedback stack" aria-live="polite">
         <h3>{mark.correct?'Correct':'Review your answer'}</h3>
         <p><M text={mark.detail}/></p>
-        <Solution part={part}/>
+        <Solution part={part} answer={a}/>
         {!worked&&(retry?<small>Extra practice · Your scheduled review is unchanged.</small>:state.rated?
           <small>Next review · {new Date(state.review!.due).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</small>:
           <div><strong>How well did you recall this?</strong><div className="ratings">{ratings.map(([label,q])=>{
@@ -69,8 +71,10 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
       </div>}
     </div>
     <footer className="row">
+      {!exam&&<button className="ghost item-step" disabled={first} onClick={previous}>← Previous item</button>}
       {!exam&&!submitted&&<button className="hintBtn" disabled={hints>=3} onClick={hint}><Lightbulb/>{hints?'Hint '+hints+'/3':'Show hint'} <kbd aria-hidden>H</kbd></button>}
       {submitted&&<button className="ghost" onClick={()=>{save({...state,answer:{},submitted:false,correct:undefined});H(0);R(round+1)}}><RotateCcw/> Retry</button>}
+      {!exam&&<button className="ghost item-step" onClick={nextItem}>Next item →</button>}
       <button className="primary ml-auto" onClick={submit}>
         {exam?(last?'Submit exam':'Next question'):submitted?(last?'Finish':'Next'):'Check answer'}
         <ArrowRight/><kbd aria-hidden>↵</kbd>

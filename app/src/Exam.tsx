@@ -12,6 +12,8 @@ import type {RecordState} from './progress'
 
 type Revisit=(lesson:Task['lesson'],concept:Task['lesson']['concepts'][number])=>void
 function Results({list,records,again,timeout,revisit}:{revisit:Revisit;list:Task[];records:Record<string,RecordState>;again:()=>void;timeout:boolean}){
+  const weeks=[...new Set(list.map(t=>t.lesson.week))]
+  const paperWeek=weeks.length===1?weeks[0]:'full-module'
   const marks=list.map(t=>{
     const r=t.part.response,a=records[key(t)]?.answer??{}
     const result=grade(r,a)
@@ -19,16 +21,16 @@ function Results({list,records,again,timeout,revisit}:{revisit:Revisit;list:Task
   })
   const weak=new Map(list.flatMap((t,i)=>marks[i].correct?[]:
     t.lesson.concepts.filter(c=>t.activity.conceptIds.includes(c.id)).map(c=>[t.lesson.id+'/'+c.id,{lesson:t.lesson,c}] as const)))
-  return <section className="card content stack">
+  return <section className="card content stack exam-results" data-paper-week={paperWeek}>
     <h2>{timeout?'Time’s up · ':''}Exam results</h2>
     <p className="score">{marks.reduce((n,m)=>n+m.score,0)} / {marks.reduce((n,m)=>n+m.max,0)} marks</p>
     <h3>{weak.size?'Weak topics to revisit':'All questions correct'}</h3>
-    {[...weak].map(([id,{lesson,c}])=><div className="row callout flex-wrap" key={id}><button onClick={()=>revisit(lesson,c)}>{c.title} · Quick Learn</button><Refs info={c}/></div>)}
+    {[...weak].map(([id,{lesson,c}])=><div className="row callout flex-wrap" key={id}><button onClick={()=>revisit(lesson,c)}>{c.title} · Quick Learn</button><Refs info={c} compact/></div>)}
     <h3>Question breakdown</h3>
     {list.map((t,i)=><details className="result" key={key(t)}><summary>Q{i+1} · <M text={t.activity.givens||t.part.id}/> <b>{marks[i].score} / {marks[i].max}</b></summary>
       <p><M text={t.part.prompt}/></p>
       {t.activity.figure&&<Figure d={t.activity.figure}/>}
-      <Origin part={t.part}/><Refs info={t.part}/>
+      <Origin part={t.part}/><Refs info={t.part} compact/>
       {marks[i].detail&&<p><M text={marks[i].detail}/></p>}
       <fieldset disabled className="stack"><ResponseCopy task={t} state={records[key(t)]}/></fieldset>
       <Solution part={t.part}/>

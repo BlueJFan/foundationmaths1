@@ -1,22 +1,23 @@
 import {Fragment,useState,useEffect,useRef} from 'react'
-import {ArrowRight,BookOpen,Brain,Check,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Play} from 'lucide-react'
+import {ArrowLeft,ArrowRight,BookOpen,Brain,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Play,Menu} from 'lucide-react'
 import {current,modules,downloadRoot} from './modules'
 import {Generator} from './Prompts'
 import {lessons} from './lessons'
-import {eligible,mockEligible,exam,examMinutes,forecast,key,tasks,tiers,visible,type Task} from './core'
+import {eligible,mockEligible,exam,forecast,key,tasks,tiers,visible,type Task} from './core'
 import {backup,empty,loadProgress,parseProgress,storageKey,type RecordState} from './progress'
 import {Concept,Refs,Walkthrough} from './Learn'
 import {Badge} from './Figure'
-import {topicTitle} from './topicTitle'
+import {sidebarLabel,topicTitle} from './topicTitle'
 import {Question} from './Question'
 import {Exam} from './Exam'
 import {restoreSession,type Session,sessionKey} from './session'
 import './studio.css'
 
 const pool=lessons.flatMap(tasks).filter(t=>t.activity.role==='practice')
-const modes=[['home','Dashboard',LayoutDashboard],['learn','Quick Learn',BookOpen],['practice','Practice',ListChecks],['review','Review',Brain],['exam','Mock Exam',GraduationCap]] as const
+const modes=[['learn','Quick Learn',BookOpen],['practice','Practice',ListChecks],['review','Review',Brain],['exam','Mock Exams',GraduationCap]] as const
 type Mode=typeof modes[number][0]
-const label=(id:string)=>id==='demo'?'Demo lesson':id.replaceAll('_',' ').replace(/^w/,'W')
+const label=(id:string)=>id==='demo'?'Demo lesson':/^week_\d+$/.test(id)?'Week '+Number(id.slice(5)):id.replaceAll('_',' ').replace(/^w/,'W')
+type PracticeFilter='all'|'official'|'extra'|'unanswered'|'retry'
 
 const downloads=[
   ['Guided_Notes.pdf','Revision Guide (PDF)'],
@@ -25,7 +26,7 @@ const downloads=[
   ['Offline_Pack.zip','Full Offline Pack (.zip)']
 ] as const
 function Downloads({week}:{week:string}){
-  return <section className="downloads card">
+  return <section className="downloads card" data-download-week={week}>
     <h3><Download/> Offline Version Download · {label(week)}</h3>
     <div>{downloads.map(([suffix,title])=>{
       const file=week+'_'+suffix
@@ -43,8 +44,9 @@ function ReviewBar({counts}:{counts:number[]}){
 export default function App(){
   const [session,setSession]=useState<Session|undefined>(()=>restoreSession(pool.filter(mockEligible)))
   const [paper,newPaper]=useState(()=>session?session.ids.map(id=>pool.find(t=>key(t)===id)!):current.exams[0]?.list??exam(lessons))
-  const selectedExam=current.exams.find(e=>e.list.length===paper.length&&e.list.every((t,i)=>key(t)===key(paper[i])))
-  const [mode,change]=useState<Mode>(session?'exam':'home')
+  const mockPaper=session?.complete?session.ids.map(id=>pool.find(t=>key(t)===id)!).filter(Boolean):paper
+  const selectedExam=current.exams.find(e=>e.list.length===mockPaper.length&&e.list.every((t,i)=>key(t)===key(mockPaper[i])))
+  const [mode,change]=useState<Mode|'home'>(session&&!session.complete?'exam':'home')
   const [lesson,choose]=useState(lessons[0])
   const [full,scope]=useState(false),[dark,theme]=useState(()=>localStorage.getItem('theme')==='dark')
   const [loaded]=useState(()=>{try{return loadProgress()}catch{return null}})
@@ -54,6 +56,8 @@ export default function App(){
   const [now,tick]=useState(()=>Date.now())
   const [queue,setQueue]=useState<Task[]>([]),[retry,retryMode]=useState(false)
   const [attempt,record]=useState<RecordState>()
+  const [practiceFilter,setPracticeFilter]=useState<PracticeFilter>('all')
+  const [drawerOpen,setDrawerOpen]=useState(false)
   const picker=useRef<HTMLInputElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{
@@ -83,12 +87,20 @@ export default function App(){
   const counts=forecast(available.map(dueAt),now)
   const learn=mode==='learn',review=mode==='review',home=mode==='home',mock=mode==='exam'
   const running=session&&!session.complete
-  const cards=review?queue:learn?worked:practice
+  const filteredPractice=practice.filter(t=>{
+    const state=progress.parts[key(t)]
+    if(practiceFilter==='official')return t.part.origin==='official'
+    if(practiceFilter==='extra')return t.part.origin==='generated'
+    if(practiceFilter==='unanswered')return !state?.submitted
+    if(practiceFilter==='retry')return state?.correct===false||(state?.review?.grade??5)<3
+    return true
+  })
+  const cards=review?queue:learn?worked:filteredPractice
   const active=cards[learn?index-concepts.length:index]
   const selected=learn?concepts[index]:undefined
   const length=cards.length+(learn?concepts.length:0)
   useEffect(()=>{
-    const row=document.querySelector<HTMLElement>('.outline [aria-pressed=true]')
+    const row=document.querySelector<HTMLElement>('.outline-item[aria-pressed=true]')
     const panel=row?.parentElement
     if(!row||!panel)return
     const offset=row.getBoundingClientRect().top-panel.getBoundingClientRect().top
@@ -96,17 +108,27 @@ export default function App(){
       panel.scrollTop+=offset-panel.clientHeight/2
   },[mode,index,keywords,lesson,full])
   function jump(i:number){
-    go(i);record(undefined);checklist(false);window.scrollTo(0,0)
+    go(i);record(undefined);checklist(false);setDrawerOpen(false);window.scrollTo(0,0)
   }
-  function switchMode(m:Mode,i=0){
+  function switchMode(m:Mode|'home',i=0){
     if(running&&m!=='exam')return
     if(m==='exam'&&mode!=='exam')newPaper(current.exams.find(e=>e.week===lesson)?.list??exam([lesson]))
     if(session?.complete&&m!=='exam'){
       sessionStorage.removeItem(sessionKey)
       setSession(undefined);newPaper(exam(lessons))
     }
-    tick(Date.now());change(m);jump(i);setQueue([]);retryMode(false)
+    tick(Date.now());change(m);jump(i);setQueue([]);retryMode(false);setDrawerOpen(false)
     if(m==='review')setQueue(available.filter(t=>dueAt(t)<=Date.now()))
+  }
+  function chooseWeek(id:string){
+    if(running)return
+    const nextLesson=lessons.find(l=>l.id===id)
+    if(!nextLesson)return
+    choose(nextLesson);scope(false);setPracticeFilter('all');jump(0)
+    if(mock&&!session?.complete)newPaper(current.exams.find(e=>e.week===nextLesson)?.list??exam([nextLesson]))
+  }
+  function launchLesson(target:typeof lesson,m:'learn'|'practice'){
+    choose(target);scope(false);setPracticeFilter('all');switchMode(m)
   }
   function next(){
     if(index+1<length)jump(index+1)
@@ -115,9 +137,18 @@ export default function App(){
     else checklist(true)
   }
   function update(state:RecordState){
-    if(review)record(state)
-    if(!retry)changed()
-    if(!retry)save(prev=>({...prev,parts:{...prev.parts,[key(active)]:state}}))
+    if(review){
+      record(state)
+      if(!retry&&state.rated&&state.review){
+        changed()
+        save(prev=>{
+          const id=key(active),existing=prev.parts[id]??{}
+          return {...prev,parts:{...prev.parts,[id]:{...existing,review:state.review,rated:true}}}
+        })
+      }
+      return
+    }
+    if(!retry){changed();save(prev=>({...prev,parts:{...prev.parts,[key(active)]:state}}))}
   }
   const stampKey=storageKey+':backup'
   const [stamp,setStamp]=useState(()=>localStorage.getItem(stampKey))
@@ -143,43 +174,63 @@ export default function App(){
     dialog.current?.close()
   }
   const first=concepts[0]
-  const info=[
-    ['learn','Quick Learn',BookOpen,concepts.length+' concepts · ~'+(concepts.reduce((n,c)=>n+c.estimatedMinutes,0)+worked.reduce((n,t)=>n+t.part.estimatedMinutes,0))+' min'],
-    ['practice','Practice Questions',ListChecks,correct+' of '+practice.length+' correct'],
-    ['review','Spaced Review Due',Brain,due.length+' due · '+fresh.length+' new'],
-    ['exam','Mock Exam',GraduationCap,paper.length+' questions · '+examMinutes(paper.length)+' min']
-  ] as const
-  const outline=[...(learn?concepts.map(c=>({title:c.title,minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id]})):[]),
-    ...cards.map(t=>({title:[t.part.id,topicTitle(t)].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:progress.parts[key(t)]?.correct}))]
+  useEffect(()=>{
+    if(!selected||!learn||keywords)return
+    function shortcut(e:KeyboardEvent){
+      if(e.altKey||e.ctrlKey||e.metaKey||!(e.target instanceof HTMLElement)||e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return
+      if(e.key==='ArrowLeft'){e.preventDefault();jump(Math.max(0,index-1))}
+      if(e.key==='ArrowRight'){e.preventDefault();jump(Math.min(length-1,index+1))}
+      if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();next()}
+    }
+    document.addEventListener('keydown',shortcut)
+    return ()=>document.removeEventListener('keydown',shortcut)
+  })
+  const outline=[...(learn?concepts.map(c=>({title:sidebarLabel(c.title),minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id],incorrect:false,id:c.id})):[]),
+    ...cards.map(t=>{const state=progress.parts[key(t)];return {title:[t.part.id,topicTitle(t)].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:state?.correct===true,incorrect:!!state?.submitted&&state.correct===false,id:t.part.id}})]
   return <>
     <div className={'studio'+(dark?' dark':'')}>
       <header className="topbar"><div className="shell">
-        <div className="brand"><img src="/favicon.svg" alt=""/>Revision Studio</div>
-        <nav>{modes.map(([m,title,Icon])=><button key={m} disabled={!!running&&m!=='exam'} aria-current={mode===m?'page':undefined} onClick={()=>switchMode(m)}><Icon/>{title}</button>)}</nav>
+        <div className="topbar-left">
+          <label className="module-switch"><span>{current.code}</span><ChevronDown/>
+            <select aria-label="Module Switcher" disabled={!!running} value={current.slug} onChange={e=>{
+              sessionStorage.setItem('studio:module',e.target.value);location.reload()
+            }}>{modules.map(m=><option key={m.slug} value={m.slug}>{m.code} · {m.name}</option>)}</select>
+          </label>
+          <button className="all-weeks" disabled={!!running} onClick={()=>switchMode('home')}><LayoutDashboard/> Dashboard / All Weeks</button>
+          <label className="quick-week" title="Quick Week Switcher"><span>{label(lesson.id)}</span><ChevronDown/>
+            <select aria-label="Quick Week Switcher" disabled={!!running} value={lesson.id} onChange={e=>chooseWeek(e.target.value)}>
+              {lessons.map(l=><option key={l.id} value={l.id}>{label(l.id)} · {l.title}</option>)}
+            </select>
+          </label>
+        </div>
+        <nav aria-label="Study modes">{modes.map(([m,title,Icon])=><button key={m} disabled={!!running&&m!=='exam'} aria-current={mode===m?'page':undefined} onClick={()=>switchMode(m)}>
+          <Icon/>{title}{m==='review'&&due.length>0&&<b title="Cards due now">{due.length}</b>}{m==='practice'&&<b title="Correct practice questions">{correct}/{practice.length}</b>}
+        </button>)}</nav>
         <div className="tools">
-          {!running&&<button className="backup" title="Backup and restore" onClick={()=>dialog.current?.showModal()}><Database/> Backup Progress</button>}
+          {!running&&<button className="backup" title="Backup and restore" onClick={()=>dialog.current?.showModal()}><Database/><span>Backup Progress<small>{stamp?'Backup saved':'Not backed up'}</small></span></button>}
           <button className="icon" aria-label="Toggle dark mode" onClick={()=>{localStorage.setItem('theme',dark?'light':'dark');theme(!dark)}}>{dark?<Sun/>:<Moon/>}</button>
         </div>
       </div></header>
       <main className="shell">
         <div className="heading row">
-          <div><div className="crumb"><label>{current.code} · {current.name} <ChevronDown/>
-            <select aria-label="Module Switcher" disabled={!!running} value={current.slug} onChange={e=>{
-              sessionStorage.setItem('studio:module',e.target.value);location.reload()
-            }}>{modules.map(m=><option key={m.slug} value={m.slug}>{m.code} · {m.name}</option>)}</select></label> <ChevronRight/>{review||session?'All lessons':
-            <label>{label(lesson.id)} <ChevronDown/><select aria-label="Select lesson" value={lesson.id} onChange={e=>{const nextLesson=lessons.find(l=>l.id===e.target.value)!
-              choose(nextLesson);jump(0)
-              if(mock)newPaper(current.exams.find(x=>x.week===nextLesson)?.list??exam([nextLesson]))}}>
-              {lessons.map(l=><option key={l.id} value={l.id}>{label(l.id)} · {l.title}</option>)}</select></label>}</div>
-            <h1>{mock?'Mock Exam':review?'Spaced Review':lesson.title}</h1></div>
+          <div><div className="crumb">{current.code} <ChevronRight/>{home?'All Weeks':review||session?'All lessons':label(lesson.id)}</div>
+            <h1>{home?'All Weeks':mock?'Mock Exams':review?'Spaced Review':lesson.title}</h1></div>
           <div className="actions">
-            {!mock&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
+            {!mock&&!home&&<><span>Exam Scope</span><div className="segment">{['Exam Only','Full Week'].map((v,i)=>
               <button key={v} aria-pressed={full===!!i} onClick={()=>{scope(!!i);jump(0);setQueue([]);retryMode(false)}}>{v}</button>)}</div></>}
-
           </div>
         </div>
-        {!running&&!review&&<Downloads week={lesson.week}/>}
-        {(home||mode==='practice')&&<Generator key={lesson.id} lesson={lesson}/>}
+        {!running&&!review&&!home&&!mock&&<Downloads week={lesson.week}/>}
+        {mock&&!session&&!running&&selectedExam?.week&&<Downloads week={selectedExam.week.week}/>}
+        {mock&&!session&&!selectedExam?.week&&selectedExam&&<section className="downloads card paper-download" data-download-paper={selectedExam.id}>
+          <h3><Download/> {selectedExam.title} · Offline Version</h3>
+          <a download href={downloadRoot+'mocks/'+selectedExam.id+'_Mock_Exam.pdf'}>{selectedExam.title} PDF &amp; mark scheme</a>
+        </section>}
+        {mock&&session?.complete&&selectedExam?.week&&<Downloads week={selectedExam.week.week}/>}
+        {mock&&session?.complete&&!selectedExam?.week&&selectedExam&&<section className="downloads card paper-download" data-download-paper={selectedExam.id}>
+          <h3><Download/> Completed paper · {selectedExam.title}</h3>
+          <a download href={downloadRoot+'mocks/'+selectedExam.id+'_Mock_Exam.pdf'}>{selectedExam.title} PDF &amp; mark scheme</a>
+        </section>}
         {mock&&!session&&<section className="card papers">
           <h3>Choose a paper</h3>
           <div className="flex flex-wrap gap-2">{current.exams.map(e=><button key={e.id} aria-pressed={selectedExam===e} onClick={()=>{
@@ -191,9 +242,26 @@ export default function App(){
         </section>}
         {message&&<div className="row callout" role="status">{message}<button onClick={()=>msg('')}><X/></button></div>}
         {home&&<div className="stack dashboard">
-          <div className="launch">{info.map(([m,title,Icon,detail])=><button key={m} onClick={()=>switchMode(m)}>
-            <span><Icon/></span><ArrowRight/><h3>{title}</h3><small>{detail}</small>
-          </button>)}</div>
+          <section className="week-grid" aria-label="Weeks">
+            {lessons.map(l=>{
+              const questions=tasks(l).filter(t=>t.activity.role==='practice')
+              const mastered=questions.filter(t=>progress.parts[key(t)]?.correct).length
+              const total=l.readingMinutes+l.practiceMinutes
+              const file=l.week+'_Offline_Pack.zip'
+              return <article className="card week-card" key={l.id}>
+                <div className="week-card-top"><span className="week-number">{label(l.id)}</span><span className="study-time">~{total} min study</span></div>
+                <h2>{l.title}</h2>
+                <div className="week-progress-label"><span>Practice progress</span><b>{mastered}/{questions.length}</b></div>
+                <progress value={mastered} max={questions.length||1}/>
+                <div className="week-actions">
+                  <button onClick={()=>launchLesson(l,'learn')}><BookOpen/> Learn</button>
+                  <button onClick={()=>launchLesson(l,'practice')}><ListChecks/> Practice</button>
+                  <a href={downloadRoot+l.week+'/'+file} download={file} aria-label={label(l.id)+' offline pack'}><Download/> Offline</a>
+                </div>
+              </article>
+            })}
+          </section>
+          <Generator key={lesson.id} lesson={lesson}/>
           <ReviewBar counts={counts}/>
           <div className="feature card">
             <div className="stack">
@@ -213,7 +281,7 @@ export default function App(){
         {mock&&<Exam revisit={(l,c)=>{
           choose(l);scope(false)
           switchMode('learn',l.concepts.filter(item=>visible(item.scope,false)).indexOf(c))
-        }} list={paper} session={session} setSession={setSession} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
+        }} list={mockPaper} session={session} setSession={setSession} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
         {review&&<ReviewBar counts={counts}/>}
         {review&&!queue.length&&<section className="card intro content stack mt-4">
           <h2>{due.length?due.length+' due now':'You’re up to date'}</h2>
@@ -223,32 +291,57 @@ export default function App(){
           {!!weak.length&&<button onClick={()=>{retryMode(true);setQueue(weak)}}>Retry weak spots ({weak.length})</button>}
         </section>}
         {!home&&!mock&&(!review||!!queue.length)&&<div className={'layout'+(review?' single mt-4':'')}>
-          {!review&&<aside className="outline card">
-            <div className="row"><h3>{learn?'Quick Learn':'Practice Questions'}</h3></div>
-            <div className="row muted"><span>{learn?'Concepts mastered':'Correct'}</span><span>{learn?learnt:correct} / {learn?concepts.length:practice.length}</span></div>
-            <progress value={learn?learnt:correct} max={(learn?concepts.length:practice.length)||1}/>
-            <hr/>
-            {outline.map((item,i)=><Fragment key={i}>
-              {learn&&i===concepts.length&&<div className="row muted">Worked examples ({worked.length})</div>}
-              <button aria-pressed={!keywords&&i===index} onClick={()=>jump(i)}>
-              <span className={item.done?'number done':'number'}>{item.done?<Check/>:i+1}</span><span className="item-title" title={item.title}>{item.title}</span>
-              <small className="ml-auto">{item.minutes}m</small></button></Fragment>)}
-            <hr/>
-            <button aria-pressed={keywords} onClick={()=>checklist(true)}><ListChecks/> Keywords <small className="ml-auto">{learnt}/{concepts.length}</small></button>
-          </aside>}
+          {!review&&!keywords&&<div className="compact-nav" aria-label="Item navigation">
+            <button className="topics-toggle" onClick={()=>setDrawerOpen(true)}><Menu/> Topics / Questions</button>
+            <button aria-label="Previous item" disabled={!index} onClick={()=>jump(Math.max(0,index-1))}><ArrowLeft/> Prev</button>
+            <label><span className="sr-only">Item selector</span><select aria-label="Item selector" value={index} onChange={e=>jump(Number(e.target.value))}>
+              {outline.map((item,i)=><option key={item.id} value={i}>{i+1} / {outline.length} · {item.title}</option>)}
+            </select></label>
+            <button aria-label="Next item" disabled={!length||index>=length-1} onClick={()=>jump(Math.min(length-1,index+1))}>Next <ArrowRight/></button>
+          </div>}
+          {!review&&<>
+            {drawerOpen&&<button className="drawer-backdrop" aria-label="Close topics drawer" onClick={()=>setDrawerOpen(false)}/>}
+            <aside className={'outline card'+(drawerOpen?' drawer-open':'')} aria-label={learn?'Quick Learn topics':'Practice questions'}>
+              <div className="row outline-heading"><h3>{learn?'Quick Learn':'Practice Questions'}</h3>{drawerOpen&&<button className="icon drawer-close" aria-label="Close topics drawer" onClick={()=>setDrawerOpen(false)}><X/></button>}</div>
+              {learn?<>
+                <div className="row muted"><span>Concepts mastered</span><span>{learnt} / {concepts.length}</span></div>
+                <progress value={learnt} max={concepts.length||1}/>
+                <div className="row muted worked-count"><span>Worked examples</span><span>{worked.filter(t=>progress.parts[key(t)]?.correct).length} / {worked.length}</span></div>
+                <progress value={worked.filter(t=>progress.parts[key(t)]?.correct).length} max={worked.length||1}/>
+              </>:<>
+                <div className="row muted"><span>Practice progress</span><span>{correct} / {practice.length} correct</span></div>
+                <progress value={correct} max={practice.length||1}/>
+                <div className="filter-chips" aria-label="Filter practice questions">
+                  {([['all','All'],['official','Official'],['extra','AI Extra'],['unanswered','Unanswered'],['retry','Needs Retry']] as [PracticeFilter,string][]).map(([value,title])=><button key={value} aria-pressed={practiceFilter===value} onClick={()=>{setPracticeFilter(value);go(0);record(undefined);checklist(false);window.scrollTo(0,0)}}>{title}</button>)}
+                </div>
+              </>}
+              <hr/>
+              {learn&&<div className="outline-section">Concepts <span>{learnt}/{concepts.length}</span></div>}
+              {outline.map((item,i)=><Fragment key={item.id}>
+                {learn&&i===concepts.length&&<div className="outline-section">Worked examples <span>{worked.filter(t=>progress.parts[key(t)]?.correct).length}/{worked.length}</span></div>}
+                <button className="outline-item" aria-pressed={!keywords&&i===index} onClick={()=>jump(i)}>
+                  <span className={'outcome '+(item.done?'correct':item.incorrect?'incorrect':'pending')} aria-label={item.done?'Completed correctly':item.incorrect?'Needs retry':'Not completed'}>{item.done?'✓':item.incorrect?'×':'•'}</span>
+                  <span className="item-title" title={item.title}>{item.title}</span><small>{item.minutes}m</small>
+                </button>
+              </Fragment>)}
+              <hr/>
+              <button className="keywords-link" aria-pressed={keywords} onClick={()=>checklist(true)}><ListChecks/> Keywords <small>{learnt}/{concepts.length}</small></button>
+            </aside>
+          </>}
           <div className="min-w-0">
             {keywords?<section className="card content stack"><h2>Keywords Mastery Checklist</h2>
               {concepts.map(c=>{
                 const id=lesson.id+'/'+c.id
                 return <label className="choice" key={id}><input type="checkbox" checked={!!progress.keywords[id]} onChange={e=>{changed();save({...progress,keywords:{...progress.keywords,[id]:e.target.checked}})}}/>{c.title} <Badge scope={c.scope}/></label>
               })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected}/>
-                <div className="row mt-4"><button disabled={!index} onClick={()=>jump(index-1)}>Previous</button><button className="primary" onClick={next}>Next <ArrowRight/></button></div></>:active?
-              <Question key={key(active)+mode} task={active} mode={mode} retry={retry} save={update} next={next} last={index===length-1}
+                <div className="row mt-4 item-controls"><button disabled={!index} onClick={()=>jump(index-1)}>← Previous item</button><button className="primary" onClick={next}>Next item <ArrowRight/></button></div></>:active?
+              <Question key={key(active)+mode} task={active} mode={mode} retry={retry} save={update} next={next} previous={()=>jump(Math.max(0,index-1))} nextItem={()=>index+1<length?jump(index+1):next()} first={!index} last={index===length-1}
                 position={(learn?'Worked example':active.part.difficulty)+' · '+(index+1-(learn?concepts.length:0))+' / '+cards.length}
                 state={review?attempt??{review:progress.parts[key(active)]?.review}:progress.parts[key(active)]??{}}/>:<p>No items in this scope.</p>}
             {review&&<button className="mt-3" onClick={()=>{setQueue([]);jump(0);retryMode(false)}}>Back to review plan</button>}
           </div>
         </div>}
+        {mode==='practice'&&<Generator key={lesson.id} lesson={lesson}/>}
       </main>
       <dialog className="card" ref={dialog}><div className="stack"><div className="row"><h3>Backup & restore</h3><button aria-label="Close backup" className="icon" onClick={()=>dialog.current?.close()}><X/></button></div>
         <p>{current.code} progress lives in this browser. Save a copy before moving to another device.</p>

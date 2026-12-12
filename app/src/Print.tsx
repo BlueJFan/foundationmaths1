@@ -2,7 +2,7 @@ import {Origin} from './Origin'
 import {refName} from './core'
 import {useLayoutEffect,useRef} from 'react'
 import type {Lesson,Part,ResponseSpec,StudyInfo} from './types/lesson'
-import {tasks,selectionLabel,multiple,tiers,eligible,examMinutes,grade,key,type Task} from './core'
+import {tasks,selectionLabel,multiple,tiers,eligible,examMinutes,grade,key,type Task,type Answer} from './core'
 import {Figure,MathText as M,Badge} from './Figure'
 import './print.css'
 
@@ -13,7 +13,7 @@ function PrintRefs({info,detail=false}:{info:StudyInfo;detail?:boolean}){
     <p key={refName(r)}><b>{refName(r)}</b>{!!r.slideNumbers.length&&<> · {r.slideTitle}</>} <span>{r.sourceFile}</span>{detail&&<> — {r.summaryNote}</>}</p>)}</div>
 }
 
-export function Solution({part,printing=false}:{part:Part;printing?:boolean}){
+export function Solution({part,printing=false,answer}:{part:Part;printing?:boolean;answer?:Answer}){
   const r=part.response,s=part.solution
   return <div className="solution">
     <div className="final"><b>Final answer</b> <M text={s.finalAnswer}/></div>
@@ -21,7 +21,12 @@ export function Solution({part,printing=false}:{part:Part;printing?:boolean}){
     <ol>{s.why.map((step,i)=><li key={i}><M text={step}/></li>)}</ol>
     <p className="trap"><b>Watch out</b> <M text={s.trapFeedback}/></p>
     <div className="option-key"><h4>Option reasoning</h4>
-      {r.choices.map(c=><p key={c.id}><b>({c.id}) {c.marks>0?'Correct +':'Incorrect '}{c.marks}</b> · <M text={c.explanation}/></p>)}
+      {r.choices.map(c=>{
+        const accepted=r.accepted.includes(c.id),selected=answer?.ids?.includes(c.id)??false
+        const state=accepted?(selected?'matched':'missed'):(selected?'wrong':'neutral')
+        const feedback=answer?(accepted?(selected?'Correct selection':'Missed correct option'):(selected?'Wrong selection':'Incorrect option')):(accepted?'Correct option':'Distractor')
+        return <p className={'option-explanation '+state} key={c.id}><b>({c.id}) {feedback} · {c.marks>0?'+':''}{c.marks}</b> · <M text={c.explanation}/></p>
+      })}
     </div>
     {printing&&<PrintRefs info={part} detail/>}
   </div>

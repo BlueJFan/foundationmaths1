@@ -16,9 +16,9 @@ export function Badge({scope}:{scope:Scope}){
   return scope==='unmarked'?null:<span className="badge">{scope==='not-exam'?'[Not Exam Material]':'[Scope unresolved]'}</span>
 }
 function labelAt(text:string,x:number,y:number) {
-  return text.includes('$')?<foreignObject x={x-50} y={y-16} width="100" height="34">
-    <div style={{textAlign:'center',fontSize:16}}><MathText text={text}/></div></foreignObject>:
-    <text x={x} y={y} textAnchor="middle" dy=".32em">{text}</text>
+  return text.includes('$')?<foreignObject x={x-58} y={y-20} width="116" height="40">
+    <div style={{textAlign:'center',fontSize:18,fontWeight:650,lineHeight:'40px',whiteSpace:'nowrap'}}><MathText text={text}/></div></foreignObject>:
+    <text x={x} y={y} textAnchor="middle" dy=".32em" fontSize="18" fontWeight="650">{text}</text>
 }
 
 type Props = {d:Drawing; selected?:string[]; onPick?:(id:string)=>void; count?:number; route?:string[]; input?:string; activeEdges?:number[]}
@@ -65,11 +65,11 @@ export function Figure({d,selected=[],onPick,count,route=[],input,activeEdges=[]
   const curves=d.edges.map(path)
   curves.forEach(({x,y})=>{xs.push(x);ys.push(y)})
   if(d.machine)xs.push(node(d.machine.initial).x-46)
-  const bounds=[Math.min(...xs)-46,Math.min(...ys)-30,Math.max(...xs)+46,Math.max(...ys)+34]
-  bounds[1]=Math.min(bounds[1],...d.nodes.map(n=>n.y-42))
-  bounds[3]=Math.max(bounds[3],...d.nodes.map(n=>n.y+42))
+  const bounds=[Math.min(...xs)-62,Math.min(...ys)-40,Math.max(...xs)+62,Math.max(...ys)+44]
+  bounds[1]=Math.min(bounds[1],...d.nodes.map(n=>n.y-46))
+  bounds[3]=Math.max(bounds[3],...d.nodes.map(n=>n.y+46))
   const pick=(key:string)=>onPick?{onClick:()=>onPick(key),className:'pick'}:{}
-  return <svg className="figure" role="img" aria-label={d.alt} viewBox={[bounds[0],bounds[1],bounds[2]-bounds[0],bounds[3]-bounds[1]].join(' ')}>
+  return <svg className="figure" role="img" aria-label={d.alt} shapeRendering="geometricPrecision" viewBox={[bounds[0],bounds[1],bounds[2]-bounds[0],bounds[3]-bounds[1]].join(' ')}>
     <defs>{['ink','accent'].map(color=><marker key={color} id={id+color} markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
       <path d="M0 0 L7 3.5 L0 7 Z" fill={'var(--'+color+')'}/></marker>)}</defs>
     {d.regions?.map(reg=><path key={reg.id} {...pick(reg.id)} d={reg.svgPath} stroke="var(--accent)" fill="var(--accent)" fillOpacity={selected.includes(reg.id)?.55:.08}><title>{reg.label}</title></path>)}

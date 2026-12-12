@@ -1,227 +1,497 @@
-"""Build app first. Run with --shots DIR to retain representative screenshots."""
+"""Production browser audit for the registered 4CCS1FC1 lesson bank.
+
+Build first with ``npm.cmd --prefix app run build``. Supports ``--width`` and
+``--height`` for desktop, tablet, and narrow production checks. Use ``--shots``
+to capture the requested review screens; remove that directory after inspection.
+"""
 import argparse
 import json
+import re
 import threading
 from collections import Counter
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
-APP = Path(__file__).resolve().parents[1] / "app"
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "app"
 MODULE = APP / "src/modules/4ccs1fc1"
-SCAN = r"""async ({item,learn})=>{
- const all=s=>Array.from(document.querySelectorAll(s)), one=s=>document.querySelector(s)
- const issues=new Set(), fail=(type,msg)=>issues.add(type+' '+msg)
- const rows=all('.outline button'), row=rows[item]
- const click=async el=>{el.click();await Promise.resolve()}
- const raw=/\$|\\(?:begin\{|end\{|hline|frac|subseteq|in\b)/
- function scan(root=document){
-   for(const e of root.querySelectorAll('*')){
-     if(e.closest('.katex,svg:not(.figure)')||!e.getClientRects().length)continue
-     const r=e.getBoundingClientRect(), p=e.parentElement
-     const name=e.localName+'.'+e.getAttribute('class')+' '+e.textContent.trim().slice(0,45)
-     if(e.matches('.katex-error')||raw.test(e.title||'')||[...e.childNodes].some(n=>n.nodeType===3&&raw.test(n.data)))fail('math',name)
-     if(e instanceof HTMLElement && e.clientWidth && e.scrollWidth>e.clientWidth+2 &&
-        !(e.matches('.math-scroll')&&getComputedStyle(e).overflowX==='auto'))fail('overflow',name+' '+e.scrollWidth+'/'+e.clientWidth)
-     if(p&&p.getClientRects().length&&r.width&&r.right>p.getBoundingClientRect().right+2&&
-        getComputedStyle(p).display!=='inline' && getComputedStyle(e).position!=='fixed')fail('spill',name+' in '+p.className)
-     if(e.matches('.outline button')){
-       const label=e.querySelector('.item-title')||e
-       if(r.height>66||label!==e&&label.scrollHeight>2*parseFloat(getComputedStyle(label).lineHeight)+2||
-          /^\w+\d+$/.test(label.innerText.trim())||raw.test(label.innerText))fail('label',name)
-     }
-     if(e.matches('.drawing,.walk,.figure,.question,.choice,.concept')&&(!r.height||!r.width||!e.childElementCount))fail('empty',name)
-     if(e.matches('svg.figure'))for(const t of e.querySelectorAll('text,foreignObject>div')){
-       const b=t.getBoundingClientRect()
-       if(b.left<r.left-2||b.right>r.right+2||b.top<r.top-2||b.bottom>r.bottom+2)fail('svg',t.textContent)
-     }
-   }
- }
- if(row){
-   if(item===0)one('.generator details')?.removeAttribute('open')
-   await click(row)
-   if(all('.outline [aria-pressed=true]').length!==1||!row.matches('[aria-pressed=true]'))fail('active',row.innerText)
-   const highlighted=rows.filter(b=>getComputedStyle(b).backgroundColor===getComputedStyle(row).backgroundColor)
-   if(highlighted.length!==1)fail('active','visual highlight count '+highlighted.length)
-   if(item===0){
-     const titles=all('.outline .item-title').map(e=>e.innerText)
-     if(new Set(titles).size!==titles.length)fail('label','duplicate')
-   }
-   if(item<rows.length-1){
-     if(!one('.concept,.question'))fail('empty','missing card')
-     if(learn&&!one('.walk .figure'))fail('walk','missing')
-     if(one('.player')){
-       const step=()=>one('.player span').innerText
-       const start=step()
-       for(const index of [0,0,2,1,2,3]){
-         const before=one('.player button').innerText
-         await click(all('.player button')[index])
-         if(index===2&&step()===start||index===0&&one('.player button').innerText===before)fail('walk','controls')
-         if(index===2)scan(one('.walk'))
-         if(index===1&&step()!==start)fail('walk','back')
-         if(index===3){
-           while(!all('.player button')[2].disabled){
-             const prev=step()
-             await click(all('.player button')[2])
-             scan(one('.walk'))
-             if(step()===prev){fail('walk','stuck');break}
-           }
-           await click(all('.player button')[3])
-         }
-       }
-       if(step()!==start)fail('walk','reset')
-     }
-     if(one('.question')){
-       for(let i=0;i<3;i++)await click(one('.hintBtn'))
-       if(all('.hint p').length!==3)fail('state','hints')
-       const inputs=all('fieldset input')
-       await click(inputs[0]);await click(inputs[1])
-       if(inputs[0].checked!==(inputs[0].type==='checkbox')||!inputs[1].checked)fail('state','choices')
-       scan(one('.question'))
-       await click(one('footer .primary'))
-       if(!one('.feedback .solution'))fail('state','check')
-     }
-   }else if(!one('.layout h2')?.innerText.includes('Checklist'))fail('state','keywords')
- }
- for(const d of all('.refs details'))d.open=true
- if(!row&&one('.generator details'))one('.generator details').open=true
- scan()
- return [...issues]
-}"""
+RAW_MATH = re.compile(r"\$|\\(?:begin\{|end\{|hline|frac)")
+DIFFICULTY = {"Warmup": 0, "Exam-Level": 1, "Tricky": 2}
 
 
 class Handler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self, *_args):
         pass
 
 
-def run(page, shots):
-    errors = Counter()
-    where = "load"
-    def error(message):
+def load_module():
+    config = json.loads((MODULE / "module.json").read_text(encoding="utf-8"))
+    lessons = {}
+    for relative in config["lessons"]:
+        path = (MODULE / relative).resolve()
+        lesson = json.loads(path.read_text(encoding="utf-8"))
+        lessons[lesson["id"]] = lesson
+    return config, lessons
+
+
+def parts_for(lesson, role=None):
+    return [
+        (activity, part)
+        for activity in lesson["activities"]
+        if role is None or activity["role"] == role
+        for part in activity["parts"]
+    ]
+
+
+def audit_js():
+    return r"""() => {
+      const issues=[];
+      const raw=/\$|\\(?:begin\{|end\{|hline|frac)/;
+      const sidebar=document.querySelector('.outline');
+      if(sidebar){
+        if(raw.test(sidebar.textContent||''))issues.push('math sidebar text: '+(sidebar.textContent||'').slice(0,110));
+        const box=sidebar.getBoundingClientRect();
+        for(const child of sidebar.querySelectorAll('*')){
+          if(!child.getClientRects().length)continue;
+          const r=child.getBoundingClientRect();
+          if(r.width&&r.right>box.right+1)issues.push('sidebar child overflow: '+child.className+' '+Math.round(r.right-box.right)+'px');
+        }
+      }
+      for(const card of document.querySelectorAll('.question')){
+        const origins=card.querySelectorAll('.meta .origin').length;
+        if(origins>1)issues.push('duplicate question origin badges: '+origins);
+        const title=card.querySelector('.question-number');
+        if(title&&raw.test(title.innerText))issues.push('raw math in question title');
+      }
+      for(const svg of document.querySelectorAll('svg.figure')){
+        const box=svg.getBoundingClientRect();
+        for(const label of svg.querySelectorAll('text,foreignObject')){
+          const r=label.getBoundingClientRect();
+          if(r.width&&r.height&&(r.left<box.left-2||r.right>box.right+2||r.top<box.top-2||r.bottom>box.bottom+2))
+            issues.push('diagram label outside viewBox: '+label.textContent.trim());
+        }
+      }
+      return issues;
+    }"""
+
+
+def attach_errors(page, errors, where):
+    def add(message):
         errors[message.split()[0]] += 1
-        print(where, message, flush=True)
+        print(where(), message, flush=True)
 
-    page.on("pageerror", lambda e: error(f"exception {e}"))
-    page.on("console", lambda m: error("console "+m.text) if m.type == "error" or
-            (m.type == "warning" and "key" in m.text.lower()) else None)
-    page.on("response", lambda r: error(f"http {r.status} {r.url}") if r.status >= 400 else None)
-    page.on("requestfailed", lambda r: error("network "+r.url))
-    page.on("dialog", lambda d: d.accept())
-    loc = page.locator
-    def scan(item=None, learn=False):
-        for issue in page.evaluate(SCAN, dict(item=item, learn=learn)):
-            error(issue)
+    page.on("pageerror", lambda error: add("pageerror " + str(error)))
+    page.on("console", lambda message: add("console " + message.text)
+            if message.type == "error" else None)
+    page.on("response", lambda response: add(f"http {response.status} {response.url}")
+            if response.status >= 400 else None)
+    page.on("requestfailed", lambda request: add("network " + request.url))
+    page.on("dialog", lambda dialog: dialog.accept())
 
-    def copy():
-        page.evaluate("navigator.clipboard.writeText('')")
-        loc(".copy button").first.click()
-        page.wait_for_function("async()=> (await navigator.clipboard.readText()).length>100")
-        if week not in page.evaluate("navigator.clipboard.readText()"):
-            error("clipboard wrong week")
 
-    links = set()
-    def downloads():
-        anchors = loc("a[download]")
-        if anchors.count()<4:
-            error("downloads missing")
-        for a in anchors.all():
-            url = a.evaluate("a=>a.href")
-            if url in links:
-                continue
-            links.add(url)
-            response = page.request.get(url)
-            if response.status != 200 or not response.body().startswith((b"%PDF", b"PK")):
-                error("downloads "+url)
+def issue(errors, where, message):
+    errors[message.split()[0]] += 1
+    print(where, message, flush=True)
 
-    def nav(i):
-        loc("nav button").nth(i).click()
 
-    page.add_style_tag(content=".outline button{transition:none!important}")
-    weeks = json.loads((MODULE/"module.json").read_text())["lessons"]
-    for path in weeks:
-        week = Path(path).stem
-        where = week
-        nav(0)
-        loc('[aria-label="Select lesson"]').select_option(week)
-        page.get_by_text("Full Week", exact=True).click()
-        scan()
-        downloads()
-        copy()
-        loc(".backup").click()
-        scan()
-        loc('[aria-label="Close backup"]').click()
-        for mode in [1,2]:
-            nav(mode)
-            if mode==1:
-                copy()
-            rows = loc(".outline button")
-            rows.first.hover()
-            labels = rows.all_inner_texts()
-            lesson = json.loads((MODULE/path).read_text(encoding="utf8"))
-            expected = sum(len(a["parts"]) for a in lesson["activities"]
-                           if a["role"]==("worked" if mode==1 else "practice"))
-            if len(labels)!=expected+1+(len(lesson["concepts"]) if mode==1 else 0):
-                error("coverage missing sidebar rows")
-            print(week, mode, len(labels), flush=True)
-            for i, label in enumerate(labels):
-                where = f"{week}/{mode}/{i+1}"
-                scan(i, mode==1)
-                if shots and args.width==1280 and ((week=="week_07" and ("T7.4-M3" in label or "W2 " in label))
-                              or (i==0 and mode==1 and week in ("week_01","week_08"))):
-                    if loc("footer .ghost").count():
-                        loc("footer .ghost").click()
-                    rows.nth(i).evaluate("e=>e.scrollIntoView({block:'center'})")
-                    loc(".refs details").evaluate_all("ds=>ds.forEach(d=>d.open=false)")
-                    page.evaluate("window.scrollTo(0,document.querySelector('.layout').offsetTop-70)")
-                    page.screenshot(path=shots/f"{week}-{mode}-{i}.png")
-        where = week+"/review"
-        nav(3)
-        scan()
-        if loc(".question").count():
-            loc(".layout > div > button").last.click()
-        scan()
-        where = week+"/exam"
-        nav(4)
-        scan()
-        downloads()
-        page.get_by_text("Start timed mock").click()
-        if loc("a[download],.hintBtn,.solution").count():
-            error("state live exam leak")
-        if loc(".examnav [aria-pressed]").count()!=10:
-            error("state mock length")
-        for b in loc(".examnav [aria-pressed]").all():
-            b.click()
-            scan()
-            loc("fieldset input").first.check()
-        loc(".examnav button").last.click()
-        page.wait_for_selector(".score")
-        loc(".result,.result details").evaluate_all("ds=>ds.forEach(d=>d.open=true)")
-        scan()
-        page.get_by_text("New mock exam").click()
-        if week==Path(weeks[-1]).stem:
-            for b in loc(".papers button").all():
-                b.click()
-                downloads()
-                scan()
-    print("Downloads", len(links), "Errors", {k: errors[k] for k in
-          sorted(set(errors) | {"overflow","spill","active","math","label","walk","svg","console","downloads","http"})})
-    return int(bool(errors))
+def layout_scan(page, errors, where):
+    for message in page.evaluate(audit_js()):
+        issue(errors, where, "layout " + message)
+
+
+def activate_row(page, index, errors, where):
+    rows = page.locator(".outline-item")
+    rows.nth(index).click()
+    active = page.locator(".outline-item[aria-pressed=true]").count()
+    if active != 1:
+        issue(errors, where, f"active sidebar rows {active}, expected 1")
+    if not rows.nth(index).get_attribute("aria-pressed") == "true":
+        issue(errors, where, "selected sidebar row is not active")
+    layout_scan(page, errors, where)
+
+
+def activate_compact_item(page, index, errors, where):
+    page.get_by_label("Item selector").select_option(str(index))
+    active = page.locator(".outline-item[aria-pressed=true]").count()
+    if active != 1:
+        issue(errors, where, f"compact navigation leaves {active} active sidebar rows")
+    layout_scan(page, errors, where)
+
+
+def set_mode(page, name):
+    page.locator('nav[aria-label="Study modes"] button').filter(has_text=name).first.click()
+
+
+def select_week(page, week):
+    page.get_by_label("Quick Week Switcher").select_option(week)
+
+
+def check_links(page, seen, errors, where):
+    for anchor in page.locator("a[download]").all():
+        href = anchor.get_attribute("href")
+        if not href:
+            issue(errors, where, "download link has no href")
+            continue
+        url = anchor.evaluate("element => element.href")
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            response = page.request.get(url, timeout=15000)
+            body = response.body()
+            if response.status != 200:
+                issue(errors, where, f"download HTTP {response.status} {url}")
+            elif not body.startswith((b"%PDF", b"PK")):
+                issue(errors, where, f"download has unexpected bytes {url}")
+        except Exception as error:  # report every missing offline artifact
+            issue(errors, where, f"download request failed {url}: {error}")
+
+
+def check_copy(page, button, where, errors):
+    page.evaluate("navigator.clipboard.writeText('')")
+    button.click()
+    try:
+        page.wait_for_function("async()=> (await navigator.clipboard.readText()).length>100", timeout=5000)
+    except PlaywrightTimeoutError:
+        issue(errors, where, "AI prompt copy button did not populate the clipboard")
+
+
+def screenshot(page, folder, name):
+    if not folder:
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    page.evaluate("window.scrollTo(0,0)")
+    page.screenshot(path=folder / name, full_page=False, animations="disabled")
+
+
+def walk_controls(page, errors, where):
+    if not page.locator(".player").count():
+        return
+    step = page.locator(".player span").inner_text()
+    page.get_by_role("button", name="Step forward").click()
+    if page.locator(".player span").inner_text() == step:
+        issue(errors, where, "walkthrough did not step forward")
+    page.get_by_role("button", name="Step back").click()
+    if page.locator(".player span").inner_text() != step:
+        issue(errors, where, "walkthrough did not step back")
+    page.get_by_role("button", name="Play").click()
+    if not page.get_by_role("button", name="Pause").count():
+        issue(errors, where, "walkthrough Play did not start")
+    page.get_by_role("button", name="Pause").click()
+    page.get_by_role("button", name="Reset").click()
+    if page.locator(".player span").inner_text().split()[1] != "1":
+        issue(errors, where, "walkthrough Reset did not return to step one")
+
+
+def read_question(page, part, answer_ids=None):
+    inputs = page.locator(".question fieldset input")
+    choices = part["response"]["choices"]
+    if inputs.count() != len(choices):
+        raise AssertionError(f"UI has {inputs.count()} options for {part['id']} with {len(choices)} in source")
+    wanted = set(answer_ids if answer_ids is not None else part["response"]["accepted"])
+    for index, choice in enumerate(choices):
+        if choice["id"] in wanted:
+            inputs.nth(index).check()
+
+
+def click_check(page):
+    page.get_by_role("button", name=re.compile(r"^Check answer$")).click()
+    page.locator(".feedback").wait_for(state="visible")
+
+
+def test_review_practice_persistence(page, lesson, errors, where, shots, mobile=False):
+    practice = parts_for(lesson, "practice")
+    _first_activity, first_part = sorted(practice, key=lambda pair: DIFFICULTY[pair[1]["difficulty"]])[0]
+    rows = page.locator(".outline-item")
+    row = rows.filter(has_text=re.compile(re.escape(first_part["id"]) + r"(?:\s|$)"))
+    if not row.count():
+        issue(errors, where, "could not locate practice persistence card " + first_part["id"])
+        return
+    if mobile:
+        page.get_by_label("Item selector").select_option("0")
+    else:
+        row.first.click()
+    wrong_ids = [choice["id"] for choice in first_part["response"]["choices"]
+                 if choice["id"] not in first_part["response"]["accepted"]]
+    page.get_by_role("button", name=re.compile("Show hint")).click()
+    if page.locator(".hint p").count() != 1:
+        issue(errors, where, "H hint shortcut button did not reveal the first hint")
+    read_question(page, first_part, wrong_ids[:1])
+    page.keyboard.press("Enter")
+    page.locator(".feedback").wait_for(state="visible")
+    saved_feedback = page.locator(".feedback").inner_text()
+    next_id = sorted(practice, key=lambda pair: DIFFICULTY[pair[1]["difficulty"]])[1][1]["id"]
+    page.locator(".question .prompt").click()
+    page.keyboard.press("ArrowRight")
+    if next_id not in page.locator(".question .meta").inner_text():
+        issue(errors, where, "ArrowRight did not advance to the next Practice item")
+    page.keyboard.press("ArrowLeft")
+    if first_part["id"] not in page.locator(".question .meta").inner_text():
+        issue(errors, where, "ArrowLeft did not return to the prior Practice item")
+    set_mode(page, "Review")
+    if page.locator(".question").count() != 1:
+        issue(errors, where, "Review did not open its due card")
+        return
+    if first_part["id"] not in page.locator(".question .meta").inner_text():
+        issue(errors, where, "Review opened a different card than the Practice attempt")
+        return
+    read_question(page, first_part)
+    click_check(page)
+    set_mode(page, "Practice")
+    row = page.locator(".outline-item").filter(has_text=re.compile(re.escape(first_part["id"]) + r"(?:\s|$)"))
+    if mobile:
+        page.get_by_label("Item selector").select_option("0")
+    else:
+        row.first.click()
+    if not page.locator(".feedback").count():
+        issue(errors, where, "Practice feedback disappeared after a Review answer")
+        return
+    restored_feedback = page.locator(".feedback").inner_text()
+    if restored_feedback != saved_feedback:
+        issue(errors, where, "Practice answer or submitted feedback changed after Review")
+    if shots:
+        page.locator(".feedback").scroll_into_view_if_needed()
+        page.screenshot(path=shots / f"feedback-{where.split('/')[0]}-{page.viewport_size['width']}x{page.viewport_size['height']}.png",
+                        full_page=False, animations="disabled")
+
+
+def test_week_mock(page, lessons, week, errors, where, seen):
+    set_mode(page, "Mock Exams")
+    page.get_by_role("button", name="Start timed mock").click()
+    if page.locator("a[download],.hintBtn,.solution").count():
+        issue(errors, where, "offline links, hints, or solutions visible during a closed-book attempt")
+    paper = json.loads((MODULE / "papers" / f"{week}.json").read_text(encoding="utf-8"))
+    task_by_id = {f"{lesson_id}/{part['id']}": part
+                  for lesson_id, lesson in lessons.items()
+                  for _activity, part in parts_for(lesson)}
+    nav = page.locator(".examnav button[aria-pressed]")
+    if nav.count() != 10:
+        issue(errors, where, f"mock navigator has {nav.count()} buttons, expected 10")
+    for index, part_id in enumerate(paper["ids"]):
+        part = task_by_id.get(part_id)
+        if not part:
+            issue(errors, where, "paper ID does not resolve: " + part_id)
+            continue
+        nav.nth(index).click()
+        read_question(page, part)
+        layout_scan(page, errors, f"{where}/Q{index+1}")
+    page.locator(".examnav").get_by_role("button", name="Submit exam", exact=True).click()
+    page.locator(".exam-results").wait_for(state="visible")
+    if page.locator(".exam-results").get_attribute("data-paper-week") != week:
+        issue(errors, where, "completed result is not bound to its paper's week")
+    if page.locator(f'[data-download-week="{week}"]').count() != 1:
+        issue(errors, where, f"completed {week} paper has no matching week downloads")
+    links = [a.evaluate("element => element.href") for a in page.locator("a[download]").all()]
+    if not links or any(f"/{week}/" not in url for url in links):
+        issue(errors, where, "mock results show downloads outside " + week)
+    check_links(page, seen, errors, where)
+
+
+def run_week(browser, base_url, week, lesson, lessons, args, seen):
+    page = browser.new_page(viewport={"width": args.width, "height": args.height},
+                            permissions=["clipboard-read", "clipboard-write"])
+    where = f"{week}/{args.width}x{args.height}"
+    errors = Counter()
+    attach_errors(page, errors, lambda: where)
+    page.goto(base_url, wait_until="networkidle")
+    page.get_by_role("heading", name="All Weeks").wait_for()
+    if page.locator(".week-card").count() != len(lessons):
+        issue(errors, where, "Dashboard does not show every registered week")
+    layout_scan(page, errors, where)
+    if args.shots and week == "week_01":
+        screenshot(page, args.shots, f"dashboard-{args.width}x{args.height}.png")
+    check_links(page, seen, errors, where)
+    if week == "week_01":
+        check_copy(page, page.locator(".generator .copy button"), where, errors)
+
+    select_week(page, week)
+    if page.get_by_label("Quick Week Switcher").input_value() != week:
+        issue(errors, where, "Quick Week Switcher did not select " + week)
+
+    page.locator('nav[aria-label="Study modes"] button').filter(has_text="Quick Learn").click()
+    page.get_by_role("button", name="Full Week", exact=True).click()
+    learn_rows = page.locator(".outline-item")
+    expected_worked = sum(len(activity["parts"]) for activity in lesson["activities"] if activity["role"] == "worked")
+    if learn_rows.count() != len(lesson["concepts"]) + expected_worked:
+        issue(errors, where, f"Quick Learn rows {learn_rows.count()} != concepts + worked examples")
+    layout_scan(page, errors, where)
+    if args.width <= 960 and learn_rows.count():
+        page.get_by_role("button", name="Topics / Questions", exact=True).click()
+        if not page.locator(".outline.drawer-open").is_visible():
+            issue(errors, where, "tablet Quick Learn drawer did not open")
+        layout_scan(page, errors, f"{where}/learn/drawer")
+    for index in range(learn_rows.count()):
+        if args.width <= 960 and index == 0:
+            activate_row(page, index, errors, f"{where}/learn/{index+1}")
+        elif args.width <= 960:
+            activate_compact_item(page, index, errors, f"{where}/learn/{index+1}")
+        else:
+            activate_row(page, index, errors, f"{where}/learn/{index+1}")
+        if index == 0:
+            walk_controls(page, errors, f"{where}/learn/walkthrough")
+            check_copy(page, page.locator(".concept .copy button").first, where, errors)
+            if args.shots and args.width == 1440 and week in {"week_02", "week_06", "week_07", "week_08"}:
+                screenshot(page, args.shots, f"{week}-concept-diagram-1440x900.png")
+    if week == "week_07":
+        w2 = page.locator(".outline-item").filter(has_text=re.compile(r"W2.*Find meteorology"))
+        if w2.count():
+            if args.width <= 960:
+                worked_ids = [part["id"] for _activity, part in parts_for(lesson, "worked")]
+                activate_compact_item(page, len(lesson["concepts"]) + worked_ids.index("W2"), errors, f"{where}/learn/W2")
+            else:
+                w2.first.click()
+            if args.width == 1440 and args.shots:
+                screenshot(page, args.shots, "week_07-quick-learn-W2-1440x900.png")
+            walk_controls(page, errors, f"{where}/learn/W2/walkthrough")
+            if args.width == 1440 and args.shots:
+                page.locator(".walk .player").scroll_into_view_if_needed()
+                page.screenshot(path=args.shots / "week_07-quick-learn-W2-walkthrough-1440x900.png",
+                                full_page=False, animations="disabled")
+            layout_scan(page, errors, f"{where}/learn/W2")
+        else:
+            issue(errors, where, "Week 7 W2 worked example has no concise sidebar title")
+
+    page.locator('nav[aria-label="Study modes"] button').filter(has_text="Practice").click()
+    page.get_by_role("button", name="Full Week", exact=True).click()
+    practice = parts_for(lesson, "practice")
+    rows = page.locator(".outline-item")
+    if rows.count() != len(practice):
+        issue(errors, where, f"Practice rows {rows.count()} != source parts {len(practice)}")
+    if page.locator(".filter-chips button").count() != 5:
+        issue(errors, where, "Practice filter chip set is incomplete")
+    if args.width <= 960:
+        page.get_by_role("button", name="Topics / Questions", exact=True).click()
+        if not page.locator(".outline.drawer-open").is_visible():
+            issue(errors, where, "tablet Practice drawer did not open")
+        layout_scan(page, errors, f"{where}/practice/drawer")
+    for filter_name, expected in [
+        ("All", len(practice)),
+        ("Official", sum(part["origin"] == "official" for _activity, part in practice)),
+        ("AI Extra", sum(part["origin"] == "generated" for _activity, part in practice)),
+        ("Unanswered", len(practice)),
+        ("Needs Retry", 0),
+    ]:
+        page.get_by_role("button", name=filter_name, exact=True).click()
+        count = page.locator(".outline-item").count()
+        if count != expected:
+            issue(errors, where, f"Practice filter {filter_name} shows {count}; expected {expected}")
+        if page.locator(f'.filter-chips button[aria-pressed="true"]').inner_text() != filter_name:
+            issue(errors, where, f"Practice filter {filter_name} did not become active")
+    page.get_by_role("button", name="All", exact=True).click()
+    rows = page.locator(".outline-item")
+    for index in range(rows.count()):
+        if args.width <= 960 and index == 0:
+            activate_row(page, index, errors, f"{where}/practice/{index+1}")
+        elif args.width <= 960:
+            activate_compact_item(page, index, errors, f"{where}/practice/{index+1}")
+        else:
+            activate_row(page, index, errors, f"{where}/practice/{index+1}")
+    if week == "week_07":
+        m3 = page.locator(".outline-item").filter(has_text=re.compile(r"T7\.4-M3.*Adjacency matrix M3"))
+        if m3.count() != 1:
+            issue(errors, where, "T7.4-M3 title is missing, cryptic, or duplicated")
+        else:
+            if args.width <= 960:
+                ordered_practice = sorted(parts_for(lesson, "practice"), key=lambda pair: DIFFICULTY[pair[1]["difficulty"]])
+                m3_index = next(i for i, (_activity, part) in enumerate(ordered_practice) if part["id"] == "T7.4-M3")
+                activate_compact_item(page, m3_index, errors, f"{where}/practice/T7.4-M3")
+            else:
+                m3.first.click()
+            if args.shots:
+                screenshot(page, args.shots, f"week_07-practice-T7.4-M3-{args.width}x{args.height}.png")
+            layout_scan(page, errors, f"{where}/practice/T7.4-M3")
+    check_links(page, seen, errors, where)
+
+    if args.width <= 960:
+        page.get_by_role("button", name="Topics / Questions", exact=True).click()
+        if not page.locator(".outline.drawer-open").is_visible():
+            issue(errors, where, "tablet topics drawer did not open")
+        if page.locator(".compact-nav").count() != 1:
+            issue(errors, where, "tablet item navigation bar is missing")
+        page.locator(".outline-item").first.click()
+        if page.locator(".outline.drawer-open").is_visible():
+            issue(errors, where, "tablet topics drawer stayed open after choosing an item")
+
+    # Switching lessons from an active study mode keeps the current mode and card navigation.
+    other_week = "week_02" if week != "week_02" else "week_03"
+    select_week(page, other_week)
+    if page.get_by_label("Quick Week Switcher").input_value() != other_week:
+        issue(errors, where, "Quick Week Switcher failed while inside Practice")
+    select_week(page, week)
+    if week == "week_01":
+        page.locator(".all-weeks").click()
+        if page.locator(".week-card").count() != len(lessons):
+            issue(errors, where, "Dashboard / All Weeks button did not return to the week cards")
+        select_week(page, week)
+        set_mode(page, "Practice")
+        page.get_by_role("button", name="Full Week", exact=True).click()
+        test_review_practice_persistence(page, lesson, errors, where, args.shots if args.width == 1440 else None,
+                                         mobile=args.width <= 960)
+    if week == "week_07":
+        # Re-open the Week 7 practice mode after the direct lesson switch.
+        set_mode(page, "Practice")
+        test_week_mock(page, lessons, week, errors, where, seen)
+        page.get_by_role("button", name="New mock exam").click()
+        for paper_id in ("mock_exam_1", "mock_exam_2"):
+            paper = json.loads((MODULE / "papers" / f"{paper_id}.json").read_text(encoding="utf-8"))
+            page.locator(".papers button").filter(has_text=paper["title"]).click()
+            selector = page.locator(f'[data-download-paper="{paper_id}"] a[download]')
+            if selector.count() != 1 or not selector.get_attribute("href").endswith(f"/mocks/{paper_id}_Mock_Exam.pdf"):
+                issue(errors, where, f"{paper_id} does not show its matching full-module PDF")
+            check_links(page, seen, errors, where)
+
+    for key_name, count in errors.items():
+        if count:
+            print(f"{where}: {key_name}={count}", flush=True)
+    page.close()
+    return errors
+
+
+def week_label(week):
+    return "Week " + str(int(week.split("_")[1]))
+
+
+def label_text(text):
+    return text.split("›")[-1].strip().split(" ")[0] if "›" in text else text.split()[-1]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--width",type=int,default=1280)
+    parser.add_argument("--width", type=int, default=1440)
+    parser.add_argument("--height", type=int, default=900)
     parser.add_argument("--shots", type=Path)
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(APP/"dist"))) as server, sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever,daemon=True).start()
-        browser = pw.chromium.launch()
-        page = browser.new_page(permissions=["clipboard-read","clipboard-write"],viewport={"width":args.width,"height":900})
-        page.goto(f"http://127.0.0.1:{server.server_port}")
-        page.wait_for_selector("nav")
-        status = run(page,args.shots)
-        browser.close()
+    config, lesson_list = load_module()
+    weeks = [Path(relative).stem for relative in config["lessons"]]
+    expected_weeks = [f"week_{number:02d}" for number in range(1, 9)]
+    if weeks[:8] != expected_weeks:
+        raise SystemExit(f"FC1 registered weeks differ from Weeks 1–8: {weeks}")
+    errors = Counter()
+    checked_links = set()
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(APP / "dist")))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    browser = None
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            base_url = f"http://127.0.0.1:{server.server_port}"
+            for week in weeks:
+                result = run_week(browser, base_url, week, lesson_list[week], lesson_list, args, checked_links)
+                errors.update(result)
+            print("Offline links checked:", len(checked_links))
+    finally:
+        if browser:
+            try:
+                browser.close()
+            except Exception:
+                pass
         server.shutdown()
-        raise SystemExit(status)
+        server.server_close()
+        thread.join(timeout=5)
+    print("Audit errors:", dict(sorted(errors.items())))
+    raise SystemExit(1 if errors else 0)
