@@ -4,7 +4,15 @@ export type Task = { lesson: Lesson; activity: Lesson['activities'][number]; par
 export type Edge = Drawing['edges'][number]
 export type Answer = { ids?: string[] }
 export type Review = { ease: number; repetitions: number; days: number; due: number; grade: number }
-export function schedule(previous: Review | undefined, grade: number, now = Date.now()): Review {
+export type Confidence = 'guessed' | 'unsure' | 'certain'
+export function toggleCrossedOut(crossedOut:string[],answer:Answer,id:string){
+  const adding=!crossedOut.includes(id)
+  return {crossedOut:adding?[...crossedOut,id]:crossedOut.filter(value=>value!==id),
+    answer:adding?{...answer,ids:(answer.ids??[]).filter(value=>value!==id)}:answer}
+}
+export function schedule(previous: Review | undefined, grade: number, now = Date.now(), confidence?: Confidence): Review {
+  // A correct lucky guess should return quickly for a second, deliberate recall.
+  if(confidence==='guessed'&&grade>=3)grade=2
   const {ease=2.5, repetitions=0, days=0} = previous ?? {}
   // Four initial learning intervals, followed by SM-2 ease scaling.
   const interval = grade<3 ? 0 : !repetitions ? [1,3,7][grade-3] :

@@ -11,13 +11,14 @@ import {sidebarLabel,topicTitle} from './topicTitle'
 import {Question} from './Question'
 import {Exam} from './Exam'
 import {restoreSession,type Session,sessionKey} from './session'
+import {Scratchpad} from './Scratchpad'
 import './studio.css'
 
 const pool=lessons.flatMap(tasks).filter(t=>t.activity.role==='practice')
 const modes=[['learn','Quick Learn',BookOpen],['practice','Practice',ListChecks],['review','Review',Brain],['exam','Mock Exams',GraduationCap]] as const
 type Mode=typeof modes[number][0]
 const label=(id:string)=>id==='demo'?'Demo lesson':/^week_\d+$/.test(id)?'Week '+Number(id.slice(5)):id.replaceAll('_',' ').replace(/^w/,'W')
-type PracticeFilter='all'|'official'|'extra'|'unanswered'|'retry'
+type PracticeFilter='all'|'official'|'extra'|'unanswered'|'retry'|'flagged'
 
 const downloads=[
   ['Guided_Notes.pdf','Revision Guide (PDF)'],
@@ -58,6 +59,9 @@ export default function App(){
   const [attempt,record]=useState<RecordState>()
   const [practiceFilter,setPracticeFilter]=useState<PracticeFilter>('all')
   const [drawerOpen,setDrawerOpen]=useState(false)
+  const [crossedOut,setCrossedOut]=useState<Record<string,string[]>>({})
+  const [scratchpadOpen,setScratchpadOpen]=useState(false)
+  const [scratchpadKey,setScratchpadKey]=useState('')
   const picker=useRef<HTMLInputElement>(null)
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{
@@ -93,6 +97,7 @@ export default function App(){
     if(practiceFilter==='extra')return t.part.origin==='generated'
     if(practiceFilter==='unanswered')return !state?.submitted
     if(practiceFilter==='retry')return state?.correct===false||(state?.review?.grade??5)<3
+    if(practiceFilter==='flagged')return !!state?.flagged
     return true
   })
   const cards=review?queue:learn?worked:filteredPractice
@@ -118,6 +123,7 @@ export default function App(){
       setSession(undefined);newPaper(exam(lessons))
     }
     tick(Date.now());change(m);jump(i);setQueue([]);retryMode(false);setDrawerOpen(false)
+    if(m==='practice')setCrossedOut({})
     if(m==='review')setQueue(available.filter(t=>dueAt(t)<=Date.now()))
   }
   function chooseWeek(id:string){
@@ -148,7 +154,30 @@ export default function App(){
       }
       return
     }
-    if(!retry){changed();save(prev=>({...prev,parts:{...prev.parts,[key(active)]:state}}))}
+    if(!retry){
+      changed();save(prev=>{
+        const id=key(active),existing=prev.parts[id]??{}
+        const fresh=state.submitted===true&&existing.submitted!==true
+        const history=fresh?[...(existing.history??[]),{at:Date.now(),correct:!!state.correct,confidence:state.confidence}].slice(-100):state.history??existing.history
+        return {...prev,parts:{...prev.parts,[id]:{...existing,...state,...(fresh?{history,attempts:(existing.attempts??0)+1}:{})}}}
+      })
+    }
+  }
+  function toggleFlag(task:Task){
+    changed();save(prev=>{const id=key(task),existing=prev.parts[id]??{};return {...prev,parts:{...prev.parts,[id]:{...existing,flagged:!existing.flagged}}}})
+  }
+  function recordMockOutcome(task:Task,state:RecordState,correct:boolean){
+    changed();save(prev=>{
+      const id=key(task),existing=prev.parts[id]??{}
+      const history=[...(existing.history??[]),{at:Date.now(),correct,confidence:state.confidence}].slice(-100)
+      return {...prev,parts:{...prev.parts,[id]:{...existing,...state,flagged:existing.flagged,review:existing.review,rated:existing.rated,
+        attempts:(existing.attempts??0)+1,history}}}
+    })
+  }
+  function setQuestionCrossed(task:Task,ids:string[]){setCrossedOut(prev=>({...prev,[key(task)]:ids}))}
+  function toggleScratchpadFor(id:string){
+    if(scratchpadOpen&&scratchpadKey===id){setScratchpadOpen(false);return}
+    setScratchpadKey(id);setScratchpadOpen(true)
   }
   const stampKey=storageKey+':backup'
   const [stamp,setStamp]=useState(()=>localStorage.getItem(stampKey))
@@ -282,7 +311,9 @@ export default function App(){
         {mock&&<Exam revisit={(l,c)=>{
           choose(l);scope(false)
           switchMode('learn',l.concepts.filter(item=>visible(item.scope,false)).indexOf(c))
-        }} list={mockPaper} session={session} setSession={setSession} again={()=>{setSession(undefined);newPaper(exam(lessons))}}/>}
+        }} list={mockPaper} session={session} setSession={setSession} isFlagged={task=>!!progress.parts[key(task)]?.flagged}
+          toggleFlag={toggleFlag} onSubmitted={recordMockOutcome} scratchpadKey={scratchpadOpen?scratchpadKey:''}
+          toggleScratchpad={task=>toggleScratchpadFor(key(task))} again={()=>{setSession(undefined);newPaper(exam(lessons));setCrossedOut({})}}/>}
         {review&&<ReviewBar counts={counts}/>}
         {review&&!queue.length&&<section className="card intro content stack mt-4">
           <h2>{due.length?due.length+' due now':'You’re up to date'}</h2>
@@ -313,7 +344,7 @@ export default function App(){
                 <div className="row muted"><span>Practice progress</span><span>{correct} / {practice.length} correct</span></div>
                 <progress value={correct} max={practice.length||1}/>
                 <div className="filter-chips" aria-label="Filter practice questions">
-                  {([['all','All'],['official','Official'],['extra','AI Extra'],['unanswered','Unanswered'],['retry','Needs Retry']] as [PracticeFilter,string][]).map(([value,title])=><button key={value} aria-pressed={practiceFilter===value} onClick={()=>{setPracticeFilter(value);go(0);record(undefined);checklist(false);window.scrollTo(0,0)}}>{title}</button>)}
+                  {([['all','All'],['official','Official'],['extra','AI Extra'],['unanswered','Unanswered'],['retry','Needs Retry'],['flagged','Flagged']] as [PracticeFilter,string][]).map(([value,title])=><button key={value} aria-pressed={practiceFilter===value} onClick={()=>{setPracticeFilter(value);go(0);record(undefined);checklist(false);window.scrollTo(0,0)}}>{title}</button>)}
                 </div>
               </>}
               <hr/>
@@ -334,16 +365,20 @@ export default function App(){
               {concepts.map(c=>{
                 const id=lesson.id+'/'+c.id
                 return <label className="choice" key={id}><input type="checkbox" checked={!!progress.keywords[id]} onChange={e=>{changed();save({...progress,keywords:{...progress.keywords,[id]:e.target.checked}})}}/>{c.title} <Badge scope={c.scope}/></label>
-              })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected}/>
+              })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected} scratchpadOpen={scratchpadOpen&&scratchpadKey===lesson.id+'/'+selected.id} toggleScratchpad={()=>toggleScratchpadFor(lesson.id+'/'+selected.id)}/>
                 <div className="row mt-4 item-controls"><button disabled={!index} onClick={()=>jump(index-1)}>← Previous item</button><button className="primary" onClick={next}>Next item <ArrowRight/></button></div></>:active?
               <Question key={key(active)+mode} task={active} mode={mode} retry={retry} save={update} next={next} previous={()=>jump(Math.max(0,index-1))} nextItem={()=>index+1<length?jump(index+1):next()} first={!index} last={index===length-1}
                 position={(learn?'Worked example':active.part.difficulty)+' · '+(index+1-(learn?concepts.length:0))+' / '+cards.length}
-                state={review?attempt??{review:progress.parts[key(active)]?.review}:progress.parts[key(active)]??{}}/>:<p>No items in this scope.</p>}
+                state={review?attempt??{review:progress.parts[key(active)]?.review}:progress.parts[key(active)]??{}}
+                flagged={!!progress.parts[key(active)]?.flagged} toggleFlag={()=>toggleFlag(active)}
+                crossedOut={crossedOut[key(active)]??[]} setCrossedOut={ids=>setQuestionCrossed(active,ids)}
+                scratchpadOpen={scratchpadOpen&&scratchpadKey===key(active)} toggleScratchpad={()=>toggleScratchpadFor(key(active))}/>:<p>No items in this scope.</p>}
             {review&&<button className="mt-3" onClick={()=>{setQueue([]);jump(0);retryMode(false)}}>Back to review plan</button>}
           </div>
         </div>}
         {mode==='practice'&&<Generator key={lesson.id} lesson={lesson}/>}
       </main>
+      <Scratchpad key={scratchpadKey||lesson.id} open={scratchpadOpen} itemKey={scratchpadKey||lesson.id} onClose={()=>setScratchpadOpen(false)} dark={dark}/>
       <dialog className="card" ref={dialog}><div className="stack"><div className="row"><h3>Backup & restore</h3><button aria-label="Close backup" className="icon" onClick={()=>dialog.current?.close()}><X/></button></div>
         <p>{current.code} progress lives in this browser. Save a copy before moving to another device.</p>
         <span className="pill" role="status">{stamp?'Last backed up · '+new Date(stamp).toLocaleString():'Save a backup to protect your latest progress.'}</span>

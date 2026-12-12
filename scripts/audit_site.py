@@ -203,6 +203,75 @@ def click_check(page):
     page.locator(".feedback").wait_for(state="visible")
 
 
+def scratchpad_smoke(page, errors, where, selector, shot=None):
+    page.locator(selector).click()
+    panel = page.locator(".scratchpad-panel.open")
+    if panel.count() != 1 or not panel.is_visible():
+        issue(errors, where, "Scratchpad did not open")
+        return
+    canvas = panel.locator("canvas")
+    box = canvas.bounding_box()
+    if not box or box["width"] < 100 or box["height"] < 100:
+        issue(errors, where, "Scratchpad canvas has no usable drawing area")
+    else:
+        page.mouse.move(box["x"] + 25, box["y"] + 25)
+        page.mouse.down()
+        page.mouse.move(box["x"] + 80, box["y"] + 50, steps=4)
+        page.mouse.up()
+        page.wait_for_function("Object.keys(sessionStorage).some(k => k.startsWith('revision-studio:scratch:'))")
+    if panel.locator("button[aria-label='Blue ink']").count() != 1:
+        issue(errors, where, "Scratchpad ink palette is missing")
+    if shot:
+        page.screenshot(path=shot, full_page=False, animations="disabled")
+    page.locator(".scratchpad-panel button[aria-label='Close scratchpad']").click()
+    if page.locator(".scratchpad-panel.open").count():
+        issue(errors, where, "Scratchpad did not close")
+
+
+def test_m1_practice_tools(page, errors, where, compact=False):
+    rows = page.locator(".outline-item")
+    if not rows.count():
+        issue(errors, where, "No Practice question available for tool checks")
+        return
+    if compact:
+        page.get_by_label("Item selector").select_option("0")
+        page.get_by_role("button", name="Topics / Questions", exact=True).click()
+        page.get_by_role("complementary", name="Practice questions").get_by_role(
+            "button", name="Close topics drawer", exact=True
+        ).click()
+    else:
+        rows.first.click()
+    question = page.locator(".question")
+    flag = question.locator(".flag-toggle")
+    flag.click()
+    if flag.get_attribute("aria-pressed") != "true":
+        issue(errors, where, "Practice Flag button did not persist its pressed state")
+    if compact:
+        page.get_by_role("button", name="Topics / Questions", exact=True).click()
+    page.locator(".filter-chips button").filter(has_text="Flagged").click()
+    if page.locator(".outline-item").count() != 1:
+        issue(errors, where, "Flagged filter did not find the flagged Practice item")
+    page.locator(".filter-chips button").filter(has_text="All").click()
+    if compact:
+        page.get_by_role("complementary", name="Practice questions").get_by_role(
+            "button", name="Close topics drawer", exact=True
+        ).click()
+    question = page.locator(".question")
+    inputs = question.locator(".answer-option-row input")
+    cross = question.locator(".crossout").first
+    inputs.first.check()
+    cross.click()
+    if cross.get_attribute("aria-pressed") != "true" or inputs.first.is_checked():
+        issue(errors, where, "Cross-out did not dim an option and remove its selection")
+    cross.click()
+    if cross.get_attribute("aria-pressed") != "false":
+        issue(errors, where, "Crossed-out option could not be restored")
+    question.get_by_role("button", name="Guessed", exact=True).click()
+    if question.get_by_role("button", name="Guessed", exact=True).get_attribute("aria-pressed") != "true":
+        issue(errors, where, "Confidence selection did not become active")
+    scratchpad_smoke(page, errors, where, ".question .scratchpad-toggle")
+
+
 def test_review_practice_persistence(page, lesson, errors, where, shots, mobile=False):
     practice = parts_for(lesson, "practice")
     _first_activity, first_part = sorted(practice, key=lambda pair: DIFFICULTY[pair[1]["difficulty"]])[0]
@@ -277,6 +346,19 @@ def test_week_mock(page, lessons, week, errors, where, seen):
             issue(errors, where, "paper ID does not resolve: " + part_id)
             continue
         nav.nth(index).click()
+        if index==0:
+            question=page.locator(".question")
+            flag=question.locator(".flag-toggle")
+            flag.click()
+            if flag.get_attribute("aria-pressed")!="true":
+                issue(errors,where,"Mock Flag button did not become active")
+            options=question.locator(".answer-option-row input")
+            cross=question.locator(".crossout").first
+            options.first.check();cross.click()
+            if options.first.is_checked():issue(errors,where,"Mock cross-out did not unselect the option")
+            cross.click()
+            question.get_by_role("button",name="Unsure",exact=True).click()
+            scratchpad_smoke(page,errors,where,".question .scratchpad-toggle")
         read_question(page, part)
         layout_scan(page, errors, f"{where}/Q{index+1}")
     page.locator(".examnav").get_by_role("button", name="Submit exam", exact=True).click()
@@ -334,6 +416,11 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
         if index == 0:
             walk_controls(page, errors, f"{where}/learn/walkthrough")
             check_copy(page, page.locator(".concept .copy button").first, where, errors)
+            scratchpad_smoke(
+                page, errors, where, ".concept .scratchpad-toggle",
+                args.shots / "scratchpad-week_01-1440x900.png"
+                if args.shots and args.width == 1440 and week == "week_01" else None,
+            )
             if args.shots and args.width == 1440 and week in {"week_02", "week_06", "week_07", "week_08"}:
                 screenshot(page, args.shots, f"{week}-concept-diagram-1440x900.png")
     if week == "week_07":
@@ -361,7 +448,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     rows = page.locator(".outline-item")
     if rows.count() != len(practice):
         issue(errors, where, f"Practice rows {rows.count()} != source parts {len(practice)}")
-    if page.locator(".filter-chips button").count() != 5:
+    if page.locator(".filter-chips button").count() != 6:
         issue(errors, where, "Practice filter chip set is incomplete")
     if args.width <= 960:
         page.get_by_role("button", name="Topics / Questions", exact=True).click()
@@ -374,6 +461,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
         ("AI Extra", sum(part["origin"] == "generated" for _activity, part in practice)),
         ("Unanswered", len(practice)),
         ("Needs Retry", 0),
+        ("Flagged", 0),
     ]:
         page.get_by_role("button", name=filter_name, exact=True).click()
         count = page.locator(".outline-item").count()
@@ -404,6 +492,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
             if args.shots:
                 screenshot(page, args.shots, f"week_07-practice-T7.4-M3-{args.width}x{args.height}.png")
             layout_scan(page, errors, f"{where}/practice/T7.4-M3")
+    test_m1_practice_tools(page, errors, where, args.width<=960)
     check_links(page, seen, errors, where)
 
     if args.width <= 960:

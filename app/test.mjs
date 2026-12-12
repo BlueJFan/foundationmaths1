@@ -1,7 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import sets from './src/lessons/week_01.json' with {type:'json'}
-import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes} from './src/core.ts'
+import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes,toggleCrossedOut} from './src/core.ts'
+import {emptyProgress,parseProgressForModule} from './src/progressData.ts'
 
 test('every question including worked examples has rich explained choices',()=>{
   const bank=tasks(sets)
@@ -44,6 +45,38 @@ test('initial intervals, lapse, ease floor and local review buckets',()=>{
   for(let i=0;i<10;i++)failed=schedule(failed,1,now)
   assert.equal(failed.ease,1.3)
   assert.equal(failed.repetitions,0)
+})
+test('a correct lucky guess is scheduled sooner than a deliberate recall',()=>{
+  const now=Date.UTC(2026,11,12,12)
+  const deliberate=schedule(undefined,4,now)
+  const lucky=schedule(undefined,4,now,'guessed')
+  assert.equal(deliberate.days,3)
+  assert.equal(lucky.days,0)
+  assert.equal(lucky.due-now,600000)
+})
+test('crossing out removes a selected option without changing grading rules',()=>{
+  const r=tasks(sets).find(t=>t.part.response.accepted.length>1).part.response
+  const id=r.accepted[0]
+  const original={ids:[id,r.accepted[1]]}
+  const crossed=toggleCrossedOut([],original,id)
+  assert.deepEqual(crossed.crossedOut,[id])
+  assert.deepEqual(crossed.answer.ids,[r.accepted[1]])
+  assert.equal(grade(r,original).score,grade(r,{ids:[id,r.accepted[1]]}).score)
+  assert.ok(!crossed.answer.ids.includes(id))
+  const restored=toggleCrossedOut(crossed.crossedOut,crossed.answer,id)
+  assert.deepEqual(restored.crossedOut,[])
+  assert.deepEqual(restored.answer.ids,[r.accepted[1]])
+})
+test('backup import preserves new state and safely defaults older records',()=>{
+  const data=emptyProgress('4CCS1FC1')
+  data.parts['week_01/T1.1']={flagged:true,confidence:'guessed',attempts:2,history:[{at:123,correct:true,confidence:'guessed'}]}
+  const restored=parseProgressForModule(JSON.stringify(data),'4CCS1FC1')
+  assert.deepEqual(JSON.parse(JSON.stringify(restored.parts['week_01/T1.1'])),data.parts['week_01/T1.1'])
+  const legacy=parseProgressForModule(JSON.stringify({version:1,parts:{old:{attempts:3}},keywords:{}}),'4CCS1FC1')
+  assert.equal(legacy.module,'4CCS1FC1')
+  assert.equal(legacy.parts.old.attempts,3)
+  assert.equal(legacy.parts.old.flagged,undefined)
+  assert.throws(()=>parseProgressForModule(JSON.stringify(data),'OTHER'))
 })
 test('mixed mock is capped and excludes written extensions and examples',()=>{
   const lessons=[sets,{...sets,id:'b'},{...sets,id:'c'}]

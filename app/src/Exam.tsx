@@ -42,7 +42,8 @@ function Results({list,records,again,timeout,revisit}:{revisit:Revisit;list:Task
 function ResponseCopy({task,state}:{task:Task;state?:RecordState}){
   return <><small>Your response</small><Response r={task.part.response} a={state?.answer??{}} set={()=>{}}/></>
 }
-export function Exam({list,again,session,setSession,revisit}:{revisit:Revisit;list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>}){
+export function Exam({list,again,session,setSession,revisit,isFlagged=()=>false,toggleFlag=()=>{},onSubmitted=()=>{},scratchpadKey='',toggleScratchpad=()=>{}}:{revisit:Revisit;list:Task[];again:()=>void;session?:Session;setSession:React.Dispatch<React.SetStateAction<Session|undefined>>;
+  isFlagged?:(task:Task)=>boolean;toggleFlag?:(task:Task)=>void;onSubmitted?:(task:Task,state:RecordState,correct:boolean)=>void;scratchpadKey?:string;toggleScratchpad?:(task:Task)=>void}){
   const [now,update]=useState(()=>Date.now())
   const [notice,warn]=useState('')
   const stopAt=session?.complete?undefined:session?.deadline
@@ -65,7 +66,7 @@ export function Exam({list,again,session,setSession,revisit}:{revisit:Revisit;li
     <p>The clock keeps running when you switch tabs. Answers submit automatically at zero. Hints, slide references and solutions appear after submission.</p>
     <button className="primary" disabled={!list.length} onClick={()=>{
       const start=Date.now()
-      update(start);setSession({ids:list.map(key),deadline:start+examMinutes(list.length)*60000,index:0,records:{}})
+      update(start);setSession({ids:list.map(key),deadline:start+examMinutes(list.length)*60000,index:0,records:{},crossedOut:{}})
     }}>Start timed mock</button>
   </section>
   const {index,records,deadline}=session
@@ -91,6 +92,10 @@ export function Exam({list,again,session,setSession,revisit}:{revisit:Revisit;li
     </div>
     {notice&&<p role="alert">{notice}</p>}
     <Question key={key(task)} task={task} mode="exam" last={index===list.length-1} position={'Q'+(index+1)+' of '+list.length}
+      flagged={isFlagged(task)} toggleFlag={()=>toggleFlag(task)} scratchpadOpen={scratchpadKey===key(task)} toggleScratchpad={()=>toggleScratchpad(task)}
+      crossedOut={session.crossedOut?.[key(task)]??[]}
+      setCrossedOut={ids=>setSession(s=>s&&!s.complete?{...s,crossedOut:{...s.crossedOut,[key(task)]:ids}}:s)}
+      onSubmitted={(state,correct)=>onSubmitted(task,state,correct)}
       state={records[key(task)]??{}} save={s=>{if(Date.now()<deadline)setSession({...session,records:{...records,[key(task)]:s}})}}
       next={()=>index===list.length-1?submit():go(index+1)}/>
     <button className="ghost" onClick={()=>{
