@@ -35,6 +35,18 @@ export function Figure({d,selected=[],onPick,count,route=[],input,activeEdges=[]
     const index=group.indexOf(e)
     const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)
     if(!dist){
+      // Give the two symbol loops separate arrowheads. On the bottom
+      // row, fan them downwards to clear transitions from higher states.
+      if(d.machine && group.length<=2){
+        const bottom=a.y===Math.max(...ys) && a.y>Math.min(...ys)
+        const angle=bottom ? Math.PI+(index-(group.length-1)/2)*Math.PI/2 : index*Math.PI
+        const point=(x:number,y:number)=>[
+          a.x+x*Math.cos(angle)-y*Math.sin(angle),
+          a.y+x*Math.sin(angle)+y*Math.cos(angle),
+        ]
+        const [x,y]=point(0,-94)
+        return {p:'M'+point(-15,-24)+' C'+point(-52,-90)+' '+point(52,-90)+' '+point(16,-27),x,y}
+      }
       const h=87+index*37, w=52+index*20
       return {p:'M'+(a.x-17)+' '+(a.y-22)+' C'+(a.x-w)+' '+(a.y-h)+' '+(a.x+w)+' '+(a.y-h)+' '+(a.x+17)+' '+(a.y-23),
         x:a.x,y:a.y-h*.75-20}
