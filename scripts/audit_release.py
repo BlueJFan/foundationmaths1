@@ -39,10 +39,14 @@ def check_ref(ref):
                 if not lines[-1].isdigit():
                     continue
                 assert md.strip().splitlines()[-1] == lines[-1]
-                index[int(lines[-1])] = lines[0]
+                # Mathematical headings are split into multiple PDF spans.
+                index[int(lines[-1])] = lines
         slides[filename] = index
     for n in ref['slideNumbers']:
-        assert slides[filename].get(n) == ref['slideTitle'], (filename,n,slides[filename].get(n),ref['slideTitle'])
+        def normal(t):
+            return re.sub(r'[\s\x00-\x1f]', '', t.replace('\x00','(').replace('\x01',')').replace('∗','*').replace('Language_of','Language of'))
+        lines = slides[filename][n]
+        assert normal(ref['slideTitle']) in {normal(''.join(lines[:j])) for j in range(1,12)}, (filename,n,lines[:6],ref['slideTitle'])
 
 
 def check_pack(week):
@@ -99,7 +103,48 @@ def check(week):
             check_ref(ref)
             counts['refs'] += 1
     check_pack(week)
+    durations = {p['id']:p['estimatedMinutes'] for a in lesson['activities'] if a['role']=='practice' for p in a['parts']}
+    paper = read(registry/'papers'/(week+'.json'))
+    timed = [durations[pid.split('/')[1]] for pid in paper['ids']]
+    for file in (exports/week).glob('*.pdf'):
+        check_pdf(file,learn,practice,durations,timed)
     print(week,len(images),'images',learn,practice,dict(counts))
+
+
+def check_pdf(file, learn, practice, durations, timed, named=False):
+    from math import ceil,floor
+    with pymupdf.open(file) as pdf:
+        assert all(abs(p.rect.width-595)<2 and abs(p.rect.height-842)<2 for p in pdf)
+        pages = [p.get_text() for p in pdf]
+    assert not any(re.search(r'\\(?:begin|end|frac|square|varepsilon|mathbb|cup)\b',p) for p in pages), file
+    cover = " ".join(pages[0].split())
+    mock = 'Mock_Exam' in file.name
+    if not mock:
+        for name, count in [('Learn',learn),('Practice',practice),('Total',learn+practice)]:
+            assert f'{name} ~{count} min' in cover, file
+    if 'Notes' in file.name:
+        assert 'Spaced Revision Plan' in cover and 'Exam Cheat Sheet' in pages[-1]
+        assert all('Exam Cheat Sheet' not in t for t in pages[:-1])
+        return
+    if mock:
+        total=sum(timed)
+        low,high=5*ceil(total*1.1/5),5*floor(total*1.15/5)
+        timer=min(high,max(low,5*floor(total*1.12/5+.5))) if low<=high else max(total+1,floor(total*1.12+.5))
+        assert f"{120 if named else timer} minutes" in cover and "10 compulsory" in cover, (file,total,timer,cover[:120])
+        durations={f'Q{i}':m for i,m in enumerate(timed,1)}
+    k=next(j for j,t in enumerate(pages) if 'Step-by-step why' in t)
+    assert all(not re.search(r'Final answer|Option reasoning|Watch out|Wrong selection|Missed correct option',p) for p in pages[:k])
+    assert sum(p.count('Final answer') for p in pages[k:])==len(durations)
+    for section in [pages[:k],pages[k:]]:
+        found=[]
+        for page in section:
+            ids=[line.split()[0] for line in page.splitlines() if line.strip() and line.split()[0] in durations]
+            times=list(map(int,re.findall(r'~(\d+)\s*min',page)))
+            if "Question Bank Learn" in page: times=times[3:]
+            assert times==[durations[i] for i in ids],(file,ids,times,page[:240])
+            found.extend(ids)
+        assert sorted(found)==sorted(durations), (file,set(durations)^set(found))
+        if mock:assert found==list(durations)
 
 
 if __name__ == '__main__':

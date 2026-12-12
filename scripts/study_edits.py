@@ -1,5 +1,5 @@
 """Per-item study budgets, in minutes, and editorial checks shared by FC1 manuscripts."""
-import re
+from itertools import product
 
 
 def calibrate(lesson, concepts, parts):
@@ -28,4 +28,25 @@ def calibrate(lesson, concepts, parts):
 
 
 def answer(part, text):
-    part["solution"]["finalAnswer"] = ", ".join(part["response"]["accepted"]) + " ? " + text
+    part["solution"]["finalAnswer"] = ", ".join(part["response"]["accepted"]) + " · " + text
+
+def verify_masks(part, correct):
+    response = part["response"]
+    choices = response["choices"]
+    assert correct == set(response["accepted"])
+    assert 0 < len(correct) < len(choices)
+    for c in choices:
+        assert c["marks"] == (1 if c["id"] in correct else -1)
+        assert c["explanation"].strip()
+    for bits in product((0, 1), repeat=len(choices)):
+        selected = [c for c, bit in zip(choices, bits) if bit]
+        ids = {c["id"] for c in selected}
+        if len(correct) == 1 and len(ids) > 1:
+            # Radio groups cannot submit more than one selection.
+            assert ids != correct
+            continue
+        missed, wrong = correct - ids, ids - correct
+        score = max(0, sum(c["marks"] for c in selected))
+        assert score == max(0, len(correct) - len(missed) - len(wrong))
+        assert (score == len(correct)) == (ids == correct)
+    return 1 << len(choices)

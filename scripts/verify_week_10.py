@@ -229,7 +229,11 @@ def words_over(alphabet: str, max_length: int) -> list[str]:
 
 def shortest_signature(expression: str, alphabet: str, member: bool, count: int = 3) -> tuple[int, ...]:
     nfa = regex_nfa(expression)
-    matches = [w for w in words_over(alphabet, 12) if nfa_accepts(nfa, w) == member]
+    matches = []
+    for n in range(13):
+        matches.extend(w for chars in product(alphabet,repeat=n)
+                       if nfa_accepts(nfa,(w:="".join(chars))) == member)
+        if len(matches)>=count: break
     assert len(matches) >= count
     return tuple(sorted(len(w) for w in matches[:count]))
 
@@ -360,7 +364,7 @@ def nfa_diagram(machine: dict, labels: dict[str, str], positions: dict[str, tupl
              for source, symbol, target in machine["trans"]]
     return drawing(nodes, edges, alt,
                    {"kind": machine.get("kind", "NFA"), "alphabet": list(machine["alphabet"]),
-                    "initial": machine["start"], "favourable": list(machine["finals"])})
+                    "initial": machine["start"], "favourable": sorted(machine["finals"])})
 
 def validate_drawing(fig: dict) -> None:
     ids = [node["id"] for node in fig["nodes"]]
@@ -501,6 +505,12 @@ def add_question(id: str, prompt: str, kind: str, target, options: list, *,
               "origin": origin, "question": question, "questionFile": question_file,
               "questionRefs": question_refs or [], "figure": figure,
               "animationSteps": animation_steps, "extra": extra or {}}
+    if id.startswith("T10.5("):
+        record["prompt"] = "Choose the expression" + ("s" if multi else "") + " for " + extra["meaning"] + "."
+    if kind == "regex" and origin == "generated" and multi:
+        # Distribute equivalent forms among the near misses.
+        import random
+        random.Random(id).shuffle(options)
     QUESTIONS.append(record)
 
 def regex_options(expressions: list[str]) -> list[dict]:
@@ -643,7 +653,7 @@ def evaluate_option(question: dict, option: dict) -> bool:
     if kind == "fact":
         if "predicate" in claim:
             return fact_truth(claim)
-        return bool(claim["truth"])
+        raise AssertionError("A fact needs a mathematical predicate")
     raise AssertionError(kind)
 
 def walk_ast(node):
@@ -678,7 +688,7 @@ def explain_option(question: dict, option: dict, valid: bool) -> str:
             return f"It denotes the required language: {question['extra']['meaning']}"
         witness = distinguishing_word(regex_nfa(target), regex_nfa(claim))
         left, right = nfa_accepts(regex_nfa(target), witness), nfa_accepts(regex_nfa(claim), witness)
-        return f"Counterexample {witness!r}: the requested language {'accepts' if left else 'rejects'} it, while this expression {'accepts' if right else 'rejects'} it."
+        return f"Counterexample {witness or 'ε'}: the requested language {'accepts' if left else 'rejects'} it, while this expression {'accepts' if right else 'rejects'} it."
     if kind in {"membership", "nonmembership"}:
         belongs = nfa_accepts(regex_nfa(target), claim)
         if belongs:
@@ -711,7 +721,7 @@ def explain_option(question: dict, option: dict, valid: bool) -> str:
             return f"Its transition table recognizes the required expression; product-state equivalence found no distinguishing word."
         expected = nfa_accepts(regex_nfa(target), witness)
         actual = nfa_accepts(dfa_nfa(dfa), witness)
-        return f"Counterexample {witness!r}: the candidate table {'accepts' if actual else 'rejects'} it, but the requested expression {'accepts' if expected else 'rejects'} it."
+        return f"Counterexample {witness or 'ε'}: the candidate table {'accepts' if actual else 'rejects'} it, but the requested expression {'accepts' if expected else 'rejects'} it."
     if kind == "valid_regex":
         try:
             ast = parse_regex(claim)
@@ -871,10 +881,10 @@ for subpart, expression, claims, multi in [
 ]:
     label = subpart[-2]
     add_tutorial("T10.4("+label+")", subpart,
-                 f"Select three of the shortest strings not in {regex_latex(expression)}.",
+                 f"Which triples give three shortest nonmembers of {regex_latex(expression)}.",
                  "shortest_out", expression, word_set_options(claims),
                  activity="T10.4", activity_title="Tutorial 10.4 · shortest nonmembers",
-                 givens="For each regular expression over {a,b}, list three of the shortest strings outside its language.",
+                 givens="Alphabet {a,b}. Each option is a triple. Allow ties at the third shortest length.",
                  slides=(218,220,221), concepts=("syntax","meaning"), difficulty="Exam-Level", minutes=4,
                  multi=(multi or subpart == "10.4(b)"), extra={"alphabet":"ab"})
 
@@ -899,16 +909,16 @@ T105_OPTIONS = {
 }
 for subpart, target in EXPR_T105.items():
     add_tutorial("T10.5("+subpart+")", "10.5("+subpart+")",
-                 f"Which expression represents the language described in part ({subpart})?",
+                 f"Which expressions satisfy condition ({subpart})?",
                  "regex", target, regex_options(T105_OPTIONS[subpart]),
                  activity="T10.5", activity_title="Tutorial 10.5 · describe by expression",
-                 givens="Over the visibly printed alphabet {□,◇}, choose a regular expression for the stated constraint.",
+                 givens="Alphabet {□,◇}.",
                  slides=(216,219,218), concepts=("design","syntax"), difficulty="Exam-Level", minutes=5,
                  multi=(subpart in {"a", "c", "d"}), extra={"meaning": {
                      "a":"exactly one square, with any number of diamonds on either side",
                      "b":"two initial squares followed by any word over the alphabet",
                      "c":"two initial squares and two final diamonds, with any middle word",
-                     "d":"the word contains □□□ or ◇◇◇ as a consecutive substring",
+                     "d":"words containing □□□ or ◇◇◇ (or both)",
                      "e":"an even number of diamonds and any placement of squares",
                  }[subpart]})
 
@@ -957,9 +967,9 @@ for subpart, target in EXPR_T107.items():
                  extra={"alphabet":alphabet})
 
 T108_EXPRESSIONS = {
-    "a":("ε∪aa*b*a*",["ε∪aa*b*a*","ε∪a(a*b*a*)","aa*b*a*",
+    "a":("ε∪aa*b*a*",["ε∪aa*b*a*","a*∪aa*bb*a*","aa*b*a*",
                          "ε∪aa*b*","ε∪aa*b*a*b*"]),
-    "b":("(a∪b)*aa(ba)*",["(a∪b)*aa(ba)*","((a∪b)*)(aa)((ba)*)",
+    "b":("(a∪b)*aa(ba)*",["(a∪b)*aa(ba)*","(a∪b)*aa∪(a∪b)*aaba(ba)*",
                             "(a∪b)*ab(ba)*","(a∪b)*aa","a*(ba)*"]),
     "c":("b(a∪b)*∪(a∪b)*(aa∪bb)(a∪b)*",
          ["b(a∪b)*∪(a∪b)*(aa∪bb)(a∪b)*",
@@ -977,7 +987,7 @@ for subpart, (target, candidates) in T108_EXPRESSIONS.items():
                  "Select every regular expression that denotes the language of the read-only automaton.",
                  "regex", target, regex_options(candidates),
                  activity="T10.8("+subpart+")", activity_title="Tutorial 10.8("+subpart+") · automaton to expression",
-                 givens="The input is the finite automaton from the cited earlier Tutorial Exercise.",
+                 givens="Use the machine shown.",
                  slides=(238,227,226), concepts=("regular","meaning"), difficulty="Tricky", minutes=6,
                  multi=True, additional_refs=PRIOR_TUTORIAL_REFS[subpart], figure=SOURCE_FIGURES["T10.8("+subpart+")"],
                  extra={"meaning":"the same set of words as the displayed deterministic automaton"})
@@ -990,7 +1000,7 @@ add_tutorial("T10.9", "10.9",
              "Select every expression that denotes the language of the read-only NFA.",
              "regex", EXPR_T109, regex_options(T109_CANDIDATES),
              activity="T10.9", activity_title="Tutorial 10.9 · NFA to expression",
-             givens="Use the state labels, arrows, loops and ε-transitions exactly as printed.",
+             givens="Start at s. Only d is favourable.",
              slides=(238,227,226), concepts=("regular","meaning"), difficulty="Tricky", minutes=7,
              multi=True, additional_refs=[qref("Tutorial_exercises_9.pdf","9.5","Tutorial Exercise",
                                              "Original NFA also referenced by Tutorial 10.9.")],
@@ -1039,20 +1049,20 @@ def add_extra(number: int, prompt: str, kind: str, target, options: list,
     add_question(part_id, prompt, kind, target, options,
                  activity=f"extra-{number:02d}",
                  activity_title=f"AI-Generated Extra · {title}",
-                 givens="Use the FC1 recursive regular-expression meanings and the stated alphabet.",
+                 givens="",
                  slides=slides, concept_ids=concepts, difficulty=difficulty,
                  minutes=minutes, multi=multi, origin="generated", extra=extra)
 
 def extra_regex(number: int, target: str, candidates: list[str], meaning: str,
                 *, slides=(216,218,220,221), concepts=("syntax","meaning"),
                 difficulty="Exam-Level", multi=True, title="Equivalent expressions"):
-    add_extra(number, f"Select every expression equivalent to {regex_latex(target)}.",
+    add_extra(number, f"Which expressions describe {meaning}?",
               "regex", target, regex_options(candidates), slides=slides,
               concepts=concepts, difficulty=difficulty, minutes=5, multi=multi,
               extra={"meaning":meaning}, title=title)
 
 extra_regex(1, "(a∪b)*ab",
-            ["(a∪b)*ab", "((a∪b)*a)b", "(a∪b)*(ab)", "(a∪b)*a", "(a∪b)*ba"],
+            ["(a∪b)*ab", "(a*b*)*ab", "ab∪(a∪b)(a∪b)*ab", "(a∪b)*a", "(a∪b)*ba"],
             "all words over {a,b} that end in ab", slides=(216,219,220,221),
             title="A fixed suffix")
 extra_regex(2, "a*", ["a*", "(aa)*", "a*a", "a*∪b", "(a∪b)*"],
@@ -1076,7 +1086,7 @@ add_extra(6, "Which set lists every word of length at most 2 in (ab∪ba)*?", "b
           slides=(220,221,222), concepts=("meaning","syntax"), difficulty="Warmup",
           minutes=4, multi=False, extra={"alphabet":"ab","bound":2}, title="Bounded enumeration")
 extra_regex(7, "(0∪1)*0110",
-            ["(0∪1)*0110", "((0∪1)*)0110", "(0∪1)*(0110)", "(0∪1)*110", "(0∪1)*0"],
+            ["(0∪1)*0110", "(1*0*)*0110", "0110∪(0∪1)(0∪1)*0110", "(0∪1)*110", "(0∪1)*0"],
             "binary words ending in 0110", slides=(219,220,221,226),
             concepts=("design","meaning","regular"), title="A binary suffix")
 add_extra(8, "For the language (a∪b)*ab, choose the correct membership vector for ab, aa, bab.",
@@ -1094,7 +1104,7 @@ add_extra(10, "Which single word is not in a*b*?", "nonmembership", "a*b*",
           concepts=("meaning","syntax"), difficulty="Warmup", minutes=3,
           multi=False, title="A boundary counterexample")
 extra_regex(11, "(a∪b)*a(a∪b)*",
-            ["(a∪b)*a(a∪b)*", "(a∪b)*(a)(a∪b)*", "((a∪b)*a)(a∪b)*",
+            ["(a∪b)*a(a∪b)*", "b*a(a∪b)*", "(a∪b)*ab*",
              "(a∪b)*a", "(a∪b)*"],
             "all words over {a,b} containing at least one a", slides=(216,219,220,221),
             concepts=("design","meaning"), title="A required symbol")
@@ -1103,7 +1113,7 @@ add_extra(12, "Choose the DFA table whose language is exactly (0∪1)*01. An arr
                                      "(0∪1)*0","(0∪1)*0(0∪1)*"], tuple("01")),
           slides=(228,229,230), concepts=("thompson","syntax"), difficulty="Exam-Level",
           minutes=7, multi=False, extra={"alphabet":tuple("01")}, title="Regex to DFA")
-extra_regex(13, "a*b*", ["a*b*", "(a*)(b*)", "a*(b*)", "(a∪b)*", "b*a*"],
+extra_regex(13, "a*b*", ["a*b*", "a*∪a*bb*", "b*∪aa*b*", "(a∪b)*", "b*a*"],
             "any number of a symbols followed by any number of b symbols", slides=(217,218,220,221),
             difficulty="Exam-Level", title="Concatenated stars")
 add_extra(14, "Choose the DFA table that accepts exactly the words ending in b. An arrow marks the initial state; * marks favourable states.", "automaton",
@@ -1111,13 +1121,13 @@ add_extra(14, "Choose the DFA table that accepts exactly the words ending in b. 
           slides=(228,229,230,231), concepts=("thompson","design"), difficulty="Exam-Level",
           minutes=7, multi=False, extra={"alphabet":tuple("ab")}, title="A DFA for a suffix")
 extra_regex(15, "(a∪ba)*(ε∪b)",
-            ["(a∪ba)*(ε∪b)", "(a∪ba)*∪(a∪ba)*b", "((a∪ba)*)(ε∪b)", "(a∪b)*", "a*b*"],
+            ["(a∪ba)*(ε∪b)", "(a∪ba)*∪(a∪ba)*b", "(ε∪b)(a∪ab)*", "(a∪b)*", "a*b*"],
             "all words over {a,b} without the substring bb", slides=(216,219,220,221),
             concepts=("design","meaning"), difficulty="Tricky", title="Avoiding a substring")
-extra_regex(16, "(a∪b)*b", ["(a∪b)*b","b(a∪b)*","(a∪b)*a","(a∪b)*","a*b*"],
-            "all words over {a,b} that end in b", slides=(216,219,220,221),
-            difficulty="Warmup", multi=False, title="Reading a suffix")
-extra_regex(17, "0*10*", ["0*10*","(0*)1(0*)","0*(1)0*","(0∪1)*1(0∪1)*","(0∪1)*"],
+extra_regex(16, "a(a∪b)*b", ["(a∪b)*b","ab(a∪b)*","a*b*","a(a∪b)*b","a(ba)*b","a(a∪b)*"],
+            "words over {a,b} that start with a and end in b", slides=(216,219,220,221),
+            difficulty="Warmup", multi=False, title="Fixing both endpoints")
+extra_regex(17, "0*10*", ["0*10*","(00)*(ε∪0)10*","0*1(ε∪00*0∪0)","(0∪1)*1(0∪1)*","(0∪1)*"],
             "binary words with exactly one 1", slides=(216,219,220,221),
             concepts=("design","meaning"), title="Exactly one symbol")
 add_extra(18, "Choose three of the shortest words not in a*b*.", "shortest_out", "a*b*",
@@ -1135,7 +1145,7 @@ add_extra(20, "For (0∪1)*0110, choose the membership vector for 0110, 10110, 0
                           (True,True,True),(False,False,False)], ("0110","10110","011")),
           slides=(220,221,224), concepts=("meaning","syntax"), difficulty="Exam-Level",
           minutes=4, multi=False, extra={"words":("0110","10110","011")}, title="Suffix checks")
-extra_regex(21, "(0∪1)*1", ["(0∪1)*1","((0∪1)*)1","(0∪1)*(1)","(0∪1)*0","1(0∪1)*"],
+extra_regex(21, "(0∪1)*1", ["(0∪1)*1","(00*∪1)*1","1∪(0∪1)(0∪1)*1","(0∪1)*0","1(0∪1)*"],
             "all nonempty binary words ending in 1", slides=(216,219,220,221),
             concepts=("design","meaning"), title="Binary words ending in 1")
 add_extra(22, "Which single word is not in (a∪b)*ab?", "nonmembership", "(a∪b)*ab",
@@ -1147,11 +1157,11 @@ extra_regex(23, "(0∪1)*01(0∪1)*",
              "(0∪1)*10(0∪1)*","(0∪1)*01"],
             "all binary words containing the substring 01", slides=(216,219,220,221),
             concepts=("design","meaning"), multi=False, title="An internal substring")
-extra_regex(24, "(0∪1)*0",
-            ["(0∪1)*0","(0∪1)*1","0(0∪1)*","(0∪1)*","0*"],
-            "all nonempty binary words ending in 0", slides=(216,219,220,221),
-            concepts=("design","meaning"), difficulty="Warmup", multi=False,
-            title="Another suffix condition")
+extra_regex(24, "(00)*11",
+            ["0*11","(00∪11)*","(00)*11","(0011)*","(00)*1*","00*11"],
+            "binary words with an even number of zeros followed by exactly two ones", slides=(216,219,220,221),
+            concepts=("design","meaning"), difficulty="Exam-Level", multi=False,
+            title="Pairing zeros before a suffix")
 
 # Two guided MCQ walkthroughs use the same response format as practice.
 REGEX_AB_TREE = drawing(
@@ -1310,6 +1320,14 @@ def verify_official_solutions() -> None:
         in_language = question["kind"] == "shortest_in"
         assert shortest_choice_valid(question["target"], question["extra"]["alphabet"],
                                      in_language, words), (part_id, words)
+    # Number the unlabelled nodes of the three solution diagrams from the start.
+    for part, finals, arrows in [
+        ("T10.7(a)", "h", "a-b b-c cad d-a b-e ebf f-a aag gbh"),
+        ("T10.7(b)", "bj", "a0b a-c c-d d-e e0f f-c d-g g1h h0i i-c c-j j1k k1l l-j"),
+        ("T10.7(c)", "b", "a1b a-c c0d d-e e1f f1g g-d e0h h-d d0i i1j j-k d1l l0m m-k k-a")
+    ]:
+        diagram=dict(start="a",finals=set(finals),trans=[(u,None if x=="-" else x,v) for u,x,v in arrows.split()])
+        assert distinguishing_word(diagram,regex_nfa(by_id[part]["target"])) is None
     assert distinguishing_word(OFFICIAL_P102_NFA, regex_nfa(EXPR_P102)) is None
 
 def verify_questions() -> dict[str, list[str]]:
@@ -1318,7 +1336,7 @@ def verify_questions() -> dict[str, list[str]]:
     official = {question["id"] for question in QUESTIONS if question["origin"] == "official"}
     generated = [question for question in QUESTIONS if question["origin"] == "generated"]
     assert official == OFFICIAL_IDS, (official - OFFICIAL_IDS, OFFICIAL_IDS - official)
-    assert len(generated) == 24 and all(question["multi"] for question in generated) == False
+    assert len(generated) == 24
     assert sum(question["multi"] for question in generated) == 11
     assert sum(question["multi"] for question in QUESTIONS if question["origin"] == "official") == 12
     answers = {}
@@ -1372,7 +1390,7 @@ def build_lesson() -> dict:
         refs = []
         for question in questions:
             lecture = lecture_refs(question["slides"])
-            question_sources = merge_refs(lecture, question["questionRefs"])
+            question_sources = merge_refs(question["questionRefs"], lecture)
             refs = merge_refs(refs, question_sources)
             correct_ids = answers[question["id"]]
             choices = []
@@ -1471,13 +1489,110 @@ def build_lesson() -> dict:
                     and ref_item.get("question") for ref_item in part["sourceRefs"])
     assert sum(1 for activity in activities for part in activity["parts"]
                if part["origin"] == "generated") == 24
+    from study_edits import calibrate, answer
+    budgets = dict(zip(sorted(OFFICIAL_IDS), [
+        8,8,12, 7,7,6,7,5,7,8,5,5,6,8,8,5,10,11,12,10,10,10,12
+    ],strict=True))
+    budgets.update({f"G10-{k:02}":v for k,v in enumerate(
+        [7,3,4,4,4,4,7,4,5,3,7,10,6,8,8,5,7,7,5,4,6,4,6,6],1)})
+    budgets.update({"W10-R1":6,"W10-T1":8})
+    calibrate(lesson,dict(zip([x["id"] for x in concepts],[7,9,10,14,8,4],strict=True)),budgets)
+    for item,example in zip(concepts,[
+        "In ab*, only b can repeat.", "For example, a* includes ε, a and aa.",
+        "For a suffix ab, allow anything first and fix ab at the end.",
+        "For a∪b, jump to either branch before reading a letter.",
+        "For instance, (aa)* describes all even-length runs of a.",
+        "You can recognise equal counts in aⁿbⁿ as the course example without proving nonregularity."]):
+        item["plainEnglish"] += " " + example
+    for activity in activities:
+        for part in activity["parts"]:
+            pid=part["id"]
+            if pid in STEPS:
+                part["solution"]["why"]=STEPS[pid].split("|")
+                if "array" in part["solution"]["finalAnswer"] or len(part["solution"]["finalAnswer"])>135:
+                    answer(part,part["solution"]["why"][-1])
     return lesson
+
+
+STEPS = {
+    "W10-R1":"The star allows any prefix, even an empty one.|Read the last two letters. Only ab, aab and bab finish with ab.",
+    "W10-T1":"At the start take one of two ε-jumps. Neither consumes a symbol.|The upper branch reads a. The other reads ab. Neither branch can consume any more letters.",
+    "T10.1":"Start with a. Choosing ab gives aab, already at the limit.|Choosing ba* gives ab or aba. A trailing b can extend ab to abb. The final ab block would be too long.",
+    "T10.2":"Reserve a square before an even tail of diamonds.|The first word leaves a stray square. The second uses an empty prefix and four final diamonds. The third uses □◇ then ◇ before its last square.",
+    "T10.5(a)":"Place one compulsory square.|Only diamonds can appear on either side. Both sides may be empty.",
+    "T10.5(b)":"Reserve the first two squares.|The rest is unrestricted, including a third square or no further symbol.",
+    "T10.5(c)":"Fix □□ at the start and ◇◇ at the end.|The middle may be empty or any word over the two symbols.",
+    "T10.5(d)":"Allow any prefix and suffix around one required block.|The block is □□□ or ◇◇◇. Either surrounding part can also contain the other block.",
+    "T10.5(e)":"Pair successive diamonds. Allow any run of squares between them.|Repeat the pair zero or more times and allow squares at the start and after each pair.",
+    "T10.7(a)":"Keep track of the longest suffix that could start ab.|Only a completed ab accepts. A further a starts a new match and a further b clears it.",
+    "T10.7(b)":"Split the input into blocks 0 or 10, then pairs 11. An isolated 0 is already allowed.|Test ε, 10 and 11 as members. Reject 1 and 110. Once the final pairs start, no zero can follow.",
+    "T10.7(c)":"With no blocks the word is 1. Inside each block read 0, then any sequence of 0 or 11.|Finish a block with 01 or 10. Start another block or finish with a single 1. Both 0011 and 0101 must accept.",
+    "T10.8(a)":"The start accepts ε. An initial b enters the trap.|After an initial a, read more a symbols, then b symbols, then a symbols. A later b enters the trap.",
+    "T10.8(b)":"The first aa takes the machine to r. Extra a symbols keep it there.|After the last aa, each b needs an a to return to r. The tail consists of ba pairs.",
+    "T10.8(c)":"A leading b enters f. Until f is reached the machine can only alternate a and b starting with a.|Either a leading b or the first repeated letter reaches f. Every continuation then accepts.",
+    "T10.9":"Through h, read at least two a symbols, then any number of b symbols and jump to d.|Through p, repeat ab, then reach r by b or ab. Loop on a and finish with b.",
+    "P10.2":"Reserve the first b and the final ba. The shortest accepted word is bba.|Read zero or more ab pairs before switching to pairs aa or bb. You cannot switch back."
+}
+
+
+def printed_table(label):
+    header, rows = label.split(r"\hline ")
+    symbols = re.findall(r"& (\w)",header)
+    transitions = []
+    starts, finals, states = [], set(), set()
+    for row in rows.split(r"\\")[:-1]:
+        state,*cells = row.strip().split(" & ")
+        number = int(re.search(r"\d+",state)[0])
+        assert number not in states
+        states.add(number)
+        if "*" in state: finals.add(number)
+        if r"\to" in state: starts.append(number)
+        transitions.extend((number,x,int(y)) for x,y in zip(symbols,cells,strict=True))
+    assert len(starts)==1 and len(set(symbols))==2 and all(t in states for _,_,t in transitions)
+    return dict(states=states,trans=transitions,start=starts[0],finals=finals)
+
+
+def verify_published(lesson):
+    from study_edits import verify_masks
+    questions={q["id"]:q for q in QUESTIONS}
+    checked=set()
+    masks=0
+    for activity in lesson["activities"]:
+        for part in activity["parts"]:
+            pid=part["id"]
+            q=questions[pid]
+            assert pid not in checked
+            checked.add(pid)
+            accepted=set()
+            for c,opt in zip(part["response"]["choices"],q["options"],strict=True):
+                assert c["label"]==opt["label"]
+                if q["kind"]=="automaton":
+                    candidate=printed_table(c["label"])
+                    valid=distinguishing_word(candidate,regex_nfa(q["target"])) is None
+                elif q["kind"]=="regex":
+                    expr=c["label"][2:-2]
+                    for macro,sym in ((r"\diamond","◇"),(r"\square","□"),(r"\varepsilon","ε"),(r"\cup ","∪")):
+                        expr=expr.replace(macro,sym)
+                    assert expr==opt["claim"]
+                    valid=equivalent_regex(q["target"],expr)
+                else:
+                    valid=evaluate_option(q,opt)
+                if valid: accepted.add(c["id"])
+            masks+=verify_masks(part,accepted)
+    assert checked==OFFICIAL_IDS | {f"G10-{n:02}" for n in range(1,25)} | {"W10-T1","W10-R1"}
+    print(len(checked),"canonical items checked,",masks,"selection masks")
+
 
 def main() -> None:
     manifest, visual_pages = audit_sources()
     lesson = build_lesson()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(lesson, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    import sys
+    if "--write" in sys.argv:
+        OUT.write_text(json.dumps(lesson, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    published=json.loads(OUT.read_text(encoding="utf8"))
+    assert published==lesson
+    verify_published(published)
     report = {"week":"week_10","visualPagesInspected":len(visual_pages),
               "pageCoverage":[str(path) for path in visual_pages],
               "expectedSourceFiles":sorted(EXPECTED_FILES),

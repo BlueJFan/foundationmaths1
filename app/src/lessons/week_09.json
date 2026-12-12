@@ -2360,7 +2360,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m ? Start EE. Accept only EO. Toggle the first letter on a and the second on b.",
+            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m · Start EE. Accept only EO. Toggle the first letter on a and the second on b.",
             "why": [
               "The empty word has even counts of both symbols, so begin at EE.",
               "Each a toggles only the first parity and each b toggles only the second; accept even a and odd b."
@@ -3397,7 +3397,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m, n, o ? Read columns a, b, ε. The branching cells are (q,b) and (h,a). Only s and t have ε exits.",
+            "finalAnswer": "a, b, c, d, e, f, g, h, i, j, k, l, m, n, o · Read columns a, b, ε. The branching cells are (q,b) and (h,a). Only s and t have ε exits.",
             "why": [
               "Read each arrow by its source, label and destination; list multiple arrows in the same cell.",
               "The ε column contains s→p and t→d; a and b cells may be empty or contain several states."
@@ -3806,7 +3806,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, g ? 3 branches. Accepted via d.",
+            "finalAnswer": "a, b, c, g · 3 branches. Accepted via d.",
             "why": [
               "Split at s. Jump to p without reading anything, or consume a to reach h.",
               "From q on b, choose r to reach d on the last b. Choosing p ends at r."
@@ -4215,7 +4215,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, h ? 3 branches. Rejected. Every branch gets stuck.",
+            "finalAnswer": "a, b, c, h · 3 branches. Rejected. Every branch gets stuck.",
             "why": [
               "Split at s. Jump to p without reading anything, or consume a to reach h.",
               "Both routes to d arrive too early. One leaves bb unread and the other leaves b."
@@ -4639,7 +4639,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e, f, i ? 6 branches. Accepted via d.",
+            "finalAnswer": "a, b, c, d, e, f, i · 6 branches. Accepted via d.",
             "why": [
               "Split at s. Jump to p without reading anything, or consume a to reach h.",
               "Read aa to reach t and loop twice on b. Stop at t or jump to d after the last b."
@@ -5651,7 +5651,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "b, c, d, e, f, g, h, i, j, k, l ? Start {s,p}. Favourable subsets are {r}, {p,r} and {s,p,r}. The remaining reachable state is ∅.",
+            "finalAnswer": "b, c, d, e, f, g, h, i, j, k, l · Start {s,p}. Favourable subsets are {r}, {p,r} and {s,p,r}. The remaining reachable state is ∅.",
             "why": [
               "The ε-closure of s is {s,p}.",
               "Move each member on the same symbol, close again, and mark every subset containing r as favourable."
@@ -11081,7 +11081,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a ? Root old. Left branch never → die → just → lose → memories. Right branch programmers → they → their.",
+            "finalAnswer": "a · Root old. Left branch never → die → just → lose → memories. Right branch programmers → they → their.",
             "why": [
               "Start at old. Route programmers right and never left.",
               "Follow never → die → just → lose to insert memories. On the other branch, their goes left of they."
