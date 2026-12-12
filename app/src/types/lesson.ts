@@ -35,7 +35,7 @@ export type Part = StudyInfo & {
   id: ID
   prompt: string
   origin: "official" | "generated" | "worked" | "extension"
-  originLabel: "Tutorial Exercise" | "Small Group Tutorial" | "Practice Work" | "AI-Generated Extra"
+  originLabel: "Tutorial Exercise" | "Small Group Tutorial" | "Practice Work" | "Mock Quiz" | "AI-Generated Extra"
   mockEligible?: boolean
   scope: Scope
   difficulty: Difficulty

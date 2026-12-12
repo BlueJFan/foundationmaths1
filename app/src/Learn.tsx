@@ -10,7 +10,7 @@ export function Refs({info,compact=false}:{info:StudyInfo;compact?:boolean}){
   return <div className="refs">
     <span className="time"><Clock3/> ~{info.estimatedMinutes} min</span>
     <details className={compact?'compact-refs':''}><summary><BookMarked/><span className="slide-pill">{first?refName(first):'No slide reference'}</span><span className="ref-teaser">{sourceTitle}</span>{info.sourceRefs.length>1&&<small>+{info.sourceRefs.length-1}</small>}</summary>
-      {info.sourceRefs.map(r=><div key={refName(r)}><strong>{refName(r)} · {r.slideTitle}</strong><small>{r.sourceFile}</small><p>{r.summaryNote}</p></div>)}
+      {info.sourceRefs.map((r,i)=><div key={`${r.sourceFile}:${refName(r)}:${i}`}><strong>{refName(r)} · {r.slideTitle}</strong><small>{r.sourceFile}</small><p>{r.summaryNote}</p></div>)}
     </details>
   </div>
 }

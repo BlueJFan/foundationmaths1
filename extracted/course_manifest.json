@@ -800,6 +800,9 @@
         "pages": 12,
         "text_path": "extracted/week_11/4CCS1FC1_mock_quiz_1_solutions.md",
         "visual_pages": [
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_01.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_02.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_03.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_04.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_05.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_06.png",
@@ -818,10 +821,16 @@
         "pages": 11,
         "text_path": "extracted/week_11/4CCS1FC1_mock_quiz_2_solutions.md",
         "visual_pages": [
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_01.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_02.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_03.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_04.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_05.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_06.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_07.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_08.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_09.png",
+          "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_10.png",
           "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_11.png"
         ],
         "is_keywords": false
@@ -831,7 +840,13 @@
         "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\Revision_and_2027_January_exam_paper_info.pdf",
         "pages": 5,
         "text_path": "extracted/week_11/Revision_and_2027_January_exam_paper_info.md",
-        "visual_pages": [],
+        "visual_pages": [
+          "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_01.png",
+          "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_02.png",
+          "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_03.png",
+          "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_04.png",
+          "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_05.png"
+        ],
         "is_keywords": false
       },
       {
@@ -840,7 +855,8 @@
         "pages": 2,
         "text_path": "extracted/week_11/Small_group_tutorial_exercies_week_11.md",
         "visual_pages": [
-          "extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_01.png"
+          "extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_01.png",
+          "extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_02.png"
         ],
         "is_keywords": false
       },
@@ -849,7 +865,9 @@
         "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 11 (14-18 Dec)\\Week 11 (14-18 Dec) SGTs - info and links.pdf",
         "pages": 1,
         "text_path": "extracted/week_11/Week_11_14-18_Dec_SGTs_-_info_and_links.md",
-        "visual_pages": [],
+        "visual_pages": [
+          "extracted/week_11/pages/Week 11 (14-18 Dec) SGTs - info and links/page_01.png"
+        ],
         "is_keywords": false
       }
     ]

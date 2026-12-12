@@ -9,8 +9,8 @@ import './print.css'
 export type Edition='notes'|'workbook'|'mock'
 
 function PrintRefs({info,detail=false}:{info:StudyInfo;detail?:boolean}){
-  return <div className="references">{info.sourceRefs.map(r=>
-    <p key={refName(r)}><b>{refName(r)}</b>{!!r.slideNumbers.length&&<> · {r.slideTitle}</>} <span>{r.sourceFile}</span>{detail&&<> — {r.summaryNote}</>}</p>)}</div>
+  return <div className="references">{info.sourceRefs.map((r,i)=>
+    <p key={`${r.sourceFile}:${refName(r)}:${i}`}><b>{refName(r)}</b>{!!r.slideNumbers.length&&<> · {r.slideTitle}</>} <span>{r.sourceFile}</span>{detail&&<> — {r.summaryNote}</>}</p>)}</div>
 }
 
 export function Solution({part,printing=false,answer}:{part:Part;printing?:boolean;answer?:Answer}){

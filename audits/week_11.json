@@ -1,0 +1,86 @@
+{
+  "week": "week_11",
+  "visualPagesInspected": 31,
+  "pageCoverage": [
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_01.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_02.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_03.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_04.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_05.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_06.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_07.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_08.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_09.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_10.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_11.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_1_solutions/page_12.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_01.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_02.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_03.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_04.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_05.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_06.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_07.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_08.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_09.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_10.png",
+    "extracted/week_11/pages/4CCS1FC1_mock_quiz_2_solutions/page_11.png",
+    "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_01.png",
+    "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_02.png",
+    "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_03.png",
+    "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_04.png",
+    "extracted/week_11/pages/Revision_and_2027_January_exam_paper_info/page_05.png",
+    "extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_01.png",
+    "extracted/week_11/pages/Small_group_tutorial_exercies_week_11/page_02.png",
+    "extracted/week_11/pages/Week 11 (14-18 Dec) SGTs - info and links/page_01.png"
+  ],
+  "expectedSourceFiles": [
+    "4CCS1FC1_mock_quiz_1_solutions.pdf",
+    "4CCS1FC1_mock_quiz_2_solutions.pdf",
+    "Revision_and_2027_January_exam_paper_info.pdf",
+    "Small_group_tutorial_exercies_week_11.pdf",
+    "Week 11 (14-18 Dec) SGTs - info and links.pdf"
+  ],
+  "markdownFilesRead": [
+    "extracted/week_11/4CCS1FC1_mock_quiz_1_solutions.md",
+    "extracted/week_11/4CCS1FC1_mock_quiz_2_solutions.md",
+    "extracted/week_11/Revision_and_2027_January_exam_paper_info.md",
+    "extracted/week_11/Small_group_tutorial_exercies_week_11.md",
+    "extracted/week_11/Week_11_14-18_Dec_SGTs_-_info_and_links.md"
+  ],
+  "officialQuestionParts": 35,
+  "generatedPracticeQuestions": 24,
+  "workedExamples": 2,
+  "concepts": 10,
+  "activities": 56,
+  "multiselect": {
+    "official": 16,
+    "officialTotal": 35,
+    "officialPercent": 45.7,
+    "generated": 12,
+    "generatedTotal": 24,
+    "generatedPercent": 50.0,
+    "wholeBank": 28,
+    "wholeBankTotal": 59,
+    "wholeBankPercent": 47.5
+  },
+  "selectionMasksExhaustivelyChecked": 2400,
+  "readingMinutes": 62,
+  "practiceMinutes": 262,
+  "totalStudyMinutes": 324,
+  "examLimitMinutes": 120,
+  "sourceDiscrepancies": [
+    {
+      "source": "4CCS1FC1_mock_quiz_2_solutions.pdf, Question 2",
+      "finding": "The solution page marks (e,h) wrong, but the rendered Hasse diagram has the upward path e→g→d→h.",
+      "resolution": "Corrected option F to accepted with +2 marks; preserved the diagram and recorded the original -10-mark solution discrepancy."
+    },
+    {
+      "source": "Small_group_tutorial_exercises_week_9.pdf, Question 6(b)",
+      "finding": "The original diagram uses diamond and square glyphs; the official solution identifies them as 3 and 2.",
+      "resolution": "The verified language model uses 3 for diamond and 2 for square."
+    }
+  ],
+  "remainingUncertainty": [],
+  "lesson": "app/src/lessons/week_11.json"
+}
