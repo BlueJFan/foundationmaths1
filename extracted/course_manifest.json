@@ -755,7 +755,9 @@
         "source_path": "C:\\Users\\webit\\Downloads\\4CCS1FC1 Foundations of Computing 1(26~27 SEM1 000001)\\Week 10 (7-11 Dec)\\Practice_work_10.pdf",
         "pages": 1,
         "text_path": "extracted/week_10/Practice_work_10.md",
-        "visual_pages": [],
+        "visual_pages": [
+          "extracted/week_10/pages/Practice_work_10/page_01.png"
+        ],
         "is_keywords": false
       },
       {
@@ -785,7 +787,8 @@
         "pages": 2,
         "text_path": "extracted/week_10/Tutorial_exercises_10.md",
         "visual_pages": [
-          "extracted/week_10/pages/Tutorial_exercises_10/page_02.png"
+          "extracted/week_10/pages/Tutorial_exercises_10/page_02.png",
+          "extracted/week_10/pages/Tutorial_exercises_10/page_01.png"
         ],
         "is_keywords": false
       }

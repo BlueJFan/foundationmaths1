@@ -1,0 +1,49 @@
+{
+  "week": "week_10",
+  "visualPagesInspected": 22,
+  "pageCoverage": [
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_06.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_07.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_08.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_09.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_11.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_14.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_15.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_16.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_17.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_18.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_19.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_20.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_21.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_22.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_23.png",
+    "extracted\\week_10\\pages\\Lecture_slides_week_10\\page_24.png",
+    "extracted\\week_10\\pages\\Practice_work_10\\page_01.png",
+    "extracted\\week_10\\pages\\Solutions_to_practice_work_10\\page_01.png",
+    "extracted\\week_10\\pages\\Solutions_to_tutorial_exercises_10\\page_01.png",
+    "extracted\\week_10\\pages\\Solutions_to_tutorial_exercises_10\\page_02.png",
+    "extracted\\week_10\\pages\\Tutorial_exercises_10\\page_01.png",
+    "extracted\\week_10\\pages\\Tutorial_exercises_10\\page_02.png"
+  ],
+  "expectedSourceFiles": [
+    "Keywords_week_10.pdf",
+    "Lecture_slides_week_10.pdf",
+    "Practice_work_10.pdf",
+    "Solutions_to_practice_work_10.pdf",
+    "Solutions_to_tutorial_exercises_10.pdf",
+    "Tutorial_exercises_10.pdf"
+  ],
+  "officialQuestionParts": 23,
+  "generatedPracticeQuestions": 24,
+  "workedExamples": 2,
+  "readingMinutes": 68,
+  "practiceMinutes": 235,
+  "totalMinutes": 303,
+  "multiselect": {
+    "official": 12,
+    "generated": 11,
+    "wholeBank": 23
+  },
+  "sourceDiscrepancy": "The tutorial PDF visibly prints square and diamond symbols in T10.2/T10.5; OCR Markdown maps these glyphs to 2/3. The figures were used to settle the alphabet. T10.4(a) was read from its rendered original page as a*aabb*. No remaining source uncertainty.",
+  "lesson": "app/src/lessons/week_10.json"
+}
