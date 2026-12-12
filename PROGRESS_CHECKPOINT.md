@@ -12,7 +12,7 @@ Week 01 was already compiled. Its workspace snapshot is listed below. Original c
 | week_06 | 3f679d3c16aef8daac3e92200dcff016ac1274a2 | 23 | 22 | 24 / 48 |
 | week_07 | 7d5a965ac9aed1fe4c73bc251292bd0cbf8b2984 | 42 | 22 | 30 / 64 |
 | week_08 | 333406ebc404daabb91a06eef44edddd7f62277c | 31 | 22 | 22 / 53 |
-| week_09 | pending checkpoint hash | 48 | 24 | 33 / 72 |
+| week_09 | 9c3298c5bf97337d5c3121e7f225b7a94da59ba3 | 48 | 24 | 33 / 72 |
 
 Remaining in this request — week_10, week_11, then Part B (Reading Week and full-module mocks).
 Later syllabus weeks outside this request — none.
