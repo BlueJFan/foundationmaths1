@@ -81,13 +81,18 @@ test('official origins resolve to the worksheet and exact subpart',()=>{
 test('published papers are eligible, distinct and reproduce the online question order',async()=>{
   const {readFile}=await import('node:fs/promises')
   const seen=new Set()
-  const eligible=tasks(sets).filter(mockEligible)
-  for(const name of ['week_01','mock_exam_1','mock_exam_2']){
+  const base=new URL('./src/modules/4ccs1fc1/',import.meta.url)
+  const config=JSON.parse(await readFile(new URL('module.json',base),'utf8'))
+  const lessons=await Promise.all(config.lessons.map(async file=>JSON.parse(await readFile(new URL(file,base),'utf8'))))
+  const eligible=lessons.flatMap(tasks).filter(mockEligible)
+  for(const name of [...lessons.map(l=>l.id),'mock_exam_1','mock_exam_2']){
     const file=new URL('./src/modules/4ccs1fc1/papers/'+name+'.json',import.meta.url)
     const {ids}=JSON.parse(await readFile(file,'utf8'))
     assert.equal(ids.length,10)
     const list=ids.map(id=>eligible.find(t=>t.lesson.id+'/'+t.part.id===id))
     assert.ok(list.every(Boolean))
+    const weeks=[...new Set(list.map(t=>t.lesson.id))].sort()
+    assert.deepEqual(weeks,name.startsWith('week_')?[name]:lessons.map(l=>l.id).sort().slice(0,10))
     assert.ok([4,5].includes(list.filter(t=>multiple(t.part.response)).length))
     for(const id of ids){
       assert.ok(!seen.has(id))

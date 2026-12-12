@@ -92,3 +92,8 @@ footer.running{position:absolute;width:100%;bottom:0;border:0;border-top:1px sol
 .origin.SGT{background:#fff0cb;color:#774200}
 .origin.Practice{background:#d4f7ec;color:#07594b}
 .origin.Extra{background:#eee8ff;color:#51379c}
+.print-root .options>div:has(.figure)>span{flex:1}
+.print-root [data-question] .options .figure{width:100%;max-height:47mm}
+.print-root article header{flex-wrap:wrap}
+.print-root article header>b:first-child{white-space:nowrap}
+

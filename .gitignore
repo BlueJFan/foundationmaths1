@@ -5,3 +5,6 @@ extracted/**/pages/
 app/node_modules/
 app/dist/
 __pycache__/
+
+/tmp/
+/logs/

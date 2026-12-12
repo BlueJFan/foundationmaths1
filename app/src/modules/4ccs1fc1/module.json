@@ -1,5 +1,8 @@
 {
   "code": "4CCS1FC1",
   "name": "Foundations of Computing 1",
-  "lessons": ["../../lessons/week_01.json"]
+  "lessons": [
+    "../../lessons/week_01.json",
+    "../../lessons/week_02.json"
+  ]
 }

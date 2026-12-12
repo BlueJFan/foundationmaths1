@@ -46,7 +46,7 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
     </div>
     <h2><M text={activity.givens||concept?.title||part.id}/></h2>
     <p className="prompt"><M text={part.prompt}/></p>
-    {activity.figure&&(activity.animationSteps&&!exam&&submitted?
+    {activity.figure&&(!worked||submitted||!activity.animationSteps)&&(activity.animationSteps&&!exam&&submitted?
       <Walkthrough d={activity.figure} steps={activity.animationSteps}/>:<div className="drawing"><Figure d={activity.figure}/></div>)}
     {worked&&<Explain lesson={task.lesson} task={task} concepts={task.lesson.concepts.filter(c=>activity.conceptIds.includes(c.id))}/>}
     <div className="stack" key={round}>
