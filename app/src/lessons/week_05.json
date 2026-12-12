@@ -25,7 +25,7 @@
         "event"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -66,7 +66,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -161,7 +161,7 @@
         "event"
       ],
       "givens": "Californian roulette. 38 equal slots, 18 red, 18 black, 0 and 00. Independent spins.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -194,7 +194,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -282,7 +282,7 @@
         "event"
       ],
       "givens": "Californian roulette. 38 equal slots, 18 red, 18 black, 0 and 00. Independent spins.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -323,7 +323,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -419,7 +419,7 @@
         "event"
       ],
       "givens": "Californian roulette. 38 equal slots, 18 red, 18 black, 0 and 00. Independent spins.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -452,7 +452,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -539,7 +539,7 @@
         "event"
       ],
       "givens": "Californian roulette. 38 equal slots, 18 red, 18 black, 0 and 00. Independent spins.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -580,7 +580,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -613,7 +613,7 @@
               "summaryNote": "Compare joint mass to the product."
             }
           ],
-          "prompt": "Find the probability of neither 0 nor 00 in five spins.",
+          "prompt": "What is the probability that all five spins avoid both 0 and 00?",
           "hints": [
             "Two fair dice have 36 ordered outcomes.",
             "Add the probabilities of the distinct outcomes in E. Only for a uniform distribution may we divide the number of outcomes in E by the number in S.",
@@ -812,7 +812,7 @@
         "dist"
       ],
       "givens": "Faces 2 and 4 each have triple the weight of each of the other four equally likely faces.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -845,7 +845,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1283,7 +1283,7 @@
                 "id": "e",
                 "label": "p(E ∩ F)=p(F) always",
                 "marks": -1,
-                "explanation": "Take E empty."
+                "explanation": "If E is empty then p(E ∩ F) is zero, although p(F) is positive."
               }
             ],
             "accepted": [
@@ -1310,7 +1310,7 @@
         "ind"
       ],
       "givens": "Three fair independent flips",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1343,7 +1343,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1405,7 +1405,7 @@
                 "id": "e",
                 "label": "p(E₂)=1/2",
                 "marks": 1,
-                "explanation": "E₂ has four outcomes."
+                "explanation": "Four of the eight equally likely sequences meet E₂, so its probability is 1/2."
               },
               {
                 "id": "f",
@@ -1438,7 +1438,7 @@
         "ind"
       ],
       "givens": "Three fair independent flips",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1471,7 +1471,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1533,7 +1533,7 @@
                 "id": "e",
                 "label": "p(E₂)=1/2",
                 "marks": -1,
-                "explanation": "E₂ has two outcomes."
+                "explanation": "Only HHT and THH qualify. These two outcomes have total probability 2/8."
               },
               {
                 "id": "f",
@@ -1565,7 +1565,7 @@
         "ind"
       ],
       "givens": "Three fair independent flips",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1598,7 +1598,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1660,7 +1660,7 @@
                 "id": "e",
                 "label": "p(E₂)=1/2",
                 "marks": -1,
-                "explanation": "E₂ has two outcomes."
+                "explanation": "Only HHT and THH qualify. These two outcomes have total probability 2/8."
               },
               {
                 "id": "f",
@@ -1692,7 +1692,7 @@
         "event"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1733,7 +1733,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -1982,7 +1982,7 @@
         "bayes"
       ],
       "givens": "HIV exercise. 8% infected. Positive rates are 98% if infected and 3% otherwise.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2023,7 +2023,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2119,7 +2119,7 @@
         "bayes"
       ],
       "givens": "HIV exercise. 8% infected. Positive rates are 98% if infected and 3% otherwise.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2160,7 +2160,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2255,7 +2255,7 @@
         "bayes"
       ],
       "givens": "HIV exercise. 8% infected. Positive rates are 98% if infected and 3% otherwise.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2296,7 +2296,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2392,7 +2392,7 @@
         "bayes"
       ],
       "givens": "HIV exercise. 8% infected. Positive rates are 98% if infected and 3% otherwise.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2433,7 +2433,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_5.pdf",
@@ -2528,7 +2528,7 @@
         "bayes"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_5.pdf",
@@ -2569,7 +2569,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_5.pdf",
@@ -2665,7 +2665,7 @@
         "dist"
       ],
       "givens": "Faces 1 and 3 each have four times the weight of each of the four remaining equally likely faces. X means even. Y means 1, 2 or 3.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_5.pdf",
@@ -2714,7 +2714,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_5.pdf",
@@ -2818,7 +2818,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -2859,7 +2859,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -2894,7 +2894,7 @@
           ],
           "prompt": "Which properties hold for f(n)=n−1 from ℤ to ℤ?",
           "hints": [
-            "Count arrows arriving at each target.",
+            "Look for collisions and gaps. If a and b both point to 1 and nobody points to 2, the map fails both tests.",
             "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
             "Solve y=n−1 for n."
           ],
@@ -2956,7 +2956,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -2989,7 +2989,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3016,7 +3016,7 @@
           ],
           "prompt": "For f(n)=n²+1 from ℤ to ℤ, which statements hold?",
           "hints": [
-            "Count arrows arriving at each target.",
+            "Look for collisions and gaps. If a and b both point to 1 and nobody points to 2, the map fails both tests.",
             "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
             "Opposite integers have equal squares."
           ],
@@ -3045,7 +3045,7 @@
                 "id": "d",
                 "label": "f(−2)=f(2)",
                 "marks": 1,
-                "explanation": "Both equal 5."
+                "explanation": "Squaring 2 and −2 gives 4 in both cases. Adding one gives the same output 5."
               },
               {
                 "id": "e",
@@ -3164,13 +3164,13 @@
                 "id": "a",
                 "label": "4n",
                 "marks": -1,
-                "explanation": "At zero this gives 0."
+                "explanation": "At zero this gives 0. The composition should give 2 raised to 1, which is 2."
               },
               {
                 "id": "b",
                 "label": "2^(2n)",
                 "marks": -1,
-                "explanation": "At zero this gives 1."
+                "explanation": "At zero this gives 1. The composition should give 2 raised to 1, which is 2."
               },
               {
                 "id": "c",
@@ -3188,7 +3188,7 @@
                 "id": "e",
                 "label": "2^n+2",
                 "marks": -1,
-                "explanation": "At zero this gives 3."
+                "explanation": "At zero this gives 3. The composition should give 2 raised to 1, which is 2."
               }
             ],
             "accepted": [
@@ -3213,7 +3213,7 @@
         "comp"
       ],
       "givens": "On ℕ, f(n)=2^n. g(n)=5n if n>10 and 6n otherwise.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3254,7 +3254,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3306,7 +3306,7 @@
                 "id": "b",
                 "label": "2^(5n), 2^(6n)",
                 "marks": -1,
-                "explanation": "Cases reversed."
+                "explanation": "At n=1 the inner function returns 6. The outer function must give 2⁶."
               },
               {
                 "id": "c",
@@ -3318,7 +3318,7 @@
                 "id": "d",
                 "label": "12n, 10n",
                 "marks": -1,
-                "explanation": "f is exponential."
+                "explanation": "The value of g belongs in the exponent. Doubling g instead gives a linear rule."
               },
               {
                 "id": "e",
@@ -3349,7 +3349,7 @@
         "comp"
       ],
       "givens": "On ℕ, f(n)=2^n. g(n)=5n if n>10 and 6n otherwise.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3390,7 +3390,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3436,13 +3436,13 @@
                 "id": "a",
                 "label": "n≤3 → 6×2^n",
                 "marks": 1,
-                "explanation": "Up to 8 the factor is 6."
+                "explanation": "Through n=3 the inner value is at most 8, so g multiplies it by 6."
               },
               {
                 "id": "b",
                 "label": "n≥4 → 5×2^n",
                 "marks": 1,
-                "explanation": "From 16 the factor is 5."
+                "explanation": "At n=4 the inner value reaches 16. From then on g multiplies by 5."
               },
               {
                 "id": "c",
@@ -3486,7 +3486,7 @@
         "comp"
       ],
       "givens": "On ℕ, f(n)=2^n. g(n)=5n if n>10 and 6n otherwise.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3527,7 +3527,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3573,19 +3573,19 @@
                 "id": "a",
                 "label": "n>10 → 25n",
                 "marks": 1,
-                "explanation": "5n still exceeds 10."
+                "explanation": "Above 10 the first result 5n also exceeds 10. A second factor of 5 gives 25n."
               },
               {
                 "id": "b",
                 "label": "2≤n≤10 → 30n",
                 "marks": 1,
-                "explanation": "6n now exceeds 10."
+                "explanation": "For n from 2 to 10 the inner value 6n exceeds 10. Multiplying by 5 gives 30n."
               },
               {
                 "id": "c",
                 "label": "n≤1 → 36n",
                 "marks": 1,
-                "explanation": "6n stays at most 10."
+                "explanation": "At n=0 or 1 both steps multiply by 6 because 6n stays at most 10."
               },
               {
                 "id": "d",
@@ -3624,7 +3624,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3657,7 +3657,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3684,7 +3684,7 @@
           ],
           "prompt": "Which bijection ℕ → {n ∈ ℕ ∣ 27 divides n} establishes countability?",
           "hints": [
-            "Count arrows arriving at each target.",
+            "Look for collisions and gaps. If a and b both point to 1 and nobody points to 2, the map fails both tests.",
             "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
             "Write every target as 27k."
           ],
@@ -3820,7 +3820,7 @@
           ],
           "prompt": "Ten questions have four options each. Count answer sheets allowing exactly one selection(s) per question.",
           "hints": [
-            "Track how many partial outcomes exist.",
+            "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
             "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
             "Choose any of the four answers."
           ],
@@ -3880,7 +3880,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3921,7 +3921,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -3956,7 +3956,7 @@
           ],
           "prompt": "Ten questions have four options each. Count answer sheets allowing at most one selection(s) per question.",
           "hints": [
-            "Track how many partial outcomes exist.",
+            "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
             "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
             "Add the blank to the four singleton responses."
           ],
@@ -4016,7 +4016,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4057,7 +4057,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4092,7 +4092,7 @@
           ],
           "prompt": "Ten questions have four options each. Count answer sheets allowing at most two selection(s) per question.",
           "hints": [
-            "Track how many partial outcomes exist.",
+            "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
             "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
             "Add one blank, four singles and C(4,2)=6 pairs."
           ],
@@ -4228,7 +4228,7 @@
           ],
           "prompt": "Three distinct jobs each go to exactly one of five employees. Repeats and idle employees allowed. Count assignments.",
           "hints": [
-            "Track how many partial outcomes exist.",
+            "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
             "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
             "There are five choices for each labelled job."
           ],
@@ -4288,7 +4288,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4337,7 +4337,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4380,7 +4380,7 @@
           ],
           "prompt": "Six distinct jobs each go to exactly one of five employees. Everyone must get work. Count assignments.",
           "hints": [
-            "Track how many partial outcomes exist.",
+            "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
             "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
             "One employee must get two jobs. Choose the pair and its recipient."
           ],
@@ -4441,7 +4441,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4474,7 +4474,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4501,7 +4501,7 @@
           ],
           "prompt": "Count the different rearrangements of EVERGREEN.",
           "hints": [
-            "Track how many partial outcomes exist.",
+            "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
             "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
             "Four Es and two Rs are indistinguishable within their groups."
           ],
@@ -4698,7 +4698,7 @@
         "box"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4739,7 +4739,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_5.pdf",
@@ -4834,7 +4834,7 @@
         "event"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -4861,7 +4861,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -4942,7 +4942,7 @@
         "dist"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -4977,7 +4977,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5066,7 +5066,7 @@
         "union"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5093,7 +5093,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5175,7 +5175,7 @@
         "event"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5202,7 +5202,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5283,7 +5283,7 @@
         "dist"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5318,7 +5318,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5407,7 +5407,7 @@
         "event"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5434,7 +5434,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5515,7 +5515,7 @@
         "union"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5542,7 +5542,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5748,7 +5748,7 @@
         "cond"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5783,7 +5783,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5873,7 +5873,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5892,7 +5892,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -5965,7 +5965,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -5984,7 +5984,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -6058,7 +6058,7 @@
         "dist"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -6093,7 +6093,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -6291,7 +6291,7 @@
         "bayes"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -6342,7 +6342,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -6555,7 +6555,7 @@
         "cond"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -6590,7 +6590,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -6679,7 +6679,7 @@
         "union"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -6706,7 +6706,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -6788,7 +6788,7 @@
         "bayes"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -6839,7 +6839,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -6944,7 +6944,7 @@
         "event"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -6971,7 +6971,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -7052,7 +7052,7 @@
         "spam"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -7079,7 +7079,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -7161,7 +7161,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -7180,7 +7180,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -7255,7 +7255,7 @@
         "dist"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -7290,7 +7290,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -7336,25 +7336,25 @@
                 "id": "b",
                 "label": "(1/3,1/3,1/3)",
                 "marks": 1,
-                "explanation": "Uniform mass totals one."
+                "explanation": "Uniform mass totals one. All probabilities must be nonnegative and sum to 1."
               },
               {
                 "id": "c",
                 "label": "(1/2,1/2,1/2)",
                 "marks": -1,
-                "explanation": "Total exceeds one."
+                "explanation": "Total exceeds one. All probabilities must be nonnegative and sum to 1."
               },
               {
                 "id": "d",
                 "label": "(−1,1,1)",
                 "marks": -1,
-                "explanation": "Negative probability."
+                "explanation": "Negative probability. All probabilities must be nonnegative and sum to 1."
               },
               {
                 "id": "e",
                 "label": "(0,0,0)",
                 "marks": -1,
-                "explanation": "No mass assigned."
+                "explanation": "No mass assigned. All probabilities must be nonnegative and sum to 1."
               }
             ],
             "accepted": [
@@ -7380,7 +7380,7 @@
         "bayes"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -7407,7 +7407,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -7583,7 +7583,7 @@
         "doors"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_5.pdf",
@@ -7610,7 +7610,7 @@
           "scope": "not-exam",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_5.pdf",
@@ -7722,7 +7722,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -7822,7 +7822,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "figure": {
         "nodes": [
           {
@@ -7897,7 +7897,7 @@
     {
       "id": "union",
       "title": "Complements and unions",
-      "plainEnglish": "Try three independent fair flips.",
+      "plainEnglish": "Count any overlap just once. On a fair die, even or above 4 gives 2, 4, 5 and 6. The 6 passes both tests.",
       "courseRule": "The complement contains exactly the outcomes outside E. In a union count the overlap once.",
       "notation": [
         "p(Ē)=1−p(E). p(E ∪ F)=p(E)+p(F)−p(E ∩ F)."
@@ -7922,7 +7922,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -7997,7 +7997,7 @@
     {
       "id": "cond",
       "title": "Conditional probability",
-      "plainEnglish": "Start with three fair flips.",
+      "plainEnglish": "Narrow the sample space first. Given an even roll on a fair die, only 2, 4 and 6 remain. One of those three is above 4.",
       "courseRule": "Given F with p(F) ≠ 0, restrict attention to F and rescale its probability to one.",
       "notation": [
         "p(E ∣ F)=p(E ∩ F)/p(F)."
@@ -8030,7 +8030,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -8105,7 +8105,7 @@
     {
       "id": "ind",
       "title": "Independence",
-      "plainEnglish": "Consider two independent fair flips.",
+      "plainEnglish": "Ask whether learning one result changes the odds of the other. After a head on one fair coin, an independent fair coin still has a one-half chance of heads.",
       "courseRule": "Two events are independent exactly when their intersection probability is the product of their probabilities. Where defined, conditioning on one leaves the other unchanged.",
       "notation": [
         "p(E ∩ F)=p(E)p(F)."
@@ -8122,7 +8122,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -8246,7 +8246,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 13,
       "figure": {
         "nodes": [
           {
@@ -8375,7 +8375,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 10,
       "figure": {
         "nodes": [
           {
@@ -8450,7 +8450,7 @@
     {
       "id": "doors",
       "title": "Monty Hall",
-      "plainEnglish": "Three locations are equally likely.",
+      "plainEnglish": "Switching wins whenever your first pick loses. If you choose door 1, a prize behind either 2 or 3 makes switching win.",
       "courseRule": "The host knows the prize location and always opens a different losing door, choosing randomly if both are available. Switching wins exactly when the initial choice loses.",
       "notation": [
         "p(switch wins)=2/3."
@@ -8507,7 +8507,7 @@
         }
       ],
       "scope": "not-exam",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -8578,7 +8578,7 @@
     {
       "id": "class",
       "title": "Range, bijection and inverse",
-      "plainEnglish": "Count arrows arriving at each target.",
+      "plainEnglish": "Look for collisions and gaps. If a and b both point to 1 and nobody points to 2, the map fails both tests.",
       "courseRule": "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
       "notation": [
         "range(f) = {f(a) ∣ a ∈ A}. If f(a)=b then f⁻¹(b)=a for a bijection."
@@ -8611,7 +8611,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -8717,7 +8717,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -8792,7 +8792,7 @@
     {
       "id": "prod",
       "title": "The product rule",
-      "plainEnglish": "Track how many partial outcomes exist.",
+      "plainEnglish": "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
       "courseRule": "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
       "notation": [
         "n₁ × … × nₖ ways. |P(S)| = 2 raised to |S|."
@@ -8817,7 +8817,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -8917,7 +8917,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -9256,7 +9256,7 @@
       "summaryNote": "Group integers by remainder."
     }
   ],
-  "readingMinutes": 68,
-  "practiceMinutes": 256,
-  "estimatedMinutes": 324
+  "readingMinutes": 110,
+  "practiceMinutes": 302,
+  "estimatedMinutes": 412
 }

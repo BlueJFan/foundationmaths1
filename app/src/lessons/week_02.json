@@ -29,7 +29,7 @@
         "rel"
       ],
       "givens": "A = {0,1,2,3,4}, B = {1,2,3}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -70,7 +70,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -165,7 +165,7 @@
         "rel"
       ],
       "givens": "A = {0,1,2,3,4}, B = {1,2,3}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -206,7 +206,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -301,7 +301,7 @@
         "rel"
       ],
       "givens": "A = {0,1,2,3,4}, B = {1,2,3}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -342,7 +342,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -437,7 +437,7 @@
         "prop"
       ],
       "givens": "On {1,2,3,4}, R = {(2,2), (2,3), (2,4), (3,2), (3,3), (3,4)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -486,7 +486,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -540,25 +540,25 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "1 has no loop."
+                "explanation": "1 has no loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": -1,
-                "explanation": "2 has a loop."
+                "explanation": "2 has a loop. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
                 "label": "symmetric",
                 "marks": -1,
-                "explanation": "4 never returns to 2."
+                "explanation": "4 never returns to 2. Symmetry needs a reverse for every arrow."
               },
               {
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": -1,
-                "explanation": "2 and 3 link both ways."
+                "explanation": "2 and 3 link both ways. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
@@ -590,7 +590,7 @@
         "prop"
       ],
       "givens": "On {1,2,3,4}, R = {(1,1), (1,2), (2,1), (2,2), (3,3), (4,4)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -639,7 +639,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -693,7 +693,7 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": 1,
-                "explanation": "All four loops occur."
+                "explanation": "All four loops occur. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
@@ -745,7 +745,7 @@
         "prop"
       ],
       "givens": "On {1,2,3,4}, R = {(2,4), (4,2)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -794,7 +794,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -848,13 +848,13 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "Even 2 lacks a loop."
+                "explanation": "Even 2 lacks a loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": 1,
-                "explanation": "There are no loops."
+                "explanation": "There are no loops. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
@@ -866,7 +866,7 @@
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": -1,
-                "explanation": "2 and 4 link both ways."
+                "explanation": "2 and 4 link both ways. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
@@ -899,7 +899,7 @@
         "prop"
       ],
       "givens": "On {1,2,3,4}, R = {(1,2), (1,3), (1,4), (2,1), (2,2), (2,4), (4,1), (4,3), (4,4)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_2.pdf",
@@ -948,7 +948,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_2.pdf",
@@ -1002,7 +1002,7 @@
                 "id": "a",
                 "label": "R is reflexive.",
                 "marks": -1,
-                "explanation": "The loop at 1 is absent."
+                "explanation": "The loop at 1 is absent. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
@@ -1026,7 +1026,7 @@
                 "id": "e",
                 "label": "R is not antisymmetric.",
                 "marks": 1,
-                "explanation": "1 and 2 link both ways."
+                "explanation": "1 and 2 link both ways. Antisymmetry forbids two-way links between distinct vertices."
               }
             ],
             "accepted": [
@@ -1054,7 +1054,7 @@
         "mat"
       ],
       "givens": "R = {(2,2), (2,3), (2,4), (3,2), (3,3), (3,4)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1087,7 +1087,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1446,7 +1446,7 @@
         "mat"
       ],
       "givens": "R = {(2,2), (2,3), (2,4), (3,2), (3,3), (3,4)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1479,7 +1479,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1566,7 +1566,7 @@
         "mat"
       ],
       "givens": "R = {(2,2), (2,3), (2,4), (3,2), (3,3), (3,4)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1599,7 +1599,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1685,8 +1685,8 @@
       "conceptIds": [
         "mat"
       ],
-      "givens": "On {1,2,3,4} (a) {(2,2), (2,3), (2,4), (3,2), (3,3), (3,4)}, (b) {(1,1), (1,2), (2,1), (2,2), (3,3), (4,4)}, (c) {(2,4), (4,2)}",
-      "estimatedMinutes": 6,
+      "givens": "On {1,2,3,4}. Relation (a) {(2,2), (2,3), (2,4), (3,2), (3,3), (3,4)}. Relation (b) {(1,1), (1,2), (2,1), (2,2), (3,3), (4,4)}. Relation (c) {(2,4), (4,2)}",
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1719,7 +1719,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1744,7 +1744,7 @@
               "summaryNote": "Rows send. Columns receive. Loops sit on the diagonal."
             }
           ],
-          "prompt": "Which relation and common axis orders give $\\begin{array}{c|cccc}&i&j&k&l\\\\\\hline i&1&0&0&1\\\\j&0&1&0&0\\\\k&0&0&1&0\\\\l&1&0&0&1\\end{array}$? Here i,j,k,l mark positions.",
+          "prompt": "Which relation and axis order produce this matrix? Use the same order on both axes. The positions are i, j, k, l. $\\begin{array}{c|cccc}&i&j&k&l\\\\\\hline i&1&0&0&1\\\\j&0&1&0&0\\\\k&0&0&1&0\\\\l&1&0&0&1\\end{array}$",
           "hints": [
             "Read an arrow from its tail to its head.",
             "Use the same order on both axes. Put 1 in row i, column j exactly when the ith element relates to the jth, and 0 otherwise.",
@@ -1807,7 +1807,7 @@
         "mat"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1856,7 +1856,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -1922,7 +1922,7 @@
                 "id": "c",
                 "label": "Reflexive iff every row has a 1",
                 "marks": -1,
-                "explanation": "A swap has no loops."
+                "explanation": "A swap has no loops. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "d",
@@ -1960,7 +1960,7 @@
         "war"
       ],
       "givens": "R = {(a,a),(a,c),(b,b),(c,a),(c,b)}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2024,7 +2024,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2142,7 +2142,7 @@
         "war"
       ],
       "givens": "R = {(a,a),(a,c),(b,b),(c,a),(c,b)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2206,7 +2206,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2324,7 +2324,7 @@
         "war"
       ],
       "givens": "R = {(a,a),(a,c),(b,b),(c,a),(c,b)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2388,7 +2388,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2506,7 +2506,7 @@
         "war"
       ],
       "givens": "R = {(a,a),(a,c),(b,b),(c,a),(c,b)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2570,7 +2570,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2688,7 +2688,7 @@
         "eq"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2721,7 +2721,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2777,13 +2777,13 @@
                 "id": "d",
                 "label": "n=−m forces m=n",
                 "marks": -1,
-                "explanation": "Use 1 and −1."
+                "explanation": "Take n=1 and m=−1. Then n=−m holds while m=n fails."
               },
               {
                 "id": "e",
                 "label": "Two negatives always give n=−k",
                 "marks": -1,
-                "explanation": "Take n=k=1 and m=−1."
+                "explanation": "Take n=k=1 and m=−1. The two minus signs cancel, giving n=k."
               }
             ],
             "accepted": [
@@ -2810,7 +2810,7 @@
         "ord"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2851,7 +2851,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -2948,7 +2948,7 @@
         "rel"
       ],
       "givens": "Divisibility on {1,2,3,7,11,22,66}",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_2.pdf",
@@ -2981,7 +2981,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_2.pdf",
@@ -3037,7 +3037,7 @@
                 "id": "d",
                 "label": "2 → 2, 22, 66, 1",
                 "marks": -1,
-                "explanation": "2 does not divide 1."
+                "explanation": "2 does not divide 1. A complete row may contain only multiples of its first entry."
               },
               {
                 "id": "e",
@@ -3061,7 +3061,7 @@
                 "id": "h",
                 "label": "3 → 3, 66, 1",
                 "marks": -1,
-                "explanation": "3 does not divide 1."
+                "explanation": "3 does not divide 1. A complete row may contain only multiples of its first entry."
               },
               {
                 "id": "i",
@@ -3073,7 +3073,7 @@
                 "id": "j",
                 "label": "7 → 7, 1",
                 "marks": -1,
-                "explanation": "7 does not divide 1."
+                "explanation": "7 does not divide 1. A complete row may contain only multiples of its first entry."
               }
             ],
             "accepted": [
@@ -3087,7 +3087,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, e, f, g, i · 1 → 1, 2, 3, 7, 11, 22, 66 / 11 → 11, 22, 66 / 3 → 3, 66 / 2 → 2, 22, 66 / 7 → 7 / 66 → 66 / 22 → 22, 66",
+            "finalAnswer": "a, b, c, e, f, g, i · These rows give all 19 ordered pairs, including the diagonal.",
             "why": [
               "For each x start with (x,x) and scan the larger elements for multiples.",
               "The row lengths are 7, 3, 2, 1, 3, 2, 1, giving 19 pairs."
@@ -3104,7 +3104,7 @@
         "ord"
       ],
       "givens": "Divisibility on {1,2,3,7,11,22,66}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_2.pdf",
@@ -3169,7 +3169,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_2.pdf",
@@ -3690,7 +3690,7 @@
         "rel"
       ],
       "givens": "Divisibility on {1,2,3,6,12,24,36,48}",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -3723,7 +3723,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -3797,7 +3797,7 @@
                 "id": "g",
                 "label": "6 → 6, 12, 24, 36, 48, 1",
                 "marks": -1,
-                "explanation": "6 does not divide 1."
+                "explanation": "6 does not divide 1. A complete row may contain only multiples of its first entry."
               },
               {
                 "id": "h",
@@ -3809,13 +3809,13 @@
                 "id": "i",
                 "label": "3 → 3, 6, 12, 24, 36, 48, 1",
                 "marks": -1,
-                "explanation": "3 does not divide 1."
+                "explanation": "3 does not divide 1. A complete row may contain only multiples of its first entry."
               },
               {
                 "id": "j",
                 "label": "2 → 2, 6, 12, 24, 36, 48, 1",
                 "marks": -1,
-                "explanation": "2 does not divide 1."
+                "explanation": "2 does not divide 1. A complete row may contain only multiples of its first entry."
               },
               {
                 "id": "k",
@@ -3836,7 +3836,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c, d, e, f, h, k · 1 → 1, 2, 3, 6, 12, 24, 36, 48 / 2 → 2, 6, 12, 24, 36, 48 / 12 → 12, 24, 36, 48 / 3 → 3, 6, 12, 24, 36, 48 / 36 → 36 / 6 → 6, 12, 24, 36, 48 / 24 → 24, 48 / 48 → 48",
+            "finalAnswer": "a, b, c, d, e, f, h, k · These rows give all 33 ordered pairs, including the diagonal.",
             "why": [
               "For each x start with (x,x) and scan the larger elements for multiples.",
               "The row lengths are 8, 6, 6, 5, 4, 2, 1, 1, giving 33 pairs."
@@ -3853,7 +3853,7 @@
         "ord"
       ],
       "givens": "Divisibility on {1,2,3,6,12,24,36,48}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_2.pdf",
@@ -3918,7 +3918,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_2.pdf",
@@ -4477,7 +4477,7 @@
         "lin"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -4504,7 +4504,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -4585,7 +4585,7 @@
         "war"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -4635,7 +4635,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -4690,19 +4690,19 @@
                 "id": "a",
                 "label": "(a,b)",
                 "marks": 1,
-                "explanation": "Original arrow."
+                "explanation": "The closure keeps every original edge, including this one."
               },
               {
                 "id": "b",
                 "label": "(b,c)",
                 "marks": 1,
-                "explanation": "Original arrow."
+                "explanation": "The closure keeps every original edge, including this one."
               },
               {
                 "id": "c",
                 "label": "(a,c)",
                 "marks": 1,
-                "explanation": "Use b as pivot."
+                "explanation": "Joining a → b to b → c adds the shortcut a → c."
               },
               {
                 "id": "d",
@@ -4894,7 +4894,7 @@
                 "id": "b",
                 "label": "(1,2)",
                 "marks": -1,
-                "explanation": "Length two."
+                "explanation": "This sequence has only two entries. The target has three."
               },
               {
                 "id": "c",
@@ -4937,7 +4937,7 @@
         "pair"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -4972,7 +4972,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5061,7 +5061,7 @@
         "rel"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5104,7 +5104,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5152,7 +5152,7 @@
                 "id": "a",
                 "label": "(3,0)",
                 "marks": 1,
-                "explanation": "0 = 3 × 0."
+                "explanation": "0 = 3 × 0. Both numbers must be natural and the first must divide the second."
               },
               {
                 "id": "b",
@@ -5170,13 +5170,13 @@
                 "id": "d",
                 "label": "(2,6)",
                 "marks": 1,
-                "explanation": "6 = 2 × 3."
+                "explanation": "6 = 2 × 3. Both numbers must be natural and the first must divide the second."
               },
               {
                 "id": "e",
                 "label": "(−2,4)",
                 "marks": -1,
-                "explanation": "The source is outside ℕ."
+                "explanation": "The source is outside ℕ. Both numbers must be natural and the first must divide the second."
               }
             ],
             "accepted": [
@@ -5202,7 +5202,7 @@
         "rel"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5245,7 +5245,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5305,7 +5305,7 @@
                 "id": "c",
                 "label": "{(2,2)}",
                 "marks": 1,
-                "explanation": "2 is on both sides."
+                "explanation": "The pair (2,2) is allowed because 2 belongs to both sets."
               },
               {
                 "id": "d",
@@ -5344,7 +5344,7 @@
         "mat"
       ],
       "givens": "R = {(1,3), (2,1), (3,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5363,7 +5363,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5436,7 +5436,7 @@
         "mat"
       ],
       "givens": "R = {(a,b), (b,c), (c,a)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5455,7 +5455,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5603,13 +5603,13 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": 1,
-                "explanation": "Every vertex loops."
+                "explanation": "Every vertex loops. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": -1,
-                "explanation": "1 loops."
+                "explanation": "1 loops. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
@@ -5656,7 +5656,7 @@
         "prop"
       ],
       "givens": "On {1,2,3}, R = {(1,2), (2,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5691,7 +5691,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5731,31 +5731,31 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "1 has no loop."
+                "explanation": "1 has no loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": 1,
-                "explanation": "No loops occur."
+                "explanation": "No loops occur. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
                 "label": "symmetric",
                 "marks": -1,
-                "explanation": "2 never returns to 1."
+                "explanation": "2 never returns to 1. Symmetry needs a reverse for every arrow."
               },
               {
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": 1,
-                "explanation": "No pair reverses."
+                "explanation": "No pair reverses. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
                 "label": "transitive",
                 "marks": -1,
-                "explanation": "1 → 2 → 3 needs (1,3)."
+                "explanation": "1 → 2 → 3 needs (1,3). Every two-step route needs a direct shortcut."
               }
             ],
             "accepted": [
@@ -5857,31 +5857,31 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "2 lacks a loop."
+                "explanation": "2 lacks a loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": -1,
-                "explanation": "1 loops."
+                "explanation": "1 loops. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
                 "label": "symmetric",
                 "marks": 1,
-                "explanation": "Both directions occur."
+                "explanation": "Both directions occur. Symmetry needs a reverse for every arrow."
               },
               {
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": -1,
-                "explanation": "1 and 2 link both ways."
+                "explanation": "1 and 2 link both ways. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
                 "label": "transitive",
                 "marks": -1,
-                "explanation": "2 → 1 → 2 needs (2,2)."
+                "explanation": "2 → 1 → 2 needs (2,2). Every two-step route needs a direct shortcut."
               }
             ],
             "accepted": [
@@ -5907,7 +5907,7 @@
         "prop"
       ],
       "givens": "On {1,2,3}, R = {(1,2), (1,3), (2,3)}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5942,7 +5942,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -5982,13 +5982,13 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "3 lacks a loop."
+                "explanation": "3 lacks a loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": 1,
-                "explanation": "The diagonal is absent."
+                "explanation": "The diagonal is absent. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
@@ -6000,7 +6000,7 @@
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": 1,
-                "explanation": "Every arrow increases."
+                "explanation": "Every arrow increases. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
@@ -6034,7 +6034,7 @@
         "prop"
       ],
       "givens": "On {1,2,3}, R = {(1,1), (1,2), (2,3)}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6069,7 +6069,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6109,31 +6109,31 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "3 lacks a loop."
+                "explanation": "3 lacks a loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
                 "label": "irreflexive",
                 "marks": -1,
-                "explanation": "1 loops."
+                "explanation": "1 loops. Irreflexivity forbids every loop."
               },
               {
                 "id": "c",
                 "label": "symmetric",
                 "marks": -1,
-                "explanation": "2 cannot return to 1."
+                "explanation": "2 cannot return to 1. Symmetry needs a reverse for every arrow."
               },
               {
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": 1,
-                "explanation": "Only a loop reverses."
+                "explanation": "Only a loop reverses. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
                 "label": "transitive",
                 "marks": -1,
-                "explanation": "(1,3) is missing."
+                "explanation": "(1,3) is missing. Every two-step route needs a direct shortcut."
               }
             ],
             "accepted": [
@@ -6159,7 +6159,7 @@
         "prop"
       ],
       "givens": "On {1,2,3}, R = {(1,2), (2,1), (2,3)}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6194,7 +6194,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6234,7 +6234,7 @@
                 "id": "a",
                 "label": "reflexive",
                 "marks": -1,
-                "explanation": "2 lacks a loop."
+                "explanation": "2 lacks a loop. Reflexivity needs a loop at every vertex."
               },
               {
                 "id": "b",
@@ -6246,19 +6246,19 @@
                 "id": "c",
                 "label": "symmetric",
                 "marks": -1,
-                "explanation": "3 cannot return to 2."
+                "explanation": "3 cannot return to 2. Symmetry needs a reverse for every arrow."
               },
               {
                 "id": "d",
                 "label": "antisymmetric",
                 "marks": -1,
-                "explanation": "1 and 2 link both ways."
+                "explanation": "1 and 2 link both ways. Antisymmetry forbids two-way links between distinct vertices."
               },
               {
                 "id": "e",
                 "label": "transitive",
                 "marks": -1,
-                "explanation": "(1,1) is missing."
+                "explanation": "(1,1) is missing. Every two-step route needs a direct shortcut."
               }
             ],
             "accepted": [
@@ -6284,7 +6284,7 @@
         "war"
       ],
       "givens": "On {a,b,c}, R = {(a,b), (b,c)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6334,7 +6334,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6549,7 +6549,7 @@
                 "id": "b",
                 "label": "(b,a)",
                 "marks": -1,
-                "explanation": "Already in R."
+                "explanation": "This pair is already in R. Subtracting R removes it from the closure."
               },
               {
                 "id": "c",
@@ -6567,7 +6567,7 @@
                 "id": "e",
                 "label": "(a,b)",
                 "marks": -1,
-                "explanation": "Already in R."
+                "explanation": "This pair is already in R. Subtracting R removes it from the closure."
               },
               {
                 "id": "f",
@@ -6722,7 +6722,7 @@
                 "id": "a",
                 "label": "(b,c)",
                 "marks": -1,
-                "explanation": "Already in R."
+                "explanation": "This pair is already in R. Subtracting R removes it from the closure."
               },
               {
                 "id": "b",
@@ -6752,13 +6752,13 @@
                 "id": "f",
                 "label": "(a,b)",
                 "marks": -1,
-                "explanation": "Already in R."
+                "explanation": "This pair is already in R. Subtracting R removes it from the closure."
               },
               {
                 "id": "g",
                 "label": "(c,a)",
                 "marks": -1,
-                "explanation": "Already in R."
+                "explanation": "This pair is already in R. Subtracting R removes it from the closure."
               },
               {
                 "id": "h",
@@ -6800,7 +6800,7 @@
         "war"
       ],
       "givens": "On {a,b,c}, R = {(a,a), (a,c), (c,b)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6850,7 +6850,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -6954,7 +6954,7 @@
         "war"
       ],
       "givens": "On {a,b,c}, R = {(b,a), (b,c), (c,a)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7004,7 +7004,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7108,7 +7108,7 @@
         "eq"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7127,7 +7127,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7151,31 +7151,31 @@
                 "id": "a",
                 "label": "(2,10)",
                 "marks": 1,
-                "explanation": "Difference 8."
+                "explanation": "Difference 8. This is divisible by 4, so the remainders agree."
               },
               {
                 "id": "b",
                 "label": "(3,7)",
                 "marks": 1,
-                "explanation": "Difference 4."
+                "explanation": "Difference 4. This is divisible by 4, so the remainders agree."
               },
               {
                 "id": "c",
                 "label": "(1,3)",
                 "marks": -1,
-                "explanation": "Difference 2."
+                "explanation": "Difference 2. This leaves a remainder on division by 4, so the residues differ."
               },
               {
                 "id": "d",
                 "label": "(0,6)",
                 "marks": -1,
-                "explanation": "Difference 6."
+                "explanation": "Difference 6. This leaves a remainder on division by 4, so the residues differ."
               },
               {
                 "id": "e",
                 "label": "(9,12)",
                 "marks": -1,
-                "explanation": "Difference 3."
+                "explanation": "Difference 3. This leaves a remainder on division by 4, so the residues differ."
               }
             ],
             "accepted": [
@@ -7201,7 +7201,7 @@
         "ord"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7252,7 +7252,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7308,7 +7308,7 @@
                 "id": "a",
                 "label": "(1,6)",
                 "marks": -1,
-                "explanation": "2 intervenes."
+                "explanation": "2 intervenes. A cover leaves no intervening element in the order."
               },
               {
                 "id": "b",
@@ -7320,19 +7320,19 @@
                 "id": "c",
                 "label": "(3,6)",
                 "marks": 1,
-                "explanation": "6 is the next multiple."
+                "explanation": "6 is the next multiple. A cover leaves no intervening element in the order."
               },
               {
                 "id": "d",
                 "label": "(6,12)",
                 "marks": 1,
-                "explanation": "12 is the next multiple."
+                "explanation": "12 is the next multiple. A cover leaves no intervening element in the order."
               },
               {
                 "id": "e",
                 "label": "(2,12)",
                 "marks": -1,
-                "explanation": "6 intervenes."
+                "explanation": "6 intervenes. A cover leaves no intervening element in the order."
               }
             ],
             "accepted": [
@@ -7359,7 +7359,7 @@
         "lin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7386,7 +7386,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7430,19 +7430,19 @@
                 "id": "c",
                 "label": "{1,4,6}",
                 "marks": -1,
-                "explanation": "4 does not divide 6."
+                "explanation": "4 does not divide 6. Every pair needs a divisibility comparison."
               },
               {
                 "id": "d",
                 "label": "{2,5,10}",
                 "marks": -1,
-                "explanation": "2 and 5 do not compare."
+                "explanation": "2 and 5 do not compare. Every pair needs a divisibility comparison."
               },
               {
                 "id": "e",
                 "label": "{3,6,9}",
                 "marks": -1,
-                "explanation": "6 does not divide 9."
+                "explanation": "6 does not divide 9. Every pair needs a divisibility comparison."
               }
             ],
             "accepted": [
@@ -7467,7 +7467,7 @@
         "eq"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7486,7 +7486,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7560,7 +7560,7 @@
         "war"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7610,7 +7610,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_2.pdf",
@@ -7671,13 +7671,13 @@
                 "id": "b",
                 "label": "(a,b)",
                 "marks": -1,
-                "explanation": "Needs pivot c."
+                "explanation": "This shortcut needs c as a pivot. The first step allows only a."
               },
               {
                 "id": "c",
                 "label": "(c,a)",
                 "marks": -1,
-                "explanation": "Needs pivot b."
+                "explanation": "This shortcut needs b as a pivot. The first step allows only a."
               },
               {
                 "id": "d",
@@ -7745,7 +7745,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "figure": {
         "nodes": [
           {
@@ -7861,7 +7861,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "figure": {
         "nodes": [
           {
@@ -7953,7 +7953,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -8069,7 +8069,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -8192,7 +8192,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 14,
       "figure": {
         "nodes": [
           {
@@ -8290,7 +8290,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 11,
       "figure": {
         "nodes": [
           {
@@ -8369,7 +8369,7 @@
     {
       "id": "ord",
       "title": "Partial orders and Hasse diagrams",
-      "plainEnglish": "Draw only immediate steps upwards.",
+      "plainEnglish": "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
       "courseRule": "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
       "notation": [
         "For divisibility, x lies below y when x divides y and x ≠ y."
@@ -8418,7 +8418,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 12,
       "figure": {
         "nodes": [
           {
@@ -8511,7 +8511,7 @@
     {
       "id": "lin",
       "title": "Linear orders",
-      "plainEnglish": "Every two elements must be comparable.",
+      "plainEnglish": "Try putting everything in one line. Under divisibility, 1, 2 and 4 fit. Adding 3 breaks the line because neither 2 nor 3 divides the other.",
       "courseRule": "A linear or total order is a partial order with aRb or bRa for every a,b.",
       "notation": [
         "On ℕ, ≤ is linear."
@@ -8536,7 +8536,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -8810,7 +8810,7 @@
       "summaryNote": "One incomparable pair rules out linearity."
     }
   ],
-  "readingMinutes": 48,
-  "practiceMinutes": 184,
-  "estimatedMinutes": 232
+  "readingMinutes": 83,
+  "practiceMinutes": 248,
+  "estimatedMinutes": 331
 }

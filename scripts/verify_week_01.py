@@ -21,6 +21,15 @@ def fingerprint(value):
 
 
 lesson = load(ROOT / 'app/src/lessons/week_01.json')
+import sys
+from early_edits import revise
+from copy import deepcopy
+updated=deepcopy(lesson)
+revise(updated,1)
+if "--write" in sys.argv:
+    (ROOT / 'app/src/lessons/week_01.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+    lesson=load(ROOT / 'app/src/lessons/week_01.json')
+assert lesson==updated
 assert lesson['id'] == lesson['week'] == 'week_01'
 manifest = load(source.parent / 'course_manifest.json')['weeks']['week_01']
 files = {x['file']: (ROOT / x['text_path']).read_text(encoding='utf8') for x in manifest}
@@ -110,7 +119,7 @@ for a, p in pairs:
     assert len(set(p['hints'])) == 3 and all(p['hints'])
     assert len(s['why']) >= 2 and all(s['why']) and s['trapFeedback'] and s['finalAnswer']
     assert r['kind']=='recall' and p['origin']==dict(T='official',P='official',N='generated',W='worked',X='extension')[k[0]]
-    assert p.get('mockEligible', True)==(k!='T1.8-explain')
+    assert p.get('mockEligible', True)==(k not in ('W1','W2','X08','T1.8-explain'))
 new = [p for k,p in parts.items() if k.startswith('N')]
 assert len(new)>=20 and all(p['response']['kind']=='recall' for p in new)
 assert {p['difficulty'] for p in new} == {'Warmup','Exam-Level','Tricky'}

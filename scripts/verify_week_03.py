@@ -79,6 +79,13 @@ Q('W3','comp','On ℕ take g(x)=x+3 and f(x)=x². Find (f ∘ g)(2).','7|10|25|1
 table={}
 for i,(s,m) in enumerate([('132',3),('112',3),('321',4),('121',2),('222',3),('312',3)],1):
     id=f'X{i:02}'
+    if id=="X06":
+        Q(id,"class","Which equations hold for the inverse of f?",
+          "f⁻¹(1) = b|f⁻¹(2) = a|f⁻¹(3) = a|f⁻¹(1) = c|f⁻¹(2) = c|f⁻¹(3) = b","024",
+          "b is the unique input with output 1.|The output of a is 3. To recover 2, use c.|Only a maps to 3.|c has output 2, so the inverse sends 2 to c.|Reverse the arrow from c to 2.|b maps to 1, so it cannot be the source of 3.",
+          "Check that each of 1, 2 and 3 occurs once.|Reverse the three arrows to find 1 ↦ b, 2 ↦ c and 3 ↦ a.",1,
+          g="f maps a, b, c to 3, 1, 2 respectively. The codomain is {1,2,3}.",nums=[53,54,55])
+        continue
     table[id]=(s,m)
     labels=['Injective','Onto','Bijective','Range size 2','Range size 1','Exactly one unused target']
     r=len(set(s))
@@ -190,6 +197,9 @@ def oracle(id,a,p,ch):
         r|={(x,z) for x,y in r for w,z in r if y==w}
         return set(v.split()[-1])=={v[0]}|{y for x,y in r if x==v[0]}
     if id=='S7':return set(re.findall(r'\((.),(.)\)',v)) in equivs
+    if id=="X06":
+        x,y=re.fullmatch(r"f⁻¹\((\d)\) = ([abc])",v).groups()
+        return dict(zip("abc","312"))[y]==x
     if id in table:
         s,m=table[id];r=len(set(s))
         return [r==3,r==m,r==m==3,r==2,r==1,m-r==1][i]

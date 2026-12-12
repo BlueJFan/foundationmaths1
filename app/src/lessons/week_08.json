@@ -33,7 +33,7 @@
         "run"
       ],
       "givens": "Start s. Favourable q. $\\begin{array}{c|cc}&a&b\\\\\\hline s&s&q\\\\q&r&q\\\\r&r&r\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -68,7 +68,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -275,7 +275,7 @@
         "counts"
       ],
       "givens": "A6 · Start s. Favourable s. $\\begin{array}{c|cccccccccc}&0&1&2&3&4&5&6&7&8&9\\\\\\hline s&s&p&q&s&p&q&s&p&q&s\\\\p&p&q&s&p&q&s&p&q&s&p\\\\q&q&s&p&q&s&p&q&s&p&q\\end{array}$ Diagram labels show digit residues.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -310,7 +310,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -522,7 +522,7 @@
         "counts"
       ],
       "givens": "Start s. Favourable t. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&t\\\\q&s&r\\\\r&t&q\\\\t&r&s\\end{array}$",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -541,7 +541,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -1058,7 +1058,7 @@
         "words"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1099,7 +1099,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1145,7 +1145,7 @@
                 "id": "a",
                 "label": "aab bab",
                 "marks": 1,
-                "explanation": "Both use only a and b."
+                "explanation": "Both use only a and b. Every symbol must belong to {a,b}."
               },
               {
                 "id": "b",
@@ -1157,7 +1157,7 @@
                 "id": "c",
                 "label": "ab ac",
                 "marks": -1,
-                "explanation": "c lies outside S."
+                "explanation": "c lies outside S. Every symbol must belong to {a,b}."
               },
               {
                 "id": "d",
@@ -1169,7 +1169,7 @@
                 "id": "e",
                 "label": "b 0a",
                 "marks": -1,
-                "explanation": "0 lies outside S."
+                "explanation": "0 lies outside S. Every symbol must belong to {a,b}."
               },
               {
                 "id": "f",
@@ -1202,7 +1202,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1243,7 +1243,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1346,7 +1346,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1387,7 +1387,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1490,7 +1490,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1531,7 +1531,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1633,7 +1633,7 @@
         "sets"
       ],
       "givens": "Let X be all words over S = {a,b}.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -1674,7 +1674,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2011,7 +2011,7 @@
                 "id": "a",
                 "label": "u = v = ε always works",
                 "marks": 1,
-                "explanation": "Both sides become w."
+                "explanation": "The empty word adds no symbols, so both concatenations reduce to w."
               },
               {
                 "id": "b",
@@ -2029,7 +2029,7 @@
                 "id": "d",
                 "label": "u = v = w always works",
                 "marks": 1,
-                "explanation": "Both sides become www."
+                "explanation": "Substitute w for both u and v. Each side becomes three copies of w."
               },
               {
                 "id": "e",
@@ -2068,7 +2068,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2109,7 +2109,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2179,7 +2179,7 @@
                 "id": "e",
                 "label": "{ε} has size zero",
                 "marks": -1,
-                "explanation": "It has one member."
+                "explanation": "The word ε has length zero, but the set containing it has size one."
               },
               {
                 "id": "f",
@@ -2212,7 +2212,7 @@
         "parts"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2253,7 +2253,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2450,7 +2450,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2491,7 +2491,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2759,7 +2759,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -2800,7 +2800,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -3068,7 +3068,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -3109,7 +3109,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -3387,7 +3387,7 @@
         "find"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -3436,7 +3436,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -3642,7 +3642,7 @@
         "parts"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -3683,7 +3683,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4113,7 +4113,7 @@
         "run"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4154,7 +4154,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4387,7 +4387,7 @@
         "run"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4428,7 +4428,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4537,7 +4537,7 @@
         "run"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4578,7 +4578,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4674,7 +4674,7 @@
         "run"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4715,7 +4715,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -4811,7 +4811,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -4860,7 +4860,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -4944,7 +4944,7 @@
                 "id": "f",
                 "label": "qq qq · F = {q}",
                 "marks": -1,
-                "explanation": "Only q is favourable."
+                "explanation": "Only q is favourable. Only the initial state matters on empty input."
               }
             ],
             "accepted": [
@@ -4973,7 +4973,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -5022,7 +5022,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -5082,31 +5082,31 @@
                 "id": "b",
                 "label": "qq qq · F = {s, q}",
                 "marks": -1,
-                "explanation": "Both states accept."
+                "explanation": "Both states accept. Accept ε at the start and reject every nonempty input."
               },
               {
                 "id": "c",
                 "label": "qs qq · F = {s}",
                 "marks": -1,
-                "explanation": "1 stays at s."
+                "explanation": "1 stays at s. Accept ε at the start and reject every nonempty input."
               },
               {
                 "id": "d",
                 "label": "qq sq · F = {s}",
                 "marks": -1,
-                "explanation": "00 returns to s."
+                "explanation": "00 returns to s. Accept ε at the start and reject every nonempty input."
               },
               {
                 "id": "e",
                 "label": "qq qq · F = {q}",
                 "marks": -1,
-                "explanation": "ε already fails."
+                "explanation": "ε already fails. Accept ε at the start and reject every nonempty input."
               },
               {
                 "id": "f",
                 "label": "ss qq · F = {s}",
                 "marks": -1,
-                "explanation": "0 stays at s."
+                "explanation": "0 stays at s. Accept ε at the start and reject every nonempty input."
               }
             ],
             "accepted": [
@@ -5131,7 +5131,7 @@
         "parts"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -5172,7 +5172,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -5630,7 +5630,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -5671,7 +5671,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -5930,7 +5930,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -5971,7 +5971,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -6230,7 +6230,7 @@
         "find"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -6279,7 +6279,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -6466,7 +6466,7 @@
         "find"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_8.pdf",
@@ -6515,7 +6515,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_8.pdf",
@@ -6701,7 +6701,7 @@
         "words"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -6728,7 +6728,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -6809,7 +6809,7 @@
         "words"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -6828,7 +6828,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -6909,7 +6909,7 @@
         "words"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -6928,7 +6928,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7008,7 +7008,7 @@
         "words"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7035,7 +7035,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7091,7 +7091,7 @@
                 "id": "e",
                 "label": "baabaa",
                 "marks": 1,
-                "explanation": "Both blocks read baa."
+                "explanation": "Joining ba to a gives baa. Repeat it twice. The exponent zero adds no final symbols."
               }
             ],
             "accepted": [
@@ -7116,7 +7116,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7143,7 +7143,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7232,7 +7232,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7259,7 +7259,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7340,7 +7340,7 @@
         "parts"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7367,7 +7367,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7448,7 +7448,7 @@
         "parts"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7467,7 +7467,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7497,13 +7497,13 @@
                 "id": "b",
                 "label": "s on 1 to q",
                 "marks": -1,
-                "explanation": "s already has a 1 exit."
+                "explanation": "s already has a 1 exit. A DFA needs exactly one destination per state and input symbol."
               },
               {
                 "id": "c",
                 "label": "s on 0 to s",
                 "marks": -1,
-                "explanation": "s already has a 0 exit."
+                "explanation": "s already has a 0 exit. A DFA needs exactly one destination per state and input symbol."
               },
               {
                 "id": "d",
@@ -7515,7 +7515,7 @@
                 "id": "e",
                 "label": "q on 0 to s",
                 "marks": -1,
-                "explanation": "q already has a 0 exit."
+                "explanation": "q already has a 0 exit. A DFA needs exactly one destination per state and input symbol."
               }
             ],
             "accepted": [
@@ -7541,7 +7541,7 @@
         "parts"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7560,7 +7560,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7633,7 +7633,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7660,7 +7660,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -7977,7 +7977,7 @@
         "run"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8004,7 +8004,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8224,7 +8224,7 @@
         "find"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8243,7 +8243,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8391,7 +8391,7 @@
         "counts"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8410,7 +8410,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8574,7 +8574,7 @@
         "counts"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8593,7 +8593,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8674,7 +8674,7 @@
         "counts"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8693,7 +8693,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8766,7 +8766,7 @@
         "counts"
       ],
       "givens": "A6 · Start s. Favourable s. $\\begin{array}{c|cccccccccc}&0&1&2&3&4&5&6&7&8&9\\\\\\hline s&s&p&q&s&p&q&s&p&q&s\\\\p&p&q&s&p&q&s&p&q&s&p\\\\q&q&s&p&q&s&p&q&s&p&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8785,7 +8785,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8866,7 +8866,7 @@
         "counts"
       ],
       "givens": "A6 · Start s. Favourable s. $\\begin{array}{c|cccccccccc}&0&1&2&3&4&5&6&7&8&9\\\\\\hline s&s&p&q&s&p&q&s&p&q&s\\\\p&p&q&s&p&q&s&p&q&s&p\\\\q&q&s&p&q&s&p&q&s&p&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8885,7 +8885,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8966,7 +8966,7 @@
         "counts"
       ],
       "givens": "Start s. Favourable s. $\\begin{array}{c|cccccccccc}&0&1&2&3&4&5&6&7&8&9\\\\\\hline s&s&p&q&s&p&q&s&p&q&s\\\\p&p&q&s&p&q&s&p&q&s&p\\\\q&q&s&p&q&s&p&q&s&p&q\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -8985,7 +8985,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -9058,7 +9058,7 @@
         "pattern"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -9085,7 +9085,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -9241,7 +9241,7 @@
         "pattern"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_8.pdf",
@@ -9268,7 +9268,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_8.pdf",
@@ -9508,7 +9508,7 @@
         "proof"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -9549,7 +9549,7 @@
           "scope": "not-exam",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -9644,7 +9644,7 @@
         "proof"
       ],
       "givens": "Start s. Only r is favourable. $\\begin{array}{c|cc}&a&b\\\\\\hline s&q&s\\\\q&r&s\\\\r&r&q\\end{array}$",
-      "estimatedMinutes": 9,
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_8.pdf",
@@ -9685,7 +9685,7 @@
           "scope": "not-exam",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 9,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_8.pdf",
@@ -9731,7 +9731,7 @@
                 "id": "a",
                 "label": "bb takes r back to r",
                 "marks": -1,
-                "explanation": "bb gives r,q,s."
+                "explanation": "After aa, two b symbols take r through q to s. A later aa is needed to return to r."
               },
               {
                 "id": "b",
@@ -9772,7 +9772,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "b, d, e, f · aa forces r from every state / After the last aa, each nonempty successful continuation must start with ba / A run from s avoiding aa never reaches r / ba takes r back to r",
+            "finalAnswer": "b, d, e, f · The last aa forces r. Only complete ba pairs can follow it in an accepting run.",
             "why": [
               "For sufficiency, aa forces r and each ba restores it.",
               "For necessity, avoiding aa from s confines the run to s and q. Consider the last aa.",
@@ -9813,7 +9813,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "figure": {
         "nodes": [
           {
@@ -9914,7 +9914,7 @@
           "summaryNote": "Collect all accepted inputs to obtain L(A)."
         }
       ],
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -10061,7 +10061,7 @@
           "summaryNote": "Cross a state row with a symbol column to read the next state."
         }
       ],
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 8,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -10216,7 +10216,7 @@
           "summaryNote": "Compare nonempty runs with the zero-move computation on ε."
         }
       ],
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -10375,7 +10375,7 @@
           "summaryNote": "Test a language proposal on accepted and rejected inputs."
         }
       ],
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 10,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -10526,7 +10526,7 @@
           "summaryNote": "A4 complements A3 by changing the favourable states."
         }
       ],
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 12,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -10685,7 +10685,7 @@
           "summaryNote": "Compare the three repeating rows of the decimal transition table."
         }
       ],
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 11,
       "scope": "unmarked",
       "figure": {
         "directed": true,
@@ -10842,7 +10842,7 @@
           "summaryNote": "Test a language proposal on accepted and rejected inputs."
         }
       ],
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 10,
       "scope": "not-exam",
       "figure": {
         "directed": true,
@@ -11141,7 +11141,7 @@
       "summaryNote": "Compare the three repeating rows of the decimal transition table."
     }
   ],
-  "readingMinutes": 68,
-  "practiceMinutes": 217,
-  "estimatedMinutes": 285
+  "readingMinutes": 99,
+  "practiceMinutes": 280,
+  "estimatedMinutes": 379
 }

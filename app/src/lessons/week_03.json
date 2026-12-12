@@ -31,7 +31,7 @@
         "map"
       ],
       "givens": "A = {a,b,c,d}, B = {1,2,3,4,5}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -64,7 +64,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -114,19 +114,19 @@
                 "id": "c",
                 "label": "Two values for d",
                 "marks": -1,
-                "explanation": "d has 0 distinct images."
+                "explanation": "d has 0 distinct images. Each of a, b, c and d must appear exactly once as a first coordinate."
               },
               {
                 "id": "d",
                 "label": "No value for c",
                 "marks": -1,
-                "explanation": "c maps to 3."
+                "explanation": "c maps to 3. Each of a, b, c and d must appear exactly once as a first coordinate."
               },
               {
                 "id": "e",
                 "label": "Two values for a",
                 "marks": -1,
-                "explanation": "Only (a,1) starts at a."
+                "explanation": "Only (a,1) starts at a. Each of a, b, c and d must appear exactly once as a first coordinate."
               }
             ],
             "accepted": [
@@ -151,7 +151,7 @@
         "map"
       ],
       "givens": "A = {a,b,c,d}, B = {1,2,3,4,5}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -184,7 +184,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -234,19 +234,19 @@
                 "id": "c",
                 "label": "Two values for d",
                 "marks": 1,
-                "explanation": "d has 2 distinct images."
+                "explanation": "d has 2 distinct images. Each of a, b, c and d must appear exactly once as a first coordinate."
               },
               {
                 "id": "d",
                 "label": "No value for c",
                 "marks": -1,
-                "explanation": "c maps to 3."
+                "explanation": "c maps to 3. Each of a, b, c and d must appear exactly once as a first coordinate."
               },
               {
                 "id": "e",
                 "label": "Two values for a",
                 "marks": -1,
-                "explanation": "Only (a,1) starts at a."
+                "explanation": "Only (a,1) starts at a. Each of a, b, c and d must appear exactly once as a first coordinate."
               }
             ],
             "accepted": [
@@ -271,7 +271,7 @@
         "map"
       ],
       "givens": "A = {a,b,c,d}, B = {1,2,3,4,5}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -304,7 +304,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -354,19 +354,19 @@
                 "id": "c",
                 "label": "Two values for d",
                 "marks": -1,
-                "explanation": "d has 1 distinct images."
+                "explanation": "d has 1 distinct image. Each of a, b, c and d must appear exactly once as a first coordinate."
               },
               {
                 "id": "d",
                 "label": "No value for c",
                 "marks": -1,
-                "explanation": "c maps to 2."
+                "explanation": "c maps to 2. Each of a, b, c and d must appear exactly once as a first coordinate."
               },
               {
                 "id": "e",
                 "label": "Two values for a",
                 "marks": -1,
-                "explanation": "Only (a,1) starts at a."
+                "explanation": "Only (a,1) starts at a. Each of a, b, c and d must appear exactly once as a first coordinate."
               }
             ],
             "accepted": [
@@ -391,7 +391,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -424,7 +424,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -512,7 +512,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -545,7 +545,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -607,7 +607,7 @@
                 "id": "e",
                 "label": "Bijective",
                 "marks": -1,
-                "explanation": "Surjectivity fails."
+                "explanation": "The smallest successor is 1, so target 0 has no preimage."
               }
             ],
             "accepted": [
@@ -633,7 +633,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -674,7 +674,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -726,7 +726,7 @@
                 "id": "b",
                 "label": "Onto",
                 "marks": 1,
-                "explanation": "Use (n,0)."
+                "explanation": "For every natural target n the pair (n,0) has sum n."
               },
               {
                 "id": "c",
@@ -744,7 +744,7 @@
                 "id": "e",
                 "label": "Zero is hit",
                 "marks": 1,
-                "explanation": "Use (0,0)."
+                "explanation": "Both entries can be zero. Their sum reaches target 0."
               }
             ],
             "accepted": [
@@ -771,7 +771,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -812,7 +812,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -858,7 +858,7 @@
                 "id": "a",
                 "label": "n+1",
                 "marks": 1,
-                "explanation": "Distinct outputs miss 0."
+                "explanation": "Different inputs stay different after adding one. The outputs start at 1, so 0 is missed."
               },
               {
                 "id": "b",
@@ -876,7 +876,7 @@
                 "id": "d",
                 "label": "⌊n/2⌋",
                 "marks": -1,
-                "explanation": "2k and 2k+1 both hit k."
+                "explanation": "Every k is reached twice, from 2k and 2k+1. This is onto with collisions."
               },
               {
                 "id": "e",
@@ -920,7 +920,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -961,7 +961,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -1007,7 +1007,7 @@
                 "id": "a",
                 "label": "n+1",
                 "marks": -1,
-                "explanation": "Distinct outputs miss 0."
+                "explanation": "Different inputs stay different after adding one. The outputs start at 1, so 0 is missed."
               },
               {
                 "id": "b",
@@ -1025,7 +1025,7 @@
                 "id": "d",
                 "label": "⌊n/2⌋",
                 "marks": 1,
-                "explanation": "2k and 2k+1 both hit k."
+                "explanation": "Every k is reached twice, from 2k and 2k+1. This is onto with collisions."
               },
               {
                 "id": "e",
@@ -1069,7 +1069,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -1110,7 +1110,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -1156,7 +1156,7 @@
                 "id": "a",
                 "label": "n+1",
                 "marks": -1,
-                "explanation": "Distinct outputs miss 0."
+                "explanation": "Different inputs stay different after adding one. The outputs start at 1, so 0 is missed."
               },
               {
                 "id": "b",
@@ -1174,7 +1174,7 @@
                 "id": "d",
                 "label": "⌊n/2⌋",
                 "marks": -1,
-                "explanation": "2k and 2k+1 both hit k."
+                "explanation": "Every k is reached twice, from 2k and 2k+1. This is onto with collisions."
               },
               {
                 "id": "e",
@@ -1217,7 +1217,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -1258,7 +1258,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -1291,7 +1291,7 @@
               "summaryNote": "Reverse a bijection to obtain its inverse."
             }
           ],
-          "prompt": "Which ℕ → ℕ rules are neither injective nor onto?",
+          "prompt": "Which rule from ℕ to ℕ repeats an output and also misses a target?",
           "hints": [
             "Count arrows arriving at each target.",
             "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
@@ -1304,7 +1304,7 @@
                 "id": "a",
                 "label": "n+1",
                 "marks": -1,
-                "explanation": "Distinct outputs miss 0."
+                "explanation": "Different inputs stay different after adding one. The outputs start at 1, so 0 is missed."
               },
               {
                 "id": "b",
@@ -1322,7 +1322,7 @@
                 "id": "d",
                 "label": "⌊n/2⌋",
                 "marks": -1,
-                "explanation": "2k and 2k+1 both hit k."
+                "explanation": "Every k is reached twice, from 2k and 2k+1. This is onto with collisions."
               },
               {
                 "id": "e",
@@ -1933,7 +1933,7 @@
         "comp"
       ],
       "givens": "On ℤ, f(k)=k−3 for k>10 and k² otherwise. g adds 1 to odd inputs and fixes even inputs.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -1974,7 +1974,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2050,7 +2050,7 @@
                 "id": "f",
                 "label": "k≤10 odd → k²",
                 "marks": -1,
-                "explanation": "1 gives 2."
+                "explanation": "At 1 the square is odd, so g adds one to give 2."
               }
             ],
             "accepted": [
@@ -2078,7 +2078,7 @@
         "comp"
       ],
       "givens": "On ℤ, f(k)=k−3 for k>10 and k² otherwise. g adds 1 to odd inputs and fixes even inputs.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2119,7 +2119,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2165,13 +2165,13 @@
                 "id": "a",
                 "label": "(65,8)",
                 "marks": -1,
-                "explanation": "64 is even."
+                "explanation": "The square of −8 is 64. It is even, so g leaves it at 64."
               },
               {
                 "id": "b",
                 "label": "(64,9)",
                 "marks": -1,
-                "explanation": "8 is even."
+                "explanation": "Subtracting 3 from 11 gives 8. It is even, so g leaves it at 8."
               },
               {
                 "id": "c",
@@ -2189,7 +2189,7 @@
                 "id": "e",
                 "label": "(64,11)",
                 "marks": -1,
-                "explanation": "Subtract 3 first."
+                "explanation": "Since 11 exceeds 10, subtract 3 first. The result 8 is even so g leaves it unchanged."
               }
             ],
             "accepted": [
@@ -2214,7 +2214,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2263,7 +2263,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2368,7 +2368,7 @@
         "size"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2409,7 +2409,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_3.pdf",
@@ -2505,7 +2505,7 @@
         "comp"
       ],
       "givens": "On ℕ, f(n)=n−1 for n>5 and n+1 otherwise. g(n)=3n+2.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -2546,7 +2546,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -2655,7 +2655,7 @@
         "comp"
       ],
       "givens": "On ℕ, f(n)=n−1 for n>5 and n+1 otherwise. g(n)=3n+2.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -2696,7 +2696,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -2804,7 +2804,7 @@
         "comp"
       ],
       "givens": "On ℕ, f(n)=n−1 for n>5 and n+1 otherwise. g(n)=3n+2.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -2845,7 +2845,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -2953,7 +2953,7 @@
         "class"
       ],
       "givens": "A={a,b,c,d,e}, B={1,2,3,4}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -2986,7 +2986,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -3079,7 +3079,7 @@
         "class"
       ],
       "givens": "A={a,b,c,d,e}, B={1,2,3,4}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -3112,7 +3112,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -3209,7 +3209,7 @@
         "class"
       ],
       "givens": "A={a,b,c,d,e}, B={1,2,3,4}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -3242,7 +3242,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -3336,7 +3336,7 @@
         "class"
       ],
       "givens": "A={a,b,c,d,e}, B={1,2,3,4}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_3.pdf",
@@ -3369,7 +3369,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_3.pdf",
@@ -3464,7 +3464,7 @@
         "sets"
       ],
       "givens": "S = {n² ∣ n ∈ ℕ}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3497,7 +3497,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3585,7 +3585,7 @@
         "sets"
       ],
       "givens": "S = {n² ∣ n ∈ ℕ}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3618,7 +3618,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3705,7 +3705,7 @@
         "sets"
       ],
       "givens": "S = {n² ∣ n ∈ ℕ}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3746,7 +3746,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3804,13 +3804,13 @@
                 "id": "c",
                 "label": "Start 0, n → n+2",
                 "marks": -1,
-                "explanation": "Produces 2."
+                "explanation": "This rule generates 2, which lies strictly between consecutive squares 1 and 4."
               },
               {
                 "id": "d",
                 "label": "Start 0, n² → n²+2n+1",
                 "marks": 1,
-                "explanation": "Expand the next square."
+                "explanation": "Expanding (n+1)² gives n² + 2n + 1. The increment is the next odd number."
               },
               {
                 "id": "e",
@@ -3842,7 +3842,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3875,7 +3875,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3963,7 +3963,7 @@
         "sets"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -3996,7 +3996,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4204,7 +4204,7 @@
         "sets"
       ],
       "givens": "X={Joe,{b},∅}, Y={Joe,b}, Z={∅}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4253,7 +4253,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4356,7 +4356,7 @@
         "sets"
       ],
       "givens": "X={Joe,{b},∅}, Y={Joe,b}, Z={∅}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4397,7 +4397,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4492,7 +4492,7 @@
         "order"
       ],
       "givens": "{(0,0), (2,2), (3,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4541,7 +4541,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4584,7 +4584,7 @@
           ],
           "prompt": "Which descriptions hold on {0,1,2,3}?",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "1 has no loop."
           ],
@@ -4644,7 +4644,7 @@
         "order"
       ],
       "givens": "{(0,0), (1,1), (2,0), (2,2), (2,3), (3,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4693,7 +4693,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4736,7 +4736,7 @@
           ],
           "prompt": "Which descriptions hold on {0,1,2,3}?",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "All loops occur. The only strict arrows leave 2."
           ],
@@ -4798,7 +4798,7 @@
         "order"
       ],
       "givens": "{(0,0), (1,1), (1,2), (2,2), (2,3), (3,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4847,7 +4847,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4890,7 +4890,7 @@
           ],
           "prompt": "Which descriptions hold on {0,1,2,3}?",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "1 → 2 → 3 lacks (1,3)."
           ],
@@ -4950,7 +4950,7 @@
         "order"
       ],
       "givens": "{(0,0), (0,1), (1,0), (1,1), (2,2), (2,3), (3,2), (3,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -4999,7 +4999,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5042,7 +5042,7 @@
           ],
           "prompt": "Which descriptions hold on {0,1,2,3}?",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "Complete blocks {0,1} and {2,3} give equivalence."
           ],
@@ -5104,7 +5104,7 @@
         "order"
       ],
       "givens": "{(0,0), (0,1), (0,2), (0,3), (1,1), (1,2), (1,3), (2,2), (2,3), (3,3)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5153,7 +5153,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5196,7 +5196,7 @@
           ],
           "prompt": "Which descriptions hold on {0,1,2,3}?",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "These are exactly the pairs x≤y."
           ],
@@ -5259,7 +5259,7 @@
         "war"
       ],
       "givens": "R = {(1,3),(1,4),(2,4),(3,2),(4,1)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5292,7 +5292,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5336,25 +5336,25 @@
                 "id": "b",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&0&0\\\\1&1&1&1&0\\\\3&0&0&0&1\\\\2&1&0&0&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (1,1) must be 0."
+                "explanation": "Entry (1,1) must be 0. Use only the original arrows in M0."
               },
               {
                 "id": "c",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&0&0\\\\1&1&0&1&0\\\\3&0&1&0&1\\\\2&1&0&0&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (3,1) must be 0."
+                "explanation": "Entry (3,1) must be 0. Use only the original arrows in M0."
               },
               {
                 "id": "d",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&0&0\\\\1&1&0&1&0\\\\3&0&0&0&1\\\\2&1&0&0&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (2,2) must be 0."
+                "explanation": "Entry (2,2) must be 0. Use only the original arrows in M0."
               },
               {
                 "id": "e",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&0&0\\\\1&1&0&1&0\\\\3&0&0&0&1\\\\2&1&0&0&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (4,4) must be 0."
+                "explanation": "Entry (4,4) must be 0. Use only the original arrows in M0."
               }
             ],
             "accepted": [
@@ -5379,7 +5379,7 @@
         "war"
       ],
       "givens": "R = {(1,3),(1,4),(2,4),(3,2),(4,1)}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5412,7 +5412,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5450,19 +5450,19 @@
                 "id": "a",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&0&0\\\\1&1&1&1&0\\\\3&0&0&0&1\\\\2&1&1&0&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (4,4) must be 0."
+                "explanation": "Entry (4,4) must be 0. With pivots 4, there is no route from 4 to 4."
               },
               {
                 "id": "b",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&0&0\\\\1&1&1&1&0\\\\3&0&1&0&1\\\\2&1&1&0&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (3,1) must be 0."
+                "explanation": "Entry (3,1) must be 0. With pivots 4, there is no route from 3 to 1."
               },
               {
                 "id": "c",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&0&0\\\\1&1&0&1&0\\\\3&0&0&0&1\\\\2&1&1&0&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (1,1) must be 1."
+                "explanation": "Entry (1,1) must be 1. With pivots 4, there is route from 1 to 1."
               },
               {
                 "id": "d",
@@ -5474,7 +5474,7 @@
                 "id": "e",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&0&0\\\\1&1&1&1&0\\\\3&0&0&0&1\\\\2&1&1&0&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (2,2) must be 0."
+                "explanation": "Entry (2,2) must be 0. With pivots 4, there is no route from 2 to 2."
               }
             ],
             "accepted": [
@@ -5499,7 +5499,7 @@
         "war"
       ],
       "givens": "R = {(1,3),(1,4),(2,4),(3,2),(4,1)}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5532,7 +5532,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5570,7 +5570,7 @@
                 "id": "a",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&1&0\\\\1&1&1&1&0\\\\3&0&0&0&1\\\\2&1&1&1&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (4,4) must be 1."
+                "explanation": "Entry (4,4) must be 1. With pivots 4, 1, there is route from 4 to 4."
               },
               {
                 "id": "b",
@@ -5582,19 +5582,19 @@
                 "id": "c",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&0\\\\1&1&1&1&0\\\\3&0&0&0&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (2,2) must be 0."
+                "explanation": "Entry (2,2) must be 0. With pivots 4, 1, there is no route from 2 to 2."
               },
               {
                 "id": "d",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&0\\\\1&1&0&1&0\\\\3&0&0&0&1\\\\2&1&1&1&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (1,1) must be 1."
+                "explanation": "Entry (1,1) must be 1. With pivots 4, 1, there is route from 1 to 1."
               },
               {
                 "id": "e",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&0\\\\1&1&1&1&0\\\\3&0&1&0&1\\\\2&1&1&1&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (3,1) must be 0."
+                "explanation": "Entry (3,1) must be 0. With pivots 4, 1, there is no route from 3 to 1."
               }
             ],
             "accepted": [
@@ -5619,7 +5619,7 @@
         "war"
       ],
       "givens": "R = {(1,3),(1,4),(2,4),(3,2),(4,1)}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5652,7 +5652,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5696,25 +5696,25 @@
                 "id": "b",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&1\\\\1&1&1&1&1\\\\3&0&0&0&1\\\\2&1&1&1&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (2,2) must be 1."
+                "explanation": "Entry (2,2) must be 1. With pivots 4, 1, 3, there is route from 2 to 2."
               },
               {
                 "id": "c",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&1\\\\1&1&0&1&1\\\\3&0&0&0&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (1,1) must be 1."
+                "explanation": "Entry (1,1) must be 1. With pivots 4, 1, 3, there is route from 1 to 1."
               },
               {
                 "id": "d",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&1\\\\1&1&1&1&1\\\\3&0&1&0&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (3,1) must be 0."
+                "explanation": "Entry (3,1) must be 0. With pivots 4, 1, 3, there is no route from 3 to 1."
               },
               {
                 "id": "e",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&1&1\\\\1&1&1&1&1\\\\3&0&0&0&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (4,4) must be 1."
+                "explanation": "Entry (4,4) must be 1. With pivots 4, 1, 3, there is route from 4 to 4."
               }
             ],
             "accepted": [
@@ -5739,7 +5739,7 @@
         "war"
       ],
       "givens": "R = {(1,3),(1,4),(2,4),(3,2),(4,1)}",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5772,7 +5772,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5810,13 +5810,13 @@
                 "id": "a",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&1\\\\1&1&1&1&1\\\\3&1&1&1&1\\\\2&1&1&1&0\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (2,2) must be 1."
+                "explanation": "Entry (2,2) must be 1. With pivots 4, 1, 3, 2, there is route from 2 to 2."
               },
               {
                 "id": "b",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&1\\\\1&1&0&1&1\\\\3&1&1&1&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (1,1) must be 1."
+                "explanation": "Entry (1,1) must be 1. With pivots 4, 1, 3, 2, there is route from 1 to 1."
               },
               {
                 "id": "c",
@@ -5828,13 +5828,13 @@
                 "id": "d",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&0&1&1&1\\\\1&1&1&1&1\\\\3&1&1&1&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (4,4) must be 1."
+                "explanation": "Entry (4,4) must be 1. With pivots 4, 1, 3, 2, there is route from 4 to 4."
               },
               {
                 "id": "e",
                 "label": "$\\begin{array}{c|cccc}&4&1&3&2\\\\\\hline 4&1&1&1&1\\\\1&1&1&1&1\\\\3&1&0&1&1\\\\2&1&1&1&1\\end{array}$",
                 "marks": -1,
-                "explanation": "Entry (3,1) must be 1."
+                "explanation": "Entry (3,1) must be 1. With pivots 4, 1, 3, 2, there is route from 3 to 1."
               }
             ],
             "accepted": [
@@ -5859,7 +5859,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5900,7 +5900,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -5935,7 +5935,7 @@
           ],
           "prompt": "Select all complete rows of pairs for the illustrated order. x → yz denotes (x,y),(x,z).",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "Restore seven loops and six covers."
           ],
@@ -6099,7 +6099,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -6132,7 +6132,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_3.pdf",
@@ -6159,7 +6159,7 @@
           ],
           "prompt": "Select all five equivalence relations on {◇,□,☺}.",
           "hints": [
-            "Draw only immediate steps upwards.",
+            "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
             "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
             "Include all loops. A link forces its reverse."
           ],
@@ -6188,7 +6188,7 @@
                 "id": "d",
                 "label": "{(□,□), (□,◇), (□,☺), (◇,□), (◇,◇), (◇,☺), (☺,□), (☺,◇), (☺,☺)}",
                 "marks": 1,
-                "explanation": "One complete block."
+                "explanation": "All three elements lie in one class, so all nine ordered pairs belong."
               },
               {
                 "id": "e",
@@ -6235,7 +6235,7 @@
         "comp"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6262,7 +6262,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6318,7 +6318,7 @@
                 "id": "e",
                 "label": "5",
                 "marks": -1,
-                "explanation": "This stops after g."
+                "explanation": "The intermediate result is g(2)=5. Apply f once more to get 25."
               }
             ],
             "accepted": [
@@ -6409,7 +6409,7 @@
         "class"
       ],
       "givens": "f(a),f(b),f(c) = 1,3,2 in {1,…,3}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6428,7 +6428,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6458,7 +6458,7 @@
                 "id": "b",
                 "label": "Onto",
                 "marks": 1,
-                "explanation": "0 targets go unused."
+                "explanation": "0 targets go unused. Onto means the number of unused targets is zero."
               },
               {
                 "id": "c",
@@ -6509,7 +6509,7 @@
         "class"
       ],
       "givens": "f(a),f(b),f(c) = 1,1,2 in {1,…,3}",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6528,7 +6528,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6558,7 +6558,7 @@
                 "id": "b",
                 "label": "Onto",
                 "marks": -1,
-                "explanation": "1 targets go unused."
+                "explanation": "1 target goes unused. Onto means the number of unused targets is zero."
               },
               {
                 "id": "c",
@@ -6608,7 +6608,7 @@
         "class"
       ],
       "givens": "f(a),f(b),f(c) = 3,2,1 in {1,…,4}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6627,7 +6627,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6657,7 +6657,7 @@
                 "id": "b",
                 "label": "Onto",
                 "marks": -1,
-                "explanation": "1 targets go unused."
+                "explanation": "1 target goes unused. Onto means the number of unused targets is zero."
               },
               {
                 "id": "c",
@@ -6707,7 +6707,7 @@
         "class"
       ],
       "givens": "f(a),f(b),f(c) = 1,2,1 in {1,…,2}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6726,7 +6726,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6756,7 +6756,7 @@
                 "id": "b",
                 "label": "Onto",
                 "marks": 1,
-                "explanation": "0 targets go unused."
+                "explanation": "0 targets go unused. Onto means the number of unused targets is zero."
               },
               {
                 "id": "c",
@@ -6806,7 +6806,7 @@
         "class"
       ],
       "givens": "f(a),f(b),f(c) = 2,2,2 in {1,…,3}",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6825,7 +6825,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6849,13 +6849,13 @@
                 "id": "a",
                 "label": "Injective",
                 "marks": -1,
-                "explanation": "1 distinct images for three inputs."
+                "explanation": "1 distinct image for three inputs."
               },
               {
                 "id": "b",
                 "label": "Onto",
                 "marks": -1,
-                "explanation": "2 targets go unused."
+                "explanation": "2 targets go unused. Onto means the number of unused targets is zero."
               },
               {
                 "id": "c",
@@ -6889,7 +6889,7 @@
           "solution": {
             "finalAnswer": "e · Range size 1",
             "why": [
-              "List distinct outputs to get 1 hits.",
+              "List distinct outputs to get 1 hit.",
               "Compare with 3 for injectivity and 3 for surjectivity."
             ],
             "trapFeedback": "An inverse must return a unique input for every target."
@@ -6903,8 +6903,8 @@
       "conceptIds": [
         "class"
       ],
-      "givens": "f(a),f(b),f(c) = 3,1,2 in {1,…,3}",
-      "estimatedMinutes": 4,
+      "givens": "f maps a, b, c to 3, 1, 2 respectively. The codomain is {1,2,3}.",
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6913,6 +6913,22 @@
           ],
           "slideTitle": "Properties of functions",
           "summaryNote": "Check distinct images and coverage of the codomain."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            54
+          ],
+          "slideTitle": "Examples",
+          "summaryNote": "Check collisions and missing targets separately."
+        },
+        {
+          "sourceFile": "Lecture_slides_week_3.pdf",
+          "slideNumbers": [
+            55
+          ],
+          "slideTitle": "Bijections and inverses",
+          "summaryNote": "Reverse a bijection to obtain its inverse."
         }
       ],
       "parts": [
@@ -6923,7 +6939,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -6932,65 +6948,81 @@
               ],
               "slideTitle": "Properties of functions",
               "summaryNote": "Check distinct images and coverage of the codomain."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                54
+              ],
+              "slideTitle": "Examples",
+              "summaryNote": "Check collisions and missing targets separately."
+            },
+            {
+              "sourceFile": "Lecture_slides_week_3.pdf",
+              "slideNumbers": [
+                55
+              ],
+              "slideTitle": "Bijections and inverses",
+              "summaryNote": "Reverse a bijection to obtain its inverse."
             }
           ],
-          "prompt": "Which statements describe the function?",
+          "prompt": "Which equations hold for the inverse of f?",
           "hints": [
             "Count arrows arriving at each target.",
             "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
-            "List distinct outputs to get 3 hits."
+            "Check that each of 1, 2 and 3 occurs once."
           ],
           "response": {
             "kind": "recall",
             "choices": [
               {
                 "id": "a",
-                "label": "Injective",
+                "label": "f⁻¹(1) = b",
                 "marks": 1,
-                "explanation": "3 distinct images for three inputs."
+                "explanation": "b is the unique input with output 1."
               },
               {
                 "id": "b",
-                "label": "Onto",
-                "marks": 1,
-                "explanation": "0 targets go unused."
+                "label": "f⁻¹(2) = a",
+                "marks": -1,
+                "explanation": "The output of a is 3. To recover 2, use c."
               },
               {
                 "id": "c",
-                "label": "Bijective",
+                "label": "f⁻¹(3) = a",
                 "marks": 1,
-                "explanation": "Bijection needs 3 distinct hits and 3 inputs."
+                "explanation": "Only a maps to 3."
               },
               {
                 "id": "d",
-                "label": "Range size 2",
+                "label": "f⁻¹(1) = c",
                 "marks": -1,
-                "explanation": "The distinct digits are ['1', '2', '3']."
+                "explanation": "c has output 2, so the inverse sends 2 to c."
               },
               {
                 "id": "e",
-                "label": "Range size 1",
-                "marks": -1,
-                "explanation": "The outputs contain 3 different values."
+                "label": "f⁻¹(2) = c",
+                "marks": 1,
+                "explanation": "Reverse the arrow from c to 2."
               },
               {
                 "id": "f",
-                "label": "Exactly one unused target",
+                "label": "f⁻¹(3) = b",
                 "marks": -1,
-                "explanation": "Subtract 3 from 3 to get 0."
+                "explanation": "b maps to 1, so it cannot be the source of 3."
               }
             ],
             "accepted": [
               "a",
-              "b",
-              "c"
+              "c",
+              "e"
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, c · Injective / Onto / Bijective",
+            "finalAnswer": "a, c, e · f⁻¹(1) = b / f⁻¹(3) = a / f⁻¹(2) = c",
             "why": [
-              "List distinct outputs to get 3 hits.",
-              "Compare with 3 for injectivity and 3 for surjectivity."
+              "Check that each of 1, 2 and 3 occurs once.",
+              "Reverse the three arrows to find 1 ↦ b, 2 ↦ c and 3 ↦ a."
             ],
             "trapFeedback": "An inverse must return a unique input for every target."
           }
@@ -7047,19 +7079,19 @@
                 "id": "a",
                 "label": "-4",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "Take the lower bound, -3. This is 1 too small."
               },
               {
                 "id": "b",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This is 6 too large."
+                "explanation": "Take the lower bound, -3. This is 6 too large."
               },
               {
                 "id": "c",
                 "label": "0",
                 "marks": -1,
-                "explanation": "This is 3 too large."
+                "explanation": "Take the lower bound, -3. This is 3 too large."
               },
               {
                 "id": "d",
@@ -7071,7 +7103,7 @@
                 "id": "e",
                 "label": "-2",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "Take the lower bound, -3. This is 1 too large."
               }
             ],
             "accepted": [
@@ -7145,25 +7177,25 @@
                 "id": "b",
                 "label": "-2",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "Take the upper bound, -3. This is 1 too large."
               },
               {
                 "id": "c",
                 "label": "0",
                 "marks": -1,
-                "explanation": "This is 3 too large."
+                "explanation": "Take the upper bound, -3. This is 3 too large."
               },
               {
                 "id": "d",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This is 6 too large."
+                "explanation": "Take the upper bound, -3. This is 6 too large."
               },
               {
                 "id": "e",
                 "label": "-4",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "Take the upper bound, -3. This is 1 too small."
               }
             ],
             "accepted": [
@@ -7237,25 +7269,25 @@
                 "id": "b",
                 "label": "5",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "Take the lower bound, 4. This is 1 too large."
               },
               {
                 "id": "c",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "Take the lower bound, 4. This is 1 too small."
               },
               {
                 "id": "d",
                 "label": "0",
                 "marks": -1,
-                "explanation": "This is 4 too small."
+                "explanation": "Take the lower bound, 4. This is 4 too small."
               },
               {
                 "id": "e",
                 "label": "-4",
                 "marks": -1,
-                "explanation": "This is 8 too small."
+                "explanation": "Take the lower bound, 4. This is 8 too small."
               }
             ],
             "accepted": [
@@ -7323,13 +7355,13 @@
                 "id": "a",
                 "label": "0",
                 "marks": -1,
-                "explanation": "This is 7 too small."
+                "explanation": "Take the upper bound, 7. This is 7 too small."
               },
               {
                 "id": "b",
                 "label": "-7",
                 "marks": -1,
-                "explanation": "This is 14 too small."
+                "explanation": "Take the upper bound, 7. This is 14 too small."
               },
               {
                 "id": "c",
@@ -7341,13 +7373,13 @@
                 "id": "d",
                 "label": "6",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "Take the upper bound, 7. This is 1 too small."
               },
               {
                 "id": "e",
                 "label": "8",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "Take the upper bound, 7. This is 1 too large."
               }
             ],
             "accepted": [
@@ -7372,7 +7404,7 @@
         "rec"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7391,7 +7423,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7415,13 +7447,13 @@
                 "id": "a",
                 "label": "34",
                 "marks": -1,
-                "explanation": "This is 13 too large."
+                "explanation": "Add 8 and 13 to get 21. This is 13 too large."
               },
               {
                 "id": "b",
                 "label": "55",
                 "marks": -1,
-                "explanation": "This is 34 too large."
+                "explanation": "Add 8 and 13 to get 21. This is 34 too large."
               },
               {
                 "id": "c",
@@ -7433,13 +7465,13 @@
                 "id": "d",
                 "label": "8",
                 "marks": -1,
-                "explanation": "This is 13 too small."
+                "explanation": "Add 8 and 13 to get 21. This is 13 too small."
               },
               {
                 "id": "e",
                 "label": "13",
                 "marks": -1,
-                "explanation": "This is 8 too small."
+                "explanation": "Add 8 and 13 to get 21. This is 8 too small."
               }
             ],
             "accepted": [
@@ -7464,7 +7496,7 @@
         "rec"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7483,7 +7515,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7513,25 +7545,25 @@
                 "id": "b",
                 "label": "10",
                 "marks": -1,
-                "explanation": "This is 10 too small."
+                "explanation": "Cancel 3! to obtain 20. This is 10 too small."
               },
               {
                 "id": "c",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This is 18 too small."
+                "explanation": "Cancel 3! to obtain 20. This is 18 too small."
               },
               {
                 "id": "d",
                 "label": "60",
                 "marks": -1,
-                "explanation": "This is 40 too large."
+                "explanation": "Cancel 3! to obtain 20. This is 40 too large."
               },
               {
                 "id": "e",
                 "label": "120",
                 "marks": -1,
-                "explanation": "This is 100 too large."
+                "explanation": "Cancel 3! to obtain 20. This is 100 too large."
               }
             ],
             "accepted": [
@@ -7556,7 +7588,7 @@
         "args"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7591,7 +7623,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7637,25 +7669,25 @@
                 "id": "b",
                 "label": "1",
                 "marks": -1,
-                "explanation": "This is 10 too large."
+                "explanation": "Subtract 5 to get −9. This is 10 too large."
               },
               {
                 "id": "c",
                 "label": "12",
                 "marks": -1,
-                "explanation": "This is 21 too large."
+                "explanation": "Subtract 5 to get −9. This is 21 too large."
               },
               {
                 "id": "d",
                 "label": "9",
                 "marks": -1,
-                "explanation": "This is 18 too large."
+                "explanation": "Subtract 5 to get −9. This is 18 too large."
               },
               {
                 "id": "e",
                 "label": "-7",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "Subtract 5 to get −9. This is 2 too large."
               }
             ],
             "accepted": [
@@ -7755,7 +7787,7 @@
                 "id": "a",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This is 2 too small."
+                "explanation": "Index 3 selects the fourth value, 4. This is 2 too small."
               },
               {
                 "id": "b",
@@ -7767,19 +7799,19 @@
                 "id": "c",
                 "label": "8",
                 "marks": -1,
-                "explanation": "This is 4 too large."
+                "explanation": "Index 3 selects the fourth value, 4. This is 4 too large."
               },
               {
                 "id": "d",
                 "label": "7",
                 "marks": -1,
-                "explanation": "This is 3 too large."
+                "explanation": "Index 3 selects the fourth value, 4. This is 3 too large."
               },
               {
                 "id": "e",
                 "label": "9",
                 "marks": -1,
-                "explanation": "This is 5 too large."
+                "explanation": "Index 3 selects the fourth value, 4. This is 5 too large."
               }
             ],
             "accepted": [
@@ -7804,7 +7836,7 @@
         "args"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7839,7 +7871,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7879,31 +7911,31 @@
                 "id": "a",
                 "label": "0",
                 "marks": -1,
-                "explanation": "0 is absent."
+                "explanation": "0 is absent. The characteristic value is 1 only for members of {1,4}."
               },
               {
                 "id": "b",
                 "label": "1",
                 "marks": 1,
-                "explanation": "1 belongs."
+                "explanation": "1 belongs. The characteristic value is 1 only for members of {1,4}."
               },
               {
                 "id": "c",
                 "label": "2",
                 "marks": -1,
-                "explanation": "2 is absent."
+                "explanation": "2 is absent. The characteristic value is 1 only for members of {1,4}."
               },
               {
                 "id": "d",
                 "label": "3",
                 "marks": -1,
-                "explanation": "3 is absent."
+                "explanation": "3 is absent. The characteristic value is 1 only for members of {1,4}."
               },
               {
                 "id": "e",
                 "label": "4",
                 "marks": 1,
-                "explanation": "4 belongs."
+                "explanation": "4 belongs. The characteristic value is 1 only for members of {1,4}."
               }
             ],
             "accepted": [
@@ -7929,7 +7961,7 @@
         "map"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -7980,7 +8012,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8087,7 +8119,7 @@
         "comp"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8114,7 +8146,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8146,31 +8178,31 @@
                 "id": "a",
                 "label": "g ∘ f",
                 "marks": 1,
-                "explanation": "B matches B."
+                "explanation": "B matches B. Match the inner codomain to the outer domain before composing."
               },
               {
                 "id": "b",
                 "label": "f ∘ g",
                 "marks": -1,
-                "explanation": "C differs from A."
+                "explanation": "C differs from A. Match the inner codomain to the outer domain before composing."
               },
               {
                 "id": "c",
                 "label": "h ∘ g",
                 "marks": 1,
-                "explanation": "C matches C."
+                "explanation": "C matches C. Match the inner codomain to the outer domain before composing."
               },
               {
                 "id": "d",
                 "label": "f ∘ h",
                 "marks": 1,
-                "explanation": "A matches A."
+                "explanation": "A matches A. Match the inner codomain to the outer domain before composing."
               },
               {
                 "id": "e",
                 "label": "h ∘ f",
                 "marks": -1,
-                "explanation": "B differs from C."
+                "explanation": "B differs from C. Match the inner codomain to the outer domain before composing."
               }
             ],
             "accepted": [
@@ -8197,7 +8229,7 @@
         "comp"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8224,7 +8256,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8262,25 +8294,25 @@
                 "id": "b",
                 "label": "9",
                 "marks": -1,
-                "explanation": "This is 18 too small."
+                "explanation": "Square −3 before multiplying by 3 to obtain 27. This is 18 too small."
               },
               {
                 "id": "c",
                 "label": "147",
                 "marks": -1,
-                "explanation": "This is 120 too large."
+                "explanation": "Square −3 before multiplying by 3 to obtain 27. This is 120 too large."
               },
               {
                 "id": "d",
                 "label": "-73",
                 "marks": -1,
-                "explanation": "This is 100 too small."
+                "explanation": "Square −3 before multiplying by 3 to obtain 27. This is 100 too small."
               },
               {
                 "id": "e",
                 "label": "-27",
                 "marks": -1,
-                "explanation": "This is 54 too small."
+                "explanation": "Square −3 before multiplying by 3 to obtain 27. This is 54 too small."
               }
             ],
             "accepted": [
@@ -8305,7 +8337,7 @@
         "class"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8324,7 +8356,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8348,19 +8380,19 @@
                 "id": "a",
                 "label": "-12",
                 "marks": -1,
-                "explanation": "This is 24 too small."
+                "explanation": "Rearranging gives n=12. This is 24 too small."
               },
               {
                 "id": "b",
                 "label": "-2",
                 "marks": -1,
-                "explanation": "This is 14 too small."
+                "explanation": "Rearranging gives n=12. This is 14 too small."
               },
               {
                 "id": "c",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This is 10 too small."
+                "explanation": "Rearranging gives n=12. This is 10 too small."
               },
               {
                 "id": "d",
@@ -8372,7 +8404,7 @@
                 "id": "e",
                 "label": "5",
                 "marks": -1,
-                "explanation": "This is 7 too small."
+                "explanation": "Rearranging gives n=12. This is 7 too small."
               }
             ],
             "accepted": [
@@ -8397,7 +8429,7 @@
         "size"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8424,7 +8456,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8505,7 +8537,7 @@
         "map"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8556,7 +8588,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8618,13 +8650,13 @@
                 "id": "b",
                 "label": "{(0,1),(1,1)}",
                 "marks": 1,
-                "explanation": "Both hit 1."
+                "explanation": "Both inputs map to 1. Sharing an output is allowed when each input has only one image."
               },
               {
                 "id": "c",
                 "label": "{(0,0),(0,1)}",
                 "marks": -1,
-                "explanation": "Input 0 splits."
+                "explanation": "Two different arrows leave 0. A function must assign just one output."
               },
               {
                 "id": "d",
@@ -8662,7 +8694,7 @@
         "args"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8697,7 +8729,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8786,7 +8818,7 @@
         "diag"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8813,7 +8845,7 @@
           "scope": "not-exam",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_3.pdf",
@@ -8851,7 +8883,7 @@
                 "id": "b",
                 "label": "4",
                 "marks": -1,
-                "explanation": "Still sum two."
+                "explanation": "This index is still in the batch for sum 2. The requested pair sums to 3."
               },
               {
                 "id": "c",
@@ -8892,7 +8924,7 @@
     {
       "id": "map",
       "title": "Functions as relations",
-      "plainEnglish": "Check each input once.",
+      "plainEnglish": "Each input needs one destination. Both a and b may go to 1. Sending a to both 1 and 2 breaks the rule.",
       "courseRule": "A function f from A to B associates each element of its domain A with exactly one element of its codomain B. A list of pairs, arrows, a graph or a case rule can specify it.",
       "notation": [
         "f : A → B, f(x) = y"
@@ -8941,7 +8973,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -9022,7 +9054,7 @@
     {
       "id": "class",
       "title": "Range, bijection and inverse",
-      "plainEnglish": "Count arrows arriving at each target.",
+      "plainEnglish": "Look for collisions and gaps. If a and b both point to 1 and nobody points to 2, the map fails both tests.",
       "courseRule": "One-to-one (injective) means distinct inputs have distinct outputs. Onto (surjective) means every target is hit. A bijection satisfies both, so reversing arrows gives its inverse.",
       "notation": [
         "range(f) = {f(a) ∣ a ∈ A}. If f(a)=b then f⁻¹(b)=a for a bijection."
@@ -9055,7 +9087,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 10,
       "figure": {
         "nodes": [
           {
@@ -9136,7 +9168,7 @@
     {
       "id": "round",
       "title": "Floor and ceiling",
-      "plainEnglish": "Bracket x between neighbouring integers.",
+      "plainEnglish": "Find the integers on either side. At −1.5 the floor is −2 and the ceiling is −1. At 3 both are 3.",
       "courseRule": "Floor returns the largest integer at most x. Ceiling returns the smallest integer at least x. Both map ℝ to ℤ.",
       "notation": [
         "x−1 < ⌊x⌋ ≤ x ≤ ⌈x⌉ < x+1"
@@ -9153,7 +9185,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 6,
       "figure": {
         "nodes": [
           {
@@ -9228,7 +9260,7 @@
     {
       "id": "args",
       "title": "Inputs and special maps",
-      "plainEnglish": "Two arguments can feed one result.",
+      "plainEnglish": "Treat the pair as one input. Addition takes (2,3) and gives 5. Subtraction shows why the order matters.",
       "courseRule": "A binary function has domain A₁ × A₂ and arity 2. A sequence is a function of its index. The identity fixes every input. A characteristic function returns 1 on the subset and 0 elsewhere.",
       "notation": [
         "idₐ(a)=a, fₐ ∶ S → {0,1} for A ⊆ S"
@@ -9261,7 +9293,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -9348,7 +9380,7 @@
     {
       "id": "rec",
       "title": "Recursive functions",
-      "plainEnglish": "Start factorial at 1! = 1.",
+      "plainEnglish": "Build the next value from one you know. Once 2! is 2, multiply by 3 to get 3! = 6.",
       "courseRule": "Give initial values, then a rule using earlier values. Factorial starts at 0! = 1! = 1. Fibonacci starts at F(0)=0, F(1)=1.",
       "notation": [
         "For n > 1, n! = n(n−1)! and F(n)=F(n−2)+F(n−1)."
@@ -9365,7 +9397,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -9465,7 +9497,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -9565,7 +9597,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 10,
       "figure": {
         "nodes": [
           {
@@ -9646,7 +9678,7 @@
     {
       "id": "laws",
       "title": "Composition laws",
-      "plainEnglish": "Undo an operation by reversing it.",
+      "plainEnglish": "An inverse undoes a step. Add one to 2, then subtract one from 3 to recover 2.",
       "courseRule": "Composition is associative when defined. Identity maps act neutrally. Composing a bijection with its inverse restores the input.",
       "notation": [
         "f ∘ (g ∘ h) = (f ∘ g) ∘ h"
@@ -9663,7 +9695,7 @@
         }
       ],
       "scope": "not-exam",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -9734,7 +9766,7 @@
     {
       "id": "diag",
       "title": "Diagonal arguments",
-      "plainEnglish": "Group pairs by their sum.",
+      "plainEnglish": "List pairs in short batches. After (0,0), list the pairs adding to one, (0,1) and (1,0). Each batch is finite.",
       "courseRule": "List ℕ × ℕ by increasing coordinate sum. For any f from ℕ to P(ℕ), D = {n ∣ n ∉ f(n)} differs from f(n) at n, so P(ℕ) is uncountable.",
       "notation": [
         "Index (m,n) by (m+n)(m+n+1)/2 + m."
@@ -9759,7 +9791,7 @@
         }
       ],
       "scope": "not-exam",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 12,
       "figure": {
         "nodes": [
           {
@@ -9840,7 +9872,7 @@
           "summaryNote": "Describe a set using a membership condition."
         }
       ],
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "plainEnglish": "Read the bar as “such that”. Choose inputs, then calculate the listed outputs.",
       "courseRule": "{x | x has property P} contains all such x. Restrict the search with {x ∈ A | x has property P}. The left side may be an expression.",
       "notation": [
@@ -9918,7 +9950,7 @@
     {
       "id": "order",
       "title": "Partial orders and Hasse diagrams",
-      "plainEnglish": "Draw only immediate steps upwards.",
+      "plainEnglish": "Climb one step at a time. For divisibility on {1,2,4}, climb from 1 to 2 and then to 4. The path already tells you that 1 divides 4.",
       "courseRule": "A partial order is reflexive, antisymmetric and transitive. In its Hasse diagram omit loops, implied pairs and arrowheads. A cover has no element strictly between its endpoints.",
       "notation": [
         "For divisibility, x lies below y when x divides y and x ≠ y."
@@ -9943,7 +9975,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 11,
       "figure": {
         "nodes": [
           {
@@ -10053,7 +10085,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 7,
+      "estimatedMinutes": 13,
       "figure": {
         "nodes": [
           {
@@ -10326,7 +10358,7 @@
       "summaryNote": "Combine the pivot column and row."
     }
   ],
-  "readingMinutes": 69,
-  "practiceMinutes": 276,
-  "estimatedMinutes": 345
+  "readingMinutes": 114,
+  "practiceMinutes": 338,
+  "estimatedMinutes": 452
 }

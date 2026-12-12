@@ -29,7 +29,7 @@
         "bst"
       ],
       "givens": "Insert · mathematics, physics, geography, zoology, meteorology, geology, psychology",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -64,7 +64,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -303,7 +303,7 @@
         "bst"
       ],
       "givens": "Insert in order · mathematics, physics, geography, zoology, meteorology, geology, psychology",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -322,7 +322,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -467,7 +467,7 @@
         "bst"
       ],
       "givens": "Insert in order · mathematics, physics, geography, zoology, meteorology, geology, psychology",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -486,7 +486,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -631,7 +631,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -672,7 +672,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -889,7 +889,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -930,7 +930,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -1147,7 +1147,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -1188,7 +1188,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -1408,7 +1408,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -1449,7 +1449,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -1661,7 +1661,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -1718,7 +1718,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -2043,7 +2043,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -2100,7 +2100,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -2433,7 +2433,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -2490,7 +2490,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -2823,7 +2823,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -2880,7 +2880,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -3212,7 +3212,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -3269,7 +3269,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -3594,7 +3594,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -3651,7 +3651,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -3976,7 +3976,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -4033,7 +4033,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -4366,7 +4366,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -4423,7 +4423,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -4749,7 +4749,7 @@
         "full"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -4790,7 +4790,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5106,7 +5106,7 @@
         "tree"
       ],
       "givens": "$\\begin{array}{c|ccccc}&a&b&c&d&e\\\\\\hline a&0&0&1&0&1\\\\b&0&0&0&1&1\\\\c&1&0&0&1&0\\\\d&0&1&1&0&0\\\\e&1&1&0&0&0\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5147,7 +5147,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5249,7 +5249,7 @@
         "tree"
       ],
       "givens": "$\\begin{array}{c|ccccc}&a&b&c&d&e\\\\\\hline a&0&1&0&0&0\\\\b&1&0&1&0&1\\\\c&0&1&0&1&0\\\\d&0&0&1&0&0\\\\e&0&1&0&0&0\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5290,7 +5290,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5393,7 +5393,7 @@
         "tree"
       ],
       "givens": "$\\begin{array}{c|ccccc}&a&b&c&d&e\\\\\\hline a&0&1&0&0&0\\\\b&1&0&1&0&0\\\\c&0&1&0&1&0\\\\d&0&0&1&0&0\\\\e&0&0&0&0&0\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5434,7 +5434,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5537,7 +5537,7 @@
         "full"
       ],
       "givens": "Read each digit as a child count in breadth-first order, left to right from the root. All remaining vertices are leaves.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5586,7 +5586,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5697,7 +5697,7 @@
         "full"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5738,7 +5738,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5839,7 +5839,7 @@
         "full"
       ],
       "givens": "Read each digit as a child count in breadth-first order, left to right from the root. All remaining vertices are leaves.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5888,7 +5888,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -5992,7 +5992,7 @@
         "syntax"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6033,7 +6033,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6128,7 +6128,7 @@
         "bst"
       ],
       "givens": "Insert · 15, 627, 410, 3, 512, 626",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6169,7 +6169,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6264,7 +6264,7 @@
         "bst"
       ],
       "givens": "Insert in order · 15, 627, 410, 3, 512, 626",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6305,7 +6305,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6406,7 +6406,7 @@
         "bst"
       ],
       "givens": "Insert in order · 15, 627, 410, 3, 512, 626",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6447,7 +6447,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6898,7 +6898,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_7.pdf",
@@ -6939,7 +6939,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_7.pdf",
@@ -7598,7 +7598,7 @@
         "full"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_7.pdf",
@@ -7639,7 +7639,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_7.pdf",
@@ -7734,7 +7734,7 @@
         "depth"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_7.pdf",
@@ -7783,7 +7783,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_7.pdf",
@@ -7886,7 +7886,7 @@
         "full"
       ],
       "givens": "Read each digit as a child count in breadth-first order, left to right from the root. All remaining vertices are leaves.",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_7.pdf",
@@ -7935,7 +7935,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_7.pdf",
@@ -8376,7 +8376,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_7.pdf",
@@ -8417,7 +8417,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_7.pdf",
@@ -9036,7 +9036,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9085,7 +9085,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9128,7 +9128,7 @@
           ],
           "prompt": "Two independent dice give extra weight to 4 on the first and 3 on the second. Each favoured face has probability 2/7 and each other face 1/7. Find p(sum = 7).",
           "hints": [
-            "Consider two independent fair flips.",
+            "Ask whether learning one result changes the odds of the other. After a head on one fair coin, an independent fair coin still has a one-half chance of heads.",
             "Two events are independent exactly when their intersection probability is the product of their probabilities. Where defined, conditioning on one leaves the other unchanged. For evidence E of positive probability, divide the joint probability of F and E by the sum over the two possible causes F and its complement. Use defined conditionals.",
             "List (1,6) through (6,1). Only (4,3) uses the two heavy faces."
           ],
@@ -9188,7 +9188,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9221,7 +9221,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9248,7 +9248,7 @@
           ],
           "prompt": "Five independent births each give a boy with probability 50%. What is the probability of no boy?",
           "hints": [
-            "Consider two independent fair flips.",
+            "Ask whether learning one result changes the odds of the other. After a head on one fair coin, an independent fair coin still has a one-half chance of heads.",
             "Two events are independent exactly when their intersection probability is the product of their probabilities. Where defined, conditioning on one leaves the other unchanged. For evidence E of positive probability, divide the joint probability of F and E by the sum over the two possible causes F and its complement. Use defined conditionals.",
             "All five must be girls. Each has probability 50/100."
           ],
@@ -9308,7 +9308,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9341,7 +9341,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9368,7 +9368,7 @@
           ],
           "prompt": "Five independent births each give a boy with probability 51%. What is the probability of no boy?",
           "hints": [
-            "Consider two independent fair flips.",
+            "Ask whether learning one result changes the odds of the other. After a head on one fair coin, an independent fair coin still has a one-half chance of heads.",
             "Two events are independent exactly when their intersection probability is the product of their probabilities. Where defined, conditioning on one leaves the other unchanged. For evidence E of positive probability, divide the joint probability of F and E by the sum over the two possible causes F and its complement. Use defined conditionals.",
             "All five must be girls. Each has probability 49/100."
           ],
@@ -9428,7 +9428,7 @@
         "ind"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9461,7 +9461,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9488,7 +9488,7 @@
           ],
           "prompt": "A phone maker succeeds with 60% of products. A report predicts success for 70% of successes and 40% of failures. Given a positive prediction, find the success probability.",
           "hints": [
-            "Consider two independent fair flips.",
+            "Ask whether learning one result changes the odds of the other. After a head on one fair coin, an independent fair coin still has a one-half chance of heads.",
             "Two events are independent exactly when their intersection probability is the product of their probabilities. Where defined, conditioning on one leaves the other unchanged. For evidence E of positive probability, divide the joint probability of F and E by the sum over the two possible causes F and its complement. Use defined conditionals.",
             "Of 100 products expect 42 true positive reports and 16 false positives."
           ],
@@ -9548,7 +9548,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9605,7 +9605,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9656,9 +9656,9 @@
           ],
           "prompt": "Which undirected graphs on a,b,c,d,e,f have degree 3 everywhere? Each pair is an edge. Keep repetitions.",
           "hints": [
-            "Count the ends of incident edges.",
+            "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
             "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
-            "Six degrees of three require nine edges."
+            "Six vertices of degree three need 18 edge ends. Check each vertex as well as the total."
           ],
           "response": {
             "kind": "recall",
@@ -9717,7 +9717,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9774,7 +9774,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9825,9 +9825,9 @@
           ],
           "prompt": "Which undirected graphs on a,b,c,d,e,f have four edges? Each pair is an edge. Keep repetitions.",
           "hints": [
-            "Count the ends of incident edges.",
+            "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
             "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
-            "The six vertices may form separate components."
+            "Count undirected edges once. Four edges must have eight ends in total."
           ],
           "response": {
             "kind": "recall",
@@ -9886,7 +9886,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9943,7 +9943,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -9994,9 +9994,9 @@
           ],
           "prompt": "Could four undirected edges give four vertices of degrees 1, 2, 3, 4? How many edges does that degree sum require?",
           "hints": [
-            "Count the ends of incident edges.",
+            "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
             "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
-            "Add the degrees to get ten incident ends."
+            "Add the requested degrees and compare the total with twice the number of edges."
           ],
           "response": {
             "kind": "recall",
@@ -10054,7 +10054,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -10087,7 +10087,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -10114,9 +10114,9 @@
           ],
           "prompt": "Which cycle is Hamiltonian?",
           "hints": [
-            "Count the ends of incident edges.",
+            "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
             "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
-            "Ignore the closing copy of the start."
+            "Cross off each vertex on the first visit. Return to the start only after visiting every vertex."
           ],
           "response": {
             "kind": "recall",
@@ -10125,13 +10125,13 @@
                 "id": "a",
                 "label": "badcb",
                 "marks": -1,
-                "explanation": "e is missed."
+                "explanation": "e is missed. A Hamiltonian cycle must visit every vertex once before returning."
               },
               {
                 "id": "b",
                 "label": "abca",
                 "marks": -1,
-                "explanation": "d and e are missed."
+                "explanation": "d and e are missed. A Hamiltonian cycle must visit every vertex once before returning."
               },
               {
                 "id": "c",
@@ -10149,7 +10149,7 @@
                 "id": "e",
                 "label": "caedc",
                 "marks": -1,
-                "explanation": "b is missed."
+                "explanation": "b is missed. A Hamiltonian cycle must visit every vertex once before returning."
               },
               {
                 "id": "f",
@@ -10246,7 +10246,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -10279,7 +10279,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -10306,9 +10306,9 @@
           ],
           "prompt": "Which rows consist entirely of simple cycles? Together the valid rows list every distinct cycle up to rotation and reversal.",
           "hints": [
-            "Count the ends of incident edges.",
+            "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
             "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
-            "Follow unused edges until the start is reached, allowing an intermediate return before continuing."
+            "Mark each edge as you use it. Going back along the same edge still counts as a repeat."
           ],
           "response": {
             "kind": "recall",
@@ -10323,7 +10323,7 @@
                 "id": "b",
                 "label": "abcdaea",
                 "marks": -1,
-                "explanation": "ae is traversed twice."
+                "explanation": "ae is traversed twice. A simple route must use existing edges without repeating any edge."
               },
               {
                 "id": "c",
@@ -10440,8 +10440,8 @@
       "conceptIds": [
         "deg"
       ],
-      "givens": "Left to right · G1, G2, G3. Edges in each graph are ab bc cd ag gh hd ge ef fh be cf / 12 28 87 71 13 24 75 34 46 65 53 / ts sy yx xt tz sw xu zw wu uv vz.",
-      "estimatedMinutes": 9,
+      "givens": "Left to right. G1 has edges ab, bc, cd, ag, gh, hd, ge, ef, fh, be, cf. G2 has edges 12, 28, 87, 71, 13, 24, 75, 34, 46, 65, 53. G3 has edges ts, sy, yx, xt, tz, sw, xu, zw, wu, uv, vz.",
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -10482,7 +10482,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 9,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Small_group_tutorial_exercises_week_7.pdf",
@@ -10517,9 +10517,9 @@
           ],
           "prompt": "Which statements identify the matching pair and distinguish the third? A digit string lists the images of a through h in order.",
           "hints": [
-            "Count the ends of incident edges.",
+            "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
             "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
-            "Map a through h to 6,4,2,8,3,1,5,7. The eleven edges give eleven distinct target edges, exhausting G2."
+            "Find the two vertices of degree two in each graph. Compare the lengths of paths joining them."
           ],
           "response": {
             "kind": "recall",
@@ -11114,7 +11114,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -11157,7 +11157,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -11358,7 +11358,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -11401,7 +11401,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -11610,7 +11610,7 @@
         "full"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -11637,7 +11637,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12058,7 +12058,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12085,7 +12085,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12270,7 +12270,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12297,7 +12297,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12482,7 +12482,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12509,7 +12509,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12803,7 +12803,7 @@
         "full"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12830,7 +12830,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12911,7 +12911,7 @@
         "depth"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -12946,7 +12946,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13036,7 +13036,7 @@
         "full"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13063,7 +13063,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13152,7 +13152,7 @@
         "bst"
       ],
       "givens": "Insert in order · 20, 7, 24, 12, 9, 18",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13171,7 +13171,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13250,7 +13250,7 @@
         "bst"
       ],
       "givens": "Insert in order · pin, pine, pie, pit, pint",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13277,7 +13277,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13364,7 +13364,7 @@
         "bst"
       ],
       "givens": "Insert · rise, rip, riser, rim, river",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13391,7 +13391,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13472,7 +13472,7 @@
         "syntax"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13499,7 +13499,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13580,7 +13580,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13607,7 +13607,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13695,7 +13695,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13722,7 +13722,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13811,7 +13811,7 @@
         "tree"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -13838,7 +13838,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -14054,13 +14054,13 @@
                 "id": "a",
                 "label": "9",
                 "marks": 1,
-                "explanation": "Root at position three."
+                "explanation": "Number from 0 to 12. At 3 the farther end is 12, nine edges away."
               },
               {
                 "id": "b",
                 "label": "12",
                 "marks": 1,
-                "explanation": "Choose an end."
+                "explanation": "Rooting at one end puts the other end 12 edges away."
               },
               {
                 "id": "c",
@@ -14078,7 +14078,7 @@
                 "id": "e",
                 "label": "6",
                 "marks": 1,
-                "explanation": "Root at position six."
+                "explanation": "The middle vertex has six edges on each side. Its height is 6."
               }
             ],
             "accepted": [
@@ -14105,7 +14105,7 @@
         "order"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -14148,7 +14148,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -14349,7 +14349,7 @@
         "kin"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_7.pdf",
@@ -14368,7 +14368,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_7.pdf",
@@ -14518,7 +14518,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -14634,7 +14634,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -14766,7 +14766,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -14874,7 +14874,7 @@
     {
       "id": "full",
       "title": "Full m-ary trees",
-      "plainEnglish": "Count children at each branching point.",
+      "plainEnglish": "Check each parent separately. In a full binary tree each parent has two children. A single child anywhere rules it out.",
       "courseRule": "In an m-ary tree each internal vertex has at most m children. In a full m-ary tree each has exactly m. Full binary means one left and one right child per internal vertex.",
       "notation": [
         "With i internal vertices, full gives mi edges, mi + 1 vertices and (m − 1)i + 1 leaves."
@@ -14899,7 +14899,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 10,
       "figure": {
         "nodes": [
           {
@@ -14998,7 +14998,7 @@
     {
       "id": "syntax",
       "title": "Syntax trees",
-      "plainEnglish": "Work from the last operation inwards.",
+      "plainEnglish": "Put the last operation at the top. For (a+b)×c, the root is ×. Its left child is + and its right child is c.",
       "courseRule": "Place the outer operator at the root. Its ordered children represent operands, recursively. A unary minus has one child. Leaves hold variables or constants.",
       "notation": [
         "Here (−x) × y has three edges."
@@ -15023,7 +15023,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -15167,7 +15167,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 13,
       "figure": {
         "nodes": [
           {
@@ -15304,7 +15304,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 12,
       "figure": {
         "nodes": [
           {
@@ -15424,7 +15424,7 @@
     {
       "id": "ind",
       "title": "Weighted outcomes",
-      "plainEnglish": "Consider two independent fair flips.",
+      "plainEnglish": "Ask whether learning one result changes the odds of the other. After a head on one fair coin, an independent fair coin still has a one-half chance of heads.",
       "courseRule": "Two events are independent exactly when their intersection probability is the product of their probabilities. Where defined, conditioning on one leaves the other unchanged. For evidence E of positive probability, divide the joint probability of F and E by the sum over the two possible causes F and its complement. Use defined conditionals.",
       "notation": [
         "p(E ∩ F)=p(E)p(F)."
@@ -15457,7 +15457,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 10,
       "figure": {
         "nodes": [
           {
@@ -15532,10 +15532,11 @@
     {
       "id": "deg",
       "title": "Edges and cycles",
-      "plainEnglish": "Count the ends of incident edges.",
-      "courseRule": "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant. A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing. An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
+      "plainEnglish": "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
+      "courseRule": "Adjacent vertices share an edge incident with both. A loop adds two to degree. Isolated vertices have degree 0 and pendant vertices have degree 1. A cycle is a closed path. A simple cycle repeats no edge. A Hamiltonian cycle is simple and visits every vertex once before closing.",
       "notation": [
-        "Handshaking theorem ∙ sum of degrees = 2|E|."
+        "Handshaking theorem ∙ sum of degrees = 2|E|.",
+        "An isomorphism is a bijection on vertices preserving edges and non-edges. Graphs with such a map are isomorphic."
       ],
       "watchOut": "Two parallel edges contribute twice even with only one neighbour.",
       "sourceRefs": [
@@ -15573,7 +15574,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -15887,7 +15888,7 @@
       "summaryNote": "An invariant survives every isomorphism."
     }
   ],
-  "readingMinutes": 70,
-  "practiceMinutes": 265,
-  "estimatedMinutes": 335
+  "readingMinutes": 109,
+  "practiceMinutes": 363,
+  "estimatedMinutes": 472
 }

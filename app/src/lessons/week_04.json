@@ -26,7 +26,7 @@
         "sum"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -59,7 +59,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -146,7 +146,7 @@
         "box"
       ],
       "givens": "12 brown and 12 black socks",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -179,7 +179,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -235,7 +235,7 @@
                 "id": "d",
                 "label": "3",
                 "marks": 1,
-                "explanation": "The third must match."
+                "explanation": "The first two socks can have different colours. A third must repeat one."
               },
               {
                 "id": "e",
@@ -266,7 +266,7 @@
         "box"
       ],
       "givens": "12 brown and 12 black socks",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -299,7 +299,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -386,7 +386,7 @@
         "box"
       ],
       "givens": "12 brown and 12 black socks",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -419,7 +419,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -506,7 +506,7 @@
         "box"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -539,7 +539,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -583,7 +583,7 @@
                 "id": "b",
                 "label": "Four per count allow at most 800000",
                 "marks": 1,
-                "explanation": "Multiply by four."
+                "explanation": "At most four per count would allow only 4 × 200000 = 800000 residents."
               },
               {
                 "id": "c",
@@ -628,7 +628,7 @@
         "perm"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -669,7 +669,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -715,7 +715,7 @@
                 "id": "a",
                 "label": "m>n gives 0",
                 "marks": 1,
-                "explanation": "Too few targets."
+                "explanation": "With fewer targets than inputs, at least two inputs must share a target."
               },
               {
                 "id": "b",
@@ -766,7 +766,7 @@
         "sum"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -807,7 +807,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -903,7 +903,7 @@
         "perm"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -952,7 +952,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1056,7 +1056,7 @@
         "choose"
       ],
       "givens": "6 donuts, 8 varieties",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1089,7 +1089,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1176,7 +1176,7 @@
         "bag"
       ],
       "givens": "6 donuts, 8 varieties",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1217,7 +1217,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1449,7 +1449,7 @@
         "bag"
       ],
       "givens": "6 donuts, 8 varieties",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1490,7 +1490,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1723,7 +1723,7 @@
         "bag"
       ],
       "givens": "6 donuts, 8 varieties",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1764,7 +1764,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1860,7 +1860,7 @@
         "word"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -1901,7 +1901,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -2156,7 +2156,7 @@
         "box"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_4.pdf",
@@ -2189,7 +2189,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_4.pdf",
@@ -2233,7 +2233,7 @@
                 "id": "b",
                 "label": "One parity has at least 13 boys",
                 "marks": 1,
-                "explanation": "Round 25/2 up."
+                "explanation": "Half of 25 is 12.5. An integer count at least this large must reach 13."
               },
               {
                 "id": "c",
@@ -2278,7 +2278,7 @@
         "choose"
       ],
       "givens": "Eight candidates include Mary and Peter. Select five.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -2319,7 +2319,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -2414,7 +2414,7 @@
         "choose"
       ],
       "givens": "Eight candidates include Mary and Peter. Select five.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -2455,7 +2455,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -2551,7 +2551,7 @@
         "choose"
       ],
       "givens": "Eight candidates include Mary and Peter. Select five.",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -2592,7 +2592,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -2625,7 +2625,7 @@
               "summaryNote": "Choosing and omitting give complementary counts."
             }
           ],
-          "prompt": "How many committees with neither Mary nor Peter?",
+          "prompt": "Mary and Peter both sit out. How many committees can you form?",
           "hints": [
             "Decide whether the distinguished item is in a 2-set from five.",
             "Without repetition or order, divide the ordered count by k!. Choosing k is equivalent to leaving n−k. Pascal splits sets according to whether they contain one fixed item.",
@@ -2687,7 +2687,7 @@
         "choose"
       ],
       "givens": "Eight candidates include Mary and Peter. Select five.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -2728,7 +2728,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -2831,7 +2831,7 @@
         "choose"
       ],
       "givens": "Eight candidates include Mary and Peter. Select five.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -2872,7 +2872,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -2968,7 +2968,7 @@
         "prod"
       ],
       "givens": "Eight fair coin flips",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -3001,7 +3001,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -3209,7 +3209,7 @@
         "choose"
       ],
       "givens": "Eight fair coin flips",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_4.pdf",
@@ -3242,7 +3242,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_4.pdf",
@@ -3450,7 +3450,7 @@
         "word"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -3477,7 +3477,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -3558,7 +3558,7 @@
         "bag"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -3593,7 +3593,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -3888,7 +3888,7 @@
         "sum"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -3931,7 +3931,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4029,7 +4029,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4072,7 +4072,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4169,7 +4169,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4212,7 +4212,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4450,7 +4450,7 @@
         "box"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4485,7 +4485,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4525,7 +4525,7 @@
                 "id": "a",
                 "label": "25",
                 "marks": 1,
-                "explanation": "One more forces three."
+                "explanation": "Two per month accounts for 24 students. Student 25 forces a third in some month."
               },
               {
                 "id": "b",
@@ -4574,7 +4574,7 @@
         "box"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4609,7 +4609,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4839,7 +4839,7 @@
         "perm"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -4882,7 +4882,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5104,7 +5104,7 @@
         "choose"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5139,7 +5139,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5230,7 +5230,7 @@
         "bag"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5265,7 +5265,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5463,7 +5463,7 @@
         "sum"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5506,7 +5506,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5603,7 +5603,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5646,7 +5646,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5744,7 +5744,7 @@
         "box"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -5779,7 +5779,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6009,7 +6009,7 @@
         "choose"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6044,7 +6044,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6102,7 +6102,7 @@
                 "id": "d",
                 "label": "200",
                 "marks": 1,
-                "explanation": "Multiply to get 200."
+                "explanation": "Each of 10 runner pairs can join any of 20 swimmer triples. That gives 200 teams."
               },
               {
                 "id": "e",
@@ -6258,7 +6258,7 @@
         "prod"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6301,7 +6301,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6398,7 +6398,7 @@
         "choose"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6433,7 +6433,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6522,7 +6522,7 @@
         "word"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6549,7 +6549,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_4.pdf",
@@ -6628,7 +6628,7 @@
     {
       "id": "sum",
       "title": "Sum and inclusion–exclusion",
-      "plainEnglish": "Count each member once.",
+      "plainEnglish": "Add the lists, then remove double counts. If two clubs have 5 and 4 people and share 2, there are 7 different people.",
       "courseRule": "The cardinality |S| counts distinct members. Add sizes of pairwise disjoint sets. For three sets, add singles, subtract all pair intersections and restore the triple intersection.",
       "notation": [
         "|A ∪ B| = |A| + |B| − |A ∩ B|"
@@ -6669,7 +6669,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -6744,7 +6744,7 @@
     {
       "id": "prod",
       "title": "The product rule",
-      "plainEnglish": "Track how many partial outcomes exist.",
+      "plainEnglish": "Count the choices that remain at each step. Two shirts and three hats make six outfits because each shirt works with all three hats.",
       "courseRule": "If successive tasks have fixed numbers of available choices, multiply those numbers. For n inputs and m outputs there are mⁿ functions. A subset is a sequence of in/out decisions.",
       "notation": [
         "n₁ × … × nₖ ways. |P(S)| = 2 raised to |S|."
@@ -6785,7 +6785,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -6893,7 +6893,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -7009,7 +7009,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -7117,7 +7117,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -7210,7 +7210,7 @@
     {
       "id": "bag",
       "title": "Combinations with repetition",
-      "plainEnglish": "Allocate four fruits among three types.",
+      "plainEnglish": "Record how many of each type you took. Two apples and a pear make the same bag whichever fruit went in first.",
       "courseRule": "An unordered selection of k items from n types is a list of nonnegative counts summing to k. Represent items with stars and boundaries with n−1 dividers.",
       "notation": [
         "C(k+n−1,n−1) = C(k+n−1,k)"
@@ -7243,7 +7243,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 10,
       "figure": {
         "nodes": [
           {
@@ -7318,7 +7318,7 @@
     {
       "id": "word",
       "title": "Rearranging repeated letters",
-      "plainEnglish": "Try AAB.",
+      "plainEnglish": "Swapping identical letters changes nothing. In AAB the B has three possible positions, so there are three different words.",
       "courseRule": "Choose positions for one letter at a time. Permuting copies of the same letter does not produce a new word.",
       "notation": [
         "For multiplicities a,b,c summing to n use n!/(a!b!c!)."
@@ -7343,7 +7343,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 5,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -7586,7 +7586,7 @@
       "summaryNote": "Choose positions for repeated letters."
     }
   ],
-  "readingMinutes": 39,
-  "practiceMinutes": 200,
-  "estimatedMinutes": 239
+  "readingMinutes": 66,
+  "practiceMinutes": 227,
+  "estimatedMinutes": 293
 }

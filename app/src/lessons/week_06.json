@@ -28,7 +28,7 @@
         "cycle"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -47,7 +47,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -71,7 +71,7 @@
                 "id": "a",
                 "label": "Open path",
                 "marks": -1,
-                "explanation": "The endpoints coincide."
+                "explanation": "The first and last vertex are both a. This closes the path."
               },
               {
                 "id": "b",
@@ -222,7 +222,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_6.pdf",
@@ -263,7 +263,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_6.pdf",
@@ -527,31 +527,31 @@
                 "id": "a",
                 "label": "Yes, length 4",
                 "marks": -1,
-                "explanation": "Step three fails."
+                "explanation": "The third step needs a direct edge from v₂ to v₅. The route via v₇ uses two edges."
               },
               {
                 "id": "b",
                 "label": "No, v₁v₆ missing",
                 "marks": -1,
-                "explanation": "Left side exists."
+                "explanation": "The left edge joins v₁ to v₆. The failure comes after v₂."
               },
               {
                 "id": "c",
                 "label": "No, v₆v₂ missing",
                 "marks": -1,
-                "explanation": "The diagonal exists."
+                "explanation": "The diagonal joins v₆ to v₂. The next pair is the problem."
               },
               {
                 "id": "d",
                 "label": "No, v₂v₅ missing",
                 "marks": 1,
-                "explanation": "v₇ intervenes."
+                "explanation": "The line from v₂ to v₅ passes through v₇. It represents two edges."
               },
               {
                 "id": "e",
                 "label": "No, v₅v₄ missing",
                 "marks": -1,
-                "explanation": "The bottom edge exists."
+                "explanation": "The bottom edge joins v₅ to v₄. The preceding step already fails."
               }
             ],
             "accepted": [
@@ -707,7 +707,7 @@
         "cycle"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_6.pdf",
@@ -740,7 +740,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_6.pdf",
@@ -995,7 +995,7 @@
         "dir"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_6.pdf",
@@ -1036,7 +1036,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_6.pdf",
@@ -1221,7 +1221,7 @@
         "iso"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Practice_work_6.pdf",
@@ -1262,7 +1262,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Practice_work_6.pdf",
@@ -1516,7 +1516,7 @@
         "types"
       ],
       "givens": "Daily flights ∙ B Boston, N Newark, M Miami, D Detroit, W Washington. BN means B to N. BN 4, NB 2, NM 3, MN 2, MD 1, DN 2, NW 3, WN 2, WM 1.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -1557,7 +1557,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -2038,7 +2038,7 @@
         "types"
       ],
       "givens": "Daily flights ∙ B Boston, N Newark, M Miami, D Detroit, W Washington. BN means B to N. BN 4, NB 2, NM 3, MN 2, MD 1, DN 2, NW 3, WN 2, WM 1.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -2079,7 +2079,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -2600,7 +2600,7 @@
         "types"
       ],
       "givens": "Daily flights ∙ B Boston, N Newark, M Miami, D Detroit, W Washington. BN means B to N. BN 4, NB 2, NM 3, MN 2, MD 1, DN 2, NW 3, WN 2, WM 1.",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -2641,7 +2641,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3178,7 +3178,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3219,7 +3219,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3410,7 +3410,7 @@
         "conn"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3451,7 +3451,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3650,7 +3650,7 @@
         "cycle"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3691,7 +3691,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3882,7 +3882,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -3923,7 +3923,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -4084,7 +4084,7 @@
         "conn"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -4125,7 +4125,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -4475,7 +4475,7 @@
         "dir"
       ],
       "givens": "$\\begin{array}{c|cccc}&1&2&3&4\\\\\\hline 1&1&2&0&1\\\\2&2&0&3&0\\\\3&0&3&1&1\\\\4&1&0&1&0\\end{array}$",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -4516,7 +4516,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -4931,7 +4931,7 @@
         "types"
       ],
       "givens": "$\\begin{array}{c|cccc}&1&2&3&4\\\\\\hline 1&1&2&0&1\\\\2&2&0&3&0\\\\3&0&3&1&1\\\\4&1&0&1&0\\end{array}$",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -4972,7 +4972,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5018,19 +5018,19 @@
                 "id": "a",
                 "label": "Loop at 1",
                 "marks": 1,
-                "explanation": "Diagonal one at 1."
+                "explanation": "Diagonal one at 1. This loop violates simplicity."
               },
               {
                 "id": "b",
                 "label": "Loop at 3",
                 "marks": 1,
-                "explanation": "Diagonal one at 3."
+                "explanation": "Diagonal one at 3. This loop violates simplicity."
               },
               {
                 "id": "c",
                 "label": "Parallel edges on 23",
                 "marks": 1,
-                "explanation": "Entry 23 is three."
+                "explanation": "Entry 23 is three. This indicates parallel edges."
               },
               {
                 "id": "d",
@@ -5048,7 +5048,7 @@
                 "id": "f",
                 "label": "Parallel edges on 12",
                 "marks": 1,
-                "explanation": "Entry 12 is two."
+                "explanation": "Entry 12 is two. This indicates parallel edges."
               }
             ],
             "accepted": [
@@ -5076,7 +5076,7 @@
         "sub"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5117,7 +5117,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5187,7 +5187,7 @@
                 "id": "e",
                 "label": "n(n+1)/2",
                 "marks": -1,
-                "explanation": "This adds n loops."
+                "explanation": "The n diagonal pairs would be loops. A simple complete graph excludes them."
               }
             ],
             "accepted": [
@@ -5213,7 +5213,7 @@
         "iso"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 10,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5254,7 +5254,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 10,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5472,7 +5472,7 @@
         "inv"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5521,7 +5521,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5769,7 +5769,7 @@
         "inv"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -5818,7 +5818,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -6240,7 +6240,7 @@
                 "id": "c",
                 "label": "No, only the right has seven edges",
                 "marks": -1,
-                "explanation": "Both have seven."
+                "explanation": "Both graphs have seven edges. This count cannot distinguish them."
               },
               {
                 "id": "d",
@@ -6425,7 +6425,7 @@
         "proof"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -6474,7 +6474,7 @@
           "scope": "not-exam",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 8,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -6562,7 +6562,7 @@
             ]
           },
           "solution": {
-            "finalAnswer": "a, b, d · Take arbitrary distinct x,y in H / Lift x,y to distinct u,v by bijectivity / Map each edge of a u to v path to obtain an x to y path",
+            "finalAnswer": "a, b, d · Lift both endpoints, connect them in G and map the path back to H.",
             "why": [
               "Choose any two distinct targets and lift them through f.",
               "Connectivity supplies a path between the preimages. Its image links the targets edge by edge."
@@ -6579,7 +6579,7 @@
         "proof"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Tutorial_exercises_6.pdf",
@@ -6628,7 +6628,7 @@
           "scope": "not-exam",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Tutorial_exercises_6.pdf",
@@ -6682,7 +6682,7 @@
                 "id": "a",
                 "label": "Injectivity keeps the three images distinct",
                 "marks": 1,
-                "explanation": "No two vertices merge."
+                "explanation": "An isomorphism is injective, so the three triangle vertices remain distinct."
               },
               {
                 "id": "b",
@@ -6732,7 +6732,7 @@
         "inv"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -6751,7 +6751,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -6926,7 +6926,7 @@
         "inv"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 7,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -6945,7 +6945,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 7,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7178,7 +7178,7 @@
         "iso"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7197,7 +7197,7 @@
           "scope": "unmarked",
           "mockEligible": false,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7400,7 +7400,7 @@
         "types"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7451,7 +7451,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7606,7 +7606,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7633,7 +7633,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7665,7 +7665,7 @@
                 "id": "a",
                 "label": "1",
                 "marks": -1,
-                "explanation": "This is 3 too small."
+                "explanation": "The loop adds two more, giving four. This is 3 too small."
               },
               {
                 "id": "b",
@@ -7677,19 +7677,19 @@
                 "id": "c",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "The loop adds two more, giving four. This is 1 too small."
               },
               {
                 "id": "d",
                 "label": "5",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "The loop adds two more, giving four. This is 1 too large."
               },
               {
                 "id": "e",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This is 2 too small."
+                "explanation": "The loop adds two more, giving four. This is 2 too small."
               }
             ],
             "accepted": [
@@ -7762,7 +7762,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7789,7 +7789,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7920,7 +7920,7 @@
         "deg"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7947,7 +7947,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -7979,25 +7979,25 @@
                 "id": "a",
                 "label": "12",
                 "marks": -1,
-                "explanation": "This is 2 too small."
+                "explanation": "Every edge contributes two ends, giving 14 edges. This is 2 too small."
               },
               {
                 "id": "b",
                 "label": "16",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "Every edge contributes two ends, giving 14 edges. This is 2 too large."
               },
               {
                 "id": "c",
                 "label": "28",
                 "marks": -1,
-                "explanation": "This is 14 too large."
+                "explanation": "Every edge contributes two ends, giving 14 edges. This is 14 too large."
               },
               {
                 "id": "d",
                 "label": "10",
                 "marks": -1,
-                "explanation": "This is 4 too small."
+                "explanation": "Every edge contributes two ends, giving 14 edges. This is 4 too small."
               },
               {
                 "id": "e",
@@ -8028,7 +8028,7 @@
         "dir"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8071,7 +8071,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8222,7 +8222,7 @@
         "dir"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8249,7 +8249,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8382,7 +8382,7 @@
         "dir"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 3,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8425,7 +8425,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 3,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8473,7 +8473,7 @@
                 "id": "a",
                 "label": "5",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "Subtract the known sum 13 to get 4. This is 1 too large."
               },
               {
                 "id": "b",
@@ -8485,19 +8485,19 @@
                 "id": "c",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "Subtract the known sum 13 to get 4. This is 1 too small."
               },
               {
                 "id": "d",
                 "label": "6",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "Subtract the known sum 13 to get 4. This is 2 too large."
               },
               {
                 "id": "e",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This is 2 too small."
+                "explanation": "Subtract the known sum 13 to get 4. This is 2 too small."
               }
             ],
             "accepted": [
@@ -8522,7 +8522,7 @@
         "path"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8541,7 +8541,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8565,7 +8565,7 @@
                 "id": "a",
                 "label": "a → b → c → d → e",
                 "marks": 1,
-                "explanation": "Four distinct edges."
+                "explanation": "Four distinct edges. A simple route must use existing edges without repeating any edge."
               },
               {
                 "id": "b",
@@ -8577,13 +8577,13 @@
                 "id": "c",
                 "label": "a → b → c → a → d → e",
                 "marks": -1,
-                "explanation": "ad is missing."
+                "explanation": "ad is missing. A simple route must use existing edges without repeating any edge."
               },
               {
                 "id": "d",
                 "label": "a → b → c → d → c → b",
                 "marks": -1,
-                "explanation": "dc repeats cd backwards."
+                "explanation": "dc repeats cd backwards. A simple route must use existing edges without repeating any edge."
               },
               {
                 "id": "e",
@@ -8684,7 +8684,7 @@
         "cycle"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8703,7 +8703,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8733,25 +8733,25 @@
                 "id": "b",
                 "label": "a → b → c → a",
                 "marks": -1,
-                "explanation": "Misses d and e."
+                "explanation": "Misses d and e. A Hamiltonian cycle must visit every vertex once before returning."
               },
               {
                 "id": "c",
                 "label": "a → c → d → e → a",
                 "marks": -1,
-                "explanation": "Misses b."
+                "explanation": "Misses b. A Hamiltonian cycle must visit every vertex once before returning."
               },
               {
                 "id": "d",
                 "label": "a → b → c → b → a",
                 "marks": -1,
-                "explanation": "bc is reused backwards."
+                "explanation": "bc is reused backwards. A Hamiltonian cycle must visit every vertex once before returning."
               },
               {
                 "id": "e",
                 "label": "a → b → c → e → d → a",
                 "marks": -1,
-                "explanation": "ce is absent."
+                "explanation": "ce is absent. A Hamiltonian cycle must visit every vertex once before returning."
               }
             ],
             "accepted": [
@@ -8838,7 +8838,7 @@
         "cycle"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8857,7 +8857,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -8887,13 +8887,13 @@
                 "id": "b",
                 "label": "Simple path",
                 "marks": 1,
-                "explanation": "The six edges differ."
+                "explanation": "The six edges differ. A simple route must use existing edges without repeating any edge."
               },
               {
                 "id": "c",
                 "label": "Cycle",
                 "marks": -1,
-                "explanation": "a and c differ."
+                "explanation": "a and c differ. A simple route must use existing edges without repeating any edge."
               },
               {
                 "id": "d",
@@ -8911,7 +8911,7 @@
                 "id": "f",
                 "label": "Repeats an edge",
                 "marks": -1,
-                "explanation": "ac is used only once."
+                "explanation": "ac is used only once. A simple route must use existing edges without repeating any edge."
               }
             ],
             "accepted": [
@@ -9135,19 +9135,19 @@
                 "id": "a",
                 "label": "8",
                 "marks": -1,
-                "explanation": "This is 12 too small."
+                "explanation": "The ring already has eight. Add the remaining twenty. This is 12 too small."
               },
               {
                 "id": "b",
                 "label": "16",
                 "marks": -1,
-                "explanation": "This is 4 too small."
+                "explanation": "The ring already has eight. Add the remaining twenty. This is 4 too small."
               },
               {
                 "id": "c",
                 "label": "24",
                 "marks": -1,
-                "explanation": "This is 4 too large."
+                "explanation": "The ring already has eight. Add the remaining twenty. This is 4 too large."
               },
               {
                 "id": "d",
@@ -9159,7 +9159,7 @@
                 "id": "e",
                 "label": "28",
                 "marks": -1,
-                "explanation": "This is 8 too large."
+                "explanation": "The ring already has eight. Add the remaining twenty. This is 8 too large."
               }
             ],
             "accepted": [
@@ -9184,7 +9184,7 @@
         "sub"
       ],
       "givens": "",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 6,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9211,7 +9211,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Exam-Level",
-          "estimatedMinutes": 4,
+          "estimatedMinutes": 6,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9421,25 +9421,25 @@
                 "id": "a",
                 "label": "5",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "f becomes isolated, giving three components. This is 2 too large."
               },
               {
                 "id": "b",
                 "label": "1",
                 "marks": -1,
-                "explanation": "This is 2 too small."
+                "explanation": "f becomes isolated, giving three components. This is 2 too small."
               },
               {
                 "id": "c",
                 "label": "4",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "f becomes isolated, giving three components. This is 1 too large."
               },
               {
                 "id": "d",
                 "label": "2",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "f becomes isolated, giving three components. This is 1 too small."
               },
               {
                 "id": "e",
@@ -9538,7 +9538,7 @@
         "conn"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9565,7 +9565,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9722,7 +9722,7 @@
         "conn"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 4,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9749,7 +9749,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 4,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9787,25 +9787,25 @@
                 "id": "b",
                 "label": "6",
                 "marks": -1,
-                "explanation": "This is 4 too small."
+                "explanation": "Make each component complete to get 6 + 3 + 1 edges. This is 4 too small."
               },
               {
                 "id": "c",
                 "label": "36",
                 "marks": -1,
-                "explanation": "This is 26 too large."
+                "explanation": "Make each component complete to get 6 + 3 + 1 edges. This is 26 too large."
               },
               {
                 "id": "d",
                 "label": "12",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "Make each component complete to get 6 + 3 + 1 edges. This is 2 too large."
               },
               {
                 "id": "e",
                 "label": "9",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "Make each component complete to get 6 + 3 + 1 edges. This is 1 too small."
               }
             ],
             "accepted": [
@@ -9830,7 +9830,7 @@
         "iso"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -9857,7 +9857,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 9,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10112,7 +10112,7 @@
                 "id": "c",
                 "label": "Different numbers of edges",
                 "marks": -1,
-                "explanation": "Each has six."
+                "explanation": "Each graph has six edges. Two separate triangles use as many edges as a six-cycle."
               },
               {
                 "id": "d",
@@ -10279,7 +10279,7 @@
         "iso"
       ],
       "givens": "",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10322,7 +10322,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Tricky",
-          "estimatedMinutes": 6,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10370,13 +10370,13 @@
                 "id": "a",
                 "label": "4",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "The two neighbours may exchange or stay put. Both choices preserve the square. This is 2 too large."
               },
               {
                 "id": "b",
                 "label": "1",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "The two neighbours may exchange or stay put. Both choices preserve the square. This is 1 too small."
               },
               {
                 "id": "c",
@@ -10388,13 +10388,13 @@
                 "id": "d",
                 "label": "8",
                 "marks": -1,
-                "explanation": "This is 6 too large."
+                "explanation": "The two neighbours may exchange or stay put. Both choices preserve the square. This is 6 too large."
               },
               {
                 "id": "e",
                 "label": "6",
                 "marks": -1,
-                "explanation": "This is 4 too large."
+                "explanation": "The two neighbours may exchange or stay put. Both choices preserve the square. This is 4 too large."
               }
             ],
             "accepted": [
@@ -10467,7 +10467,7 @@
         "dir"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10510,7 +10510,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10558,7 +10558,7 @@
                 "id": "a",
                 "label": "M₁₂",
                 "marks": 1,
-                "explanation": "pq exists."
+                "explanation": "pq exists. Entry (i,j) records an arrow from i to j."
               },
               {
                 "id": "b",
@@ -10570,13 +10570,13 @@
                 "id": "c",
                 "label": "M₂₃",
                 "marks": 1,
-                "explanation": "qr exists."
+                "explanation": "qr exists. Entry (i,j) records an arrow from i to j."
               },
               {
                 "id": "d",
                 "label": "M₃₄",
                 "marks": -1,
-                "explanation": "sr goes the other way."
+                "explanation": "sr goes the other way. Entry (i,j) records an arrow from i to j."
               },
               {
                 "id": "e",
@@ -10588,7 +10588,7 @@
                 "id": "f",
                 "label": "M₄₁",
                 "marks": -1,
-                "explanation": "s sends only to r."
+                "explanation": "s sends only to r. Entry (i,j) records an arrow from i to j."
               }
             ],
             "accepted": [
@@ -10726,19 +10726,19 @@
                 "id": "a",
                 "label": "15",
                 "marks": -1,
-                "explanation": "This is 5 too large."
+                "explanation": "The consecutive positive factors 10 and 9 give n = 10. This is 5 too large."
               },
               {
                 "id": "b",
                 "label": "46",
                 "marks": -1,
-                "explanation": "This is 36 too large."
+                "explanation": "The consecutive positive factors 10 and 9 give n = 10. This is 36 too large."
               },
               {
                 "id": "c",
                 "label": "11",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "The consecutive positive factors 10 and 9 give n = 10. This is 1 too large."
               },
               {
                 "id": "d",
@@ -10750,7 +10750,7 @@
                 "id": "e",
                 "label": "9",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "The consecutive positive factors 10 and 9 give n = 10. This is 1 too small."
               }
             ],
             "accepted": [
@@ -10775,7 +10775,7 @@
         "inv"
       ],
       "givens": "",
-      "estimatedMinutes": 2,
+      "estimatedMinutes": 5,
       "sourceRefs": [
         {
           "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10826,7 +10826,7 @@
           "scope": "unmarked",
           "mockEligible": true,
           "difficulty": "Warmup",
-          "estimatedMinutes": 2,
+          "estimatedMinutes": 5,
           "sourceRefs": [
             {
               "sourceFile": "Lecture_slides_week_6.pdf",
@@ -10975,13 +10975,13 @@
                 "id": "a",
                 "label": "3",
                 "marks": -1,
-                "explanation": "This is 1 too large."
+                "explanation": "The remaining pair a,b can be visited in either order. This is 1 too large."
               },
               {
                 "id": "b",
                 "label": "1",
                 "marks": -1,
-                "explanation": "This is 1 too small."
+                "explanation": "The remaining pair a,b can be visited in either order. This is 1 too small."
               },
               {
                 "id": "c",
@@ -10993,13 +10993,13 @@
                 "id": "d",
                 "label": "6",
                 "marks": -1,
-                "explanation": "This is 4 too large."
+                "explanation": "The remaining pair a,b can be visited in either order. This is 4 too large."
               },
               {
                 "id": "e",
                 "label": "4",
                 "marks": -1,
-                "explanation": "This is 2 too large."
+                "explanation": "The remaining pair a,b can be visited in either order. This is 2 too large."
               }
             ],
             "accepted": [
@@ -11139,7 +11139,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -11220,7 +11220,7 @@
     {
       "id": "deg",
       "title": "Undirected degree",
-      "plainEnglish": "Count the ends of incident edges.",
+      "plainEnglish": "Count edge ends at the vertex. One ordinary edge and one loop put three ends there because the loop comes back.",
       "courseRule": "Vertices joined by an edge are adjacent. The edge is incident with both. A loop contributes twice to degree. Degree 0 means isolated and degree 1 means pendant.",
       "notation": [
         "Handshaking theorem ∙ sum of degrees = 2|E|."
@@ -11245,7 +11245,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -11319,7 +11319,7 @@
     {
       "id": "dir",
       "title": "Directions and matrices",
-      "plainEnglish": "Rows send edges. Columns receive them.",
+      "plainEnglish": "Read across to see where you can go. An arrow from a to b puts a 1 in row a, column b. Check the reverse separately.",
       "courseRule": "For u → v, u is adjacent to v, u is initial and v terminal. Count initial occurrences for out-degree and terminal occurrences for in-degree. A loop adds one to each. Each sum equals |E|.",
       "notation": [
         "Mᵢⱼ counts edges i to j. Use the same order on both axes. Undirected matrices are symmetric."
@@ -11360,7 +11360,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -11466,7 +11466,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "figure": {
         "nodes": [
           {
@@ -11577,7 +11577,7 @@
     {
       "id": "cycle",
       "title": "Cycles",
-      "plainEnglish": "Return to the starting vertex.",
+      "plainEnglish": "Start and finish at the same vertex. A trip a,b,c,a round a triangle uses three different edges, so it is simple.",
       "courseRule": "A cycle is a path beginning and ending at the same vertex. It is simple when no edge repeats. A Hamiltonian cycle is simple and visits each vertex once before closing.",
       "notation": [
         "(a,b,c,d,a) has length 4."
@@ -11594,7 +11594,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -11730,7 +11730,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -11860,7 +11860,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 8,
       "figure": {
         "nodes": [
           {
@@ -11941,7 +11941,7 @@
     {
       "id": "iso",
       "title": "Isomorphisms",
-      "plainEnglish": "Try relabelling the vertices.",
+      "plainEnglish": "Change the names and keep every connection. If a maps to 1 and b to 2, an edge ab must become an edge 12.",
       "courseRule": "An isomorphism is a bijection between the vertex sets that takes edges to edges and non-edges to non-edges. Its existence means the graphs are isomorphic.",
       "notation": [
         "xy is an edge iff f(x)f(y) is an edge."
@@ -11982,7 +11982,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 12,
       "figure": {
         "nodes": [
           {
@@ -12136,7 +12136,7 @@
         }
       ],
       "scope": "unmarked",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 11,
       "figure": {
         "nodes": [
           {
@@ -12246,7 +12246,7 @@
     {
       "id": "proof",
       "title": "Why properties survive relabelling",
-      "plainEnglish": "Transport a witness through the bijection.",
+      "plainEnglish": "Follow the same route using the new names. If a,b,c becomes 1,2,3, both edges of that path must still exist.",
       "courseRule": "To transfer connectedness, lift any two target vertices and map a path forward. To transfer a triangle, map three distinct mutually adjacent vertices.",
       "notation": [
         "f(u), f(v), f(w) stay distinct."
@@ -12279,7 +12279,7 @@
         }
       ],
       "scope": "not-exam",
-      "estimatedMinutes": 4,
+      "estimatedMinutes": 9,
       "figure": {
         "nodes": [
           {
@@ -12564,7 +12564,7 @@
       "summaryNote": "Prove YES by a bijection or NO by a differing invariant."
     }
   ],
-  "readingMinutes": 60,
-  "practiceMinutes": 218,
-  "estimatedMinutes": 278
+  "readingMinutes": 93,
+  "practiceMinutes": 277,
+  "estimatedMinutes": 370
 }

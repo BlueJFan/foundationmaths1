@@ -103,6 +103,9 @@ def finish(expected,oracle):
     lesson['readingMinutes']=sum(x['estimatedMinutes'] for x in list(cs.values())+acts if x.get('role')!='practice')
     lesson['practiceMinutes']=sum(x['estimatedMinutes'] for x in acts if x['role']=='practice')
     lesson['estimatedMinutes']=lesson['readingMinutes']+lesson['practiceMinutes']
+    if week<="week_08":
+        from early_edits import revise
+        revise(lesson,int(week[-2:]))
     path=Path('app/src/lessons',week+'.json')
     reg=Path('app/src/modules/4ccs1fc1/module.json')
     mod=read(reg);link='../../lessons/'+path.name

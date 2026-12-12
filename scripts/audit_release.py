@@ -44,7 +44,7 @@ def check_ref(ref):
         slides[filename] = index
     for n in ref['slideNumbers']:
         def normal(t):
-            return re.sub(r'[\s\x00-\x1f]', '', t.replace('\x00','(').replace('\x01',')').replace('∗','*').replace('Language_of','Language of'))
+            return re.sub(r'[\s\x00-\x1f]', '', t.replace('ℕ','N').replace('\x00','(').replace('\x01',')').replace('∗','*').replace('Language_of','Language of'))
         lines = slides[filename][n]
         assert normal(ref['slideTitle']) in {normal(''.join(lines[:j])) for j in range(1,12)}, (filename,n,lines[:6],ref['slideTitle'])
 
