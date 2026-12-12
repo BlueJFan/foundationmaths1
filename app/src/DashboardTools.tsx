@@ -1,0 +1,120 @@
+import {useMemo,useState} from 'react'
+import {BookOpen,Flag,Flame,GraduationCap,Play,Timer,TriangleAlert} from 'lucide-react'
+import type {Lesson} from './types/lesson'
+import {key,type Task} from './core'
+import type {Progress} from './progressData'
+import {filterSprintTasks,mistakeTasks,type SprintPool,type SprintTimer} from './discovery'
+import {topicTitle} from './topicTitle'
+
+const weekLabel=(id:string)=>'W'+Number(id.slice(5))
+
+export function ReadinessAnalytics({lessons,progress,onReference}:{lessons:Lesson[];progress:Progress;onReference:()=>void}){
+  const all=useMemo(()=>lessons.flatMap(lesson=>lesson.activities.flatMap(activity=>activity.parts.map(part=>({lesson,activity,part})))),[lessons])
+  const practice=all.filter(t=>t.activity.role==='practice')
+  const mistakes=mistakeTasks(practice,progress)
+  const flagged=practice.filter(t=>progress.parts[key(t)]?.flagged)
+  const lucky=practice.filter(t=>{
+    const state=progress.parts[key(t)]
+    return state?.correct&&state.confidence==='guessed'||!!state?.history?.some(a=>a.correct&&a.confidence==='guessed')
+  })
+  const priority=practice.filter(t=>{
+    const state=progress.parts[key(t)]
+    return state?.correct===false&&state.confidence==='certain'||!!state?.history?.some(a=>!a.correct&&a.confidence==='certain')
+  })
+  const weak=new Map<string,{title:string;week:string;count:number}>()
+  for(const task of mistakes)for(const concept of task.lesson.concepts.filter(c=>task.activity.conceptIds.includes(c.id))){
+    const id=task.lesson.id+'/'+concept.id,entry=weak.get(id)??{title:concept.title,week:weekLabel(task.lesson.id),count:0}
+    entry.count++;weak.set(id,entry)
+  }
+  const remaining=lessons.reduce((sum,lesson)=>sum+
+    lesson.concepts.filter(c=>!progress.keywords[lesson.id+'/'+c.id]).reduce((n,c)=>n+c.estimatedMinutes,0)+
+    lesson.activities.filter(a=>a.role==='practice').flatMap(a=>a.parts)
+      .filter(p=>!progress.parts[lesson.id+'/'+p.id]?.correct).reduce((n,p)=>n+p.estimatedMinutes,0),0)
+  const origins=['official','generated'] as const
+  const originStats=origins.map(origin=>{
+    const set=practice.filter(t=>t.part.origin===origin)
+    const done=set.filter(t=>progress.parts[key(t)]?.submitted).length
+    return {origin,title:origin==='official'?'Official':'AI Extra',done,total:set.length}
+  })
+  const perWeek=lessons.map(lesson=>{
+    const set=practice.filter(t=>t.lesson.id===lesson.id)
+    const attempts=set.flatMap(t=>{
+      const state=progress.parts[key(t)]
+      if(state?.history?.length)return state.history.map(a=>a.correct)
+      return state?.submitted?[!!state.correct]:[]
+    })
+    const correct=attempts.filter(Boolean).length
+    return {lesson,attempts:attempts.length,correct,percent:attempts.length?Math.round(correct/attempts.length*100):0}
+  })
+  return <section className="readiness card" aria-label="Revision readiness analytics">
+    <div className="row readiness-heading"><div><span className="eyebrow">YOUR REVISION SNAPSHOT</span><h2>Readiness across all weeks</h2></div>
+      <button className="reference-link" onClick={onReference}><BookOpen/> All-Weeks Cheat Sheet</button></div>
+    <div className="metric-grid">
+      <div className="metric"><strong>{mistakes.length}</strong><span><TriangleAlert/> Mistakes</span></div>
+      <div className="metric"><strong>{lucky.length}</strong><span><Flame/> Lucky guesses</span></div>
+      <div className="metric"><strong>{priority.length}</strong><span><GraduationCap/> High priority</span></div>
+      <div className="metric"><strong>{flagged.length}</strong><span><Flag/> Flagged</span></div>
+      <div className="metric"><strong>{(remaining/60).toFixed(1)}h</strong><span>Estimated remaining</span></div>
+    </div>
+    <div className="readiness-columns">
+      <div className="readiness-weeks"><h3>Accuracy by week</h3><div className="accuracy-grid">
+        {perWeek.map(({lesson,attempts,correct,percent})=><div className="accuracy-cell" key={lesson.id} title={`${correct} correct of ${attempts} attempts`}>
+          <div><span>{weekLabel(lesson.id)}</span><b>{attempts?percent+'%':'—'}</b></div><progress value={percent} max="100"/></div>)}
+      </div></div>
+      <div className="origin-progress"><h3>Question bank completion</h3>{originStats.map(row=><div className="origin-stat" key={row.origin}>
+        <div><span>{row.title}</span><b>{row.done}/{row.total}</b></div><progress value={row.done} max={row.total||1}/></div>)}
+        <h3 className="weak-heading">Weakest topic tags</h3>{[...weak.values()].sort((a,b)=>b.count-a.count).slice(0,4).length?
+          [...weak.values()].sort((a,b)=>b.count-a.count).slice(0,4).map(item=><span className="weak-tag" key={item.week+item.title}>{item.week} · {item.title} <b>{item.count}</b></span>):
+          <p className="muted">Missed answers will surface here.</p>}
+      </div>
+    </div>
+  </section>
+}
+
+export function SprintBuilder({lessons,items,progress,onLaunch}:{lessons:Lesson[];items:Task[];progress:Progress;onLaunch:(items:Task[],minutes:SprintTimer)=>void}){
+  const [weeks,setWeeks]=useState<string[]>(lessons.map(l=>l.id))
+  const [pool,setPool]=useState<SprintPool>('all')
+  const [minutes,setMinutes]=useState<SprintTimer>(20)
+  const available=filterSprintTasks(items,progress,weeks,pool)
+  const toggleWeek=(id:string)=>setWeeks(old=>old.includes(id)?old.filter(w=>w!==id):[...old,id])
+  return <section className="card sprint-builder" aria-label="Custom Sprint builder">
+    <div className="row"><div><span className="eyebrow">A SHORT, TARGETED SESSION</span><h2><Timer/> Custom Sprint</h2></div><b className="pill">{available.length} questions</b></div>
+    <fieldset className="sprint-weeks"><legend>Target weeks</legend><div>{lessons.map(lesson=><label key={lesson.id}><input type="checkbox" checked={weeks.includes(lesson.id)} onChange={()=>toggleWeek(lesson.id)}/>{weekLabel(lesson.id)}</label>)}</div>
+      <div className="row sprint-week-actions"><button onClick={()=>setWeeks(lessons.map(l=>l.id))}>All weeks</button><button onClick={()=>setWeeks([])}>Clear</button></div>
+    </fieldset>
+    <div className="sprint-options"><label>Question pool<select value={pool} onChange={e=>setPool(e.target.value as SprintPool)}>
+      <option value="wrong">Previously Wrong</option><option value="flagged">Flagged</option><option value="lucky">Lucky Guesses</option>
+      <option value="official">Official Only</option><option value="extra">AI Extra Only</option><option value="multi">Multi-Select Only</option><option value="all">All</option>
+    </select></label><label>Timer<select value={minutes} onChange={e=>setMinutes(Number(e.target.value) as SprintTimer)}>
+      <option value="10">10m</option><option value="20">20m</option><option value="30">30m</option><option value="0">Untimed</option>
+    </select></label></div>
+    <button className="primary sprint-launch" disabled={!available.length} onClick={()=>onLaunch(available,minutes)}><Play/> Start Custom Sprint</button>
+  </section>
+}
+
+export function MistakeBank({items,progress,onDrill,onOpen}:{items:Task[];progress:Progress;onDrill:(items:Task[])=>void;onOpen:(task:Task)=>void}){
+  const missed=mistakeTasks(items,progress)
+  const groups=new Map<string,Task[]>()
+  for(const task of missed)groups.set(task.lesson.id,[...(groups.get(task.lesson.id)??[]),task])
+  return <section className="card mistake-bank" aria-label="Mistake Bank">
+    <div className="row"><div><span className="eyebrow">TURN MISSES INTO RETRIEVAL PRACTICE</span><h2><TriangleAlert/> Mistake Bank</h2></div>
+      <button className="primary" disabled={!missed.length} onClick={()=>onDrill(missed)}>Drill My Mistakes <Play/></button></div>
+    {!missed.length?<p className="muted">Questions you miss will be collected here with the distractors you selected.</p>:
+      <div className="mistake-groups">{[...groups].map(([week,group])=><details key={week} open={groups.size===1}>
+        <summary>{weekLabel(week)} · {group.length} missed question{group.length===1?'':'s'}</summary>
+        {group.map(task=>{
+          const state=progress.parts[key(task)]!,history=[...(state.history??[])].reverse()
+          const lastWrong=history.find(attempt=>!attempt.correct)
+          const selected=lastWrong?.answer?.ids??(state.correct===false?state.answer?.ids:undefined)??[]
+          const distractors=task.part.response.choices.filter(choice=>selected.includes(choice.id)&&!task.part.response.accepted.includes(choice.id))
+          const omitted=task.part.response.accepted.filter(id=>!selected.includes(id))
+          return <article className="mistake-row" key={key(task)}>
+            <button className="mistake-title" onClick={()=>onOpen(task)}><b>{task.part.id}</b> · {topicTitle(task)}</button>
+            <p><strong>Selected distractors:</strong> {distractors.length?distractors.map(choice=><span key={choice.id} className="mistake-distractor"><b>({choice.id})</b> {choice.label} — {choice.explanation}</span>):<span>{lastWrong?.answer?'None selected; review the omitted correct options.':'Older backup has no saved answer snapshot.'}</span>}</p>
+            {!!omitted.length&&<p><strong>Missed correct options:</strong> {omitted.join(', ')}</p>}
+            <p className="mistake-trap"><strong>Trap feedback:</strong> {task.part.solution.trapFeedback}</p>
+          </article>
+        })}
+      </details>)}</div>}
+  </section>
+}

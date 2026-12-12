@@ -272,6 +272,114 @@ def test_m1_practice_tools(page, errors, where, compact=False):
     scratchpad_smoke(page, errors, where, ".question .scratchpad-toggle")
 
 
+def test_m2_discovery(page, errors, where, lessons, shots=None):
+    readiness = page.get_by_role("region", name="Revision readiness analytics")
+    if readiness.count() != 1:
+        issue(errors, where, "Dashboard readiness analytics strip is missing")
+    elif shots:
+        readiness.scroll_into_view_if_needed()
+        page.screenshot(path=shots / "readiness-1440x900.png", full_page=False, animations="disabled")
+    page.keyboard.press("Control+k")
+    palette = page.get_by_role("dialog", name="Search all weeks")
+    palette.wait_for(state="visible")
+    search = palette.get_by_role("textbox", name="Search all weeks")
+    search.fill("T7.4")
+    if shots:
+        page.screenshot(path=shots / "search-palette-1440x900.png", full_page=False, animations="disabled")
+    if page.locator(".search-result-list button").count() < 2:
+        issue(errors, where, "Ctrl+K search did not index Week 7 question IDs")
+    search.press("ArrowDown")
+    search.press("Enter")
+    if "week_07" not in page.get_by_label("Quick Week Switcher").input_value():
+        issue(errors, where, "search result did not navigate to Week 7")
+    page.keyboard.press("Control+k")
+    palette = page.get_by_role("dialog", name="Search all weeks")
+    search = palette.get_by_role("textbox", name="Search all weeks")
+    search.fill("T7.4-M3")
+    result = page.locator(".search-result-list button").filter(has_text="T7.4-M3").first
+    if not result.count():
+        issue(errors, where, "search palette cannot find T7.4-M3")
+        palette.get_by_role("button", name="Close search").click()
+        return
+    result.click()
+    question_number = page.locator(".question .question-number")
+    question_number.wait_for()
+    if "T7.4-M3" not in question_number.inner_text():
+        issue(errors, where, "question search did not open the exact matching card")
+    page.keyboard.press("Control+k")
+    page.get_by_role("dialog", name="Search all weeks").get_by_role("textbox", name="Search all weeks").press("Escape")
+    if page.get_by_role("dialog", name="Search all weeks").count():
+        issue(errors, where, "Escape did not close the search palette")
+
+    target = next((task for task in [
+        {"lesson": lesson, "activity": activity, "part": part}
+        for lesson in lessons.values() for activity in lesson["activities"] for part in activity["parts"]
+    ] if task["lesson"]["id"] == "week_07" and task["part"]["id"] == "T7.4-M3"), None)
+    if not target:
+        issue(errors, where, "audit source bank has no T7.4-M3 task")
+        return
+    wrong = next((i for i, choice in enumerate(target["part"]["response"]["choices"])
+                  if choice["id"] not in target["part"]["response"]["accepted"]), None)
+    if wrong is None:
+        issue(errors, where, "T7.4-M3 has no distractor for Mistake Bank smoke test")
+        return
+    page.locator(".question .answer-option-row input").nth(wrong).check()
+    page.get_by_role("button", name=re.compile("Check answer")).click()
+    page.get_by_role("heading", name="Review your answer").wait_for()
+    if shots:
+        page.screenshot(path=shots / "mistake-feedback-1440x900.png", full_page=False, animations="disabled")
+    page.locator(".all-weeks").click()
+    bank = page.get_by_role("region", name="Mistake Bank")
+    if "T7.4-M3" not in bank.inner_text() or "Trap feedback" not in bank.inner_text():
+        issue(errors, where, "Mistake Bank does not show the missed item and trap feedback")
+    if bank.get_by_role("button", name="Drill My Mistakes").is_disabled():
+        issue(errors, where, "Drill My Mistakes is disabled with a recorded missed answer")
+    if shots:
+        bank.scroll_into_view_if_needed()
+        page.screenshot(path=shots / "mistake-bank-1440x900.png", full_page=False, animations="disabled")
+    bank.get_by_role("button", name="Drill My Mistakes").click()
+    if page.locator(".sprint-run-heading").count() != 1 or "Question 1 of 1" not in page.locator(".sprint-run-heading").inner_text():
+        issue(errors, where, "Drill My Mistakes did not launch a one-question sprint")
+    page.get_by_role("button", name="End Sprint", exact=True).click()
+    page.get_by_role("heading", name="Session breakdown").wait_for()
+    page.get_by_role("button", name=re.compile("Back to Dashboard")).click()
+
+    if page.locator(".readiness .reference-link").count() != 1:
+        issue(errors, where, "All-Weeks Cheat Sheet route is missing")
+    page.locator(".readiness .reference-link").click()
+    page.locator(".reference-page h1").wait_for()
+    page.get_by_role("button", name="Week 7", exact=True).click()
+    if not page.locator(".reference-card").count():
+        issue(errors, where, "Cheat Sheet week filter shows no Week 7 concepts")
+    if page.locator(".scope-not-exam").count():
+        issue(errors, where, "Cheat Sheet default filter left not-exam concepts visible")
+    page.get_by_role("button", name="Week 3", exact=True).click()
+    page.get_by_label("Hide [Not Exam Material]").uncheck()
+    if not page.locator(".scope-not-exam").count():
+        issue(errors, where, "Cheat Sheet cannot reveal not-exam callouts")
+    if shots:
+        page.screenshot(path=shots / "cheat-sheet-1440x900.png", full_page=False, animations="disabled")
+    page.locator(".reference-heading button").click()
+
+    builder = page.get_by_role("region", name="Custom Sprint builder")
+    builder.locator(".sprint-week-actions").get_by_role("button", name="Clear", exact=True).click()
+    builder.locator(".sprint-weeks label").filter(has_text="W7").locator("input").check()
+    builder.get_by_label("Question pool").select_option("official")
+    if builder.get_by_label("Question pool").input_value() != "official" or builder.get_by_role("button", name="Start Custom Sprint").is_disabled():
+        issue(errors, where, "Custom Sprint cannot build an Official Only Week 7 pool")
+    if shots:
+        builder.scroll_into_view_if_needed()
+        page.screenshot(path=shots / "sprint-builder-1440x900.png", full_page=False, animations="disabled")
+    builder.get_by_role("button", name="Start Custom Sprint").click()
+    if page.locator(".sprint-run").count() != 1 or page.get_by_role("timer").count() != 1:
+        issue(errors, where, "Custom Sprint did not launch with a visible timer")
+    if shots:
+        page.screenshot(path=shots / "sprint-live-1440x900.png", full_page=False, animations="disabled")
+    page.get_by_role("button", name="End Sprint", exact=True).click()
+    page.get_by_role("heading", name="Session breakdown").wait_for()
+    page.get_by_role("button", name=re.compile("Back to Dashboard")).click()
+
+
 def test_review_practice_persistence(page, lesson, errors, where, shots, mobile=False):
     practice = parts_for(lesson, "practice")
     _first_activity, first_part = sorted(practice, key=lambda pair: DIFFICULTY[pair[1]["difficulty"]])[0]
@@ -380,7 +488,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     errors = Counter()
     attach_errors(page, errors, lambda: where)
     page.goto(base_url, wait_until="networkidle")
-    page.get_by_role("heading", name="All Weeks").wait_for()
+    page.get_by_role("heading", name="All Weeks", exact=True).wait_for()
     if page.locator(".week-card").count() != len(lessons):
         issue(errors, where, "Dashboard does not show every registered week")
     layout_scan(page, errors, where)
@@ -389,6 +497,7 @@ def run_week(browser, base_url, week, lesson, lessons, args, seen):
     check_links(page, seen, errors, where)
     if week == "week_01":
         check_copy(page, page.locator(".generator .copy button"), where, errors)
+        test_m2_discovery(page, errors, where, lessons, args.shots if args.shots and args.width == 1440 else None)
 
     select_week(page, week)
     if page.get_by_label("Quick Week Switcher").input_value() != week:

@@ -1,8 +1,20 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import sets from './src/lessons/week_01.json' with {type:'json'}
-import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes,toggleCrossedOut} from './src/core.ts'
+import week02 from './src/lessons/week_02.json' with {type:'json'}
+import week03 from './src/lessons/week_03.json' with {type:'json'}
+import week04 from './src/lessons/week_04.json' with {type:'json'}
+import week05 from './src/lessons/week_05.json' with {type:'json'}
+import week06 from './src/lessons/week_06.json' with {type:'json'}
+import week07 from './src/lessons/week_07.json' with {type:'json'}
+import week08 from './src/lessons/week_08.json' with {type:'json'}
+import week09 from './src/lessons/week_09.json' with {type:'json'}
+import week10 from './src/lessons/week_10.json' with {type:'json'}
+import week11 from './src/lessons/week_11.json' with {type:'json'}
+import {schedule,forecast,grade,exam,tasks,attempted,multiple,mockEligible,examMinutes,toggleCrossedOut,key} from './src/core.ts'
 import {emptyProgress,parseProgressForModule} from './src/progressData.ts'
+import {buildSearchIndex,searchIndex,filterSprintTasks,mistakeTasks} from './src/discovery.ts'
+const allWeeks=[sets,week02,week03,week04,week05,week06,week07,week08,week09,week10,week11]
 
 test('every question including worked examples has rich explained choices',()=>{
   const bank=tasks(sets)
@@ -69,7 +81,7 @@ test('crossing out removes a selected option without changing grading rules',()=
 })
 test('backup import preserves new state and safely defaults older records',()=>{
   const data=emptyProgress('4CCS1FC1')
-  data.parts['week_01/T1.1']={flagged:true,confidence:'guessed',attempts:2,history:[{at:123,correct:true,confidence:'guessed'}]}
+  data.parts['week_01/T1.1']={flagged:true,confidence:'guessed',attempts:2,history:[{at:123,correct:true,confidence:'guessed',answer:{ids:['a']}}]}
   const restored=parseProgressForModule(JSON.stringify(data),'4CCS1FC1')
   assert.deepEqual(JSON.parse(JSON.stringify(restored.parts['week_01/T1.1'])),data.parts['week_01/T1.1'])
   const legacy=parseProgressForModule(JSON.stringify({version:1,parts:{old:{attempts:3}},keywords:{}}),'4CCS1FC1')
@@ -77,6 +89,37 @@ test('backup import preserves new state and safely defaults older records',()=>{
   assert.equal(legacy.parts.old.attempts,3)
   assert.equal(legacy.parts.old.flagged,undefined)
   assert.throws(()=>parseProgressForModule(JSON.stringify(data),'OTHER'))
+  const malformed=structuredClone(data)
+  malformed.parts['week_01/T1.1'].history[0].answer.ids=[4]
+  assert.throws(()=>parseProgressForModule(JSON.stringify(malformed),'4CCS1FC1'))
+})
+
+test('global search finds definitions, question IDs and slide numbers across all weeks',()=>{
+  const index=buildSearchIndex(allWeeks)
+  const definition=searchIndex(index,'bijection')
+  assert.ok(definition.some(row=>row.lesson.id==='week_03'&&row.kind==='concept'))
+  assert.ok(searchIndex(index,'T7.4').some(row=>row.lesson.id==='week_07'&&row.targetId.startsWith('T7.4')))
+  assert.ok(searchIndex(index,'Slide 160').some(row=>row.lesson.id==='week_07'&&row.slides.includes(160)))
+})
+
+test('custom sprint pools select only matching weeks and learning history',()=>{
+  const bank=allWeeks.flatMap(tasks).filter(t=>t.activity.role==='practice')
+  const official=bank.find(t=>t.part.origin==='official')
+  const extra=bank.find(t=>t.part.origin==='generated')
+  const multi=bank.find(t=>t.part.response.accepted.length>1)
+  assert.ok(official&&extra&&multi)
+  const data=emptyProgress('4CCS1FC1')
+  data.parts[key(official)]={submitted:true,correct:true,flagged:true,confidence:'guessed',history:[{at:1,correct:false,answer:{ids:['wrong']}}]}
+  data.parts[key(extra)]={submitted:true,correct:true,confidence:'guessed',history:[{at:2,correct:true,confidence:'guessed'}]}
+  const week1=filterSprintTasks(bank,data,['week_01'],'all')
+  assert.ok(week1.every(t=>t.lesson.id==='week_01'))
+  assert.ok(filterSprintTasks(bank,data,allWeeks.map(l=>l.id),'wrong').some(t=>key(t)===key(official)))
+  assert.ok(filterSprintTasks(bank,data,allWeeks.map(l=>l.id),'flagged').some(t=>key(t)===key(official)))
+  assert.ok(filterSprintTasks(bank,data,allWeeks.map(l=>l.id),'lucky').some(t=>key(t)===key(extra)))
+  assert.ok(filterSprintTasks(bank,data,allWeeks.map(l=>l.id),'official').every(t=>t.part.origin==='official'))
+  assert.ok(filterSprintTasks(bank,data,allWeeks.map(l=>l.id),'extra').every(t=>t.part.origin==='generated'))
+  assert.ok(filterSprintTasks(bank,data,allWeeks.map(l=>l.id),'multi').every(t=>t.part.response.accepted.length>1))
+  assert.ok(mistakeTasks(bank,data).some(t=>key(t)===key(official)))
 })
 test('mixed mock is capped and excludes written extensions and examples',()=>{
   const lessons=[sets,{...sets,id:'b'},{...sets,id:'c'}]

@@ -1,6 +1,6 @@
 import type {Answer,Confidence,Review} from './core'
 
-export type AttemptRecord={at:number;correct:boolean;confidence?:Confidence}
+export type AttemptRecord={at:number;correct:boolean;confidence?:Confidence;answer?:Answer}
 export type RecordState={answer?:Answer;submitted?:boolean;correct?:boolean;review?:Review;rated?:boolean;attempts?:number;flagged?:boolean;confidence?:Confidence;history?:AttemptRecord[]}
 export type Progress={module?:string;version:1;mcq:true;parts:Record<string,RecordState>;keywords:Record<string,boolean>}
 export const emptyProgress=(module:string):Progress=>({module,version:1,mcq:true,parts:{},keywords:{}})
@@ -26,7 +26,8 @@ export function parseProgressForModule(text:string,module:string):Progress {
     check(state.confidence===undefined||['guessed','unsure','certain'].includes(state.confidence))
     check(state.history===undefined||(Array.isArray(state.history)&&state.history.length<=100&&state.history.every(item=>
       record(item)&&Number.isFinite(item.at)&&typeof item.correct==='boolean'&&
-      (item.confidence===undefined||['guessed','unsure','certain'].includes(item.confidence)))))
+      (item.confidence===undefined||['guessed','unsure','certain'].includes(item.confidence))&&
+      (item.answer===undefined||(record(item.answer)&&(item.answer.ids===undefined||strings(item.answer.ids)))))))
     if(a!==undefined){
       check(record(a))
       if(a.ids!==undefined)check(strings(a.ids))
