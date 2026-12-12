@@ -9,7 +9,7 @@ export function MathText({text}:{text:string}){
     if(i%2===0)return s
     const displayMode=s.startsWith('$$')||s.startsWith('\\[')
     const cut=displayMode||s.startsWith('\\')?2:1
-    return <span key={i} dangerouslySetInnerHTML={{__html:katex.renderToString(s.slice(cut,-cut),{displayMode,throwOnError:false})}}/>
+    return <span className="math-scroll" key={i} dangerouslySetInnerHTML={{__html:katex.renderToString(s.slice(cut,-cut),{displayMode,throwOnError:false})}}/>
   })}</>
 }
 export function Badge({scope}:{scope:Scope}){

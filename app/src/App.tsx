@@ -1,4 +1,4 @@
-import {useState,useEffect,useRef} from 'react'
+import {Fragment,useState,useEffect,useRef} from 'react'
 import {ArrowRight,BookOpen,Brain,Check,ChevronDown,ChevronRight,Database,Download,GraduationCap,LayoutDashboard,ListChecks,Moon,Sun,Upload,X,CalendarClock,Play} from 'lucide-react'
 import {current,modules,downloadRoot} from './modules'
 import {Generator} from './Prompts'
@@ -7,6 +7,7 @@ import {eligible,mockEligible,exam,examMinutes,forecast,key,tasks,tiers,visible,
 import {backup,empty,loadProgress,parseProgress,storageKey,type RecordState} from './progress'
 import {Concept,Refs,Walkthrough} from './Learn'
 import {Badge} from './Figure'
+import {topicTitle} from './topicTitle'
 import {Question} from './Question'
 import {Exam} from './Exam'
 import {restoreSession,type Session,sessionKey} from './session'
@@ -86,6 +87,14 @@ export default function App(){
   const active=cards[learn?index-concepts.length:index]
   const selected=learn?concepts[index]:undefined
   const length=cards.length+(learn?concepts.length:0)
+  useEffect(()=>{
+    const row=document.querySelector<HTMLElement>('.outline [aria-pressed=true]')
+    const panel=row?.parentElement
+    if(!row||!panel)return
+    const offset=row.getBoundingClientRect().top-panel.getBoundingClientRect().top
+    if(offset<0||offset+row.offsetHeight>panel.clientHeight)
+      panel.scrollTop+=offset-panel.clientHeight/2
+  },[mode,index,keywords,lesson,full])
   function jump(i:number){
     go(i);record(undefined);checklist(false);window.scrollTo(0,0)
   }
@@ -141,7 +150,7 @@ export default function App(){
     ['exam','Mock Exam',GraduationCap,paper.length+' questions · '+examMinutes(paper.length)+' min']
   ] as const
   const outline=[...(learn?concepts.map(c=>({title:c.title,minutes:c.estimatedMinutes,done:progress.keywords[lesson.id+'/'+c.id]})):[]),
-    ...cards.map(t=>({title:[t.part.id,t.activity.givens].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:progress.parts[key(t)]?.correct}))]
+    ...cards.map(t=>({title:[t.part.id,topicTitle(t)].filter(Boolean).join(' · '),minutes:t.part.estimatedMinutes,done:progress.parts[key(t)]?.correct}))]
   return <>
     <div className={'studio'+(dark?' dark':'')}>
       <header className="topbar"><div className="shell">
@@ -216,12 +225,14 @@ export default function App(){
         {!home&&!mock&&(!review||!!queue.length)&&<div className={'layout'+(review?' single mt-4':'')}>
           {!review&&<aside className="outline card">
             <div className="row"><h3>{learn?'Quick Learn':'Practice Questions'}</h3></div>
-            <div className="row muted"><span>{learn?'Mastered':'Correct'}</span><span>{learn?learnt:correct} / {learn?concepts.length:practice.length}</span></div>
+            <div className="row muted"><span>{learn?'Concepts mastered':'Correct'}</span><span>{learn?learnt:correct} / {learn?concepts.length:practice.length}</span></div>
             <progress value={learn?learnt:correct} max={(learn?concepts.length:practice.length)||1}/>
             <hr/>
-            {outline.map((item,i)=><button key={i} aria-pressed={!keywords&&i===index} onClick={()=>jump(i)}>
-              <span className={item.done?'number done':'number'}>{item.done?<Check/>:i+1}</span>{item.title}
-              <small className="ml-auto">{item.minutes}m</small></button>)}
+            {outline.map((item,i)=><Fragment key={i}>
+              {learn&&i===concepts.length&&<div className="row muted">Worked examples ({worked.length})</div>}
+              <button aria-pressed={!keywords&&i===index} onClick={()=>jump(i)}>
+              <span className={item.done?'number done':'number'}>{item.done?<Check/>:i+1}</span><span className="item-title" title={item.title}>{item.title}</span>
+              <small className="ml-auto">{item.minutes}m</small></button></Fragment>)}
             <hr/>
             <button aria-pressed={keywords} onClick={()=>checklist(true)}><ListChecks/> Keywords <small className="ml-auto">{learnt}/{concepts.length}</small></button>
           </aside>}
@@ -233,7 +244,7 @@ export default function App(){
               })}</section>:selected?<><Concept lesson={lesson} key={lesson.id+selected.id} c={selected}/>
                 <div className="row mt-4"><button disabled={!index} onClick={()=>jump(index-1)}>Previous</button><button className="primary" onClick={next}>Next <ArrowRight/></button></div></>:active?
               <Question key={key(active)+mode} task={active} mode={mode} retry={retry} save={update} next={next} last={index===length-1}
-                position={(learn?'Worked example':active.part.difficulty)+' · '+(index+1)+' / '+length}
+                position={(learn?'Worked example':active.part.difficulty)+' · '+(index+1-(learn?concepts.length:0))+' / '+cards.length}
                 state={review?attempt??{review:progress.parts[key(active)]?.review}:progress.parts[key(active)]??{}}/>:<p>No items in this scope.</p>}
             {review&&<button className="mt-3" onClick={()=>{setQueue([]);jump(0);retryMode(false)}}>Back to review plan</button>}
           </div>

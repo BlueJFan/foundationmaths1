@@ -55,3 +55,12 @@ Check dashboard navigation, Quick Learn, Exam Only vs Full Week, keywords, backu
 - Include the official keywords in lesson.keywords. Populate origin and originLabel on every part. Use Tutorial Exercise, Practice Work or Small Group Tutorial with origin official and the original worksheet PDF and exact subpart in the first question reference. Use AI-Generated Extra for original generated material, including studio worked examples and extensions. Preserve their distinct origin codes. Verify the displayed sheet number and question in the app and PDFs.
 - Scope browser progress, exam sessions, paper manifests, backups and download URLs by module. A new module lives in app/src/modules/<lowercase-code>/ with module.json containing code, name and lessons (relative paths such as lessons/week_01.json). Put lesson files in its lessons directory. Pass --module <lowercase-code> to both exporters. The FC1 registry links its original lesson files.
 - Export the weekly pack before building. Check exports/4ccs1fc1/<week>/ and its compatibility copy in exports/<week>/. Refresh named papers with scripts/export_mock_exam.py --name mock_exam_1 --seed 101 and --name mock_exam_2 --seed 202. Pass --exclude-ids with space-separated lesson/part IDs for extra exclusions. Commit generated papers/*.json and the matching downloads under app/public/downloads/4ccs1fc1/mocks/. Check ten distinct eligible questions per named paper, no overlap and matching app/PDF order. Verify actual week coverage, prompt preview and clipboard text, dated backup and confirmed restore in both development and production.
+
+## Mandatory production browser check
+
+Before checkpointing any compiled week, including Weeks 9 through 11, build with `npm.cmd --prefix app run build` and run both commands from the repository root.
+
+    .\.venv\Scripts\python.exe scripts\audit_site.py
+    .\.venv\Scripts\python.exe scripts\audit_site.py --width 390
+
+The crawler reads every registered FC1 lesson and serves app/dist locally. Require both runs to finish with zero errors. Fix failures, rebuild and repeat before checkpointing. Use --shots DIR for representative screenshots and remove temporary captures after visual inspection.

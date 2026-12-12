@@ -161,7 +161,7 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
 }
 @media(max-width:900px){
   .layout {display:block}
-  .outline {display:flex;overflow:auto;gap:6px;margin-bottom:15px;padding:6px}.outline :is(.row,hr,progress){display:none}.outline button{min-width:max-content}
+  .outline {margin-bottom:15px;padding:6px}
   .outline.expanded {display:block}
 
 
@@ -326,3 +326,18 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
  .studio .backup{padding:4px;font-size:11px}
  .studio .downloads a{padding:7px}
 }
+
+.studio :is(.card,.choice,fieldset,.badge,.pill,.outline button,.choice>span){min-width:0;max-width:100%;overflow-wrap:anywhere}
+.studio .outline button{white-space:normal;text-align:left;justify-content:flex-start;padding:8px;overflow:hidden}
+.studio .outline button:not([aria-pressed=true]):hover{background:var(--soft);color:var(--ink)}
+.studio .outline button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
+.outline small,.choice input{flex:none}
+.item-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:0;line-height:18px}
+.studio .givens{font-size:16px;margin:12px 0;line-height:1.6}
+.studio .math-scroll{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;padding:3px 1px}
+.studio .choice>span{flex:1}
+.studio .result .stack{min-width:0}
+.studio .callout button{white-space:normal}
+
+.studio .outline{max-height:90vh;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:900px){.studio .outline{max-height:210px}}

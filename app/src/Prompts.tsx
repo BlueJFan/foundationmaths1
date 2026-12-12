@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {MathText} from './Figure'
 import {Copy,Sparkles} from 'lucide-react'
 import {current} from './modules'
 import type {Lesson,StudyInfo} from './types/lesson'
@@ -41,7 +42,7 @@ export function Generator({lesson:l}:{lesson:Lesson}){
     <div><h3><Sparkles/> Generate More Questions Like This</h3>
       <p>Want unlimited extra questions? Copy this ready-made prompt and paste it into ChatGPT, Gemini, or Claude to generate more exam-style MCQs matched to this exact week's syllabus and slide conventions.</p></div>
     <CopyPrompt text={text} label="Copy Question-Generator Prompt"/>
-    <details><summary>Preview prompt</summary><pre>{text}</pre></details>
+    <details><summary>Preview prompt</summary><pre><MathText text={text}/></pre></details>
   </section>
 }
 export function Explain({lesson,concepts,task}:{lesson:Lesson;concepts:Lesson['concepts'];task?:Task}){

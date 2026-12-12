@@ -9,6 +9,8 @@ import {Refs,Walkthrough} from './Learn'
 import {Solution} from './Print'
 import type {RecordState} from './progress'
 
+import {topicTitle} from './topicTitle'
+
 type Props={task:Task;state:RecordState;save:(s:RecordState)=>void;next:()=>void;
   mode:'learn'|'practice'|'exam'|'review';position:string;last:boolean;retry?:boolean}
 export function Question({task,state,save,next,mode,position,last,retry}:Props){
@@ -38,15 +40,16 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
     document.addEventListener('keydown',shortcut)
     return ()=>document.removeEventListener('keydown',shortcut)
   })
-  const concept=task.lesson.concepts.find(c=>activity.conceptIds.includes(c.id))
+
   return <section className="card question">
     <div className="row meta flex-wrap">
-      <div className="flex flex-wrap gap-2 items-center"><span className="pill">{position}</span>{!exam&&part.id} <Badge scope={part.scope}/><Origin part={part}/></div>
+      <div className="flex flex-wrap gap-2 items-center"><span className="pill">{position}</span>{!exam&&part.id} <Badge scope={part.scope}/>{!worked&&<Origin part={part}/>}</div>
       {exam?<span>~{part.estimatedMinutes} min · {mark.max} mk</span>:<Refs info={part}/>}
     </div>
-    <h2><M text={activity.givens||concept?.title||part.id}/></h2>
+    {!exam&&<h2>{topicTitle(task)}</h2>}
+    {activity.givens&&<p className="givens"><M text={activity.givens}/></p>}
     <p className="prompt"><M text={part.prompt}/></p>
-    {activity.figure&&(!worked||submitted||!activity.animationSteps)&&(activity.animationSteps&&!exam&&submitted?
+    {activity.figure&&(activity.animationSteps&&!exam&&(worked||submitted)?
       <Walkthrough d={activity.figure} steps={activity.animationSteps}/>:<div className="drawing"><Figure d={activity.figure}/></div>)}
     {worked&&<Explain lesson={task.lesson} task={task} concepts={task.lesson.concepts.filter(c=>activity.conceptIds.includes(c.id))}/>}
     <div className="stack" key={round}>
@@ -55,7 +58,7 @@ export function Question({task,state,save,next,mode,position,last,retry}:Props){
       {error&&<p role="alert">{error}</p>}
       {submitted&&<div className="feedback stack" aria-live="polite">
         <h3>{mark.correct?'Correct':'Review your answer'}</h3>
-        <p>{mark.detail}</p>
+        <p><M text={mark.detail}/></p>
         <Solution part={part}/>
         {!worked&&(retry?<small>Extra practice · Your scheduled review is unchanged.</small>:state.rated?
           <small>Next review · {new Date(state.review!.due).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</small>:
