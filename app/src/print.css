@@ -97,3 +97,8 @@ footer.running{position:absolute;width:100%;bottom:0;border:0;border-top:1px sol
 .print-root article header{flex-wrap:wrap}
 .print-root article header>b:first-child{white-space:nowrap}
 
+
+/* Leave room for a matrix or route data above the candidate drawings. */
+.print-root [data-question] article:has(header + div:not(.duo)) .options .figure{max-height:36mm}
+.print-root [data-question] article:has(.options .figure) header{line-height:1.25}
+
