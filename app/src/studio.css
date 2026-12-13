@@ -620,6 +620,12 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
 .site-brand-group{display:flex;flex-direction:column;gap:2px;min-width:0}
 .site-brand{max-width:340px;color:var(--ink);font-size:12px;font-weight:850;line-height:1.25;letter-spacing:-.01em}
 .site-credit{color:var(--muted);font-size:10px;font-weight:600;line-height:1.1}
+.site-credit-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+.linkedin-connect{display:inline-flex;align-items:center;border-radius:6px;background:#0a66c2;color:#fff;padding:4px 8px;font-size:10px;font-weight:750;line-height:1.2;text-decoration:none;white-space:nowrap}
+.linkedin-connect:hover{background:#004182}
+.site-requests{color:var(--muted);font-size:10px;line-height:1.2}
+.site-requests a{color:var(--ink);font-weight:700;text-underline-offset:2px}
+.linkedin-connect:focus-visible,.site-requests a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .offline-indicator{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #bd8133;border-radius:8px;color:var(--offline);font-size:11px;font-weight:750;white-space:nowrap}
 .offline-indicator .lucide{width:15px;height:15px}
 .loading-shell{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);padding:22px}

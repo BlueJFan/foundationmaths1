@@ -319,7 +319,11 @@ export default function App(){
         <div className="topbar-left">
           <div className="site-brand-group">
             <strong className="site-brand">{courseTitle}</strong>
-            <span className="site-credit">Made by Karim</span>
+            <div className="site-credit-row">
+              <span className="site-credit">Made by Karim</span>
+              <a className="linkedin-connect" href="https://uk.linkedin.com/in/sheikh-karim-899a35447" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+              <span className="site-requests">For website requests, <a href="https://uk.linkedin.com/in/sheikh-karim-899a35447" target="_blank" rel="noopener noreferrer">message me</a>.</span>
+            </div>
           </div>
           <label className="module-switch"><span>{current.code}</span><ChevronDown/>
             <select aria-label="Module Switcher" disabled={!!running} value={current.slug} onChange={e=>{
