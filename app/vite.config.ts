@@ -18,6 +18,9 @@ const offlineShell:Plugin={
   },
 }
 export default defineConfig({
+  // GitHub Pages hosts this repository under /foundationmaths1/.
+  // Keep the normal root path for local development and other deployments.
+  base: process.env.VITE_BASE_PATH ?? '/',
   plugins: [react(), tailwindcss(),offlineShell],
   build: { rollupOptions: { output: { manualChunks: (id) => id.includes('/generated/courseMetadata.json')?'course-metadata':id.includes('/katex/') ? 'maths' : undefined } } }
 })
