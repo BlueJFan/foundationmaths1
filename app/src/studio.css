@@ -617,7 +617,9 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
   .topbar .tools{grid-column:2;grid-row:1;gap:6px}
   .studio nav button{padding:7px 12px}
 }
+.site-brand-group{display:flex;flex-direction:column;gap:2px;min-width:0}
 .site-brand{max-width:340px;color:var(--ink);font-size:12px;font-weight:850;line-height:1.25;letter-spacing:-.01em}
+.site-credit{color:var(--muted);font-size:10px;font-weight:600;line-height:1.1}
 .offline-indicator{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #bd8133;border-radius:8px;color:var(--offline);font-size:11px;font-weight:750;white-space:nowrap}
 .offline-indicator .lucide{width:15px;height:15px}
 .loading-shell{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);padding:22px}
@@ -645,7 +647,7 @@ progress::-webkit-progress-value {background:var(--accent);border-radius:9px}
 @media(max-width:600px){
   .topbar .shell{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
   .topbar-left{display:contents}
-  .site-brand{grid-area:1/1/2/3}
+  .site-brand-group{grid-area:1/1/2/3}
   .topbar .tools{grid-area:1/3;align-items:center}
   .module-switch{grid-area:2/1}
   .studio .all-weeks{grid-area:2/2;font-size:0;gap:0;justify-content:center}

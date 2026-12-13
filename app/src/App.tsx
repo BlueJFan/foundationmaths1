@@ -317,7 +317,10 @@ export default function App(){
     <div className={'studio'+(dark?' dark':'')+(zen?' zen':'')}>
       <header className="topbar"><div className="shell">
         <div className="topbar-left">
-          <strong className="site-brand">{courseTitle}</strong>
+          <div className="site-brand-group">
+            <strong className="site-brand">{courseTitle}</strong>
+            <span className="site-credit">Made by Karim</span>
+          </div>
           <label className="module-switch"><span>{current.code}</span><ChevronDown/>
             <select aria-label="Module Switcher" disabled={!!running} value={current.slug} onChange={e=>{
               sessionStorage.setItem('studio:module',e.target.value);location.reload()
