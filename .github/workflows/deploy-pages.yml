@@ -32,8 +32,10 @@ jobs:
         run: npm run build --prefix app
         env:
           VITE_BASE_PATH: /foundationmaths1/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: app/dist
 
@@ -46,4 +48,4 @@ jobs:
     steps:
       - name: Publish website
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
